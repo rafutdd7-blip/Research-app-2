@@ -1,0 +1,1894 @@
+{
+  "sourceFile": "deepseek_html_20261123_58b2fb_4e5995ff.html",
+  "docTitle": "এআই-সহায়তায় SLR ও R ওয়ার্কফ্লো — সম্পূর্ণ ইন্টারেক্টিভ গাইড",
+  "hero": {
+    "kicker": "Interactive Academic Training Platform",
+    "title": "এআই-সহায়তায় সিস্টেমেটিক লিটারেচার রিভিউ (SLR) এবং R প্রোগ্রামিং ওয়ার্কফ্লো",
+    "subtitle": "Generative AI-Assisted Systematic Literature Review & R Workflow",
+    "paragraphs": [
+      "এই ইন্টারঅ্যাকটিভ গাইডটি একটি প্রশিক্ষণ ম্যানুয়াল। প্রতিটি স্তরে আপনি জানবেন কী করতে হবে, কেন করতে হবে, এআই-কে ঠিক কী কমান্ড দিতে হবে, এবং কীভাবে মূল উৎসের সাথে যাচাই করবেন।"
+    ],
+    "chips": [
+      "Phase 0–1 এনভায়রনমেন্ট",
+      "৬ স্তরের ফানেল",
+      "৭ শাসননীতি",
+      "৫ গেট যাচাই",
+      "১১ R মডিউল",
+      "PRISMA ইন্টিগ্রেটেড"
+    ]
+  },
+  "sections": [
+    {
+      "id": "dashboard",
+      "kicker": "Section A",
+      "title": "ইন্টারেক্টিভ ড্যাশবোর্ড",
+      "lede": "সম্পূর্ণ ওয়ার্কফ্লোর মানচিত্র, তিনটি নেস্টেড আর্কিটেকচার, গবেষক বনাম এআই-এর দায়িত্ববিভাজন এবং আপনার অগ্রগতির ট্র্যাকিং।",
+      "blocks": []
+    },
+    {
+      "id": "foundations",
+      "kicker": "Section B",
+      "title": "গবেষণা ভিত্তি (Research Foundations)",
+      "lede": "মূল পরিভাষা, ডেটাবেস, রিভিউয়ের ধরন এবং প্রশ্ন কাঠামোর সহজ ব্যাখ্যা।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "🌳 Question Framework Selector"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "glossary",
+          "items": [
+            {
+              "term": "API (Application Programming Interface)",
+              "definition": "দুই সিস্টেমের মধ্যে তথ্য আদান-প্রদানের মাধ্যম। সহজভাবে: আপনি রেস্টুরেন্টে ওয়েটারকে অর্ডার দিলেন। আপনি = R কোড, ওয়েটার = API, রান্নাঘর = OpenAlex।"
+            },
+            {
+              "term": "renv",
+              "definition": "R প্যাকেজের \"রেসিপি বুক\"। কাল ২.০ ভার্সন আসলে কোড ভাঙতে পারে, তাই renv আজকের ভার্সনটি লক করে রাখে।"
+            },
+            {
+              "term": "Git / GitHub",
+              "definition": "Git = কোডের টাইম মেশিন (প্রতিটি পরিবর্তন মনে রাখে)। GitHub = ক্লাউড স্টোরেজ যেখানে ব্যাকআপ রাখা যায়।"
+            },
+            {
+              "term": "NotebookLM",
+              "definition": "Google-এর এআই, যা শুধু আপনার আপলোড করা PDF-এর ভেতর থেকে উত্তর দেয়। Hallucination-এর ঝুঁকি নেই।"
+            },
+            {
+              "term": "Hallucination",
+              "definition": "এআই যখন জানে না, তখন বানিয়ে বিশ্বাসযোগ্য উত্তর দেয় (যেমন ভুয়া DOI)।"
+            },
+            {
+              "term": "Zotero",
+              "definition": "বিশ্বের সেরা ফ্রি রেফারেন্স ম্যানেজার। পেপার জমা ও সাইট করার জন্য।"
+            },
+            {
+              "term": "Better BibTeX",
+              "definition": "Zotero প্লাগইন — রেফারেন্সকে R-এর জন্য .bib ফরম্যাটে সিঙ্ক করে।"
+            },
+            {
+              "term": "ZotMoov",
+              "definition": "Zotero প্লাগইন — PDF ফাইলগুলো কম্পিউটারে সুন্দরভাবে সাজিয়ে রাখে।"
+            },
+            {
+              "term": "OpenAlex",
+              "definition": "৩০ কোটির বেশি পেপারের ফ্রি ডেটাবেস; নতুনদের জন্য সেরা।"
+            },
+            {
+              "term": "DOI",
+              "definition": "Digital Object Identifier — পেপারের স্থায়ী আধার কার্ড নম্বর।"
+            },
+            {
+              "term": "Cohen's Kappa",
+              "definition": "দুই রিভিউয়ারের সিদ্ধান্তের মিল (≥0.80 হলে ভালো)।"
+            },
+            {
+              "term": "PRISMA",
+              "definition": "সিস্টেমেটিক রিভিউ রিপোর্ট করার আন্তর্জাতিক মানদণ্ড (২৭টি চেকপয়েন্ট)।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-zero",
+      "kicker": "Section B2 · Phase Zero",
+      "title": "Research Environment Engineering — টুল স্ট্যাক নির্বাচন",
+      "lede": "একটি বাড়ি বানানোর আগে যেমন ইট, রড, সিমেন্ট ঠিক করতে হয়, তেমনি SLR শুরু করার আগে \"ডিজিটাল ওয়ার্কস্পেস\" তৈরি করতে হয়।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "আগে লাইব্রেরি চেক করুন:",
+                    "bold": true
+                  },
+                  {
+                    "text": " টাকা খরচের আগে বিশ্ববিদ্যালয়ের Scopus/WoS লাইসেন্স যাচাই করুন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "দুটি এআই ব্যবহার করুন:",
+                    "bold": true
+                  },
+                  {
+                    "text": " একটি সার্চিং এআই (ChatGPT) + একটি পিডিএফ-রিডিং এআই (NotebookLM)।"
+                  }
+                ],
+                [
+                  {
+                    "text": "ফ্রি ওপেন-সোর্স:",
+                    "bold": true
+                  },
+                  {
+                    "text": " মূল ডেটা OpenAlex/Crossref দিয়ে নিন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "জোটের ওপর ভরসা:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Zotero + R + Quarto।"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "A",
+          "title": "৬ ক্যাটাগরির টুলস — সহজ ব্যাখ্যা (2026)",
+          "subtitle": "কোন টুল কী কাজে লাগে এবং কেন দরকার",
+          "defaultOpen": true,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "A — AI Research Platforms (এআই গবেষণা প্ল্যাটফর্ম)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এগুলো কী?",
+                      "bold": true
+                    },
+                    {
+                      "text": " এগুলো রোবট, যারা লাখ লাখ ওয়েবসাইট ঘুরে তথ্য খুঁজে আনে বা আপনার PDF পড়ে সারসংক্ষেপ দেয়।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "দাম (2026)"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "ChatGPT Deep Research",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "৫-৩০ মিনিট ধরে ইন্টারনেট ঘুরে বিস্তারিত রিপোর্ট তৈরি করে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি / $8-$20"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Claude Research",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "লম্বা PDF পড়তে ও মতামত বিশ্লেষণে দক্ষ।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "পেইড ($20+)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Gemini Deep Research",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Google-এর এআই, এডিটেবল সার্চ প্ল্যান তৈরি করে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি / $4.99+"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "NotebookLM",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "সবচেয়ে নিরাপদ:",
+                          "bold": true
+                        },
+                        {
+                          "text": " শুধু আপনার আপলোড করা PDF পড়বে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি / $4.99"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Perplexity Research",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "২-৫ মিনিটে রেফারেন্স-সহ রেজাল্ট।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি / $20"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "B — Academic Discovery Databases (ডেটাবেস)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এগুলো কী?",
+                      "bold": true
+                    },
+                    {
+                      "text": " বিশাল ডিজিটাল লাইব্রেরি, যেখানে পৃথিবীর সব পেপার জমা থাকে।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Database",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "OpenAlex",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "৩০ কোটির বেশি পেপারের ফ্রি ডেটাবেস।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি (API Key)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Crossref",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "DOI (আধার কার্ড) যাচাইয়ের সরকারি অফিস।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Semantic Scholar",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "কে কে রেফারেন্স করেছে তার গ্রাফ।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Scopus / WoS",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "বিশ্বের সবচেয়ে মানসম্মত, তবে বিশ্ববিদ্যালয় সাবস্ক্রিপশন লাগে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ইনস্টিটিউশন-নির্ভর"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "C — Reference Management (রেফারেন্স ম্যানেজার)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এগুলো কী?",
+                      "bold": true
+                    },
+                    {
+                      "text": " ২০০টি পেপার গুছিয়ে রাখা, PDF পড়া এবং রেফারেন্স লেখার সফটওয়্যার।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Zotero",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "বিশ্বের সেরা ফ্রি রেফারেন্স ম্যানেজার।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Better BibTeX",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "R-এর সাথে রেফারেন্স সিঙ্ক।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "ZotMoov",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "PDF ফাইল গুছিয়ে রাখে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "D — Screening Tools (স্ক্রিনিং টুলস)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এগুলো কী?",
+                      "bold": true
+                    },
+                    {
+                      "text": " ১০০০ পেপারের মধ্যে কোনটা রাখবেন আর কোনটা বাদ দেবেন, তা ঠিক করার টুল।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Rayyan",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "দুই রিভিউয়ার একসাথে Blind mode-এ স্ক্রিনিং করতে পারে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি (৩ রিভিউ)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "ASReview LAB",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "এআই গুরুত্বপূর্ণ পেপার আগে দেখায় (Active Learning)।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ফ্রি"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Covidence",
+                          "bold": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "মেডিকেল রিসার্চের স্ট্যান্ডার্ড (ব্যয়বহুল)।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "$339/বছর"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "E — Programming & F — Automation",
+              "blocks": [
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "R & RStudio:",
+                        "bold": true
+                      },
+                      {
+                        "text": " ডেটা অ্যানালাইসিস ও চার্টের ফ্রি সফটওয়্যার।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Positron:",
+                        "bold": true
+                      },
+                      {
+                        "text": " R ও Python-এর নতুন আধুনিক IDE।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Git & GitHub:",
+                        "bold": true
+                      },
+                      {
+                        "text": " কোডের ফ্রি ব্যাকআপ।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Quarto:",
+                        "bold": true
+                      },
+                      {
+                        "text": " পেপারকে সুন্দর PDF/Word-এ রূপান্তর।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "n8n:",
+                        "bold": true
+                      },
+                      {
+                        "text": " ওয়ার্কফ্লো অটোমেশন (ফ্রি/€20)।"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "B",
+          "title": "তিনটি ডিপ্লয়মেন্ট টিয়ার",
+          "subtitle": "Beginner → Intermediate → Advanced",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Dimension",
+                "Beginner",
+                "Intermediate",
+                "Advanced"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "লক্ষ্য",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোডিং নেই, $0"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কিছু R জানেন, $0-20"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "প্রোগ্রামার, API"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "ডেটা খোঁজা",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "ম্যানুয়াল সার্চ"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "R দিয়ে অটোমেটিক"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "একাধিক API"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "পেপার রাখা",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Zotero"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Zotero + BBT"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Zotero + Local API"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "স্ক্রিনিং",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Rayyan ফ্রি"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "R + Rayyan"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "ASReview + AI"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "এআই",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Gemini Free + NotebookLM"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Claude Pro + NotebookLM"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Python API + MCP"
+                    }
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "OpenAlex mailto= আর কাজ করে না",
+                    "bold": true
+                  },
+                  {
+                    "text": " — ফেব্রুয়ারি ২০২৬ থেকে API Key বাধ্যতামূলক।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Covidence ($339) কেনার আগে Rayyan Free বা ASReview যাচাই করুন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "অপ্রকাশিত ডেটা পাবলিক web LLM-এ পেস্ট করা "
+                  },
+                  {
+                    "text": "নিষিদ্ধ",
+                    "bold": true
+                  },
+                  {
+                    "text": "।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-one",
+      "kicker": "Section B3 · Phase One",
+      "title": "Build the Research Project Environment — নিজের ডিজিটাল ল্যাব",
+      "lede": "এখন আপনার কম্পিউটারে একটি ফোল্ডার স্ট্রাকচার তৈরি করবো, যেখানে কাঁচা ডেটা, PDF, কোড এবং লেখা আলাদা থাকবে।",
+      "blocks": [
+        {
+          "type": "accordion",
+          "num": "১",
+          "title": "ইনস্টলেশন ক্রম ও ৮-ফোল্ডার টেমপ্লেট",
+          "subtitle": "ফোল্ডার কীভাবে সাজাবেন এবং কেন",
+          "defaultOpen": true,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ইনস্টলেশনের সঠিক ক্রম",
+              "blocks": [
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    [
+                      {
+                        "text": "R (৪.৩+):",
+                        "bold": true
+                      },
+                      {
+                        "text": " ইঞ্জিন। "
+                      },
+                      {
+                        "text": "cran.r-project.org",
+                        "code": true
+                      },
+                      {
+                        "text": "।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "RStudio Desktop বা Positron:",
+                        "bold": true
+                      },
+                      {
+                        "text": " কোড লেখার সুন্দর ইন্টারফেস।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Git:",
+                        "bold": true
+                      },
+                      {
+                        "text": " কোডের ব্যাকআপ। "
+                      },
+                      {
+                        "text": "git-scm.com",
+                        "code": true
+                      },
+                      {
+                        "text": "।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Zotero:",
+                        "bold": true
+                      },
+                      {
+                        "text": " পেপার জমা রাখার সফটওয়্যার।"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "৮-ফোল্ডার প্রজেক্ট ট্রি",
+              "blocks": [
+                {
+                  "type": "table",
+                  "headers": [
+                    "ফোল্ডার",
+                    "কী থাকবে?",
+                    "কেন?"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "00_admin/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "প্রোটোকল, ডায়েরি, লগ।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "কী কাজ করেছেন তা মনে রাখতে।"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "01_raw_searches/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ডেটাবেস থেকে নামানো মূল ফাইল।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "পবিত্র — এডিট করবেন না।"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "02_screening/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "কোনটা রাখলেন/বাদ দিলেন।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "সিদ্ধান্তের প্রমাণ।"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "03_zotero_pdfs/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "আসল PDF।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Git-এ আপলোড করবেন না।"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "04_ai_outputs/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "এআই-কে প্রশ্ন ও উত্তর।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "পরে যাচাইয়ের জন্য।"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "05_extraction/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "পেপার থেকে বের করা ডেটা।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "বিশ্লেষণের মূল ডেটা।"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "06_r_scripts/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "আপনার R কোড।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "পুনরুৎপাদনযোগ্যতার জন্য।"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "07_outputs/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "চার্ট, টেবিল, চূড়ান্ত PDF।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "প্রকাশনার জন্য।"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "zotero.sqlite কখনো Dropbox-এ রাখবেন না",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Zotero চালু থাকা অবস্থায় ক্লাউড সিঙ্ক হলে ডেটাবেস নষ্ট হতে পারে।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "২",
+          "title": "R Bootstrap Code (renv)",
+          "subtitle": "টাইপো সংশোধিত",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "callout",
+              "variant": "red",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "নয়"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "নয়"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "নেই।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "TEXT/CODE",
+              "code": "dirs <- c(\"00_admin\",\"01_raw_searches/api_rds\",\"01_raw_searches/db_exports\",\n\"02_screening\",\"03_zotero_pdfs\",\"04_ai_outputs/agent_logs\",\n\"05_extraction\",\"06_r_scripts\",\"07_outputs/figures\",\"07_outputs/tables\")\ninvisible(lapply(dirs, dir.create, recursive=TRUE, showWarnings=FALSE))\n\nif (!requireNamespace(\"renv\", quietly=TRUE)) install.packages(\"renv\")\nrenv::init(bare=TRUE)\n\ncore_pkgs <- c(\"tidyverse\",\"janitor\",\"httr2\",\"jsonlite\",\"stringi\",\"pdftools\",\n\"openalexR\",\"synthesisr\",\"revtools\",\"bibliometrix\",\n\"igraph\",\"tidygraph\",\"ggraph\",\"quanteda\",\"tidytext\",\n\"targets\",\"quarto\",\"irr\",\"remotes\")\ninstall.packages(core_pkgs)\n\nremotes::install_github(\"elizagrames/litsearchr\", ref=\"main\")\nrenv::snapshot()"
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৩",
+          "title": "Git ও .Renviron সেটআপ",
+          "subtitle": "API Key লুকানো",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "code",
+              "lang": "TEXT/CODE",
+              "code": "git init\ncat << 'EOF' > .gitignore\n.Rproj.user\n.Rhistory\n.RData\n.Ruserdata\n.Renviron\n.env\n03_zotero_pdfs/\n*.pdf\nrenv/library/\nrenv/staging/\nEOF\ntouch .Renviron\n# .Renviron: OPENALEX_API_KEY=..., CROSSREF_MAILTO=..., S2_API_KEY=...\ngit add .gitignore 00_admin/ 06_r_scripts/ renv.lock\ngit commit -m \"Initialize reproducible SLR project template\""
+            },
+            {
+              "type": "subcard",
+              "title": "যাচাই",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "R চালু করে "
+                    },
+                    {
+                      "text": "Sys.getenv(\"OPENALEX_API_KEY\")",
+                      "code": true
+                    },
+                    {
+                      "text": " দিন। "
+                    },
+                    {
+                      "text": "git status",
+                      "code": true
+                    },
+                    {
+                      "text": "-এ "
+                    },
+                    {
+                      "text": ".Renviron",
+                      "code": true
+                    },
+                    {
+                      "text": " ignored দেখাবে।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stages",
+      "kicker": "Section C",
+      "title": "ছয় স্তরের গবেষণা ফানেল",
+      "lede": "বিস্তৃত Subject Area থেকে যাচাইকৃত Literature Map পর্যন্ত যাত্রা।",
+      "blocks": [
+        {
+          "type": "accordion",
+          "num": "১",
+          "title": "স্তর ১ — বিষয়বস্তু নির্ধারণ",
+          "subtitle": "পরিভাষা ও উপক্ষেত্র চিহ্নিত করা।",
+          "defaultOpen": true,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এখানে প্রশ্ন ঠিক করা হয় না, বরং ডিসিপ্লিন ও পরিভাষার শব্দভাণ্ডার তৈরি করা হয়।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "এআই কমান্ড",
+              "blocks": [
+                {
+                  "type": "prompt",
+                  "lang": "PROMPT",
+                  "code": "Do NOT produce citations. Map disciplines and vocabulary for: \"Environmental displacement in Bangladesh\"."
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ১ সম্পন্ন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "২",
+          "title": "স্তর ২ — গবেষণার ক্ষেত্র",
+          "subtitle": "শৃঙ্খলাগত সামঞ্জস্য ও সম্ভাব্যতা।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "সীমা নির্ধারণ: কোন ভৌগোলিক ও প্রাতিষ্ঠানিক সীমার ভেতরে থাকবেন।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ২ সম্পন্ন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৩",
+          "title": "স্তর ৩ — সমস্যা ক্ষেত্র",
+          "subtitle": "Analytical Puzzle।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "\"কম গবেষণা হয়েছে\" নয়, বরং তাত্ত্বিক দ্বন্দ্ব খোঁজা।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৩ সম্পন্ন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৪",
+          "title": "স্তর ৪ — প্রশ্ন ও প্রোটোকল",
+          "subtitle": "PCC, Boolean String।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "প্রশ্নকে PCC-তে ভেঙে, সার্চ স্ট্রিং তৈরি করে লক করা।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "TEXT/CODE",
+              "code": "Block P: (\"climate migrant*\" OR \"environmental displace*\")\nBlock C: (\"adaptation aid\" OR patronage OR \"land tenure\")\nBlock X: (Bangladesh OR \"Union Parishad\") AND (2010:2026)\nFULL: P AND C AND X"
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৪ সম্পন্ন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৫",
+          "title": "স্তর ৫ — অনুসন্ধান ও স্ক্রিনিং",
+          "subtitle": "Kappa, PRISMA Flow।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এআই-এর প্রতিটি EXCLUDE প্রস্তাব ১০০% মানুষের যাচাই করতে হবে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "🎮 Scenario: The \"Foreign Language\" Trap"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এআই একটি বাংলা পেপার "
+                    },
+                    {
+                      "text": "EXCLUDE",
+                      "code": true
+                    },
+                    {
+                      "text": " করেছে কারণ অ্যাবস্ট্রাক্ট ইংরেজিতে নয়। আপনি কী করবেন?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৫ সম্পন্ন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৬",
+          "title": "স্তর ৬ — ম্যাপ ও সংশ্লেষণ",
+          "subtitle": "Thematic Clusters, 5-Gate।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "বৈপরীত্য অপরিবর্তিত রাখা (Paradigm Flattening পরিহার)।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৬ সম্পন্ন"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "kicker": "Section D",
+      "title": "৬-ধাপের মানব–এআই সহযোগিতা চক্র",
+      "lede": "প্রতিটি স্তরের ভেতরে এই ছয়টি ধাপ বারবার ঘুরতে থাকে।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Animated Human-in-the-Loop Cycle"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Human"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Decision"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "১. Input"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "২. AI Assist"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "৩. Provisional v1"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "৪. Critique"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "kicker": "Section E",
+      "title": "প্রমাণ শাসনব্যবস্থা",
+      "lede": "সাতটি অলঙ্ঘনীয় নীতি।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Zero-Autonomous-Override"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এআই সিদ্ধান্ত নিতে পারে না, শুধু প্রস্তাব দিতে পারে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "verified_by_human == TRUE"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "মানুষের যাচাই ছাড়া কোনো ডেটা সংশ্লেষণে ঢুকবে না।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Page-Level Anchoring"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "প্রতিটি দাবির পাশে মুদ্রিত পৃষ্ঠা নম্বর থাকবে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "04"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Bias Counter-Measures"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "শুধু ইংরেজি ডেটাবেস নয়, DOAJ-ও যাচাই।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "05"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Locked EC Codes"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "EC1–EC6 স্ক্রিনিংয়ের আগেই লক।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "06"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "5-Gate Gap Validation"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "পাঁচটি পরীক্ষা ছাড়া কোনো ফাঁক নয়।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "07"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "AI Methodology Disclosure"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "কোন ধাপে কোন এআই (নাম, ভার্সন, তারিখ) কীভাবে যাচাই হয়েছে তা পাণ্ডুলিপিতে উল্লেখ।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "৩০টি U.S. R1 বিশ্ববিদ্যালয়ের ২০২৫ নীতিমালায় দেখা গেছে "
+                },
+                {
+                  "text": "৯৩% (২৮/৩০)",
+                  "bold": true
+                },
+                {
+                  "text": " guided AI ব্যবহার অনুমোদন করে, তবে সম্পূর্ণ দায়ভার "
+                },
+                {
+                  "text": "individual researcher",
+                  "italic": true
+                },
+                {
+                  "text": "-এর।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rbac",
+      "kicker": "Section E2",
+      "title": "SLR ডেটা গভর্নেন্স: Role-Based Access Control",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📁 Project Directory (Click a folder)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 01_raw_searches/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[Read-Only]"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 02_screening/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[Write-Only Human]"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 05_extraction/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[Propose-Only AI]"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 07_outputs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[No Access AI]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "kicker": "Section F",
+      "title": "অ-রৈখিক ফিডব্যাক লুপ",
+      "lede": "",
+      "blocks": []
+    },
+    {
+      "id": "rlab",
+      "kicker": "Section G",
+      "title": "R প্রোগ্রামিং ল্যাব",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "🕸️ Interactive Bibliometric Network Graph"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "লাইভ ফোর্স-ডিরেক্টেড গ্রাফ। নোডগুলো মাউস দিয়ে ধরে সরাতে পারেন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gates",
+      "kicker": "Section H",
+      "title": "৫-গেট গবেষণা-ফাঁক ল্যাব",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "গবেষণা-ফাঁক যাচাই"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Research Gap Strength"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ethics",
+      "kicker": "Section I",
+      "title": "প্রকাশনা-নীতি ও এআই ডিসক্লোজার",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "AI Use Disclosure Template"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "TEXT/CODE",
+              "code": "Generative AI tools were used only as assistive instruments.\nTool: [Model Name], Version: [x.x], Date: [YYYY-MM-DD].\nTasks: Vocabulary mapping, Boolean search drafting, Title/abstract screening proposals.\nHuman Verification: Every AI-generated exclusion proposal was re-checked. No data row entered synthesis unless verified_by_human == TRUE. All DOIs validated via Crossref API.\nThe AI was not used to generate references or research findings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "kicker": "Section J",
+      "title": "চূড়ান্ত গবেষণা সম্পাদন চেকলিস্ট",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "রিভিউয়ের ধরন ও প্রশ্ন কাঠামো নির্ধারণSystematic/Scoping এবং PICO/PCC/SPIDER।",
+            "রিভিউ প্রোটোকল নথিভুক্তOSF বা PROSPERO।",
+            "ফোল্ডার কাঠামো ও renv01_raw_searches, Zotero ভল্ট।",
+            "বুলিয়ান স্ট্রিং ও ≥ 90% রিকলবেঞ্চমার্ক পেপারে।",
+            "DOAJ ও আঞ্চলিক উৎস যুক্তইংরেজি ডেটাবেসের পাশাপাশি।",
+            "ডুপ্লিকেট বাদ ও ফাজি ম্যাচ হাতে যাচাইsynthesisr, revtools।",
+            "পাইলট Kappa ও AI EXCLUDE নিরীক্ষাKappa ≥ 0.80।",
+            "মান যাচাই (RoB 2, JBI, CASP)গবেষণার নকশা অনুযায়ী।",
+            "পৃষ্ঠা ও DOI যাচাইverified_by_human == TRUE।",
+            "সংশ্লেষণ, ৫-গেট ও ডিসক্লোজারচূড়ান্ত পাণ্ডুলিপি প্রস্তুত।"
+          ]
+        }
+      ]
+    }
+  ]
+}

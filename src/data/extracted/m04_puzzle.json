@@ -1,0 +1,1671 @@
+{
+  "sourceFile": "deepseek_html_20261123_717264_a1af757a.html",
+  "docTitle": "Stages 3–4: Problem Area & Problem Identification — SLR Master Course",
+  "hero": {
+    "kicker": "Module 04 · Stages 3 & 4",
+    "title": "গবেষণা-সমস্যা চিহ্নিতকরণ: Analytical Puzzle থেকে Locked Protocol",
+    "subtitle": "From Analytical Puzzle to Locked Research Question & Protocol",
+    "paragraphs": [
+      "Module 03-এ আপনি একটি Research Area নির্বাচন করেছেন। কিন্তু একটি \"area\" এখনো গবেষণা-সমস্যা নয়। একটি field-এর ভেতরে শত শত সম্ভাব্য সমস্যা থাকতে পারে — এর মধ্যে কোনটি গবেষণার যোগ্য, এবং কেন?",
+      "মূল প্রশ্ন: How does a researcher identify a genuine analytical puzzle — not a geographic gap, not a \"not enough research\" claim, but a real tension that demands examination?"
+    ],
+    "chips": [
+      "Analytical Puzzle",
+      "Gap Test",
+      "Question Formulation",
+      "Framework Selection",
+      "Boolean Strings",
+      "Protocol Locking"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01",
+      "title": "Introduction: From Research Area to Research Problem",
+      "lede": "তিনটি learning outcome এবং একটি গুরুত্বপূর্ণ সতর্কতা।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Recognize Puzzles"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একটি topic থেকে একটি প্রকৃত analytical puzzle আলাদা করতে পারবেন।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Test the Gap"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একটি প্রস্তাবিত puzzle সত্যিই তাত্ত্বিক বা প্রমাণগত টানাপোড়েন কিনা পরীক্ষা করবেন।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Lock the Protocol"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Puzzle-কে একটি reviewable question ও locked protocol-এ রূপান্তর করবেন।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "\"No research on X in Bangladesh\" — এই ধরনের দাবি প্রায় সবসময়ই"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "(সেখানে গবেষণা আছে) অথবা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "(থাকলেও সেটি গবেষণার যোগ্যতা প্রমাণ করে না)। প্রকৃত gap = তাত্ত্বিক টানাপোড়েন, প্রমাণগত বৈপরীত্য, বা ব্যাখ্যাতীত mechanism।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Understanding Stage 3 and Stage 4",
+      "lede": "Problem Area (Stage 3) এবং Problem Identification (Stage 4) একই কাজ নয়।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 3 · Discovery"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Problem Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গবেষণা-ক্ষেত্রের ভেতরে সম্ভাব্য তাত্ত্বিক টানাপোড়েন, অমীমাংসিত সম্পর্ক, বা প্রমাণগত অসঙ্গতি খুঁজে বের করা।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এখানে কী অস্পষ্ট, বিতর্কিত, বা অনুপস্থিত?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Analytical Puzzle Statement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Research Question বা Protocol"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 4 · Formalization"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Problem Identification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Analytical Puzzle-কে একটি নির্দিষ্ট, উত্তরযোগ্য review question-এ রূপান্তর করা; এবং search strategy + eligibility criteria লক করা।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ঠিক কী প্রশ্নের উত্তর খুঁজব, কীভাবে?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Locked Protocol + Search String"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Actual searching or screening"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "SLR question কখনোই empirical research question-এর প্রতিলিপি নয়। SLR জিজ্ঞেস করে \"what does existing literature say about X?\" — empirical research জিজ্ঞেস করে \"what does the field data show about X?\" দুটো পুরোপুরি আলাদা কাজ।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03 · Stage 3",
+      "title": "Stage 3 — Problem Area: Purpose & Boundaries",
+      "lede": "Stage 3 কী করবে, কী করবে না।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "✓ Stage 3 যা করবে"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "Research Area-র ভেতরে tension খোঁজা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Analytical Puzzle গঠন করা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Weak justification বাদ দেওয়া"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "পাঁচ ধরনের puzzle type বিবেচনা করা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Puzzle-এর theoretical significance যাচাই করা"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "✕ Stage 3 যা করবে না"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "\"No research = gap\" — এই ভ্রান্তি"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "AI-কে puzzle প্রস্তাব করতে দেওয়া"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Research Question এখনই ঠিক করা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Protocol lock করা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Gap-কে \"established\" ঘোষণা করা"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "নিচের section-এ প্রতিটি ধরনের উদাহরণ দেখুন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04 · Stage 3",
+      "title": "Analytical Puzzle Laboratory",
+      "lede": "পাঁচ ধরনের puzzle — এবং আপনার puzzle কোন ধরনের।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 1"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Theoretical Contradiction"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "দুই theory একই ঘটনা সম্পর্কে পরস্পরবিরোধী পূর্বাভাস দেয়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 2"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Theory–Empirics Mismatch"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Theory যা পূর্বাভাস দেয়, প্রমাণ তার বিপরীত দেখায়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 3"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Conceptual Confusion"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "একই শব্দ ভিন্ন গবেষণায় ভিন্ন অর্থে ব্যবহৃত — ফলে তুলনা অসম্ভব।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 4"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Neglected Mechanism"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "X → Y সম্পর্ক documented, কিন্তু কেন এমন হয় তার mechanism অস্পষ্ট।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 5"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Scale Mismatch"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Macro-level তত্ত্ব micro-level প্রমাণের সঙ্গে খাপ খায় না (বা উল্টো)।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Puzzle Builder — আপনার নিজের puzzle গঠন করুন"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "1. Phenomenon (কী নিয়ে কাজ করছেন)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "2. What current research shows (বর্তমানে কী দেখা যাচ্ছে)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "3. The Tension (কোথায় টানাপোড়েন)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "4. Why it matters (তাত্ত্বিক বা নীতিগত প্রভাব)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05 · Stage 3",
+      "title": "Weak vs Strong Gap Tester",
+      "lede": "প্রতিটি claim যদি weak হয়, সেটি বাদ দিন। শুধু strong gap গবেষণার যোগ্য।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি claim পড়ুন এবং classify করুন — weak gap, নাকি strong gap?"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "Search-Artifact Gate:",
+                    "bold": true
+                  },
+                  {
+                    "text": " কম পেপার কি প্রকৃত গবেষণার অভাব, নাকি vocabulary-mismatch?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Triviality Gate:",
+                    "bold": true
+                  },
+                  {
+                    "text": " এই gap পূরণ হলে কি তত্ত্ব বা নীতিতে পরিবর্তন আসবে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Anomaly Anchor Gate:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Gap কি কোনো নির্দিষ্ট দ্বন্দ্ব বা অমীমাংসিত ফলাফলে ভিত্তি করে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Scope-Condition Gate:",
+                    "bold": true
+                  },
+                  {
+                    "text": " কোন শর্তে বিদ্যমান তত্ত্ব কাজ করছে না তা স্পষ্ট?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Feasibility Gate:",
+                    "bold": true
+                  },
+                  {
+                    "text": " হাতে থাকা তথ্যে এই প্রশ্নের উত্তর সম্ভব?"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* বিস্তারিত Stage 6-এ।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06 · Stage 3",
+      "title": "AI Critique Lab — Devil's Advocate",
+      "lede": "AI-এর ভূমিকা puzzle প্রস্তাব করা নয় — গবেষকের puzzle আক্রমণ করা।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Stage 3-এ AI-কে puzzle দিতে বলবেন না। আপনি puzzle লিখবেন, AI সেটি ভেঙে দেওয়ার চেষ্টা করবে। AI যা টিকিয়ে রাখতে পারে না, সেটি আপনার puzzle নয়।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt 03 — Devil's Advocate Critique"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "Act as a hostile methodological reviewer. Do NOT agree with me.\nDo NOT invent citations, studies, authors, or findings.\n\nMY DRAFT ANALYTICAL PUZZLE:\n\"Formal adaptation policy in Bangladesh treats environmental displacement\nas a technical problem (relief distribution, embankment repair). Yet local\npatronage networks, elite capture and contested land tenure appear to\ndetermine who actually receives adaptation aid and who can participate\npolitically. I want to examine this mismatch at the Union Parishad level.\"\n\nEvaluate it against these questions and answer each in 2-4 sentences:\n\n1. Is this a real analytical puzzle, or just a description of implementation failure?\n2. Which two specific concepts are actually in tension here?\n3. Is the puzzle too broad to be answered by a literature review?\n4. Would a reviewer call any part of this draft a \"geographic gap argument\"?\n   If so, identify the sentence and explain why it is weak.\n5. What evidence would make this puzzle COLLAPSE?\n\nThen:\n\n**Alternative framings** — list THREE alternative framings that would be\ntheoretically stronger than the one above.\n\n**Weakest sentences** — identify the two weakest sentences in the draft\nand explain why they weaken the puzzle.\n\n**Verification checklist** — list the specific literature you would need\nto inspect to confirm this puzzle is real. Do not fabricate titles.\n\nEnd with a one-line reminder that your output is a critique, not an\nendorsement, and that the researcher must verify each claim against\noriginal sources."
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* এই prompt-এর output হবে সমালোচনা — puzzle-এর অনুমোদন নয়।",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Human Evaluation — Puzzle Components"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-এর সমালোচনার পরে প্রতিটি উপাদান নিজে মূল্যায়ন করুন।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07 · Stage 4",
+      "title": "Stage 4 — Research Question Formulation",
+      "lede": "Analytical Puzzle থেকে SLR Question-এ রূপান্তর।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "grid",
+              "cols": 2,
+              "items": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "ডেটা সংগ্রহ করে উত্তর দিতে হবে। SLR দিয়ে উত্তর দেওয়া যায় না।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "সাহিত্য পরীক্ষা করে উত্তর দেওয়া যায়। SLR-এ এটিই সঠিক।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Question Converter — Practice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Your Empirical Research Question"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* এটি template-based conversion; নিজের প্রশ্নের শব্দ স্বাভাবিক রাখুন।",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08 · Stage 4",
+      "title": "Framework Selection & Boolean String Builder",
+      "lede": "প্রশ্ন-কাঠামো এবং সার্চ-কৌশল — দুটোই একসাথে।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Framework Selector"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Population",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কোন জনগোষ্ঠী?"
+                }
+              ],
+              [
+                {
+                  "text": "Environmentally displaced households"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Concept",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কোন ধারণা বা সম্পর্ক?"
+                }
+              ],
+              [
+                {
+                  "text": "Local patronage, adaptation aid"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Context",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কোন প্রেক্ষাপট?"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh, Union Parishad level, 2010–2026"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Scoping reviews, সামাজিক বিজ্ঞান, প্রাতিষ্ঠানিক প্রেক্ষাপট। এই কোর্সের default framework।"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Population",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কোন জনগোষ্ঠী?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Intervention",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী হস্তক্ষেপ?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Comparison",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কীসের সাথে তুলনা?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Outcome",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী ফলাফল?"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "চিকিৎসা বা নির্দিষ্ট হস্তক্ষেপের কার্যকারিতা। IR/রাজনীতিতে খুব কম ব্যবহৃত।"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Population",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কোন জনগোষ্ঠী?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Exposure",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী ঝুঁকি বা এক্সপোজার?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Outcome",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী ফলাফল?"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "পর্যবেক্ষণমূলক গবেষণা, ঝুঁকি বা প্রভাব বিশ্লেষণ।"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Sample",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "নমুনা কারা?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Phenomenon of Interest",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী ঘটনা?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Design",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী গবেষণা-নকশা?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Evaluation",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী মূল্যায়ন?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Research Type",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী ধরনের গবেষণা?"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গুণগত বা মিশ্র-পদ্ধতির গবেষণা।"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Setting",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী প্রেক্ষাপট?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Perspective",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কার দৃষ্টিকোণ?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Intervention",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী হস্তক্ষেপ?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Comparison",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কীসের সাথে তুলনা?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Evaluation",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কী মূল্যায়ন?"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Service বা policy-related প্রশ্ন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Boolean String Builder"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Block P — Population"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Block C — Concept"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Block X — Context"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Click \"Preview Full String\" to see your Boolean string."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* Database-specific syntax ভিন্ন হতে পারে। OpenAlex/Scopus/WoS-এ আপনার স্ট্রিংয়ের সঠিক ফরম্যাট যাচাই করুন।",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "পূর্ণাঙ্গ সার্চ চালানোর আগে ৫–১০টি পরিচিত \"must-have\" পেপার নিন। এই strings দিয়ে সেগুলো পাওয়া যাচ্ছে কি না পরীক্ষা করুন। না পেলে synonym যোগ করুন বা context broaden করুন। Target:"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09 · Stage 4",
+      "title": "Protocol Locking & Registration",
+      "lede": "সার্চ শুরুর আগেই সব সিদ্ধান্ত লক করুন।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Protocol না লক করলে সিদ্ধান্ত পরে \"fit\" করার সুযোগ তৈরি হয় — এটি confirmation bias-এর দরজা খুলে দেয়। Lock করা protocol প্রমাণ করে আপনি ফলাফল আসার আগেই মানদণ্ড নির্ধারণ করেছিলেন। এটি PRISMA-S-এর মূল দাবি।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Protocol Lock Checklist — ৮টি আইটেম"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 of 8 protocol items locked."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "OSF (Open Science Framework):",
+                    "bold": true
+                  },
+                  {
+                    "text": " সব discipline-এর জন্য উপযুক্ত, বিনামূল্যে।"
+                  }
+                ],
+                [
+                  {
+                    "text": "PROSPERO:",
+                    "bold": true
+                  },
+                  {
+                    "text": " মূলত health-focused; IR/রাজনীতির জন্য কম উপযুক্ত।"
+                  }
+                ],
+                [
+                  {
+                    "text": "INPLASY:",
+                    "bold": true
+                  },
+                  {
+                    "text": " শুধু health sciences।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Institutional repository:",
+                    "bold": true
+                  },
+                  {
+                    "text": " আপনার বিশ্ববিদ্যালয়ের নিজস্ব সিস্টেম।"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* এই কোর্সের সুপারিশ: OSF।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Continuous Bangladesh Worked Example",
+      "lede": "Module 03 যেখানে শেষ হয়েছে, সেখান থেকেই শুরু।",
+      "blocks": []
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "Evidence Status & Verification",
+      "lede": "Puzzle ও gap সংক্রান্ত claim যাচাই করার নিয়ম।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-generated suggestion"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Unverified"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI কোনো সম্ভাব্য puzzle বা gap প্রস্তাব করেছে — যাচাই হয়নি।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher-proposed idea"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Proposed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গবেষক নিজে puzzle প্রস্তাব করেছেন — source-supported নাও হতে পারে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source-supported information"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source inspected"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "মূল পেপার পড়ে তথ্য সমর্থিত পাওয়া গেছে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Unverified assumption"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Check required"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Puzzle-এর একটি অংশ যাচাই ছাড়া গৃহীত।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher-approved decision"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Approved"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গবেষক puzzle-টি গ্রহণ করেছেন — তবে approval ≠ proof।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Potential evidence gap"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Further search"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Puzzle-এর সমর্থনে প্রমাণ এখনো অপর্যাপ্ত।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Potential research gap"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Validation needed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "সম্ভাব্য scholarly gap — Stage 6-এ systematic validation প্রয়োজন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Existing research on patronage in Bangladesh generally assumes that local political connections substitute for formal accountability — but recent studies suggest this assumption may not hold when aid is donor-funded.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এই claim-টি যাচাই করতে কী কী করতে হবে?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "kicker": "Exit Criteria",
+      "title": "Stage 3 & Stage 4 Completion Checklists",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stage 3 — Problem Area"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Research Area-র ভেতরে tension চিহ্নিত"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Puzzle type স্পষ্টভাবে শ্রেণীবদ্ধ"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Weak justification বাদ দেওয়া হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Theoretical significance যাচাই করা"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "AI critique গ্রহণ বা প্রত্যাখ্যান নথিভুক্ত"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Analytical Puzzle Statement লিখিত"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stage 4 — Problem Identification"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "SLR question (not empirical) লিখিত"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Framework (PCC/PICO/...) প্রয়োগ"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Boolean strings সব ব্লকে তৈরি"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Benchmark test ≥ 90% recall"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "EC1–EC6 লক করা"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Protocol version + date নথিভুক্ত"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "OSF বা institutional registration সম্পন্ন"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Protocol locked — changes blocked"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

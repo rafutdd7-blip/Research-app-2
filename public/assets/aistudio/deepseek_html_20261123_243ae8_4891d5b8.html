@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Environment — SLR Master Course</title>
+  <meta name="description" content="Module 02: Research Environment Engineering & Project Setup — Tools, Installation, Folder Architecture & Reproducibility">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS — Deep Navy (Module 02)
+       ========================================================= */
+    :root {
+      --bg-primary: #FAF6EE;
+      --bg-secondary: #FFFDF8;
+      --bg-tertiary: #F4EFE4;
+      --text-primary: #0F2438;
+      --text-secondary: #5F6B76;
+      --accent-primary: #1E3A5F;
+      --accent-primary-soft: #E8EEF5;
+      --accent-primary-mid: #4A6E9A;
+      --accent-secondary: #C68A2E;
+      --accent-secondary-soft: #FBF1DE;
+      --border-default: #E5DDCD;
+      --danger: #A33B2C;
+      --success: #3F7A5C;
+      --warning-bg: #FFF4E0;
+      --radius-card: 14px;
+      --radius-button: 10px;
+      --shadow-resting: 0 1px 2px rgba(15,36,56,.05), 0 8px 20px rgba(15,36,56,.04);
+      --shadow-hover: 0 4px 12px rgba(15,36,56,.08), 0 16px 32px rgba(15,36,56,.06);
+      --sidebar-w: 272px;
+      --content-max: 1120px;
+      --font-bn: 'Hind Siliguri', sans-serif;
+      --font-en: 'Lora', serif;
+      --font-ui: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --hero-gradient: linear-gradient(135deg, #0F2438 0%, #1E3A5F 100%);
+      --navy-panel: #0F2438;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0A121E;
+      --bg-secondary: #131E2C;
+      --bg-tertiary: #1C2836;
+      --text-primary: #E2E8F0;
+      --text-secondary: #94A3B8;
+      --accent-primary: #4A90D9;
+      --accent-primary-soft: rgba(74,144,217,.12);
+      --accent-primary-mid: #8ECAE6;
+      --accent-secondary: #FFB703;
+      --accent-secondary-soft: rgba(255,183,3,.12);
+      --border-default: #2B3A4A;
+      --danger: #E63946;
+      --success: #52B788;
+      --warning-bg: rgba(255,183,3,.08);
+      --shadow-resting: 0 4px 24px -8px rgba(0,0,0,.5);
+      --shadow-hover: 0 15px 35px -5px rgba(0,0,0,.7);
+      --hero-gradient: linear-gradient(135deg, #05101A 0%, #0F2438 100%);
+      --navy-panel: #05101A;
+    }
+
+    /* =========================================================
+       2. BASE
+       ========================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--font-bn);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.8;
+      transition: background-color 0.3s, color 0.3s;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5 { color: var(--text-primary); font-weight: 600; line-height: 1.4; margin-bottom: 0.5em; }
+    p { margin-bottom: 1em; }
+    a { color: var(--accent-primary-mid); text-decoration: none; transition: color 0.2s; }
+    a:hover { text-decoration: underline; }
+    .skip-link { position: absolute; top: -100px; left: 0; background: var(--accent-primary); color: #fff; padding: 10px; z-index: 9999; }
+    .skip-link:focus { top: 0; }
+
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+
+    .tag { font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .tag-navy { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    .tag-amber { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .tag-muted { background: var(--bg-tertiary); color: var(--text-secondary); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-ui); font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: var(--radius-button); border: 1px solid transparent; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent-primary); color: #fff; box-shadow: 0 4px 12px rgba(30,58,95,0.25); }
+    .btn-primary:hover { background: #2B4D7E; color: #fff; }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-outline { background: transparent; color: var(--accent-primary); border-color: var(--border-default); }
+    .btn-outline:hover { background: var(--accent-primary-soft); border-color: var(--accent-primary); }
+    .btn-sm { padding: 6px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* =========================================================
+       3. LAYOUT
+       ========================================================= */
+    #progressbar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent-primary); z-index: 1000; transition: width 0.1s; }
+    #mobilebar { display: none; position: fixed; top: 0; left: 0; right: 0; height: 58px; background: var(--navy-panel); color: #fff; align-items: center; padding: 0 16px; z-index: 900; }
+    #mobilebar .menu-btn { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 6px; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
+    #mobilebar .mb-title { font-family: var(--font-ui); font-size: 14px; font-weight: 600; margin-left: 12px; }
+    #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(15,36,56,0.6); z-index: 850; }
+
+    #sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w); background: var(--navy-panel); color: #dfe7ee; overflow-y: auto; z-index: 800; padding: 24px 16px; scrollbar-width: thin; transition: transform 0.3s ease; }
+    .sb-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+    .sb-mark { width: 36px; height: 36px; background: var(--accent-primary-mid); border-radius: 8px; display: grid; place-items: center; font-family: var(--font-en); font-weight: 700; color: #fff; }
+    .sb-brand-txt { font-family: var(--font-ui); font-size: 14px; font-weight: 600; color: #fff; line-height: 1.3; }
+    .sb-brand-txt span { display: block; font-size: 11px; color: #9fb3c4; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .sb-label { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #7f97ab; margin: 20px 8px 8px; text-transform: uppercase; }
+    .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: #cfdce6; font-family: var(--font-ui); font-size: 13px; font-weight: 500; transition: all 0.2s; text-decoration: none; margin-bottom: 2px; }
+    .sb-link:hover { background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; }
+    .sb-link.active { background: rgba(74,110,154,0.35); color: #fff; border-left: 3px solid var(--accent-secondary); }
+    .sb-link .n { width: 22px; height: 22px; display: grid; place-items: center; background: rgba(255,255,255,0.1); border-radius: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #9fc4c0; }
+    .sb-link.active .n { background: var(--accent-primary-mid); color: #fff; }
+    .sb-link.sub { padding-left: 22px; font-size: 12.5px; }
+    .sb-link.sub .n { background: transparent; font-size: 10px; color: #7f97ab; }
+
+    main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .wrap { max-width: var(--content-max); margin: 0 auto; padding: 40px 32px 100px; }
+    section { margin-bottom: 56px; scroll-margin-top: 80px; }
+    .sec-head { margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border-default); }
+    .sec-kicker { font-family: var(--font-ui); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-primary-mid); margin-bottom: 6px; display: block; }
+    .sec-head h2 { font-size: 24px; margin: 0 0 6px; }
+    .sec-head .lede { color: var(--text-secondary); font-size: 15px; margin: 0; max-width: 68ch; }
+
+    .card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 24px; box-shadow: var(--shadow-resting); transition: all 0.3s; }
+    .card:hover { box-shadow: var(--shadow-hover); }
+
+    /* =========================================================
+       4. HERO
+       ========================================================= */
+    .hero { background: var(--hero-gradient); border-radius: 20px; padding: 48px 40px; color: #eaf1f6; position: relative; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(15,36,56,0.4); margin-bottom: 56px; }
+    .hero::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(74,110,154,0.2) 0%, transparent 60%); pointer-events: none; }
+    .hero .kicker { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-secondary); margin-bottom: 12px; position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(24px, 3.5vw, 34px); color: #fff; margin-bottom: 8px; line-height: 1.35; position: relative; z-index: 1; }
+    .hero .en { font-family: var(--font-en); font-style: italic; font-size: 16px; color: #a9c1d2; margin-bottom: 20px; position: relative; z-index: 1; }
+    .hero p { color: #c9d8e4; font-size: 15.5px; max-width: 68ch; margin-bottom: 16px; position: relative; z-index: 1; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 20px; position: relative; z-index: 1; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+    .chip { font-family: var(--font-ui); font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 100px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: #dce8f0; }
+
+    /* =========================================================
+       5. LEARNING OUTCOMES
+       ========================================================= */
+    .lo-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 20px; transition: all 0.3s; }
+    .lo-card:hover { box-shadow: var(--shadow-hover); }
+    .lo-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .lo-card .lo-code { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-primary-mid); margin-bottom: 8px; display: block; }
+    .lo-card p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 0; }
+
+    /* =========================================================
+       6. TABS
+       ========================================================= */
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border-default); margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: 1px solid transparent; border-bottom: none; padding: 10px 14px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; border-radius: 8px 8px 0 0; }
+    .tab-btn:hover { color: var(--accent-primary); }
+    .tab-btn.active { color: var(--text-primary); background: var(--bg-secondary); border-color: var(--border-default); margin-bottom: -1px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* =========================================================
+       7. TOOL TABLES
+       ========================================================= */
+    .tool-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+    .tool-table th { background: var(--bg-tertiary); padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 1px solid var(--border-default); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary); }
+    .tool-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+    .tool-table tr:last-child td { border-bottom: 0; }
+    .tool-table .tool-name { font-weight: 600; color: var(--text-primary); }
+
+    /* =========================================================
+       8. AI CATEGORY CARDS
+       ========================================================= */
+    .ai-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+    .ai-cat-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 16px; }
+    .ai-cat-card .ac-code { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-primary-mid); margin-bottom: 4px; display: block; }
+    .ai-cat-card h4 { font-size: 14px; margin-bottom: 6px; }
+    .ai-cat-card p { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+
+    /* =========================================================
+       9. ACCESS AUDIT
+       ========================================================= */
+    .audit-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; margin-bottom: 8px; }
+    .audit-row .ar-name { flex: 1; font-family: var(--font-ui); font-size: 13.5px; font-weight: 600; }
+    .audit-row .ar-opts { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ar-btn { font-family: var(--font-ui); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+    .ar-btn:hover { border-color: var(--accent-primary-mid); }
+    .ar-btn.available.active { background: rgba(63,122,92,0.15); border-color: var(--success); color: var(--success); }
+    .ar-btn.unavailable.active { background: rgba(163,59,44,0.12); border-color: var(--danger); color: var(--danger); }
+    .ar-btn.unchecked.active { background: var(--bg-tertiary); border-color: var(--text-secondary); color: var(--text-secondary); font-weight: 700; }
+    .audit-summary { padding: 14px 18px; background: var(--accent-primary-soft); border-left: 4px solid var(--accent-primary-mid); border-radius: 0 8px 8px 0; font-family: var(--font-ui); font-size: 13.5px; font-weight: 600; margin-top: 12px; }
+
+    /* =========================================================
+       10. TIER CARDS
+       ========================================================= */
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .tier-card { background: var(--bg-secondary); border: 2px solid var(--border-default); border-radius: var(--radius-card); padding: 22px; cursor: pointer; transition: all 0.2s; }
+    .tier-card:hover { border-color: var(--accent-primary-mid); }
+    .tier-card.active { border-color: var(--accent-primary); background: var(--accent-primary-soft); box-shadow: 0 4px 15px rgba(30,58,95,0.15); }
+    .tier-card .tier-label { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-primary-mid); margin-bottom: 6px; }
+    .tier-card h4 { font-size: 16px; margin-bottom: 8px; }
+    .tier-card .tier-for { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.5; }
+    .tier-card ul { list-style: none; padding: 0; font-size: 12.5px; }
+    .tier-card li { padding: 5px 0; color: var(--text-secondary); border-bottom: 1px dashed var(--border-default); }
+    .tier-card li:last-child { border-bottom: 0; }
+    .tier-card li strong { color: var(--text-primary); }
+    .tier-detail { padding: 20px 24px; background: var(--bg-tertiary); border-left: 4px solid var(--accent-primary); border-radius: 0 10px 10px 0; margin-top: 16px; display: none; font-size: 14px; }
+    .tier-detail.show { display: block; animation: fadeIn 0.25s ease; }
+    .tier-detail h4 { font-size: 15px; margin-bottom: 8px; }
+
+    /* =========================================================
+       11. CONFIG FORM
+       ========================================================= */
+    .cfg-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .cfg-field { display: flex; flex-direction: column; }
+    .cfg-field label { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .cfg-field input, .cfg-field select, .cfg-field textarea { padding: 9px 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-bn); font-size: 13.5px; }
+    .cfg-field input:focus, .cfg-field select:focus, .cfg-field textarea:focus { outline: 2px solid var(--accent-primary-mid); outline-offset: 1px; border-color: var(--accent-primary-mid); }
+    .cfg-field.full { grid-column: 1 / -1; }
+    .cfg-output { margin-top: 16px; padding: 16px; background: #0d1a2b; color: #d7e3ec; border-radius: 10px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; display: none; }
+    .cfg-output.show { display: block; }
+
+    /* =========================================================
+       12. FOLDER TREE
+       ========================================================= */
+    .folder-panel { background: var(--navy-panel); border-radius: var(--radius-card); padding: 24px; color: #c9dbe8; font-family: var(--font-mono); font-size: 13.5px; }
+    .folder-panel .tree-header { color: #7fa3bd; font-size: 12px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .folder-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 6px; cursor: pointer; transition: background 0.15s; margin-bottom: 3px; }
+    .folder-row:hover { background: rgba(255,255,255,0.06); }
+    .folder-row .fname { color: var(--accent-primary-mid); }
+    .folder-row .fhint { color: #64748b; font-size: 11.5px; }
+    .folder-row.locked .fname { color: var(--accent-secondary); }
+    .folder-info { margin-top: 14px; padding: 14px 16px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-secondary); border-radius: 0 6px 6px 0; font-family: var(--font-bn); font-size: 13px; color: #fff; display: none; line-height: 1.7; }
+    .folder-info.show { display: block; animation: fadeIn 0.2s ease; }
+
+    /* =========================================================
+       13. CODE BLOCKS
+       ========================================================= */
+    .codebox { position: relative; margin: 14px 0; }
+    .codebox .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22); color: #cfe0ec; border-radius: 6px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; padding: 4px 10px; cursor: pointer; z-index: 2; transition: all 0.15s; }
+    .codebox .copy-btn:hover { background: rgba(255,255,255,0.26); color: #fff; }
+    .codebox .copy-btn.copied { background: var(--accent-primary-mid); border-color: var(--accent-primary-mid); color: #fff; }
+    pre.code { margin: 0; background: #0d1a2b; color: #d7e3ec; border-radius: 10px; padding: 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; overflow-x: auto; border: 1px solid #14314b; }
+    pre.code .cmt { color: #7fa3bd; }
+
+    /* =========================================================
+       14. CALLOUTS
+       ========================================================= */
+    .callout { padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 14px; margin: 16px 0; line-height: 1.7; }
+    .callout-warn { background: rgba(163,59,44,0.08); border-left: 4px solid var(--danger); }
+    .callout-warn b { color: var(--danger); }
+    .callout-info { background: var(--accent-primary-soft); border-left: 4px solid var(--accent-primary-mid); }
+    .callout-info b { color: var(--accent-primary); }
+    .callout-success { background: rgba(63,122,92,0.08); border-left: 4px solid var(--success); }
+    .callout-success b { color: var(--success); }
+    .callout-amber { background: var(--accent-secondary-soft); border-left: 4px solid var(--accent-secondary); }
+    .callout-amber b { color: var(--accent-secondary); }
+
+    /* =========================================================
+       15. ACCORDION
+       ========================================================= */
+    .acc { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); margin-bottom: 10px; overflow: hidden; }
+    .acc-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: transparent; border: none; cursor: pointer; font-family: var(--font-bn); text-align: left; font-size: 14.5px; font-weight: 600; color: var(--text-primary); transition: background 0.15s; }
+    .acc-head:hover { background: var(--bg-tertiary); }
+    .acc-head .acc-arrow { margin-left: auto; color: var(--accent-primary-mid); font-size: 12px; transition: transform 0.2s; }
+    .acc.open .acc-head .acc-arrow { transform: rotate(180deg); }
+    .acc.open .acc-head { background: var(--bg-tertiary); border-bottom: 1px solid var(--border-default); }
+    .acc-body { display: none; padding: 16px 20px; font-size: 13.5px; line-height: 1.75; }
+    .acc.open .acc-body { display: block; }
+
+    /* =========================================================
+       16. CHECKLIST
+       ========================================================= */
+    .chk-list { display: flex; flex-direction: column; gap: 8px; }
+    .chk-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+    .chk-item:hover { border-color: var(--accent-primary-mid); }
+    .chk-item input { width: 18px; height: 18px; accent-color: var(--accent-primary); cursor: pointer; flex: 0 0 auto; }
+    .chk-item span { font-size: 13.5px; }
+    .chk-item.checked span { color: var(--accent-primary-mid); text-decoration: line-through; }
+
+    .readiness-bar { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+    .readiness-meta { display: flex; justify-content: space-between; font-family: var(--font-ui); font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    .progress-bar { height: 8px; background: var(--border-default); border-radius: 100px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent-primary-mid); width: 0%; transition: width 0.3s; }
+
+    /* =========================================================
+       17. GLOSSARY
+       ========================================================= */
+    .gloss-search { width: 100%; padding: 12px 16px; border: 1px solid var(--border-default); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-bn); font-size: 14.5px; margin-bottom: 14px; }
+    .gloss-search:focus { outline: 2px solid var(--accent-primary-mid); outline-offset: 1px; border-color: var(--accent-primary-mid); }
+    .gloss-item { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
+    .gloss-item b { display: block; font-size: 13.5px; color: var(--text-primary); margin-bottom: 3px; font-family: var(--font-mono); }
+    .gloss-item span { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* =========================================================
+       18. NEXT MODULE CTA
+       ========================================================= */
+    .next-module { background: var(--accent-primary); color: #fff; border-radius: var(--radius-card); padding: 28px 32px; margin: 40px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .next-module h3 { color: #fff; font-size: 18px; margin: 0; }
+    .next-module p { color: rgba(255,255,255,0.85); font-size: 14px; margin: 4px 0 0; }
+    footer { border-top: 1px solid var(--border-default); padding-top: 24px; margin-top: 40px; font-size: 13px; color: var(--text-secondary); }
+    footer a { color: var(--accent-primary-mid); }
+
+    #toTop { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; background: var(--accent-primary); color: #fff; border: none; border-radius: 50%; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.2s; z-index: 700; box-shadow: var(--shadow-hover); font-size: 18px; }
+    #toTop.show { opacity: 1; visibility: visible; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-default); color: var(--text-primary); border-radius: 6px; padding: 6px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-top: 24px; width: 100%; justify-content: center; transition: all 0.2s; }
+    .theme-toggle:hover { background: rgba(255,255,255,0.1); }
+
+    /* =========================================================
+       19. RESPONSIVE
+       ========================================================= */
+    @media (max-width: 1024px) {
+      #sidebar { transform: translateX(-100%); width: 280px; }
+      #sidebar.open { transform: translateX(0); }
+      #mobilebar { display: flex; }
+      main { margin-left: 0; padding-top: 58px; }
+      .wrap { padding: 24px 20px 80px; }
+      .g3, .tier-grid, .ai-cat-grid, .cfg-form { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .g2, .g3, .tier-grid, .ai-cat-grid, .cfg-form { grid-template-columns: 1fr; }
+      .hero { padding: 32px 20px; }
+      .hero h1 { font-size: 24px; }
+      .next-module { flex-direction: column; text-align: center; }
+      .audit-row { flex-direction: column; align-items: stretch; }
+      .audit-row .ar-opts { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="progressbar"></div>
+
+  <div id="mobilebar">
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+    <div class="mb-title">Module 02 — Environment</div>
+  </div>
+  <div id="sbOverlay"></div>
+
+  <nav id="sidebar" aria-label="Primary">
+    <div class="sb-brand">
+      <div class="sb-mark">SLR</div>
+      <div class="sb-brand-txt">Master Course<span>Module 02</span></div>
+    </div>
+
+    <div class="sb-label">LEARNING MODULES</div>
+    <a class="sb-link" href="index.html"><span class="n">⌂</span> Dashboard</a>
+    <a class="sb-link" href="01-foundations.html"><span class="n">01</span> Foundations</a>
+    <a class="sb-link active" href="02-environment.html"><span class="n">02</span> Environment</a>
+    <a class="sb-link" href="03-stages-1-2.html"><span class="n">03</span> Stages 1–2</a>
+    <a class="sb-link" href="04-stages-3-4.html"><span class="n">04</span> Stages 3–4</a>
+    <a class="sb-link" href="05-stage-5-screening.html"><span class="n">05</span> Stage 5</a>
+    <a class="sb-link" href="06-stage-6-synthesis.html"><span class="n">06</span> Stage 6</a>
+    <a class="sb-link" href="07-r-lab.html"><span class="n">07</span> R Lab</a>
+    <a class="sb-link" href="08-governance-ethics.html"><span class="n">08</span> Governance</a>
+    <a class="sb-link" href="09-checklist.html"><span class="n">09</span> Checklist</a>
+
+    <div class="sb-label">এই মডিউলে</div>
+    <a class="sb-link sub" href="#s1"><span class="n">01</span> Six Categories</a>
+    <a class="sb-link sub" href="#s2"><span class="n">02</span> Access Audit</a>
+    <a class="sb-link sub" href="#s3"><span class="n">03</span> Deployment Tiers</a>
+    <a class="sb-link sub" href="#s4"><span class="n">04</span> Config Sheet</a>
+    <a class="sb-link sub" href="#s5"><span class="n">05</span> Installation</a>
+    <a class="sb-link sub" href="#s6"><span class="n">06</span> Folder Tree</a>
+    <a class="sb-link sub" href="#s7"><span class="n">07</span> Zotero Config</a>
+    <a class="sb-link sub" href="#s8"><span class="n">08</span> R + renv</a>
+    <a class="sb-link sub" href="#s9"><span class="n">09</span> Git & Secrets</a>
+    <a class="sb-link sub" href="#s10"><span class="n">10</span> Backup</a>
+    <a class="sb-link sub" href="#s11"><span class="n">11</span> Readiness Audit</a>
+
+    <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+  </nav>
+
+  <main id="main">
+    <div class="wrap">
+
+      <!-- ==================== HERO ==================== -->
+      <header class="hero">
+        <div class="kicker">Module 02 · Phase 0 & Phase 1</div>
+        <h1>গবেষণা পরিবেশ তৈরি: টুল থেকে পুনরুৎপাদনযোগ্য ওয়ার্কস্পেস</h1>
+        <div class="en">Research Environment Engineering & Project Setup</div>
+        <p>
+          এই মডিউলে আপনার গবেষণার জন্য একটি কার্যকর, নিরাপদ এবং পুনরুৎপাদনযোগ্য digital environment তৈরি করা হবে। একটি বাড়ি বানানোর আগে যেমন ইট, রড, সিমেন্ট এবং মিস্ত্রি ঠিক করতে হয়, তেমনি একটি Systematic Literature Review শুরু করার আগে প্রয়োজনীয় software, databases, folder structure এবং নিরাপত্তা ব্যবস্থা প্রস্তুত করতে হয়।
+        </p>
+        <p style="color:#fff; font-weight:500;">
+          <strong>মূল নীতি:</strong> আগে প্রয়োজন নির্ধারণ, তারপর tool নির্বাচন, তারপর installation। Tool-এর তালিকা দেখে গবেষণার methodology নির্ধারণ করা যাবে না।
+        </p>
+        <div class="hero-actions">
+          <a href="#s1" class="btn btn-primary">Explore Tools →</a>
+          <a href="#s5" class="btn btn-ghost">Jump to Installation</a>
+        </div>
+        <div class="hero-chips">
+          <span class="chip">6 Categories</span>
+          <span class="chip">3 Deployment Tiers</span>
+          <span class="chip">8-Folder Structure</span>
+          <span class="chip">R + renv</span>
+          <span class="chip">Zotero + Git</span>
+          <span class="chip">15-Item Readiness Audit</span>
+        </div>
+      </header>
+
+      <!-- ==================== SECTION 01: SIX CATEGORIES ==================== -->
+      <section id="s1">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 01 · Phase Zero</div>
+          <h2>Six Categories of Research Tools</h2>
+          <p class="lede">প্রতিটি category-তে tool-এর functional role অনুযায়ী নির্বাচন করুন — নাম দেখে নয়।</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="cat-ai" onclick="switchTab(this)">A · AI Platforms</button>
+          <button class="tab-btn" data-tab="cat-db" onclick="switchTab(this)">B · Databases</button>
+          <button class="tab-btn" data-tab="cat-ref" onclick="switchTab(this)">C · Reference</button>
+          <button class="tab-btn" data-tab="cat-screen" onclick="switchTab(this)">D · Screening</button>
+          <button class="tab-btn" data-tab="cat-prog" onclick="switchTab(this)">E · Programming</button>
+          <button class="tab-btn" data-tab="cat-auto" onclick="switchTab(this)">F · Automation</button>
+        </div>
+
+        <div class="tab-panel active" id="cat-ai">
+          <div class="card">
+            <h3 style="font-size:16px; margin-bottom:12px;">A · Generative AI Research Platforms — Functional Categories</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:14px;">শুধু নাম নয় — কাজের ধরন অনুযায়ী ভাগ করুন।</p>
+            <div class="ai-cat-grid">
+              <div class="ai-cat-card">
+                <span class="ac-code">A1</span>
+                <h4>General-Purpose Research Assistant</h4>
+                <p>Topic exploration, research planning, comparison ও drafting — বিস্তৃত কিন্তু hallucination-প্রবণ।</p>
+              </div>
+              <div class="ai-cat-card">
+                <span class="ac-code">A2</span>
+                <h4>Web Research Assistant</h4>
+                <p>Web-based source discovery ও preliminary scoping — যেমন Perplexity Research।</p>
+              </div>
+              <div class="ai-cat-card">
+                <span class="ac-code">A3</span>
+                <h4>Source-Grounded Document Assistant</h4>
+                <p>Uploaded PDF-এর ভেতরে সীমাবদ্ধ — যেমন NotebookLM। hallucination-মুক্ত নয়, তবে ঝুঁকি কম।</p>
+              </div>
+              <div class="ai-cat-card">
+                <span class="ac-code">A4</span>
+                <h4>Coding Assistant</h4>
+                <p>R script drafting, debugging ও explanation — যেমন GitHub Copilot, Claude।</p>
+              </div>
+              <div class="ai-cat-card">
+                <span class="ac-code">A5</span>
+                <h4>API-Based AI</h4>
+                <p>Programmatic, repeatable tasks — Python/R থেকে call করা যায়।</p>
+              </div>
+            </div>
+
+            <div class="callout callout-info">
+              <b>📌 Recommended configuration:</b> একটি general-purpose research assistant (A1) + একটি source-grounded document reader (A3) দিয়ে শুরু করুন। API-based AI (A5) পরে যোগ করা যাবে।
+            </div>
+
+            <div class="callout callout-warn" style="margin-top:12px;">
+              <b>⚠️ সতর্কতা:</b> কোনো source-grounded AI system-ই স্বয়ংক্রিয়ভাবে hallucination-মুক্ত নয়। AI-generated source summary-কে original PDF যাচাইয়ের <em>বিকল্প</em> হিসেবে দেখবেন না।
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="cat-db">
+          <div class="card">
+            <h3 style="font-size:16px; margin-bottom:12px;">B · Academic Discovery Databases</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:14px;">সব academic search service একই ধরনের database নয়।</p>
+            <table class="tool-table">
+              <thead><tr><th>Platform</th><th>প্রধান ভূমিকা</th><th>Access</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tool-name">OpenAlex</span></td><td>Scholarly works, authors, citations, topics</td><td>Free web; basic API without key; key needed for scale & cursor pagination</td></tr>
+                <tr><td><span class="tool-name">Crossref</span></td><td>DOI registration ও bibliographic metadata</td><td>Free REST API; no key needed — <code>mailto</code> for polite pool</td></tr>
+                <tr><td><span class="tool-name">Semantic Scholar</span></td><td>Citation graph traversal</td><td>Free Academic Graph API</td></tr>
+                <tr><td><span class="tool-name">Google Scholar</span></td><td>Broad discovery</td><td>Free web (manual search)</td></tr>
+                <tr><td><span class="tool-name">Scopus</span></td><td>Subscription multidisciplinary index</td><td>Institutional</td></tr>
+                <tr><td><span class="tool-name">Web of Science</span></td><td>Curated citation indexes</td><td>Institutional</td></tr>
+                <tr><td><span class="tool-name">JSTOR / HeinOnline / ProQuest</span></td><td>Disciplinary ও historical archives</td><td>Institutional (mostly)</td></tr>
+                <tr><td><span class="tool-name">DOAJ / CORE</span></td><td>Open-access discovery</td><td>Free</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-warn">
+              <b>⚠️ দুটি গুরুত্বপূর্ণ সংশোধন:</b>
+              <ul style="margin:8px 0 0; padding-left:20px;">
+                <li><strong>Crossref</strong> একটি DOI metadata infrastructure — এটি Scopus-এর সমতুল্য literature index নয়।</li>
+                <li><strong>OpenAlex</strong> একটি গুরুত্বপূর্ণ open scholarly index — তবে পৃথিবীর সব academic literature-এর সম্পূর্ণ coverage নয়।</li>
+              </ul>
+            </div>
+
+            <h4 style="font-size:14.5px; margin:20px 0 10px;">API Access at a Glance</h4>
+            <div class="acc">
+              <button class="acc-head" onclick="toggleAcc(this)">OpenAlex API — Basic vs Key-based Access <span class="acc-arrow">▾</span></button>
+              <div class="acc-body">
+                Basic queries করা যায় API key ছাড়াই। Free API key নিলে higher daily budget পাওয়া যায় এবং cursor pagination-এর জন্য key প্রয়োজন হয়। এই নির্দেশনা বর্তমান OpenAlex API documentation অনুযায়ী। <a href="https://help.openalex.org/api/" target="_blank" rel="noopener">Official OpenAlex API Docs →</a>
+              </div>
+            </div>
+            <div class="acc">
+              <button class="acc-head" onclick="toggleAcc(this)">Crossref REST API — No Key Required <span class="acc-arrow">▾</span></button>
+              <div class="acc-body">
+                Crossref-এর public REST API-তে সাধারণ metadata request-এর জন্য API key লাগে না। পরিচয় ও responsible API usage-এর জন্য <code>mailto</code> বা <code>agent</code> parameter দিলে আপনি "polite pool"-এ পড়বেন — দ্রুত response পাবেন। <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/" target="_blank" rel="noopener">Official Crossref REST API Docs →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="cat-ref">
+          <div class="card">
+            <h3 style="font-size:16px; margin-bottom:12px;">C · Reference Management</h3>
+            <table class="tool-table">
+              <thead><tr><th>Tool</th><th>কী কাজ করে</th><th>প্ল্যাটফর্ম</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tool-name">Zotero</span></td><td>Free reference vault + PDF annotator</td><td>Desktop + Browser Connector</td></tr>
+                <tr><td><span class="tool-name">Better BibTeX</span></td><td>Deterministic citekey + .bib export</td><td>Zotero plugin</td></tr>
+                <tr><td><span class="tool-name">ZotMoov / Attanger</span></td><td>PDF relocate ও rename</td><td>Zotero plugin</td></tr>
+                <tr><td><span class="tool-name">Mendeley / EndNote</span></td><td>Commercial alternatives</td><td>Standalone apps</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-info">
+              <b>📌 Zotero-তে একটি গুরুত্বপূর্ণ ধারণা:</b> একই reference একাধিক collection-এ রাখা যায় — duplicate file তৈরি না করেই। তাই collection-কে computer-এর folder-এর মতো <em>একমাত্র location</em> হিসেবে বোঝানো যাবে না। Tags দিয়ে অতিরিক্ত সংগঠন করা যায়।
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="cat-screen">
+          <div class="card">
+            <h3 style="font-size:16px; margin-bottom:12px;">D · Screening & Review Management</h3>
+            <table class="tool-table">
+              <thead><tr><th>Tool</th><th>প্রধান ব্যবহার</th><th>নির্বাচন বিবেচনা</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tool-name">Rayyan</span></td><td>Collaborative title/abstract screening</td><td>Beginner ও collaborative workflow</td></tr>
+                <tr><td><span class="tool-name">ASReview LAB</span></td><td>Active-learning assisted screening</td><td>বড় record pool</td></tr>
+                <tr><td><span class="tool-name">Covidence</span></td><td>Integrated review management</td><td>Institutional / team requirements</td></tr>
+                <tr><td><span class="tool-name">R-based (revtools, synthesisr)</span></td><td>Import, dedup, data management</td><td>Reproducibility প্রয়োজন হলে</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-warn">
+              <b>⚠️ AI screening recommendation ≠ final inclusion decision.</b> AI কোনো paper-কে <code>EXCLUDE</code> বলেছে বলে স্বয়ংক্রিয়ভাবে বাদ দেওয়া যাবে না। Uncertain record-এর জন্য <code>MAYBE</code> বা manual review route রাখুন।
+            </div>
+
+            <p style="font-size:12.5px; color:var(--text-secondary); margin-top:12px;"><em>পricing ও free-tier quota সময়ের সাথে পরিবর্তিত হয় — প্রতিটি tool-এর official pricing page সবসময় যাচাই করুন।</em></p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="cat-prog">
+          <div class="card">
+            <h3 style="font-size:16px; margin-bottom:12px;">E · Computational Research Tools</h3>
+            <table class="tool-table">
+              <thead><tr><th>Tool</th><th>কী কাজ করে</th><th>Official Download</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tool-name">R</span></td><td>Statistical computing, bibliometrics, visualisation</td><td><a href="https://cran.r-project.org/" target="_blank" rel="noopener">cran.r-project.org</a></td></tr>
+                <tr><td><span class="tool-name">RStudio Desktop</span></td><td>R IDE</td><td><a href="https://posit.co/downloads/" target="_blank" rel="noopener">posit.co/downloads</a></td></tr>
+                <tr><td><span class="tool-name">Positron</span></td><td>Next-gen R/Python IDE</td><td><a href="https://positron.posit.co/download.html" target="_blank" rel="noopener">positron.posit.co</a></td></tr>
+                <tr><td><span class="tool-name">Quarto</span></td><td>Reproducible publishing</td><td><a href="https://quarto.org/docs/download/" target="_blank" rel="noopener">quarto.org/docs/download</a></td></tr>
+                <tr><td><span class="tool-name">Git</span></td><td>Version control</td><td><a href="https://git-scm.com/install/" target="_blank" rel="noopener">git-scm.com/install</a></td></tr>
+                <tr><td><span class="tool-name">GitHub</span></td><td>Remote repository</td><td><a href="https://github.com/" target="_blank" rel="noopener">github.com</a></td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-info">
+              <b>📌 RStudio Desktop এবং Positron — দুটির মধ্যে একটি বেছে নিন।</b> দুটিই R-এর সাথে কাজ করে। নতুনরা সাধারণত RStudio Desktop দিয়ে শুরু করেন; যারা Python-ও ব্যবহার করেন তারা Positron বিবেচনা করতে পারেন।
+            </div>
+
+            <div class="callout callout-warn">
+              <b>⚠️ দুটি আলাদা জিনিস:</b>
+              <ul style="margin:8px 0 0; padding-left:20px;">
+                <li><strong>R package <code>quarto</code></strong> — R থেকে Quarto command call করার প্যাকেজ।</li>
+                <li><strong>Quarto CLI/application</strong> — actual document rendering engine।</li>
+              </ul>
+              দুটিই ইনস্টল করতে হবে।
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="cat-auto">
+          <div class="card">
+            <h3 style="font-size:16px; margin-bottom:12px;">F · Automation & Integration (Optional)</h3>
+            <table class="tool-table">
+              <thead><tr><th>Tool</th><th>ব্যবহার</th><th>কখন দরকার</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tool-name">n8n</span></td><td>API ও workflow automation</td><td>Advanced</td></tr>
+                <tr><td><span class="tool-name">Make / Zapier</span></td><td>No-code automation</td><td>Optional</td></tr>
+                <tr><td><span class="tool-name">Python scripts</span></td><td>AI/API orchestration</td><td>Advanced</td></tr>
+                <tr><td><span class="tool-name">MCP integrations</span></td><td>Tool/data access between apps</td><td>Optional; security review required</td></tr>
+              </tbody>
+            </table>
+            <div class="callout callout-info">
+              <b>📌 Automation optional।</b> SLR করতে গেলেই multi-agent architecture বা n8n আবশ্যক নয়। Beginners এই category সম্পূর্ণ skip করতে পারেন।
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 02: ACCESS AUDIT ==================== -->
+      <section id="s2">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 02</div>
+          <h2>Institutional Access Audit</h2>
+          <p class="lede">কোনো শিক্ষার্থীর institutional access আছে বলে ধরে নেওয়া যাবে না — যাচাই করুন।</p>
+        </div>
+
+        <div class="card">
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:16px;">প্রতিটি service-এ আপনার access আছে কি না চিহ্নিত করুন। আপনার selection এই ব্রাউজারে সংরক্ষিত থাকবে।</p>
+          <div id="auditList">
+            <!-- Populated by JS -->
+          </div>
+          <div class="audit-summary" id="auditSummary">0 services verified as available · 0 unavailable · 0 not checked</div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="resetAudit()">Reset Audit</button>
+            <button class="btn btn-outline btn-sm" onclick="copyAudit()">Copy Audit Summary</button>
+          </div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 Access Route Decision:</b>
+          <ul style="margin:8px 0 0; padding-left:20px;">
+            <li><strong>Subscription available:</strong> Institutional login ও export format যাচাই করুন।</li>
+            <li><strong>Unavailable:</strong> Open discovery alternatives (OpenAlex, DOAJ, CORE) বেছে নিন।</li>
+            <li><strong>Unknown:</strong> University library থেকে confirmation নিন।</li>
+            <li><strong>No access at all:</strong> Review-এর purpose অনুযায়ী alternative source strategy তৈরি করুন।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 03: DEPLOYMENT TIERS ==================== -->
+      <section id="s3">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 03</div>
+          <h2>Tool Selection & Deployment Tiers</h2>
+          <p class="lede">আপনার বাজেট ও কোডিং-সামর্থ্য অনুযায়ী configuration বেছে নিন।</p>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-card" data-tier="beginner" onclick="selectTier(this, 'beginner')">
+            <div class="tier-label">Tier 01</div>
+            <h4>Beginner — Manual-First</h4>
+            <div class="tier-for">নতুন researcher; programming experience নেই বা সীমিত।</div>
+            <ul>
+              <li><strong>Discovery:</strong> Google Scholar, OpenAlex web, DOAJ</li>
+              <li><strong>Reference:</strong> Zotero</li>
+              <li><strong>AI:</strong> General AI + source-grounded reader</li>
+              <li><strong>Screening:</strong> Rayyan অথবা structured spreadsheet</li>
+              <li><strong>Analysis:</strong> Spreadsheet, পরে R</li>
+            </ul>
+          </div>
+
+          <div class="tier-card" data-tier="intermediate" onclick="selectTier(this, 'intermediate')">
+            <div class="tier-label">Tier 02</div>
+            <h4>Intermediate — Reproducible R</h4>
+            <div class="tier-for">R শিখতে আগ্রহী; reproducible data handling প্রয়োজন।</div>
+            <ul>
+              <li><strong>Discovery:</strong> OpenAlex, Crossref, Semantic Scholar (API)</li>
+              <li><strong>Reference:</strong> Zotero + Better BibTeX (optional)</li>
+              <li><strong>Screening:</strong> Rayyan / ASReview</li>
+              <li><strong>Analysis:</strong> RStudio + renv + Quarto</li>
+              <li><strong>Version control:</strong> Git + GitHub</li>
+            </ul>
+          </div>
+
+          <div class="tier-card" data-tier="advanced" onclick="selectTier(this, 'advanced')">
+            <div class="tier-label">Tier 03</div>
+            <h4>Advanced — API-Driven</h4>
+            <div class="tier-for">অভিজ্ঞ researcher বা technical research team।</div>
+            <ul>
+              <li><strong>Discovery:</strong> Multiple scholarly APIs</li>
+              <li><strong>Reference:</strong> Zotero + controlled integration</li>
+              <li><strong>Screening:</strong> ASReview + human adjudication</li>
+              <li><strong>Computation:</strong> R + Python (where needed)</li>
+              <li><strong>Automation:</strong> targets, optional n8n</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tier-detail" id="tierDetail"></div>
+
+        <div class="callout callout-warn">
+          <b>⚠️ গুরুত্বপূর্ণ:</b> Tier মানে গবেষণার quality ranking নয়। Manual-first workflow-ও rigorous হতে পারে। Advanced automation থাকলেই একটি systematic review বেশি valid হয়ে যায় না।
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 04: CONFIGURATION SHEET ==================== -->
+      <section id="s4">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 04</div>
+          <h2>Configuration Choice Sheet</h2>
+          <p class="lede">Phase Zero-র চূড়ান্ত deliverable — শুধু tool list নয়, প্রতিটি সিদ্ধান্তের কারণও।</p>
+        </div>
+
+        <div class="card">
+          <div class="cfg-form" id="cfgForm">
+            <div class="cfg-field full">
+              <label>Research Project Name</label>
+              <input type="text" id="cfg-name" placeholder="যেমন: slr_bangladesh_displacement">
+            </div>
+            <div class="cfg-field">
+              <label>Selected Tier</label>
+              <select id="cfg-tier">
+                <option value="">— নির্বাচন করুন —</option>
+                <option value="Beginner — Manual-First">Beginner — Manual-First</option>
+                <option value="Intermediate — Reproducible R">Intermediate — Reproducible R</option>
+                <option value="Advanced — API-Driven">Advanced — API-Driven</option>
+              </select>
+            </div>
+            <div class="cfg-field">
+              <label>Research Discipline</label>
+              <input type="text" id="cfg-discipline" placeholder="যেমন: International Relations">
+            </div>
+            <div class="cfg-field full">
+              <label>Review Purpose</label>
+              <input type="text" id="cfg-purpose" placeholder="যেমন: Scoping the evidence landscape on X">
+            </div>
+            <div class="cfg-field">
+              <label>Verified Institutional Access</label>
+              <input type="text" id="cfg-access" placeholder="যেমন: Scopus, JSTOR (verified)">
+            </div>
+            <div class="cfg-field">
+              <label>AI Tools Selected</label>
+              <input type="text" id="cfg-ai" placeholder="যেমন: Claude + NotebookLM">
+            </div>
+            <div class="cfg-field">
+              <label>Discovery Sources</label>
+              <input type="text" id="cfg-discovery" placeholder="যেমন: OpenAlex API + DOAJ">
+            </div>
+            <div class="cfg-field">
+              <label>Reference Manager</label>
+              <input type="text" id="cfg-ref" placeholder="যেমন: Zotero + Better BibTeX">
+            </div>
+            <div class="cfg-field">
+              <label>Screening Approach</label>
+              <input type="text" id="cfg-screening" placeholder="যেমন: Rayyan Free + manual audit">
+            </div>
+            <div class="cfg-field">
+              <label>Computing Environment</label>
+              <input type="text" id="cfg-compute" placeholder="যেমন: RStudio Desktop + renv">
+            </div>
+            <div class="cfg-field full">
+              <label>Backup & Security</label>
+              <textarea id="cfg-backup" rows="2" placeholder="যেমন: GitHub private repo + external drive, .Renviron protected"></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="generateConfigSheet()">Generate Markdown</button>
+            <button class="btn btn-outline btn-sm" onclick="copyConfigSheet()">Copy to Clipboard</button>
+          </div>
+
+          <div class="cfg-output" id="cfgOutput"></div>
+
+          <p style="font-size:12.5px; color:var(--text-secondary); margin-top:12px;">* এই sheet সংরক্ষণ করুন <code>00_admin/configuration_choice_sheet.md</code> হিসেবে। পরবর্তী মডিউলে এটি input হিসেবে ব্যবহার হবে।</p>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 05: SOFTWARE INSTALLATION ==================== -->
+      <section id="s5">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 05 · Phase One</div>
+          <h2>Software Installation Sequence</h2>
+          <p class="lede">সঠিক ক্রমে ইনস্টল করুন — এবং version check করুন।</p>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <h3 style="font-size:15px; margin-bottom:12px;">Installation Order</h3>
+          <ol style="font-size:14px; padding-left:22px; line-height:2;">
+            <li><strong>R</strong> — <a href="https://cran.r-project.org/" target="_blank" rel="noopener">CRAN</a></li>
+            <li><strong>R IDE</strong> — RStudio Desktop (<a href="https://posit.co/downloads/" target="_blank" rel="noopener">posit.co</a>) অথবা Positron (<a href="https://positron.posit.co/download.html" target="_blank" rel="noopener">positron.posit.co</a>) — যেকোনো একটি</li>
+            <li><strong>Git</strong> — <a href="https://git-scm.com/install/" target="_blank" rel="noopener">git-scm.com/install</a></li>
+            <li><strong>Quarto CLI</strong> — <a href="https://quarto.org/docs/download/" target="_blank" rel="noopener">quarto.org/docs/download</a></li>
+            <li><strong>Zotero Desktop + Browser Connector</strong> — <a href="https://www.zotero.org/download/" target="_blank" rel="noopener">zotero.org/download</a></li>
+          </ol>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:12px;">Version Verification (Terminal)</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">git --version
+quarto --version</pre>
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Version Verification (R Console)</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"><span class="cmt"># R version check</span>
+R.version.string
+R.version$platform</pre>
+        </div>
+
+        <div class="callout callout-warn">
+          <b>⚠️ Version number মনে রাখার দরকার নেই।</b> R, RStudio, Git, Quarto — সব সময় নতুন version আসছে। তাই এই গাইডে স্থায়ী version number লেখা হয়নি। আপনার installed version-টা console-এ check করুন এবং <code>00_admin/configuration_choice_sheet.md</code>-এ লিখে রাখুন।
+        </div>
+
+        <h3 style="font-size:15px; margin-top:24px; margin-bottom:12px;">Installation Checklist</h3>
+        <div class="chk-list" id="installChecklist">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 06: FOLDER ARCHITECTURE ==================== -->
+      <section id="s6">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 06</div>
+          <h2>Eight-Folder Project Architecture</h2>
+          <p class="lede">Standardized structure — প্রতিটি folder-এর নির্দিষ্ট দায়িত্ব।</p>
+        </div>
+
+        <div class="grid g2">
+          <div class="folder-panel">
+            <div class="tree-header">📁 SLR_RESEARCH_PROJECT/</div>
+            <div class="folder-row" onclick="showFolder('00')"><span class="fname">📂 00_admin/</span><span class="fhint">Protocol & logs</span></div>
+            <div class="folder-row locked" onclick="showFolder('01')"><span class="fname">🔒 01_raw_searches/</span><span class="fhint">Read-only exports</span></div>
+            <div class="folder-row" onclick="showFolder('02')"><span class="fname">📂 02_screening/</span><span class="fhint">Screening logs</span></div>
+            <div class="folder-row" onclick="showFolder('03')"><span class="fname">📂 03_zotero_pdfs/</span><span class="fhint">Linked PDFs</span></div>
+            <div class="folder-row" onclick="showFolder('04')"><span class="fname">📂 04_ai_outputs/</span><span class="fhint">Prompt logs</span></div>
+            <div class="folder-row" onclick="showFolder('05')"><span class="fname">📂 05_extraction/</span><span class="fhint">CSV tables</span></div>
+            <div class="folder-row" onclick="showFolder('06')"><span class="fname">📂 06_r_scripts/</span><span class="fhint">R code</span></div>
+            <div class="folder-row" onclick="showFolder('07')"><span class="fname">📂 07_outputs/</span><span class="fhint">Final paper</span></div>
+            <div class="folder-row locked" onclick="showFolder('env')"><span class="fname">🔐 .Renviron</span><span class="fhint">API secrets</span></div>
+            <div class="folder-row" onclick="showFolder('lock')"><span class="fname">📄 renv.lock</span><span class="fhint">Package manifest</span></div>
+            <div class="folder-info" id="folderInfo"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:15px; margin-bottom:12px;">Folder Responsibilities</h3>
+            <table class="tool-table">
+              <thead><tr><th>Folder</th><th>মূল কাজ</th></tr></thead>
+              <tbody>
+                <tr><td><code>00_admin/</code></td><td>Protocol, decision log, search log</td></tr>
+                <tr><td><code>01_raw_searches/</code></td><td>Original exports — <em>অপরিবর্তিত</em></td></tr>
+                <tr><td><code>02_screening/</code></td><td>Dedup ও selection records</td></tr>
+                <tr><td><code>03_zotero_pdfs/</code></td><td>PDF archive — <em>Git-এ নয়</em></td></tr>
+                <tr><td><code>04_ai_outputs/</code></td><td>Prompts, AI results, logs</td></tr>
+                <tr><td><code>05_extraction/</code></td><td>Structured evidence tables</td></tr>
+                <tr><td><code>06_r_scripts/</code></td><td>Reusable R scripts</td></tr>
+                <tr><td><code>07_outputs/</code></td><td>Tables, figures, reports</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 style="font-size:15px; margin-top:24px; margin-bottom:12px;">Folder Creation Script (R Console)</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">dirs &lt;- c(
+  "00_admin",
+  "01_raw_searches/api_rds",
+  "01_raw_searches/db_exports",
+  "02_screening",
+  "03_zotero_pdfs",
+  "04_ai_outputs/prompt_templates",
+  "04_ai_outputs/agent_logs",
+  "05_extraction",
+  "06_r_scripts",
+  "07_outputs/figures",
+  "07_outputs/tables",
+  "07_outputs/reports"
+)
+
+for (folder in dirs) {
+  dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+}
+
+message("Project directory structure created.")</pre>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 07: ZOTERO ==================== -->
+      <section id="s7">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 07</div>
+          <h2>Zotero Library Configuration</h2>
+          <p class="lede">Parent collection, subcollections, tags ও file-sync safety।</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px; margin-bottom:12px;">Parent Collection + Subcollections</h3>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">Zotero-তে একটি parent collection তৈরি করুন (আপনার project-এর নামে)। তার ভেতরে subcollections থাকবে:</p>
+          <div style="font-family:var(--font-mono); font-size:13px; background:var(--bg-tertiary); padding:14px; border-radius:8px; line-height:1.8;">
+            📁 SLR_Research_Project/<br>
+            &nbsp;&nbsp;📂 00_Staging_FullText/<br>
+            &nbsp;&nbsp;📂 01_Foundational/<br>
+            &nbsp;&nbsp;📂 02_Conceptual/<br>
+            &nbsp;&nbsp;📂 03_Theoretical/<br>
+            &nbsp;&nbsp;📂 04_Empirical/<br>
+            &nbsp;&nbsp;📂 05_Methodological/<br>
+            &nbsp;&nbsp;📂 06_Critical/<br>
+            &nbsp;&nbsp;📂 99_Excluded_Archive/
+          </div>
+          <div class="callout callout-warn" style="margin-top:12px;">
+            <b>⚠️ গুরুত্বপূর্ণ:</b> এই layer-গুলো <strong>illustrative</strong> — সব project-এর জন্য একই layer ব্যবহার করবেন না। পরবর্তী topic decomposition-এর পর আপনার research question অনুযায়ী প্রকৃত layer নির্বাচন করবেন।
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px; margin-bottom:12px;">Metadata Verification Checklist</h3>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">প্রতিটি reference-এ নিচের তথ্য যাচাই করুন:</p>
+          <ul style="font-size:13.5px; padding-left:20px; line-height:1.9;">
+            <li>Title</li>
+            <li>Author(s)</li>
+            <li>Publication year</li>
+            <li>Journal / Publisher</li>
+            <li>DOI</li>
+            <li>Volume / Issue / Pages</li>
+            <li>Item type</li>
+            <li>Attachment availability</li>
+          </ul>
+        </div>
+
+        <div class="card" style="background:var(--warning-bg); border-color:var(--danger);">
+          <h3 style="font-size:15px; margin-bottom:12px; color:var(--danger);">⚠️ Data Syncing vs File Syncing — দুটি আলাদা জিনিস</h3>
+          <div class="grid g2">
+            <div>
+              <h4 style="font-size:14px; margin-bottom:6px;">Data Syncing</h4>
+              <p style="font-size:13px; margin:0;">Metadata, notes, collections ও library information। Zotero-র নিজস্ব sync server-এ যায়।</p>
+            </div>
+            <div>
+              <h4 style="font-size:14px; margin-bottom:6px;">File Syncing</h4>
+              <p style="font-size:13px; margin:0;">PDF ও অন্যান্য attachments। Zotero-র নিজস্ব storage অথবা WebDAV-এ যায়।</p>
+            </div>
+          </div>
+          <div class="callout callout-warn" style="margin-top:12px;">
+            <b>⚠️ কখনো করবেন না:</b> <code>zotero.sqlite</code> ফাইল (Zotero-র active data directory) Dropbox/Google Drive/OneDrive-এর মতো cloud-synced folder-এ রাখবেন না — database corruption হবে। Zotero বন্ধ করে external drive-এ backup নিন।
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 08: R + RENV ==================== -->
+      <section id="s8">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 08</div>
+          <h2>R Environment & Package Management</h2>
+          <p class="lede">renv দিয়ে পুনরুৎপাদনযোগ্য R environment তৈরি করুন।</p>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:12px;">Step 1 — Create R Project</h3>
+        <ol style="font-size:14px; padding-left:22px; line-height:1.9;">
+          <li>RStudio বা Positron খুলুন।</li>
+          <li>File → New Project → Existing Directory।</li>
+          <li><code>SLR_RESEARCH_PROJECT/</code> folder নির্বাচন করুন।</li>
+          <li>Project file তৈরি হবে।</li>
+          <li>Project খুলে <code>getwd()</code> দিয়ে working directory পরীক্ষা করুন।</li>
+        </ol>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Step 2 — Initialize renv</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"><span class="cmt"># renv নেই — ইনস্টল করুন</span>
+if (!requireNamespace("renv", quietly = TRUE)) {
+  install.packages("renv")
+}
+
+<span class="cmt"># renv initialize করুন (bare mode)</span>
+renv::init(bare = TRUE)</pre>
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Step 3 — Install a Small Core Package Set</h3>
+        <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:8px;">সব package একবারে install করানোর দরকার নেই।</p>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">core_packages &lt;- c("tidyverse", "httr2", "jsonlite", "janitor", "readr")
+
+missing_packages &lt;- setdiff(
+  core_packages,
+  rownames(installed.packages())
+)
+
+if (length(missing_packages) &gt; 0) {
+  install.packages(missing_packages)
+}
+
+<span class="cmt"># পরিবর্তন lock করুন</span>
+renv::snapshot()</pre>
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Step 4 — Restore on Another Computer</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"><span class="cmt"># renv.lock-এ থাকা exact versions ফিরিয়ে আনুন</span>
+renv::restore()</pre>
+        </div>
+
+        <div class="callout callout-success">
+          <b>✓ পুনরুৎপাদনযোগ্যতার গ্যারান্টি:</b> <code>renv.lock</code> Git-এ commit করুন (এটি ছোট text ফাইল)। <code>renv/library/</code> folder Git-এ <em>করবেন না</em> — এটি বিশাল ও platform-specific।
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Stage-Based Package Expansion</h3>
+        <table class="tool-table">
+          <thead><tr><th>Research requirement</th><th>Potential R packages</th></tr></thead>
+          <tbody>
+            <tr><td>Data cleaning</td><td>dplyr, tidyr, janitor</td></tr>
+            <tr><td>API retrieval</td><td>httr2, jsonlite, openalexR</td></tr>
+            <tr><td>Bibliographic import</td><td>synthesisr, revtools</td></tr>
+            <tr><td>Bibliometric analysis</td><td>bibliometrix</td></tr>
+            <tr><td>Text analysis</td><td>quanteda, tidytext</td></tr>
+            <tr><td>Network visualisation</td><td>igraph, ggraph</td></tr>
+            <tr><td>Pipeline management</td><td>targets</td></tr>
+            <tr><td>Agreement analysis</td><td>irr</td></tr>
+            <tr><td>PDF processing</td><td>pdftools</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px; color:var(--text-secondary);"><em>প্রতিটি package ব্যবহারের আগে current documentation ও compatibility যাচাই করুন।</em></p>
+      </section>
+
+      <!-- ==================== SECTION 09: GIT + SECRETS ==================== -->
+      <section id="s9">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 09</div>
+          <h2>Git, API Credentials & Data Security</h2>
+          <p class="lede">Version control, .gitignore, .Renviron ও API safety।</p>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:12px;">Step 1 — Git Init</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">git init</pre>
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Step 2 — Create .gitignore</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"># RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Credentials
+.Renviron
+.env
+
+# Zotero PDFs
+03_zotero_pdfs/
+
+# R dependencies
+renv/library/
+renv/staging/</pre>
+        </div>
+        <div class="callout callout-info">
+          <b>কেন এই entries?</b> <code>.Renviron</code> ও <code>.env</code>-এ API credentials থাকে; PDF-এ copyrighted material; <code>renv/library</code>-র ভার্সন control দরকার নেই (renv.lock-ই যথেষ্ট)।
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Step 3 — Create .Renviron</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"><span class="cmt"># .Renviron ফাইলে নিচের লাইনগুলো যোগ করুন:</span>
+<span class="cmt"># (এটি কখনো Git-এ commit করবেন না)</span>
+
+OPENALEX_API_KEY=your_key_here
+CROSSREF_MAILTO=your_email@example.com</pre>
+        </div>
+
+        <div class="callout callout-info">
+          <b>📌 এখানে কী কী আছে:</b>
+          <ul style="margin:8px 0 0; padding-left:20px;">
+            <li><strong>OPENALEX_API_KEY</strong> — scale-based retrieval ও cursor pagination-এর জন্য। Basic queries key ছাড়াই চলে, কিন্তু বড় কাজে key লাগবে।</li>
+            <li><strong>CROSSREF_MAILTO</strong> — এটি API key <em>নয়</em>; polite pool identification।</li>
+            <li>Semantic Scholar বা institutional API key শুধু প্রয়োজন ও access পেলে যোগ করবেন।</li>
+          </ul>
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">Step 4 — Verify Credentials Load</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">Sys.getenv("OPENALEX_API_KEY")
+Sys.getenv("CROSSREF_MAILTO")</pre>
+        </div>
+
+        <h3 style="font-size:15px; margin-top:20px; margin-bottom:12px;">API Safety Check</h3>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">HTTP 200 — Success <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Request সফল। Response-এ ডেটা আছে।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">HTTP 401 / 403 — Authentication Problem <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Invalid key বা access restriction। <code>.Renviron</code>-এ key ঠিক আছে কি না যাচাই করুন।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">HTTP 429 — Rate Limit <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Retry-After header ও documented backoff policy অনুসরণ করুন। Request pace কমান।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">HTTP 5xx — Server Error <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Server-side সমস্যা। Response log করে পরে retry করুন। একই request বারবার পাঠাবেন না।</div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-top:16px;">
+          <b>⚠️ API key কখনো করবেন না:</b>
+          <ul style="margin:8px 0 0; padding-left:20px;">
+            <li>Public GitHub repository-তে commit করবেন না।</li>
+            <li>HTML file বা screenshot-এ প্রকাশ করবেন না।</li>
+            <li>AI-কে access token হিসেবে পাঠাবেন না।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 10: BACKUP ==================== -->
+      <section id="s10">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 10</div>
+          <h2>Backup & Data Management</h2>
+          <p class="lede">তিনটি data domain — প্রতিটির নির্দিষ্ট backup strategy।</p>
+        </div>
+
+        <div class="grid g3" style="margin-bottom:20px;">
+          <div class="card">
+            <span class="tag tag-navy">Domain 01</span>
+            <h4 style="font-size:14.5px; margin-top:10px;">Raw Bibliographic Data</h4>
+            <p style="font-size:13px; color:var(--text-secondary); margin:0;">Original database exports ও API responses। <strong>অপরিবর্তিত রাখুন।</strong></p>
+          </div>
+          <div class="card">
+            <span class="tag tag-navy">Domain 02</span>
+            <h4 style="font-size:14.5px; margin-top:10px;">Zotero Reference Vault</h4>
+            <p style="font-size:13px; color:var(--text-secondary); margin:0;">Verified metadata, notes, PDFs। <strong>Zotero official sync ব্যবহার করুন।</strong></p>
+          </div>
+          <div class="card">
+            <span class="tag tag-navy">Domain 03</span>
+            <h4 style="font-size:14.5px; margin-top:10px;">Analytical Evidence Database</h4>
+            <p style="font-size:13px; color:var(--text-secondary); margin:0;">Extraction tables, R scripts। <strong>Git-এ commit করুন।</strong></p>
+          </div>
+        </div>
+
+        <table class="tool-table" style="background:var(--bg-secondary); border:1px solid var(--border-default); border-radius:10px; overflow:hidden;">
+          <thead><tr><th>Data</th><th>Backup Priority</th><th>Recommended Protection</th></tr></thead>
+          <tbody>
+            <tr><td>Raw search records</td><td>High</td><td>Original export + separate backup</td></tr>
+            <tr><td>Zotero metadata</td><td>High</td><td>Zotero official data sync</td></tr>
+            <tr><td>Zotero local directory</td><td>High</td><td>Backup after closing Zotero</td></tr>
+            <tr><td>Research PDFs</td><td>High</td><td>Zotero file sync or secure backup</td></tr>
+            <tr><td>AI prompts & outputs</td><td>High</td><td>Dated files + Git</td></tr>
+            <tr><td>Extraction tables</td><td>High</td><td>Git + independent backup</td></tr>
+            <tr><td>R scripts & lockfile</td><td>High</td><td>Git repository</td></tr>
+            <tr><td>Final reports</td><td>High</td><td>Cloud / external backup</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout-warn" style="margin-top:12px;">
+          <b>⚠️ Zotero backup-এ বিশেষ সতর্কতা:</b> Zotero-র active database ফাইল (<code>zotero.sqlite</code>) general cloud-folder sync-এর উপর ছাড়বেন না। Zotero বন্ধ করে external drive বা encrypted cloud backup-এ কপি নিন।
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 11: READINESS AUDIT ==================== -->
+      <section id="s11">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 11</div>
+          <h2>Environment Readiness Audit</h2>
+          <p class="lede">15-Item self-reported completion tracker।</p>
+        </div>
+
+        <div class="readiness-bar">
+          <div class="readiness-meta"><span>Readiness Progress</span><span id="readinessCount">0 / 15</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="readinessFill"></div></div>
+        </div>
+
+        <div class="chk-list" id="readinessList">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="copyReadiness()">Copy Readiness Report</button>
+          <button class="btn btn-outline btn-sm" onclick="resetReadiness()">Reset</button>
+        </div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 এই tracker self-reported।</b> এটি software বা API-এর স্বয়ংক্রিয় technical test নয়। আপনি নিজে যাচাই করে টিক দিচ্ছেন — দায়িত্ব আপনার।
+        </div>
+      </section>
+
+      <!-- ==================== TROUBLESHOOTING ==================== -->
+      <section id="troubleshoot">
+        <div class="sec-head">
+          <div class="sec-kicker">Troubleshooting</div>
+          <h2>Common Errors</h2>
+        </div>
+
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">RStudio cannot find R <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">R আগে install করা হয়নি বা configuration সমস্যা। প্রথমে R install করুন, তারপর RStudio। RStudio-তে Tools → Global Options → General → R Version check করুন।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">Package installation fails <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Version, OS বা repository issue। Exact error message ও session info (<code>sessionInfo()</code>) সংরক্ষণ করুন। Package documentation-এ troubleshoot করুন।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">renv::restore() fails <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Package source বা dependency সমস্যা। Lockfile content ও repository configuration যাচাই করুন। কোনো package CRAN-এ না থাকলে GitHub source দরকার হতে পারে।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">API 401 / 403 <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Invalid key বা access restriction। <code>.Renviron</code>-এ key ঠিক আছে কি না, API subscription active কি না যাচাই করুন।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">API 429 — Rate Limit <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Request pace কমান। Retry-After header দেখুন। Bulk retrieval-এর জন্য caching ও backoff policy যোগ করুন।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">Zotero sync conflict <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">Concurrent updates বা sync configuration। Sync status check করুন। Zotero বন্ধ করে data directory ব্যাকআপ নিন। কোনো active .sqlite ফাইল cloud folder-এ রাখবেন না।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">Git includes credentials <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">.gitignore অসম্পূর্ণ বা secret আগে commit হয়ে গেছে। <code>git log --all --full-history -- .Renviron</code> দিয়ে history check করুন। Repository-এ secret থাকলে key রিভোক করুন।</div>
+        </div>
+        <div class="acc">
+          <button class="acc-head" onclick="toggleAcc(this)">Missing AI logs <span class="acc-arrow">▾</span></button>
+          <div class="acc-body">শুধু browser chat-এ output রেখে দেওয়া। Dated UTF-8 files হিসেবে <code>04_ai_outputs/</code>-এ সঙ্গে সঙ্গে save করুন।</div>
+        </div>
+      </section>
+
+      <!-- ==================== NEXT MODULE ==================== -->
+      <div class="next-module">
+        <div>
+          <h3>Next → Stage 1 & Stage 2</h3>
+          <p>Subject Area → Research Area — ডিসিপ্লিন ম্যাপিং ও স্কোপ নির্ধারণ</p>
+        </div>
+        <a href="03-stages-1-2.html" class="btn btn-ghost">Open Module 03 →</a>
+      </div>
+
+      <footer>
+        <p><strong>Official Sources:</strong>
+          <a href="https://cran.r-project.org/" target="_blank" rel="noopener">CRAN</a> ·
+          <a href="https://posit.co/downloads/" target="_blank" rel="noopener">RStudio Desktop</a> ·
+          <a href="https://positron.posit.co/download.html" target="_blank" rel="noopener">Positron</a> ·
+          <a href="https://git-scm.com/install/" target="_blank" rel="noopener">Git</a> ·
+          <a href="https://quarto.org/docs/download/" target="_blank" rel="noopener">Quarto</a> ·
+          <a href="https://www.zotero.org/support/" target="_blank" rel="noopener">Zotero Docs</a> ·
+          <a href="https://help.openalex.org/api/" target="_blank" rel="noopener">OpenAlex API</a> ·
+          <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/" target="_blank" rel="noopener">Crossref REST API</a> ·
+          <a href="https://rstudio.github.io/renv/" target="_blank" rel="noopener">renv Docs</a>
+        </p>
+        <p style="margin-top:12px;">© 2026 SLR Master Course · Module 02 of 09</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <button id="toTop" aria-label="উপরে">↑</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== Theme =====
+      const themeBtn = document.getElementById('themeToggle');
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ Light Mode';
+      }
+      themeBtn.addEventListener('click', () => {
+        if (document.body.getAttribute('data-theme') === 'dark') {
+          document.body.removeAttribute('data-theme');
+          themeBtn.textContent = '🌙 Dark Mode';
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.body.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = '☀️ Light Mode';
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ===== Mobile Sidebar =====
+      const menuBtn = document.getElementById('menuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sbOverlay');
+      function toggleSb() { sidebar.classList.toggle('open'); overlay.classList.toggle('open'); }
+      menuBtn.addEventListener('click', toggleSb);
+      overlay.addEventListener('click', toggleSb);
+      document.querySelectorAll('.sb-link').forEach(l => l.addEventListener('click', () => {
+        if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) toggleSb();
+      }));
+
+      // ===== Progress + To Top =====
+      const progressBar = document.getElementById('progressbar');
+      const toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const s = h.scrollTop || document.body.scrollTop;
+        progressBar.style.width = (s / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+        if (s > 400) toTop.classList.add('show'); else toTop.classList.remove('show');
+      });
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // ===== Tabs =====
+      window.switchTab = function(btn) {
+        const group = btn.closest('.tabs');
+        group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const parent = group.parentElement;
+        parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById(btn.dataset.tab);
+        if (target) target.classList.add('active');
+      };
+
+      // ===== Accordion =====
+      window.toggleAcc = function(head) {
+        const acc = head.closest('.acc');
+        acc.classList.toggle('open');
+      };
+
+      // ===== Access Audit =====
+      const auditServices = [
+        { id: 'scopus', name: 'Scopus' },
+        { id: 'wos', name: 'Web of Science' },
+        { id: 'jstor', name: 'JSTOR' },
+        { id: 'proquest', name: 'ProQuest' },
+        { id: 'heinonline', name: 'HeinOnline' },
+        { id: 'psc', name: 'Political Science Complete' },
+        { id: 'ai_inst', name: 'Institutional AI platforms' },
+        { id: 'covidence', name: 'Covidence / review tools' }
+      ];
+
+      const auditList = document.getElementById('auditList');
+      if (auditList) {
+        auditServices.forEach(svc => {
+          const row = document.createElement('div');
+          row.className = 'audit-row';
+          row.dataset.id = svc.id;
+          row.innerHTML = `
+            <span class="ar-name">${svc.name}</span>
+            <div class="ar-opts">
+              <button class="ar-btn available" data-value="available">Available</button>
+              <button class="ar-btn unavailable" data-value="unavailable">Unavailable</button>
+              <button class="ar-btn unchecked active" data-value="unchecked">Not checked</button>
+            </div>
+          `;
+          auditList.appendChild(row);
+        });
+
+        // Load saved state
+        const saved = JSON.parse(localStorage.getItem('access_audit') || '{}');
+        auditList.querySelectorAll('.audit-row').forEach(row => {
+          const id = row.dataset.id;
+          const value = saved[id] || 'unchecked';
+          row.querySelectorAll('.ar-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.value === value);
+          });
+        });
+
+        updateAuditSummary();
+
+        auditList.querySelectorAll('.ar-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const row = btn.closest('.audit-row');
+            row.querySelectorAll('.ar-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const state = JSON.parse(localStorage.getItem('access_audit') || '{}');
+            state[row.dataset.id] = btn.dataset.value;
+            localStorage.setItem('access_audit', JSON.stringify(state));
+            updateAuditSummary();
+          });
+        });
+      }
+
+      function updateAuditSummary() {
+        const state = JSON.parse(localStorage.getItem('access_audit') || '{}');
+        let available = 0, unavailable = 0, unchecked = 0;
+        auditServices.forEach(svc => {
+          const v = state[svc.id] || 'unchecked';
+          if (v === 'available') available++;
+          else if (v === 'unavailable') unavailable++;
+          else unchecked++;
+        });
+        const summary = document.getElementById('auditSummary');
+        if (summary) summary.textContent = `${available} available · ${unavailable} unavailable · ${unchecked} not checked`;
+      }
+
+      window.resetAudit = function() {
+        localStorage.removeItem('access_audit');
+        document.querySelectorAll('.audit-row').forEach(row => {
+          row.querySelectorAll('.ar-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.value === 'unchecked');
+          });
+        });
+        updateAuditSummary();
+      };
+
+      window.copyAudit = function() {
+        const state = JSON.parse(localStorage.getItem('access_audit') || '{}');
+        let text = 'Institutional Access Audit\n' + '='.repeat(30) + '\n\n';
+        auditServices.forEach(svc => {
+          const v = state[svc.id] || 'unchecked';
+          text += `${svc.name}: ${v}\n`;
+        });
+        navigator.clipboard.writeText(text).then(() => alert('Audit copied to clipboard'));
+      };
+
+      // ===== Tier Selector =====
+      const tierInfo = {
+        beginner: {
+          title: 'Beginner — Manual-First',
+          body: 'আপনি যদি কখনো কোড না লিখে থাকেন, এই configuration আপনার জন্য। Zotero-তে reference জমান, Google Scholar ও OpenAlex web-এ search করেন, Rayyan-এ screen করেন, আর Word/Quarto-এ লেখেন। R-এর প্রয়োজন হলে মাত্র biblioshiny() GUI ব্যবহার করে চালাতে পারবেন। খরচ $0 (ঐচ্ছিক AI subscription ছাড়া)।'
+        },
+        intermediate: {
+          title: 'Intermediate — Reproducible R Workflow',
+          body: 'এই কোর্সের সুপারিশকৃত tier। R-এ স্ক্রিপ্ট লিখতে জানেন বা শিখতে ইচ্ছুক। OpenAlex API থেকে data আনেন, renv দিয়ে package lock করেন, Quarto দিয়ে document বানান, Git দিয়ে version control করেন। পুরো ওয়ার্কফ্লো পুনরুৎপাদনযোগ্য থাকে। খরচ $0–20/mo (ঐচ্ছিক AI subscription)।'
+        },
+        advanced: {
+          title: 'Advanced — API-Driven Pipeline',
+          body: 'Python API orchestration, multiple AI agents, MCP servers — এই সবকিছু ব্যবহার করতে চাইলে। এই কোর্সের বাকি মডিউল এই tier-এর জন্য জরুরি নয়; শুধু যারা research automation-এ বিশেষ আগ্রহী তাদের জন্য। Pay-as-you-go API token খরচ।'
+        }
+      };
+      window.selectTier = function(card, tier) {
+        document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const detail = document.getElementById('tierDetail');
+        detail.innerHTML = `<h4>${tierInfo[tier].title}</h4><p style="margin:0;">${tierInfo[tier].body}</p>`;
+        detail.classList.add('show');
+      };
+
+      // ===== Config Sheet Generator =====
+      window.generateConfigSheet = function() {
+        const fields = {
+          name: document.getElementById('cfg-name').value || '—',
+          tier: document.getElementById('cfg-tier').value || '—',
+          discipline: document.getElementById('cfg-discipline').value || '—',
+          purpose: document.getElementById('cfg-purpose').value || '—',
+          access: document.getElementById('cfg-access').value || '—',
+          ai: document.getElementById('cfg-ai').value || '—',
+          discovery: document.getElementById('cfg-discovery').value || '—',
+          ref: document.getElementById('cfg-ref').value || '—',
+          screening: document.getElementById('cfg-screening').value || '—',
+          compute: document.getElementById('cfg-compute').value || '—',
+          backup: document.getElementById('cfg-backup').value || '—'
+        };
+
+        const md = `# Configuration Choice Sheet
+
+**Research Project:** ${fields.name}
+**Selected Tier:** ${fields.tier}
+**Discipline:** ${fields.discipline}
+**Review Purpose:** ${fields.purpose}
+
+## Verified Institutional Access
+${fields.access}
+
+## Tool Stack
+
+- **AI Tools:** ${fields.ai}
+- **Discovery Sources:** ${fields.discovery}
+- **Reference Manager:** ${fields.ref}
+- **Screening Approach:** ${fields.screening}
+- **Computing Environment:** ${fields.compute}
+
+## Backup & Security
+${fields.backup}
+
+---
+*Generated: ${new Date().toISOString().slice(0,10)}*
+*Save this file as: 00_admin/configuration_choice_sheet.md*`;
+
+        const output = document.getElementById('cfgOutput');
+        output.textContent = md;
+        output.classList.add('show');
+      };
+
+      window.copyConfigSheet = function() {
+        const output = document.getElementById('cfgOutput');
+        if (!output.classList.contains('show')) {
+          alert('প্রথমে "Generate Markdown" চাপুন');
+          return;
+        }
+        navigator.clipboard.writeText(output.textContent).then(() => alert('Configuration sheet copied to clipboard'));
+      };
+
+      // ===== Installation Checklist =====
+      const installItems = [
+        { id: 'r', label: 'R installed and version verified (R.version.string)' },
+        { id: 'ide', label: 'RStudio Desktop অথবা Positron installed' },
+        { id: 'git', label: 'Git installed (git --version works)' },
+        { id: 'quarto', label: 'Quarto CLI installed (quarto --version works)' },
+        { id: 'zotero', label: 'Zotero Desktop + Browser Connector installed' },
+        { id: 'bbt', label: 'Better BibTeX installed (optional but recommended)' },
+        { id: 'zotmoov', label: 'ZotMoov / Attanger installed (optional)' }
+      ];
+
+      const installList = document.getElementById('installChecklist');
+      if (installList) {
+        installItems.forEach(item => {
+          const label = document.createElement('label');
+          label.className = 'chk-item';
+          const saved = localStorage.getItem('install_' + item.id) === 'true';
+          label.innerHTML = `<input type="checkbox" class="install-cb" data-id="${item.id}" ${saved ? 'checked' : ''}> <span>${item.label}</span>`;
+          if (saved) label.classList.add('checked');
+          installList.appendChild(label);
+        });
+        installList.querySelectorAll('.install-cb').forEach(cb => {
+          cb.addEventListener('change', () => {
+            localStorage.setItem('install_' + cb.dataset.id, cb.checked);
+            cb.closest('.chk-item').classList.toggle('checked', cb.checked);
+          });
+        });
+      }
+
+      // ===== Folder Explorer =====
+      const folderText = {
+        '00': '<b>00_admin/</b> — Protocol, search_log.csv, decision_log.md, references.bib। এই ফোল্ডারে আপনার পুরো গবেষণার "brain" থাকবে।',
+        '01': '<b>01_raw_searches/</b> — ডেটাবেস ও API থেকে নামানো মূল .ris/.bib/.csv/.rds ফাইল। <strong>কখনো এডিট করবেন না</strong>। এগুলো আপনার "source of truth"।',
+        '02': '<b>02_screening/</b> — Deduplication ও selection records। প্রতিটি screening decision traceable হতে হবে।',
+        '03': '<b>03_zotero_pdfs/</b> — Local PDF archive। <strong>Git-এ commit করবেন না</strong> (copyright)। External drive-এ backup রাখুন।',
+        '04': '<b>04_ai_outputs/</b> — সব AI prompt, response, agent logs। Date-stamped files হিসেবে রাখুন। Disclosure-এর জন্য অপরিহার্য।',
+        '05': '<b>05_extraction/</b> — Structured extraction tables। <code>verified_by_human</code> column থাকবে।',
+        '06': '<b>06_r_scripts/</b> — Numbered scripts (00_setup.R, 01_import.R, ...)। Reproducibility-র জন্য essential।',
+        '07': '<b>07_outputs/</b> — Figures, tables, rendered reports। Script থেকে regenerate করা যাবে।',
+        'env': '<b>.Renviron</b> — API credentials। <strong>কখনো Git-এ commit করবেন না</strong>। Password manager-এ backup রাখুন।',
+        'lock': '<b>renv.lock</b> — Exact R package manifest। Git-এ commit করুন। <code>renv::restore()</code> দিয়ে অন্যখানে replicate করা যাবে।'
+      };
+      window.showFolder = function(id) {
+        const box = document.getElementById('folderInfo');
+        box.innerHTML = folderText[id];
+        box.classList.add('show');
+      };
+
+      // ===== Copy Buttons =====
+      document.addEventListener('click', (e) => {
+        if (e.target.matches('[data-copy]')) {
+          const pre = e.target.closest('.codebox').querySelector('pre');
+          navigator.clipboard.writeText(pre.innerText).then(() => {
+            e.target.textContent = '✓ কপি হয়েছে';
+            e.target.classList.add('copied');
+            setTimeout(() => { e.target.textContent = 'কপি'; e.target.classList.remove('copied'); }, 1800);
+          });
+        }
+      });
+
+      // ===== Readiness Audit =====
+      const readinessItems = [
+        'Phase Zero configuration choice sheet completed',
+        'Institutional database access checked',
+        'Selected AI tools and usage roles documented',
+        'R installed and version recorded',
+        'RStudio or Positron installed and tested',
+        'Git installed and version recorded',
+        'Quarto installed and version recorded',
+        'Zotero installed and Browser Connector working',
+        'Eight-folder project structure created',
+        'R project file (.Rproj) created',
+        'renv initialized and renv.lock generated',
+        'Zotero parent collection created',
+        'API credentials stored outside Git',
+        '.gitignore tested',
+        'Backup procedure documented'
+      ];
+
+      const readinessList = document.getElementById('readinessList');
+      if (readinessList) {
+        readinessItems.forEach((item, idx) => {
+          const label = document.createElement('label');
+          label.className = 'chk-item';
+          const saved = localStorage.getItem('readiness_' + idx) === 'true';
+          label.innerHTML = `<input type="checkbox" class="readiness-cb" data-idx="${idx}" ${saved ? 'checked' : ''}> <span>${item}</span>`;
+          if (saved) label.classList.add('checked');
+          readinessList.appendChild(label);
+        });
+
+        const cbs = readinessList.querySelectorAll('.readiness-cb');
+        function updateReadiness() {
+          let done = 0;
+          cbs.forEach(cb => {
+            if (cb.checked) { done++; cb.closest('.chk-item').classList.add('checked'); }
+            else cb.closest('.chk-item').classList.remove('checked');
+          });
+          document.getElementById('readinessFill').style.width = (done / readinessItems.length * 100) + '%';
+          document.getElementById('readinessCount').textContent = done + ' / ' + readinessItems.length;
+        }
+
+        cbs.forEach(cb => {
+          cb.addEventListener('change', () => {
+            localStorage.setItem('readiness_' + cb.dataset.idx, cb.checked);
+            updateReadiness();
+          });
+        });
+
+        updateReadiness();
+      }
+
+      window.copyReadiness = function() {
+        const cbs = document.querySelectorAll('.readiness-cb');
+        let text = 'Research Environment Readiness Report\n' + '='.repeat(40) + '\n\n';
+        cbs.forEach((cb, idx) => {
+          text += `[${cb.checked ? '✓' : ' '}] ${readinessItems[idx]}\n`;
+        });
+        navigator.clipboard.writeText(text).then(() => alert('Readiness report copied to clipboard'));
+      };
+
+      window.resetReadiness = function() {
+        for (let i = 0; i < readinessItems.length; i++) {
+          localStorage.removeItem('readiness_' + i);
+        }
+        location.reload();
+      };
+
+      // ===== Section Reveal =====
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const sections = document.querySelectorAll('section');
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = '1';
+              e.target.style.transform = 'translateY(0)';
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        sections.forEach(s => {
+          s.style.opacity = '0';
+          s.style.transform = 'translateY(12px)';
+          s.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+          obs.observe(s);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

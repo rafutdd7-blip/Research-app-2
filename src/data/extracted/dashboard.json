@@ -1,0 +1,1921 @@
+{
+  "sourceFile": "deepseek_html_20261123_f5e255_d20a7bb9.html",
+  "docTitle": "Research Workflow Dashboard — SLR & R Workflow",
+  "hero": {
+    "kicker": "Interactive Research Dashboard",
+    "title": "এআই-সহায়তায় সিস্টেমেটিক লিটারেচার রিভিউ এবং R-ভিত্তিক গবেষণা কর্মপ্রবাহ",
+    "subtitle": "Generative AI-Assisted Systematic Literature Review & R Workflow",
+    "paragraphs": [
+      "এই ইন্টারঅ্যাকটিভ প্রশিক্ষণ নির্দেশিকা আপনাকে একটি গবেষণা প্রকল্পের ধারণাগত নকশা থেকে শুরু করে systematic literature search, screening, evidence mapping, synthesis এবং R-ভিত্তিক analysis পর্যন্ত ধাপে ধাপে পরিচালিত করবে। প্রতিটি পর্যায়ে আপনি জানতে পারবেন কী করতে হবে, কেন করতে হবে, Generative AI-কে কী নির্দেশনা দিতে হবে, এবং AI-generated output কীভাবে যাচাই করতে হবে।"
+    ],
+    "chips": [
+      "9 Learning Modules",
+      "6 Research Stages",
+      "Human-in-the-Loop",
+      "Evidence Verification",
+      "Reproducible Workflow"
+    ]
+  },
+  "sections": [
+    {
+      "id": "outcomes",
+      "kicker": "Section 02",
+      "title": "Learning Outcomes",
+      "lede": "এই প্রশিক্ষণ শেষে আপনি যে ৬টি দক্ষতা অর্জন করবেন।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Research Conceptualization"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Broad topic থেকে নির্দিষ্ট research problem তৈরি করা।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Research Design"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Review type (Systematic/Scoping) ও question framework (PCC/PICO) নির্বাচন।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Literature Search"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Reproducible search strategy ও Boolean string তৈরি।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "04"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Evidence Screening"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Eligibility criteria অনুযায়ী literature বাছাই ও Kappa যাচাই।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "05"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Data Analysis"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "R দিয়ে bibliographic data process, deduplication ও visualisation।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "06"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Research Governance"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "AI output verification, RBAC এবং audit trail বজায় রাখা।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "kicker": "Section 03",
+      "title": "The Complete Research Workflow",
+      "lede": "যেকোনো Stage-এ ক্লিক করে দেখুন সেই পর্যায়ে কী করতে হবে।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "01"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Subject"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Mapping"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "02"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Research"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Scope"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "03"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Problem &"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Puzzle"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "04"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Question &"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Protocol"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "05"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Search &"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Screening"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "06"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Map &"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Synthesis"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Feedback Loop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "kicker": "Section 04",
+      "title": "Three-Layer Research Architecture",
+      "lede": "Macro, Micro এবং Meta আর্কিটেকচার একসাথে কীভাবে কাজ করে।",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "arch-macro",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Structural Pathway (6 Stages)"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Subject"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Scope"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Puzzle"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "04"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Question"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "05"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Search"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "06"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Synthesis"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A structural pathway: each stage prepares inputs for the next."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "arch-micro",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Operational Loop (6 Steps)"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A repeated operational loop that runs inside every Macro stage."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "arch-meta",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Revision Mechanism"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Subject"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Scope"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Puzzle"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "04"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Question"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "05"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Search"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "06"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Synthesis"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A revision mechanism that crosses the structural pathway when triggered."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsibility",
+      "kicker": "Section 05",
+      "title": "Human–AI Responsibility Framework",
+      "lede": "AI কী করতে পারে এবং গবেষককে কী নিজে করতে হবে।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "👤 Researcher Must Own"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Research question ও methodology নির্বাচন"
+              }
+            ],
+            [
+              {
+                "text": "Eligibility criteria নির্ধারণ"
+              }
+            ],
+            [
+              {
+                "text": "Source authenticity যাচাই"
+              }
+            ],
+            [
+              {
+                "text": "Screening decisions-এর অনুমোদন"
+              }
+            ],
+            [
+              {
+                "text": "Extracted data verification"
+              }
+            ],
+            [
+              {
+                "text": "Theoretical interpretation"
+              }
+            ],
+            [
+              {
+                "text": "Final synthesis ও conclusion"
+              }
+            ],
+            [
+              {
+                "text": "Publication responsibility"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "🤖 AI Can Assist"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Vocabulary mapping"
+              }
+            ],
+            [
+              {
+                "text": "Search query drafting"
+              }
+            ],
+            [
+              {
+                "text": "Literature organisation"
+              }
+            ],
+            [
+              {
+                "text": "Preliminary screening suggestions"
+              }
+            ],
+            [
+              {
+                "text": "Extraction proposals"
+              }
+            ],
+            [
+              {
+                "text": "Data cleaning code assistance"
+              }
+            ],
+            [
+              {
+                "text": "R code generation and debugging"
+              }
+            ],
+            [
+              {
+                "text": "Thematic comparison drafts"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Human Approval-এর আগে AI-generated output-কে verified research evidence হিসেবে ব্যবহার করা যাবে না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outputs",
+      "kicker": "Section 06",
+      "title": "Research Outputs & Evidence Trail",
+      "lede": "প্রতিটি পর্যায়ে কী কী research artifacts তৈরি হবে।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Vocabulary map, topic map, scope matrix, puzzle."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Research question, protocol, eligibility criteria."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Search strings, database search logs, exported records."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Deduplication records, screening decisions, exclusion reasons."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Extraction tables, source verification records, appraisal records."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Literature maps, thematic synthesis, R scripts and visualisations."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "PRISMA flow, methods documentation, final report and AI disclosure."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📁 SLR_RESEARCH_PROJECT/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 00_admin/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Protocol & Logs"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 01_raw_searches/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Read-Only Data"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 02_screening/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Decisions"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 03_zotero_pdfs/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "PDF Files"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 04_ai_outputs/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt Logs"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 05_extraction/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "CSV Tables"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 06_r_scripts/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "R Code"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📂 07_outputs/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Final Paper"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "kicker": "Section 07",
+      "title": "Learning Modules Directory",
+      "lede": "৯টি বিস্তারিত মডিউলের তালিকা।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Foundation"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Research Foundations & Conceptual Design"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Systematic literature review-এর epistemological, conceptual ও methodological foundations।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Question framework understanding"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 01 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Setup"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Research Environment & Project Architecture"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "R, Zotero, project folders, software, databases ও reproducibility environment প্রস্তুত করা।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Functional research workspace"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 02 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Research Scope"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stages 1–2: Subject Mapping & Scope"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Concept mapping, interdisciplinary vocabulary, subfield discovery ও research boundary নির্ধারণ।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Subject map and scope matrix"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 03 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Problem Design"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "04"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stages 3–4: Problem, Puzzle & Research Protocol"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Analytical puzzle, literature disagreement, research gap, research question ও protocol development।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Research problem and documented protocol"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 04 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Search"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "05"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stage 5: Literature Search & Screening"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Search strategy, databases, Boolean logic, deduplication, screening ও decision documentation।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Search and screening records"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 05 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Synthesis"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "06"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stage 6: Evidence Mapping & Synthesis"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Literature organisation, extraction, thematic mapping এবং evidence synthesis।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Literature map and synthesis framework"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 06 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Application"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "07"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "R Programming Lab"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "R-based data processing, bibliographic analysis, visualisation ও computational workflow।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Reproducible R scripts and outputs"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 07 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Governance"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "08"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Research Governance, Ethics & AI Accountability"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Source verification, audit trail, RBAC, privacy, AI disclosure ও researcher responsibility।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Documented verification and governance system"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 08 →"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Quality Control"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "09"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Final Checklist & Research Quality Assurance"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Workflow completion, methodological checks, documentation ও final audit।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "📄 Expected: Completed research quality checklist"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Open Module 09 →"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "kicker": "Section 08",
+      "title": "Worked Research Example",
+      "lede": "বাংলাদেশের Environmental Displacement উদাহরণের মাধ্যমে workflow preview।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "01"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Environmental displacement-এর সঙ্গে কোন disciplines সম্পর্কিত?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "02"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "বাংলাদেশের কোন অঞ্চল, population ও সময়সীমা প্রাসঙ্গিক?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "03"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Displacement এবং local political outcomes-এর মধ্যে কী ব্যাখ্যাগত সমস্যা আছে?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "04"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন নির্দিষ্ট উত্তরযোগ্য প্রশ্ন নিয়ে review হবে?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "05"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কী ধরনের literature সংগ্রহ ও নির্বাচন করা হবে?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "06"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নির্বাচিত literature-এ কী ধরনের analytical themes পাওয়া যায়?"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* এটি কেবল workflow শেখানোর case illustration; প্রমাণিত research gap নয়।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "kicker": "Section 09",
+      "title": "Learning Progress",
+      "lede": "আপনার ব্যক্তিগত অগ্রগতি ট্র্যাক করুন।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Learning Modules"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 / 9"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "মডিউলগুলো পড়ার সাথে সাথে অগ্রগতি স্বয়ংক্রিয়ভাবে আপডেট হবে (এই ব্রাউজারে সেভ থাকবে)।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Research Stages (Self-reported)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 / 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 1: Subject Mapping"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 2: Research Scope"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 3: Problem & Puzzle"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 4: Question & Protocol"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 5: Search & Screening"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 6: Map & Synthesis"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reset Progress"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Stage সম্পন্ন চিহ্নিত করলেই গবেষণার methodological quality প্রমাণিত হবে না। এটি কেবল ব্যক্তিগত ট্র্যাকিংয়ের জন্য।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "kicker": "Section 10",
+      "title": "Methodological Foundations",
+      "lede": "এই প্রশিক্ষণের মূল methodological ও technical sources।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Reporting"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "PRISMA 2020"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Standard for systematic review reporting."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Methodology"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Cochrane Handbook"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Comprehensive guide for systematic reviews."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Scoping Review"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "JBI Manual"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Evidence synthesis methodology for scoping reviews."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Social Science"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Campbell Collaboration"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Social science systematic review standards."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "AI & Ethics"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "UNESCO Guidance"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Ethical use of generative AI in research."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "AI & Risk"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "NIST Generative AI Profile"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Risk management framework for AI systems."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

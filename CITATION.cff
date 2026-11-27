@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Research Intelligence Lab (RIL)"
+message: "If you use Research Intelligence Lab, its Living Manuals, or reproducible SLR & R workflow bundles, please cite this software using the metadata below."
+type: software
+version: "2.1.0"
+date-released: "2026-11-25"
+license: MIT
+authors:
+  - name: "Research Intelligence Lab Project"
+keywords:
+  - systematic-literature-review
+  - research-intelligence
+  - r-workflow
+  - ro-crate
+  - pwa
+  - reproducibility

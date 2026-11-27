@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stages 3–4: Problem Area & Problem Identification — SLR Master Course</title>
+  <meta name="description" content="Module 04: From Problem Area exploration to a defensible Research Problem and Candidate Research Question">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== DESIGN TOKENS — Forest Green ===== */
+    :root {
+      --bg-primary: #FAF6ED;
+      --bg-secondary: #FFFDF8;
+      --bg-tertiary: #F4EFE4;
+      --text-primary: #163B35;
+      --text-secondary: #5F6B76;
+      --accent-primary: #2E7D76;
+      --accent-primary-soft: #DDECE5;
+      --accent-primary-mid: #4A8B82;
+      --forest: #163B35;
+      --forest-mid: #2B5F56;
+      --accent-secondary: #C68A2E;
+      --accent-secondary-soft: #FBF1DE;
+      --border-default: #E5DDCD;
+      --danger: #A33B2C;
+      --danger-soft: #F8E9E6;
+      --success: #3F7A5C;
+      --success-soft: #E6F1E9;
+      --warning-bg: #FFF4E0;
+      --radius-card: 14px;
+      --radius-button: 10px;
+      --shadow-resting: 0 1px 2px rgba(22,59,53,.05), 0 8px 20px rgba(22,59,53,.04);
+      --shadow-hover: 0 4px 12px rgba(22,59,53,.08), 0 16px 32px rgba(22,59,53,.06);
+      --sidebar-w: 272px;
+      --content-max: 1120px;
+      --font-bn: 'Hind Siliguri', sans-serif;
+      --font-en: 'Lora', serif;
+      --font-ui: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --hero-gradient: linear-gradient(135deg, #163B35 0%, #2B5F56 100%);
+      --navy-panel: #163B35;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0D1714;
+      --bg-secondary: #131E1A;
+      --bg-tertiary: #1A2723;
+      --text-primary: #E2E8E6;
+      --text-secondary: #94A3B8;
+      --accent-primary: #4ECDC4;
+      --accent-primary-soft: rgba(78,205,196,.12);
+      --accent-primary-mid: #6EE7DE;
+      --forest: #E2E8E6;
+      --forest-mid: #4ECDC4;
+      --accent-secondary: #FFB703;
+      --accent-secondary-soft: rgba(255,183,3,.12);
+      --border-default: #2B3A35;
+      --danger: #E63946;
+      --danger-soft: rgba(230,57,70,.12);
+      --success: #52B788;
+      --success-soft: rgba(82,183,136,.12);
+      --warning-bg: rgba(255,183,3,.08);
+      --shadow-resting: 0 4px 24px -8px rgba(0,0,0,.5);
+      --shadow-hover: 0 15px 35px -5px rgba(0,0,0,.7);
+      --hero-gradient: linear-gradient(135deg, #05100D 0%, #163B35 100%);
+      --navy-panel: #05100D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--font-bn);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.8;
+      transition: background-color .3s, color .3s;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1,h2,h3,h4,h5 { color: var(--text-primary); font-weight: 600; line-height: 1.4; margin-bottom: 0.5em; }
+    p { margin-bottom: 1em; }
+    a { color: var(--accent-primary-mid); text-decoration: none; transition: color .2s; }
+    a:hover { text-decoration: underline; }
+    .skip-link { position: absolute; top: -100px; left: 0; background: var(--accent-primary); color: #fff; padding: 10px; z-index: 9999; }
+    .skip-link:focus { top: 0; }
+
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+
+    .tag { font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .tag-teal { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    .tag-amber { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-ui); font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: var(--radius-button); border: 1px solid transparent; cursor: pointer; transition: all .2s; text-decoration: none; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent-primary); color: #fff; box-shadow: 0 4px 12px rgba(46,125,118,.25); }
+    .btn-primary:hover { background: #256b65; color: #fff; }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .btn-outline { background: transparent; color: var(--accent-primary); border-color: var(--border-default); }
+    .btn-outline:hover { background: var(--accent-primary-soft); border-color: var(--accent-primary); }
+    .btn-sm { padding: 6px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* ===== LAYOUT ===== */
+    #progressbar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent-primary); z-index: 1000; transition: width .1s; }
+    #mobilebar { display: none; position: fixed; top: 0; left: 0; right: 0; height: 58px; background: var(--navy-panel); color: #fff; align-items: center; padding: 0 16px; z-index: 900; }
+    #mobilebar .menu-btn { background: transparent; border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 6px; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
+    #mobilebar .mb-title { font-family: var(--font-ui); font-size: 14px; font-weight: 600; margin-left: 12px; }
+    #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(22,59,53,.6); z-index: 850; }
+
+    #sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w); background: var(--navy-panel); color: #dfe7ee; overflow-y: auto; z-index: 800; padding: 24px 16px; transition: transform .3s ease; }
+    .sb-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 20px; }
+    .sb-mark { width: 36px; height: 36px; background: var(--accent-primary); border-radius: 8px; display: grid; place-items: center; font-family: var(--font-en); font-weight: 700; color: #fff; }
+    .sb-brand-txt { font-family: var(--font-ui); font-size: 14px; font-weight: 600; color: #fff; line-height: 1.3; }
+    .sb-brand-txt span { display: block; font-size: 11px; color: #9fb3c4; font-weight: 400; text-transform: uppercase; letter-spacing: .05em; }
+    .sb-label { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #7f97ab; margin: 20px 8px 8px; text-transform: uppercase; }
+    .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: #cfdce6; font-family: var(--font-ui); font-size: 13px; font-weight: 500; transition: all .2s; text-decoration: none; margin-bottom: 2px; }
+    .sb-link:hover { background: rgba(255,255,255,.08); color: #fff; text-decoration: none; }
+    .sb-link.active { background: rgba(46,125,118,.35); color: #fff; border-left: 3px solid var(--accent-secondary); }
+    .sb-link .n { width: 22px; height: 22px; display: grid; place-items: center; background: rgba(255,255,255,.1); border-radius: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #9fc4c0; }
+    .sb-link.active .n { background: var(--accent-primary); color: #fff; }
+    .sb-link.sub { padding-left: 22px; font-size: 12.5px; }
+    .sb-link.sub .n { background: transparent; font-size: 10px; color: #7f97ab; }
+
+    main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .wrap { max-width: var(--content-max); margin: 0 auto; padding: 40px 32px 100px; }
+    section { margin-bottom: 56px; scroll-margin-top: 80px; }
+    .sec-head { margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border-default); }
+    .sec-kicker { font-family: var(--font-ui); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-primary-mid); margin-bottom: 6px; display: block; }
+    .sec-head h2 { font-size: 24px; margin: 0 0 6px; }
+    .sec-head .lede { color: var(--text-secondary); font-size: 15px; margin: 0; max-width: 68ch; }
+    .card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 24px; box-shadow: var(--shadow-resting); transition: all .3s; }
+    .card:hover { box-shadow: var(--shadow-hover); }
+
+    /* ===== HERO ===== */
+    .hero { background: var(--hero-gradient); border-radius: 20px; padding: 48px 40px; color: #eaf1f6; position: relative; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(22,59,53,.4); margin-bottom: 56px; }
+    .hero::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(46,125,118,.2) 0%, transparent 60%); pointer-events: none; }
+    .hero .kicker { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--accent-secondary); margin-bottom: 12px; position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(24px, 3.5vw, 34px); color: #fff; margin-bottom: 8px; line-height: 1.35; position: relative; z-index: 1; }
+    .hero .en { font-family: var(--font-en); font-style: italic; font-size: 16px; color: #a9c1d2; margin-bottom: 20px; position: relative; z-index: 1; }
+    .hero p { color: #c9d8e4; font-size: 15.5px; max-width: 68ch; margin-bottom: 16px; position: relative; z-index: 1; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 20px; position: relative; z-index: 1; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+    .chip { font-family: var(--font-ui); font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 100px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: #dce8f0; }
+
+    /* ===== SECTION 01: THREE SITUATIONS ===== */
+    .situation-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+    .situation-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 18px; transition: all .2s; }
+    .situation-card:hover { border-color: var(--accent-primary-mid); }
+    .situation-card .sc-letter { width: 32px; height: 32px; background: var(--accent-primary); color: #fff; border-radius: 8px; display: grid; place-items: center; font-family: var(--font-ui); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+    .situation-card h4 { font-size: 14.5px; margin-bottom: 6px; }
+    .situation-card p { font-size: 12.5px; color: var(--text-secondary); margin: 0; line-height: 1.6; }
+    .situation-card .sc-badge { display: inline-block; margin-top: 10px; font-family: var(--font-ui); font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: .05em; }
+    .sc-requires { background: var(--danger-soft); color: var(--danger); }
+    .sc-candidate { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .sc-unverified { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    @media (max-width: 900px) { .situation-grid { grid-template-columns: 1fr; } }
+
+    /* ===== SECTION 02: FOUR-PART DISTINCTION ===== */
+    .four-part { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; position: relative; }
+    .four-part::before { content: "→"; position: absolute; top: 40px; left: 22%; color: var(--accent-primary-mid); font-size: 24px; opacity: .4; }
+    .four-part::after { content: "→"; position: absolute; top: 40px; left: 47%; color: var(--accent-primary-mid); font-size: 24px; opacity: .4; }
+    .four-part .fp-arrow-3 { position: absolute; top: 40px; left: 72%; color: var(--accent-primary-mid); font-size: 24px; opacity: .4; }
+    .fp-card { background: var(--bg-secondary); border: 2px solid var(--border-default); border-radius: 12px; padding: 18px 16px; text-align: center; transition: all .2s; }
+    .fp-card:hover { border-color: var(--accent-primary-mid); transform: translateY(-2px); }
+    .fp-card .fp-num { display: inline-block; width: 28px; height: 28px; background: var(--accent-primary-soft); color: var(--accent-primary); border-radius: 50%; font-family: var(--font-mono); font-weight: 700; font-size: 13px; line-height: 28px; margin-bottom: 8px; }
+    .fp-card h4 { font-size: 14px; margin-bottom: 6px; }
+    .fp-card p { font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.55; }
+    @media (max-width: 900px) {
+      .four-part { grid-template-columns: repeat(2, 1fr); }
+      .four-part::before, .four-part::after, .four-part .fp-arrow-3 { display: none; }
+    }
+    @media (max-width: 500px) { .four-part { grid-template-columns: 1fr; } }
+
+    .distinction-warning { background: var(--accent-secondary-soft); border-left: 4px solid var(--accent-secondary); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; margin-top: 16px; }
+    .distinction-warning b { color: var(--accent-secondary); }
+
+    /* Small classification exercise */
+    .classify-exercise { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .classify-exercise .ce-quote { background: var(--bg-tertiary); padding: 12px 16px; border-radius: 8px; font-family: var(--font-en); font-style: italic; font-size: 13.5px; margin-bottom: 14px; }
+    .ce-options { display: flex; flex-direction: column; gap: 8px; }
+    .ce-opt { padding: 10px 14px; background: var(--bg-tertiary); border: 1px solid var(--border-default); border-radius: 8px; cursor: pointer; font-size: 13.5px; transition: all .15s; }
+    .ce-opt:hover { border-color: var(--accent-primary-mid); }
+    .ce-opt.correct { background: var(--success-soft); border-color: var(--success); }
+    .ce-opt.incorrect { background: var(--danger-soft); border-color: var(--danger); }
+    .ce-feedback { margin-top: 12px; padding: 12px 16px; border-radius: 8px; font-size: 13px; display: none; }
+    .ce-feedback.show { display: block; }
+    .ce-feedback.pass { background: var(--success-soft); color: var(--success); }
+    .ce-feedback.fail { background: var(--danger-soft); color: var(--danger); }
+
+    /* ===== SECTION 03: STAGE 3 PURPOSE ===== */
+    .two-col-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .two-col-list .col { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 18px 20px; }
+    .two-col-list .col.do { border-left: 4px solid var(--accent-primary); }
+    .two-col-list .col.dont { border-left: 4px solid var(--danger); }
+    .two-col-list h4 { font-size: 14.5px; margin-bottom: 10px; }
+    .two-col-list .do h4 { color: var(--accent-primary); }
+    .two-col-list .dont h4 { color: var(--danger); }
+    .two-col-list ul { font-size: 13.5px; padding-left: 20px; line-height: 1.9; margin: 0; }
+    @media (max-width: 700px) { .two-col-list { grid-template-columns: 1fr; } }
+
+    /* ===== SECTION 04: DIMENSION EXPLORER ===== */
+    .dim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .dim-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 16px 18px; cursor: pointer; transition: all .2s; }
+    .dim-card:hover { border-color: var(--accent-primary-mid); }
+    .dim-card.active { border-color: var(--accent-primary); background: var(--accent-primary-soft); }
+    .dim-card .dc-num { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-primary); margin-bottom: 4px; }
+    .dim-card h4 { font-size: 14px; margin-bottom: 4px; }
+    .dim-card p { font-size: 12.5px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+    .dim-detail { margin-top: 14px; padding: 16px 20px; background: var(--accent-primary-soft); border-left: 4px solid var(--accent-primary); border-radius: 0 8px 8px 0; font-size: 13.5px; display: none; }
+    .dim-detail.show { display: block; animation: fadeIn .2s ease; }
+    @media (max-width: 700px) { .dim-grid { grid-template-columns: 1fr; } }
+
+    /* ===== PROMPT LAB ===== */
+    .prompt-lab { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 20px; margin: 16px 0; }
+    .prompt-lab .pl-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .prompt-lab .pl-title { font-family: var(--font-ui); font-size: 14px; font-weight: 700; }
+    .prompt-lab .pl-badge { font-family: var(--font-ui); font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--accent-secondary-soft); color: var(--accent-secondary); text-transform: uppercase; letter-spacing: .05em; }
+    .prompt-box { position: relative; }
+    .prompt-box .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--bg-secondary); border: 1px solid var(--accent-primary-mid); color: var(--accent-primary); border-radius: 6px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; padding: 4px 10px; cursor: pointer; z-index: 2; transition: all .15s; }
+    .prompt-box .copy-btn:hover { background: var(--accent-primary-soft); }
+    .prompt-box .copy-btn.copied { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    pre.prompt { margin: 0; background: var(--accent-primary-soft); border: 1px solid var(--accent-primary-mid); border-left: 4px solid var(--accent-primary); border-radius: 8px; padding: 18px 18px 16px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: var(--text-primary); white-space: pre-wrap; word-break: break-word; }
+    [data-theme="dark"] pre.prompt { background: var(--bg-tertiary); }
+
+    /* ===== CANDIDATE PROBLEM AREA CARDS ===== */
+    .candidate-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+    .candidate-card .cc-head { padding: 16px 20px; cursor: pointer; display: flex; align-items: flex-start; gap: 14px; transition: background .15s; }
+    .candidate-card .cc-head:hover { background: var(--bg-tertiary); }
+    .candidate-card .cc-badge { flex: 0 0 auto; width: 32px; height: 32px; background: var(--accent-primary-soft); color: var(--accent-primary); border-radius: 8px; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 13px; }
+    .candidate-card .cc-title { flex: 1; }
+    .candidate-card .cc-title b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+    .candidate-card .cc-title span { font-size: 12.5px; color: var(--text-secondary); }
+    .candidate-card .cc-arrow { margin-left: auto; color: var(--accent-primary-mid); font-size: 12px; transition: transform .2s; }
+    .candidate-card.open .cc-arrow { transform: rotate(180deg); }
+    .candidate-card .cc-body { display: none; padding: 0 20px 20px; }
+    .candidate-card.open .cc-body { display: block; }
+    .cc-field { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border-default); }
+    .cc-field:last-child { border-bottom: 0; }
+    .cc-field .cf-label { flex: 0 0 150px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .05em; }
+    .cc-field .cf-value { flex: 1; font-size: 13px; color: var(--text-primary); }
+    .cc-decisions { margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .cc-btn { font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); cursor: pointer; transition: all .15s; }
+    .cc-btn:hover { border-color: var(--accent-primary-mid); }
+    .cc-btn.keep.active { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .cc-btn.revise.active { background: var(--accent-secondary-soft); border-color: var(--accent-secondary); color: var(--accent-secondary); }
+    .cc-btn.reject.active { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .cc-btn.evidence.active { background: var(--accent-primary-soft); border-color: var(--accent-primary); color: var(--accent-primary); }
+
+    /* ===== STAGE 4: FOUR-PART WORKSPACE ===== */
+    .workspace-part { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 18px 20px; margin-bottom: 12px; border-left: 4px solid var(--accent-primary); }
+    .workspace-part .wp-num { display: inline-block; font-family: var(--font-ui); font-size: 11px; font-weight: 700; color: var(--accent-primary); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+    .workspace-part h4 { font-size: 15px; margin-bottom: 8px; }
+    .workspace-part p { font-size: 13px; color: var(--text-secondary); margin: 0 0 6px 0; }
+    .workspace-part .wp-example { background: var(--accent-primary-soft); padding: 10px 14px; border-radius: 6px; font-size: 12.5px; font-style: italic; font-family: var(--font-en); line-height: 1.6; }
+    .workspace-part .wp-note { font-size: 12px; color: var(--accent-secondary); margin-top: 6px; }
+
+    /* ===== PROBLEM STATEMENT BUILDER ===== */
+    .builder-form { display: grid; gap: 12px; }
+    .builder-field { display: flex; flex-direction: column; }
+    .builder-field label { font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+    .builder-field small { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+    .builder-field input, .builder-field textarea { padding: 10px 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-bn); font-size: 13.5px; }
+    .builder-field input:focus, .builder-field textarea:focus { outline: 2px solid var(--accent-primary-mid); outline-offset: 1px; }
+    .builder-field textarea { min-height: 56px; resize: vertical; }
+    .builder-output { background: var(--accent-primary-soft); border: 1px solid var(--accent-primary-mid); border-left: 4px solid var(--accent-primary); border-radius: 0 8px 8px 0; padding: 16px 18px; font-size: 13.5px; margin-top: 16px; display: none; font-family: var(--font-en); font-style: italic; line-height: 1.7; }
+    .builder-output.show { display: block; }
+    .builder-output b { display: block; font-family: var(--font-ui); font-style: normal; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-primary); margin-bottom: 6px; }
+
+    /* ===== THREE CANDIDATE QUESTIONS ===== */
+    .candidate-questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .cq-card { background: var(--bg-secondary); border: 2px solid var(--border-default); border-radius: 10px; padding: 16px; cursor: pointer; transition: all .2s; }
+    .cq-card:hover { border-color: var(--accent-primary-mid); }
+    .cq-card.active { border-color: var(--accent-primary); background: var(--accent-primary-soft); }
+    .cq-card .cq-letter { display: inline-block; width: 26px; height: 26px; background: var(--accent-primary); color: #fff; border-radius: 50%; font-family: var(--font-ui); font-weight: 700; font-size: 12px; line-height: 26px; text-align: center; margin-bottom: 8px; }
+    .cq-card h4 { font-size: 13px; margin-bottom: 6px; color: var(--accent-primary); font-family: var(--font-ui); text-transform: uppercase; letter-spacing: .05em; }
+    .cq-card p { font-size: 12.5px; color: var(--text-primary); margin: 0; line-height: 1.6; font-family: var(--font-en); font-style: italic; }
+    @media (max-width: 900px) { .candidate-questions { grid-template-columns: 1fr; } }
+
+    /* ===== QUESTION EVALUATOR ===== */
+    .evaluator { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 12px; padding: 20px; }
+    .eval-dim { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-default); }
+    .eval-dim:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .eval-dim .ed-q { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; }
+    .eval-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .eval-opt { font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); cursor: pointer; transition: all .15s; }
+    .eval-opt:hover { border-color: var(--accent-primary-mid); }
+    .eval-opt.good.active { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .eval-opt.warn.active { background: var(--accent-secondary-soft); border-color: var(--accent-secondary); color: var(--accent-secondary); }
+    .eval-opt.bad.active { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    /* ===== BAD-TO-BETTER DRAFTS ===== */
+    .draft-progression { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+    .draft-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 18px 20px; position: relative; }
+    .draft-card::after { content: "↓"; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); color: var(--accent-primary-mid); font-size: 18px; }
+    .draft-card:last-child::after { display: none; }
+    .draft-card .dr-label { display: inline-block; font-family: var(--font-ui); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; }
+    .draft-card.weak .dr-label { background: var(--danger-soft); color: var(--danger); }
+    .draft-card.better .dr-label { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .draft-card.candidate .dr-label { background: var(--success-soft); color: var(--success); }
+    .draft-card .dr-text { font-family: var(--font-en); font-style: italic; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .draft-card .dr-notes { font-size: 12.5px; color: var(--text-secondary); }
+    .draft-card .dr-notes b { color: var(--text-primary); display: block; margin-bottom: 4px; }
+
+    /* ===== FEEDBACK LOOPS ===== */
+    .feedback-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .feedback-trigger { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 10px; padding: 14px 16px; cursor: pointer; transition: all .2s; }
+    .feedback-trigger:hover { border-color: var(--accent-primary-mid); }
+    .feedback-trigger.active { border-color: var(--accent-primary); background: var(--accent-primary-soft); }
+    .feedback-trigger .ft-title { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+    .feedback-trigger .ft-return { font-family: var(--font-ui); font-size: 11px; font-weight: 700; color: var(--accent-primary); text-transform: uppercase; letter-spacing: .05em; }
+    .feedback-detail { margin-top: 12px; padding: 16px 20px; background: var(--accent-secondary-soft); border-left: 4px solid var(--accent-secondary); border-radius: 0 8px 8px 0; font-size: 13.5px; display: none; }
+    .feedback-detail.show { display: block; animation: fadeIn .2s ease; }
+    @media (max-width: 700px) { .feedback-grid { grid-template-columns: 1fr; } }
+
+    /* ===== EVIDENCE STATUS ===== */
+    .evidence-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .ev-card { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-default); background: var(--bg-secondary); }
+    .ev-card .ev-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .ev-card .ev-label { font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: var(--text-primary); }
+    .ev-card .ev-badge { font-family: var(--font-ui); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+    .ev-card p { font-size: 11.5px; color: var(--text-secondary); margin: 0; }
+    .ev-unverified { background: var(--danger-soft); color: var(--danger); }
+    .ev-proposed { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .ev-source { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    .ev-check { background: var(--warning-bg); color: var(--accent-secondary); }
+    .ev-approved { background: var(--success-soft); color: var(--success); }
+    .ev-gap { background: var(--warning-bg); color: var(--accent-secondary); }
+    .ev-research { background: var(--success-soft); color: var(--success); }
+    @media (max-width: 600px) { .evidence-grid { grid-template-columns: 1fr; } }
+
+    /* ===== VERIFICATION PATHWAY ===== */
+    .verify-steps { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; }
+    .verify-step { display: flex; gap: 12px; padding: 12px 16px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; align-items: flex-start; }
+    .verify-step .vs-num { flex: 0 0 26px; height: 26px; background: var(--accent-primary); color: #fff; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 12px; }
+    .verify-step .vs-text { flex: 1; font-size: 13px; line-height: 1.6; }
+    .verify-step .vs-text b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .verify-step .vs-text span { color: var(--text-secondary); font-size: 12.5px; }
+
+    .sim-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 22px; margin: 16px 0; }
+    .sim-banner { background: var(--warning-bg); border-left: 4px solid var(--accent-secondary); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 12.5px; margin-bottom: 16px; }
+    .sim-banner b { color: var(--accent-secondary); }
+    .sim-claim { background: var(--bg-tertiary); padding: 14px 16px; border-radius: 8px; margin-bottom: 14px; font-size: 13.5px; font-style: italic; }
+    .sim-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .sim-result { margin-top: 14px; padding: 12px 16px; border-radius: 8px; display: none; font-size: 13.5px; }
+    .sim-result.show { display: block; }
+
+    /* ===== CHECKLIST ===== */
+    .chk-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .chk-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; cursor: pointer; transition: all .15s; }
+    .chk-item:hover { border-color: var(--accent-primary-mid); }
+    .chk-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent-primary); cursor: pointer; flex: 0 0 auto; }
+    .chk-item span { font-size: 13.5px; }
+    .chk-item.checked span { color: var(--accent-primary-mid); text-decoration: line-through; }
+
+    /* ===== CALLOUTS ===== */
+    .callout { padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 14px; margin: 16px 0; line-height: 1.7; }
+    .callout-info { background: var(--accent-primary-soft); border-left: 4px solid var(--accent-primary); }
+    .callout-info b { color: var(--accent-primary); }
+    .callout-warn { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+    .callout-warn b { color: var(--danger); }
+    .callout-success { background: var(--success-soft); border-left: 4px solid var(--success); }
+    .callout-success b { color: var(--success); }
+    .callout-amber { background: var(--accent-secondary-soft); border-left: 4px solid var(--accent-secondary); }
+    .callout-amber b { color: var(--accent-secondary); }
+
+    /* ===== HANDOFF ===== */
+    .handoff { background: linear-gradient(135deg, var(--accent-primary) 0%, var(--forest-mid) 100%); color: #fff; border-radius: var(--radius-card); padding: 32px; margin: 40px 0; }
+    .handoff h3 { color: #fff; font-size: 20px; margin-bottom: 8px; }
+    .handoff p { color: rgba(255,255,255,.9); font-size: 14px; max-width: 68ch; }
+    .handoff .ho-output { background: rgba(255,255,255,.15); border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: 13.5px; }
+    .handoff .ho-output b { color: #fff; }
+    .handoff a { color: #fff; }
+    .handoff .distinction-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .handoff .distinction-box > div { background: rgba(255,255,255,.15); border-radius: 8px; padding: 14px 16px; font-size: 13px; }
+    .handoff .distinction-box b { display: block; font-family: var(--font-ui); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+    @media (max-width: 700px) { .handoff .distinction-box { grid-template-columns: 1fr; } }
+
+    /* ===== NEXT + FOOTER + MISC ===== */
+    footer { border-top: 1px solid var(--border-default); padding-top: 24px; margin-top: 40px; font-size: 13px; color: var(--text-secondary); }
+    #toTop { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; background: var(--accent-primary); color: #fff; border: none; border-radius: 50%; cursor: pointer; opacity: 0; visibility: hidden; transition: all .2s; z-index: 700; box-shadow: var(--shadow-hover); font-size: 18px; }
+    #toTop.show { opacity: 1; visibility: visible; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-default); color: var(--text-primary); border-radius: 6px; padding: 6px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-top: 24px; width: 100%; justify-content: center; transition: all .2s; }
+    .theme-toggle:hover { background: rgba(255,255,255,.1); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      #sidebar { transform: translateX(-100%); width: 280px; }
+      #sidebar.open { transform: translateX(0); }
+      #mobilebar { display: flex; }
+      main { margin-left: 0; padding-top: 58px; }
+      .wrap { padding: 24px 20px 80px; }
+      .g3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .g2, .g3 { grid-template-columns: 1fr; }
+      .hero { padding: 32px 20px; }
+      .hero h1 { font-size: 24px; }
+      .handoff { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="progressbar"></div>
+
+  <div id="mobilebar">
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+    <div class="mb-title">Module 04 — Stages 3–4</div>
+  </div>
+  <div id="sbOverlay"></div>
+
+  <nav id="sidebar" aria-label="Primary">
+    <div class="sb-brand">
+      <div class="sb-mark">SLR</div>
+      <div class="sb-brand-txt">Master Course<span>Module 04</span></div>
+    </div>
+
+    <div class="sb-label">LEARNING MODULES</div>
+    <a class="sb-link" href="index.html"><span class="n">⌂</span> Dashboard</a>
+    <a class="sb-link" href="01-foundations.html"><span class="n">01</span> Foundations</a>
+    <a class="sb-link" href="02-environment.html"><span class="n">02</span> Environment</a>
+    <a class="sb-link" href="03-stages-1-2.html"><span class="n">03</span> Stages 1–2</a>
+    <a class="sb-link active" href="04-stages-3-4.html"><span class="n">04</span> Stages 3–4</a>
+    <a class="sb-link" href="05-stage-5-screening.html"><span class="n">05</span> Stage 5</a>
+    <a class="sb-link" href="06-stage-6-synthesis.html"><span class="n">06</span> Stage 6</a>
+    <a class="sb-link" href="07-r-lab.html"><span class="n">07</span> R Lab</a>
+    <a class="sb-link" href="08-governance-ethics.html"><span class="n">08</span> Governance</a>
+    <a class="sb-link" href="09-checklist.html"><span class="n">09</span> Checklist</a>
+
+    <div class="sb-label">এই মডিউলে</div>
+    <a class="sb-link sub" href="#s1"><span class="n">01</span> Introduction</a>
+    <a class="sb-link sub" href="#s2"><span class="n">02</span> Four-Part Process</a>
+    <a class="sb-link sub" href="#s3"><span class="n">03</span> Stage 3 Purpose</a>
+    <a class="sb-link sub" href="#s4"><span class="n">04</span> Problem Explorer</a>
+    <a class="sb-link sub" href="#s5"><span class="n">05</span> Human Evaluation</a>
+    <a class="sb-link sub" href="#s6"><span class="n">06</span> Stage 4 Purpose</a>
+    <a class="sb-link sub" href="#s7"><span class="n">07</span> Formulation Workspace</a>
+    <a class="sb-link sub" href="#s8"><span class="n">08</span> Question Construction</a>
+    <a class="sb-link sub" href="#s9"><span class="n">09</span> Worked Example</a>
+    <a class="sb-link sub" href="#s10"><span class="n">10</span> Verification & Loops</a>
+    <a class="sb-link sub" href="#exit"><span class="n">✓</span> Exit & Handoff</a>
+
+    <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+  </nav>
+
+  <main id="main">
+    <div class="wrap">
+
+      <!-- ===== HERO ===== -->
+      <header class="hero">
+        <div class="kicker">Module 04 · Stages 3 & 4</div>
+        <h1>গবেষণা-সমস্যা চিহ্নিতকরণ: Problem Area থেকে Problem Identification</h1>
+        <div class="en">From Problem Area to a Defensible Research Problem and Candidate Research Question</div>
+        <p>
+          Module 03-এ আপনি একটি Research Area নির্বাচন করেছেন। কিন্তু একটি "area" এখনো গবেষণা-সমস্যা নয়। এই মডিউলে আমরা দেখব কীভাবে একটি area-র ভেতরে সম্ভাব্য সমস্যা খুঁজে বের করে সেটিকে একটি সুস্পষ্ট, যাচাইযোগ্য ও defensible Research Problem-এ রূপ দিতে হয় — এবং কেন একটি "সুন্দর প্রশ্ন" এখনো গবেষণা-সমস্যা নয়।
+        </p>
+        <p style="color:#fff; font-weight:500;">
+          <strong>Stage 3:</strong> কোথায় সম্ভাব্য research problem থাকতে পারে তা অনুসন্ধান। &nbsp;|&nbsp; <strong>Stage 4:</strong> সেই সমস্যাকে কীভাবে স্পষ্ট, যুক্তিসংগত ও গবেষণাযোগ্যভাবে প্রকাশ করা যায় তা নির্ধারণ।
+        </p>
+        <div class="hero-actions">
+          <a href="#s1" class="btn btn-primary">Begin Stage 3 →</a>
+          <a href="#s6" class="btn btn-ghost">Jump to Stage 4</a>
+        </div>
+        <div class="hero-chips">
+          <span class="chip">Observed Issue → Puzzle → Problem → Question</span>
+          <span class="chip">Problem Exploration</span>
+          <span class="chip">Candidate Questions</span>
+          <span class="chip">Feedback Loops</span>
+        </div>
+      </header>
+
+      <!-- ===== SECTION 01: INTRODUCTION — THREE SITUATIONS ===== -->
+      <section id="s1">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 01</div>
+          <h2>Introduction: From Research Area to Research Problem</h2>
+          <p class="lede">একটি focused research area দেখে তিনটি ভিন্ন পরিস্থিতি তৈরি হতে পারে — কিন্তু তিনটিই এক নয়।</p>
+        </div>
+
+        <div class="card" style="background:var(--accent-primary-soft); margin-bottom:16px; border-left:4px solid var(--accent-primary);">
+          <p style="margin:0; font-size:14px;"><strong>Previous module's approved Research Area:</strong> <em style="font-family:var(--font-en);">Local Politics and Governance in the Context of Environmental Displacement in Bangladesh</em></p>
+        </div>
+
+        <div class="situation-grid">
+          <div class="situation-card">
+            <div class="sc-letter">A</div>
+            <h4>Observed Issue</h4>
+            <p>পরিবেশগত কারণে মানুষের স্থানান্তর বা জীবিকার পরিবর্তন নিয়ে একটি empirical concern।</p>
+            <span class="sc-badge sc-requires">Requires evidence</span>
+          </div>
+          <div class="situation-card">
+            <div class="sc-letter">B</div>
+            <h4>Possible Neglected Relationship</h4>
+            <p>Environmental displacement, local political processes ও institutional responses-এর সম্পর্ক কি যথেষ্টভাবে বোঝা হয়েছে?</p>
+            <span class="sc-badge sc-candidate">Candidate issue</span>
+          </div>
+          <div class="situation-card">
+            <div class="sc-letter">C</div>
+            <h4>Possible Political Mechanism</h4>
+            <p>স্থানীয় রাজনৈতিক সম্পর্ক adaptation resources পাওয়ার ক্ষেত্রে কি ভূমিকা রাখে?</p>
+            <span class="sc-badge sc-unverified">Unverified assumption</span>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-top:20px;">
+          <b>⚠️ সবচেয়ে গুরুত্বপূর্ণ ভুল যা এড়াতে হবে:</b> "বাংলাদেশের একটি নির্দিষ্ট বিষয়ে খুব কম গবেষণা হয়েছে" — এই ধরনের বাক্য নিজে থেকেই একটি defensible research problem নয়। এটি একটি preliminary observation বা literature-coverage concern হতে পারে, কিন্তু Stage 3-এ এর scholarly significance যাচাই করতে হবে।
+        </div>
+      </section>
+
+      <!-- ===== SECTION 02: FOUR-PART PROCESS ===== -->
+      <section id="s2">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 02</div>
+          <h2>Understanding the Problem-Finding Process</h2>
+          <p class="lede">চারটি ভিন্ন উপাদান — এদের গুলিয়ে ফেলাই সবচেয়ে সাধারণ ভুল।</p>
+        </div>
+
+        <div class="four-part">
+          <div class="fp-card">
+            <span class="fp-num">1</span>
+            <h4>Observed Issue</h4>
+            <p>কী ঘটছে? বাস্তব ঘটনা, pattern বা concern — যা evidence দিয়ে পরীক্ষা করতে হবে।</p>
+          </div>
+          <div class="fp-card">
+            <span class="fp-num">2</span>
+            <h4>Scholarly Puzzle</h4>
+            <p>কেন এটি ব্যাখ্যা প্রয়োজন? বিদ্যমান জ্ঞানে কোন tension বা অস্পষ্টতা?</p>
+          </div>
+          <div class="fp-card">
+            <span class="fp-num">3</span>
+            <h4>Problem Statement</h4>
+            <p>কোন নির্দিষ্ট সমস্যাটি গবেষণা করবে? Scholarly বা empirical গুরুত্ব স্পষ্ট করে।</p>
+          </div>
+          <div class="fp-card">
+            <span class="fp-num">4</span>
+            <h4>Research Question</h4>
+            <p>কোন প্রশ্নের উত্তর খুঁজবে? পরিষ্কার, সীমাবদ্ধ, evidence দিয়ে অনুসন্ধানযোগ্য।</p>
+          </div>
+          <span class="fp-arrow-3">→</span>
+        </div>
+
+        <div class="distinction-warning">
+          <b>⚠️ এই চারটি বাধ্যতামূলক linear formula নয়।</b> গবেষণার ধরন অনুযায়ী সম্পর্ক ভিন্ন হতে পারে। তবে এদের পার্থক্য স্পষ্ট রাখা জরুরি — বিশেষ করে Stage 4-এ।
+        </div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 কেন এই পার্থক্য জরুরি?</b> AI-এর সাথে কাজ করার সময় সবচেয়ে সাধারণ ভুল হলো একটি প্রশ্ন তৈরি করে সেটিকে "problem" বলে ভুলে যাওয়া। প্রশ্ন হলো problem-এর একটি প্রকাশ; কিন্তু প্রশ্ন তৈরির আগে problem-টি কী, তা স্পষ্ট হতে হবে।
+        </div>
+
+        <div class="classify-exercise">
+          <h4 style="font-size:14.5px; margin-bottom:12px;">Quick Classification Exercise</h4>
+          <div class="ce-quote">"Existing studies appear to use different definitions of environmental displacement."</div>
+          <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">এই বক্তব্যটি প্রাথমিকভাবে কোন ধরনের বিষয়?</p>
+          <div class="ce-options">
+            <div class="ce-opt" onclick="classify(this, true)">Observed Issue / Preliminary Observation</div>
+            <div class="ce-opt" onclick="classify(this, false)">Established Scholarly Puzzle</div>
+            <div class="ce-opt" onclick="classify(this, false)">Final Research Problem</div>
+          </div>
+          <div class="ce-feedback" id="ceFeedback"></div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 03: STAGE 3 PURPOSE ===== -->
+      <section id="s3">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 03 · Stage 3</div>
+          <h2>Stage 3 — Problem Area: Purpose & Boundaries</h2>
+          <p class="lede">এখানে আমরা সমস্যা খুঁজছি — ঘোষণা করছি না।</p>
+        </div>
+
+        <div class="card" style="background:var(--accent-primary-soft); margin-bottom:16px;">
+          <p style="margin:0; font-size:14px;"><strong>Stage 3-এর কাজ:</strong> Stage 2-এ নির্বাচিত Research Area-র ভেতরে সম্ভাব্য tensions, unresolved issues, contradictions, neglected relationships এবং empirical/conceptual difficulties অনুসন্ধান করা।</p>
+        </div>
+
+        <div class="two-col-list">
+          <div class="col do">
+            <h4>✓ Stage 3 যা করবে</h4>
+            <ul>
+              <li>সম্ভাব্য problem area অন্বেষণ করা</li>
+              <li>বিভিন্ন ধরনের difficulty চিহ্নিত করা</li>
+              <li>প্রতিটি candidate-এর assumption প্রকাশ করা</li>
+              <li>Alternative explanation তৈরি করা</li>
+              <li>কী evidence দরকার তা নির্দিষ্ট করা</li>
+              <li>Search vocabulary প্রস্তুত করা</li>
+            </ul>
+          </div>
+          <div class="col dont">
+            <h4>✕ Stage 3 যা করবে না</h4>
+            <ul>
+              <li>সব interesting topic-কে research problem বলা</li>
+              <li>শুধু geographical coverage কম হলেই "gap" ঘোষণা</li>
+              <li>কোনো empirical relationship আগেই সত্য ধরা</li>
+              <li>প্রমাণ ছাড়াই scholarly disagreement তৈরি</li>
+              <li>Stage 4-এর final problem statement চূড়ান্ত করা</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h4 style="font-size:14.5px; margin-bottom:10px;">Inherited Input — আগের দুই Stage থেকে</h4>
+          <div style="font-size:13.5px; line-height:1.9;">
+            <p><strong>Stage 1 — Subject Area:</strong> Environmental Displacement and Local Politics in Bangladesh</p>
+            <p><strong>Stage 2 — Research Area:</strong> Local Politics and Governance in the Context of Environmental Displacement in Bangladesh</p>
+            <p style="margin-bottom:0;"><strong>Researcher curiosity:</strong> Local political processes, governance arrangements এবং displacement-affected communities-এর institutional responses-এর সম্পর্ক বুঝতে আগ্রহী। <em style="font-size:12px; color:var(--text-secondary);">(illustrative input — empirical finding নয়)</em></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 04: PROBLEM EXPLORER ===== -->
+      <section id="s4">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 04 · Stage 3</div>
+          <h2>Problem Exploration Laboratory</h2>
+          <p class="lede">পাঁচটি analytical dimension — কোনটি আপনার area-তে প্রযোজ্য?</p>
+        </div>
+
+        <div class="dim-grid">
+          <div class="dim-card" onclick="showDim('empirical', this)">
+            <span class="dc-num">Dimension A</span>
+            <h4>Empirical Difficulty</h4>
+            <p>কোনো বাস্তব ঘটনার ধরন, মাত্রা বা প্রমাণ নিয়ে অনিশ্চয়তা।</p>
+          </div>
+          <div class="dim-card" onclick="showDim('conceptual', this)">
+            <span class="dc-num">Dimension B</span>
+            <h4>Conceptual Difficulty</h4>
+            <p>মূল ধারণাগুলো কীভাবে সংজ্ঞায়িত বা পরিমাপ করা হয়েছে তা অস্পষ্ট।</p>
+          </div>
+          <div class="dim-card" onclick="showDim('relational', this)">
+            <span class="dc-num">Dimension C</span>
+            <h4>Relational Difficulty</h4>
+            <p>দুই বা তার বেশি বিষয়ের সম্পর্ক অমীমাংসিত।</p>
+          </div>
+          <div class="dim-card" onclick="showDim('theoretical', this)">
+            <span class="dc-num">Dimension D</span>
+            <h4>Theoretical/Explanatory Tension</h4>
+            <p>প্রচলিত ব্যাখ্যা নির্দিষ্ট পরিস্থিতিতে যথেষ্ট নয়।</p>
+          </div>
+          <div class="dim-card" onclick="showDim('neglected', this)">
+            <span class="dc-num">Dimension E</span>
+            <h4>Neglected Relationship</h4>
+            <p>দুটি প্রাসঙ্গিক বিষয় আলাদা আলাদা এসেছে, কিন্তু সংযোগ অনুসন্ধিত হয়নি।</p>
+          </div>
+        </div>
+        <div class="dim-detail" id="dimDetail"></div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 এই পাঁচটি dimension:</b> instructional design — এগুলো একটি কাঠামো, বাধ্যতামূলক taxonomy নয়। আপনার area-তে যেটি প্রযোজ্য সেটিই ব্যবহার করুন।
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">AI Prompt Laboratory — Stage 3</h3>
+        <div class="prompt-lab">
+          <div class="pl-header">
+            <div class="pl-title">Prompt 03 — Problem Area Exploration</div>
+            <div class="pl-badge">Copy-Paste Ready</div>
+          </div>
+          <div class="prompt-box">
+            <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">You are assisting a researcher at Stage 3 — Problem Area — of a six-stage research funnel.
+
+Use the following approved input:
+
+**Approved Research Area:** [INSERT RESEARCH AREA]
+**Relevant context:** [INSERT CONTEXT]
+**Researcher's initial interests:** [INSERT INTERESTS]
+**Candidate concepts from earlier stages:** [INSERT CONCEPTS]
+
+Your task is to explore possible problem areas within this focused research area.
+
+Identify candidate issues involving:
+
+1. Empirical difficulties or unresolved observations.
+2. Conceptual ambiguity or competing definitions.
+3. Neglected relationships between relevant concepts or processes.
+4. Possible tensions, contradictions, or unresolved explanations.
+5. Questions about institutional, political, social, or contextual processes where relevant.
+
+For every candidate problem area, provide:
+- A concise description.
+- Why it may deserve investigation.
+- The type of difficulty it represents.
+- The assumptions on which the suggestion depends.
+- Alternative explanations or interpretations.
+- What evidence or literature would be needed to examine it.
+- Which terms and search concepts could support further literature discovery.
+- What remains unverified.
+
+**Critical restrictions:**
+- Do not treat every interesting topic as a research problem.
+- Do not invent scholarly disagreements, empirical findings, references, authors, years, or DOIs.
+- Do not declare a research gap without systematic literature-based validation.
+- Do not assume a causal relationship merely because two concepts appear together.
+- Do not formulate the final problem statement or research question yet.
+- Distinguish AI-generated suggestions from researcher-proposed ideas and source-supported information.
+
+Conclude with a shortlist of candidate Problem Areas for human evaluation.
+Do not select the final problem on behalf of the researcher.</pre>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); margin-top:10px; margin-bottom:0;"><em>* AI-এর output হবে provisional suggestions — approved problem নয়।</em></p>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 05: HUMAN EVALUATION ===== -->
+      <section id="s5">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 05 · Stage 3</div>
+          <h2>Human Evaluation & Problem-Area Map</h2>
+          <p class="lede">AI-এর প্রতিটি candidate-কে গবেষক ৭টি প্রশ্ন দিয়ে যাচাই করবেন।</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h4 style="font-size:14.5px; margin-bottom:10px;">৭টি মূল্যায়ন-প্রশ্ন (প্রতিটি candidate-এর জন্য)</h4>
+          <ol style="font-size:13.5px; padding-left:20px; line-height:1.9;">
+            <li>এটি কি Stage 2-এর Research Area-এর মধ্যে পড়ে?</li>
+            <li>শুধু interesting topic, নাকি পেছনে বাস্তব প্রশ্ন/difficulty আছে?</li>
+            <li>এর scholarly বা empirical গুরুত্ব কী?</li>
+            <li>ধারণাগুলো পরিষ্কার?</li>
+            <li>কী ধরনের evidence প্রয়োজন?</li>
+            <li>বিকল্প ব্যাখ্যা আছে কি?</li>
+            <li>বিদ্যমান literature-এ এই বিষয় কীভাবে আলোচিত, যাচাই করা সম্ভব?</li>
+          </ol>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Candidate Problem Areas — Expand & Decide</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">প্রতিটি candidate-এ ক্লিক করে বিস্তারিত দেখুন এবং সিদ্ধান্ত নিন।</p>
+
+        <div id="candidateList">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="callout callout-warn" style="margin-top:16px;">
+          <b>⚠️ বিশেষ সতর্কতা:</b> "Access to Adaptation Resources" candidate-এর ক্ষেত্রে — political influence আছে ধরে নেওয়া যাবে না। বাস্তব access process এবং source evidence পরীক্ষা করতে হবে।
+        </div>
+
+        <div class="card" style="margin-top:16px; background:var(--bg-tertiary);">
+          <h4 style="font-size:14.5px; margin-bottom:10px;">Stage 3 Approved Output — Problem-Area Map</h4>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">Stage 3 শেষে আপনার কাছে যা থাকবে:</p>
+          <ul style="font-size:13.5px; padding-left:20px; line-height:1.9;">
+            <li>Focused Research Area</li>
+            <li>Candidate Problem Areas (one or more)</li>
+            <li>Problem Type classification</li>
+            <li>Preliminary Rationale</li>
+            <li>Alternative Explanations</li>
+            <li>Evidence Requirements</li>
+            <li>Relevant Search Vocabulary</li>
+            <li>Unverified Assumptions</li>
+            <li>Researcher Evaluation</li>
+            <li>Selected Problem Area(s) for Stage 4</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 06: STAGE 4 PURPOSE ===== -->
+      <section id="s6">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 06 · Stage 4</div>
+          <h2>Stage 4 — Problem Identification: Purpose</h2>
+          <p class="lede">এখন সমস্যাটিকে স্পষ্ট ভাষায় প্রকাশ করি।</p>
+        </div>
+
+        <div class="card" style="background:var(--accent-primary-soft); margin-bottom:16px;">
+          <p style="margin:0; font-size:14px;"><strong>Stage 4-এর কাজ:</strong> Stage 3-এ নির্বাচিত Problem Area-কে একটি সুস্পষ্ট, যাচাইযোগ্য ও defensible Research Problem-এ রূপ দেওয়া — এবং সেই problem থেকে এক বা একাধিক candidate Research Question তৈরি করা।</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h4 style="font-size:14.5px; margin-bottom:10px;">Stage 4-এ যা করা হবে না</h4>
+          <ul style="font-size:13.5px; padding-left:20px; line-height:1.9;">
+            <li>Protocol lock করা — এটি Stage 5-এর কাজ</li>
+            <li>Boolean search strings তৈরি করা — Stage 5</li>
+            <li>Review configuration নির্ধারণ — Stage 5</li>
+            <li>PRISMA registration — Stage 5</li>
+            <li>Empirical research design সিদ্ধান্ত — Stage 5</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-amber">
+          <b>💡 গুরুত্বপূর্ণ পার্থক্য (Stage 5-এ যাওয়ার আগে):</b>
+          <div style="margin-top:10px; font-size:13px; line-height:1.8;">
+            <p style="margin-bottom:6px;"><strong>Empirical Research Design:</strong> ভবিষ্যতে যদি field study করেন — interviews, surveys, ethnography, archival work — সেগুলো কেমন হবে?</p>
+            <p style="margin-bottom:0;"><strong>Literature Review Configuration:</strong> SLR-এ search strings, eligibility criteria, screening workflow কেমন হবে?</p>
+          </div>
+          <p style="margin-top:8px; margin-bottom:0; font-size:12.5px;">দুটো আলাদা কাজ — Stage 5-এ দুটোই থাকবে, কিন্তু আলাদাভাবে।</p>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h4 style="font-size:14.5px; margin-bottom:10px;">Stage 4-এর Input (Stage 3 থেকে)</h4>
+          <p style="font-size:13.5px; margin-bottom:8px;"><strong>Selected Candidate Problem Area (example):</strong> Access to Adaptation Resources in the Context of Environmental Displacement and Local Politics.</p>
+          <p style="font-size:12.5px; color:var(--accent-secondary); margin-bottom:0;"><em>* এটি এখনো প্রমাণিত problem নয় — Stage 4-এ একে আরও স্পষ্টভাবে formulate ও যাচাই করতে হবে।</em></p>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 07: FORMULATION WORKSPACE ===== -->
+      <section id="s7">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 07 · Stage 4</div>
+          <h2>Problem Formulation Laboratory</h2>
+          <p class="lede">চারটি অংশে সমস্যাটি স্পষ্ট করুন।</p>
+        </div>
+
+        <div class="workspace-part">
+          <span class="wp-num">Part 1</span>
+          <h4>Observed Issue</h4>
+          <p>কী পর্যবেক্ষণ বা concern দিয়ে শুরু করছেন? বাস্তব ঘটনা, pattern বা concern।</p>
+          <div class="wp-example">Example: "Environmental displacement-এর প্রেক্ষাপটে adaptation resources ও institutional support-এর access নিয়ে গবেষণা করা যেতে পারে।"</div>
+          <p class="wp-note">* এটি candidate concern — নির্দিষ্ট access pattern এখনো প্রমাণিত নয়।</p>
+        </div>
+
+        <div class="workspace-part">
+          <span class="wp-num">Part 2</span>
+          <h4>Scholarly Puzzle</h4>
+          <p>কোন বিষয়টি এখনো ব্যাখ্যা বা অনুসন্ধানের দাবি রাখে? বিদ্যমান জ্ঞানে কী tension?</p>
+          <div class="wp-example">Example: "বিদ্যমান scholarship কীভাবে environmental displacement, local political relations এবং resource access-এর সম্পর্ক ব্যাখ্যা করে?"</div>
+          <p class="wp-note">* Literature discovery ও source comparison দিয়ে যাচাই করতে হবে।</p>
+        </div>
+
+        <div class="workspace-part">
+          <span class="wp-num">Part 3</span>
+          <h4>Problem Statement</h4>
+          <p>গবেষণাটি কোন নির্দিষ্ট সমস্যা সামনে আনছে? Scholarly বা empirical গুরুত্ব স্পষ্ট করে।</p>
+          <div class="wp-example">Example: "স্থানীয় রাজনৈতিক প্রক্রিয়া এবং displacement-সম্পর্কিত institutional responses-এর সম্পর্ক কীভাবে বোঝা যায়, সে বিষয়ে গবেষণার একটি সুস্পষ্ট analytical focus তৈরি করা।"</div>
+          <p class="wp-note">* Probable formulation — established knowledge gap নয়।</p>
+        </div>
+
+        <div class="workspace-part">
+          <span class="wp-num">Part 4</span>
+          <h4>Candidate Research Question</h4>
+          <p>কোন প্রশ্নটির উত্তর অনুসন্ধান করা হবে? পরিষ্কার, focused, উত্তরযোগ্য।</p>
+          <div class="wp-example">Example: "How do existing studies examine the relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh?"</div>
+          <p class="wp-note">* সম্ভাব্য formulation — প্রতিষ্ঠিত finding নয়।</p>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Problem Statement Builder</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">নিচের ৬টি field পূরণ করুন — একটি structured problem statement তৈরি হবে।</p>
+        <div class="builder-form">
+          <div class="builder-field">
+            <label>Research Context</label>
+            <input type="text" id="psContext" placeholder="যেমন: Bangladesh, coastal districts, 2010–2026">
+            <small>সমস্যাটি কোন প্রেক্ষাপটে অবস্থিত?</small>
+          </div>
+          <div class="builder-field">
+            <label>Problem Focus</label>
+            <input type="text" id="psFocus" placeholder="যেমন: relationship between local political processes and adaptation resource access">
+            <small>কোন নির্দিষ্ট বিষয়টি অনুসন্ধান করা হচ্ছে?</small>
+          </div>
+          <div class="builder-field">
+            <label>Scholarly / Empirical Concern</label>
+            <textarea id="psConcern" placeholder="যেমন: existing studies often treat aid distribution as technically-driven, but local politics appears relevant — this tension has not been systematically reviewed"></textarea>
+            <small>কোন প্রশ্ন, অস্পষ্টতা বা difficulty আছে?</small>
+          </div>
+          <div class="builder-field">
+            <label>Significance</label>
+            <textarea id="psSignificance" placeholder="যেমন: if political processes shape access, formal accountability interventions may be undermined — a review could clarify this"></textarea>
+            <small>বিষয়টি অনুসন্ধান করা কেন গুরুত্বপূর্ণ?</small>
+          </div>
+          <div class="builder-field">
+            <label>Scope</label>
+            <input type="text" id="psScope" placeholder="যেমন: peer-reviewed studies in English, 2010 onwards, focus on Bangladesh">
+            <small>গবেষণাটি কোন সীমার মধ্যে থাকবে?</small>
+          </div>
+          <div class="builder-field">
+            <label>Evidence Requirement</label>
+            <input type="text" id="psEvidence" placeholder="যেমন: peer-reviewed empirical studies, policy documents, institutional reports">
+            <small>কোন evidence দিয়ে দাবি যাচাই করা যাবে?</small>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="buildStatement()">Generate Problem Statement Draft</button>
+        <div class="builder-output" id="psOutput"></div>
+        <div class="callout callout-warn" style="margin-top:12px;">
+          <b>⚠️ সতর্কতা:</b> "Existing literature has neglected..." ধরনের দাবি source-supported না হওয়া পর্যন্ত ব্যবহার করবেন না। যদি না দেখেন, "requires closer examination" বা "has not been systematically synthesised" — এই ধরনের নিরাপদ ভাষা ব্যবহার করুন।
+        </div>
+      </section>
+
+      <!-- ===== SECTION 08: QUESTION CONSTRUCTION ===== -->
+      <section id="s8">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 08 · Stage 4</div>
+          <h2>Research Question Construction & Evaluation</h2>
+          <p class="lede">একই problem থেকে একাধিক ভিন্ন প্রশ্ন হতে পারে — সবগুলো একই ধরনের গবেষণার জন্য নয়।</p>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:12px;">তিনটি ভিন্ন ধরনের Candidate Question</h3>
+        <div class="candidate-questions">
+          <div class="cq-card active" onclick="selectCQ('A', this)">
+            <span class="cq-letter">A</span>
+            <h4>Literature-oriented</h4>
+            <p>"How do existing studies examine the relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh?"</p>
+          </div>
+          <div class="cq-card" onclick="selectCQ('B', this)">
+            <span class="cq-letter">B</span>
+            <h4>Empirical / Explanatory</h4>
+            <p>"Under what conditions, if any, do local political relationships shape access to adaptation resources among communities affected by environmental displacement in Bangladesh?"</p>
+          </div>
+          <div class="cq-card" onclick="selectCQ('C', this)">
+            <span class="cq-letter">C</span>
+            <h4>Institutional / Comparative</h4>
+            <p>"How do local governance arrangements and political processes feature in institutional responses to environmental displacement in Bangladesh?"</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <b>📌 তিনটিই demonstration question।</b> কোনটি উপযুক্ত হবে তা নির্ভর করবে আপনার Stage 3-এ approved problem area, গবেষণার উদ্দেশ্য এবং Stage 5-এ কেমন config নেবেন তার উপর। SLR-এর জন্য A সবচেয়ে সরাসরি উপযুক্ত; B একটি empirical question যা SLR-এ রূপান্তরযোগ্য নয় (এটি field data দিয়ে উত্তর দিতে হবে); C একটি narrower question যা institutional focus-এ উপযুক্ত।
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Question Evaluator — ৪টি Dimension</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">নির্বাচিত প্রশ্নটি (A/B/C) এই চারটি মাত্রায় মূল্যায়ন করুন।</p>
+        <div class="evaluator">
+          <div class="eval-dim">
+            <div class="ed-q">১. Clarity — প্রশ্নের অর্থ কি স্পষ্ট?</div>
+            <div class="eval-options">
+              <button class="eval-opt good" onclick="evalDim(this, 'good')">হ্যাঁ</button>
+              <button class="eval-opt warn" onclick="evalDim(this, 'warn')">আংশিক</button>
+              <button class="eval-opt bad" onclick="evalDim(this, 'bad')">না</button>
+            </div>
+          </div>
+          <div class="eval-dim">
+            <div class="ed-q">২. Focus — scope কি পরিচালনাযোগ্য?</div>
+            <div class="eval-options">
+              <button class="eval-opt good" onclick="evalDim(this, 'good')">হ্যাঁ</button>
+              <button class="eval-opt warn" onclick="evalDim(this, 'warn')">আরও সীমাবদ্ধ করা দরকার</button>
+              <button class="eval-opt bad" onclick="evalDim(this, 'bad')">অতিরিক্ত বিস্তৃত</button>
+            </div>
+          </div>
+          <div class="eval-dim">
+            <div class="ed-q">৩. Answerability — প্রাসঙ্গিক evidence দিয়ে অনুসন্ধান সম্ভব?</div>
+            <div class="eval-options">
+              <button class="eval-opt good" onclick="evalDim(this, 'good')">সম্ভব</button>
+              <button class="eval-opt warn" onclick="evalDim(this, 'warn')">এখনো নিশ্চিত নই</button>
+              <button class="eval-opt bad" onclick="evalDim(this, 'bad')">কঠিন</button>
+            </div>
+          </div>
+          <div class="eval-dim">
+            <div class="ed-q">৪. Presupposition — প্রশ্নটি কি অপ্রমাণিত দাবি ধরে নিচ্ছে?</div>
+            <div class="eval-options">
+              <button class="eval-opt good" onclick="evalDim(this, 'good')">স্পষ্ট দাবি নেই</button>
+              <button class="eval-opt warn" onclick="evalDim(this, 'warn')">আরও পরীক্ষা প্রয়োজন</button>
+              <button class="eval-opt bad" onclick="evalDim(this, 'bad')">হ্যাঁ, assumption আছে</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-top:12px;">
+          <b>⚠️ এই evaluator কোনো প্রশ্নকে যান্ত্রিকভাবে "ভালো" বা "খারাপ" ঘোষণা করে না।</b> এটি আপনার নিজের প্রশ্নের দুর্বলতা শনাক্ত করতে সাহায্য করে — চূড়ান্ত সিদ্ধান্ত আপনার।
+        </div>
+      </section>
+
+      <!-- ===== SECTION 09: WORKED EXAMPLE ===== -->
+      <section id="s9">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 09</div>
+          <h2>Integrated Bangladesh Worked Example</h2>
+          <p class="lede">Module 03 যেখানে শেষ হয়েছে, সেখান থেকে শুরু।</p>
+        </div>
+
+        <div id="progressiveSteps">
+          <!-- Populated by JS -->
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Input-to-Output Transformation</h3>
+        <div class="tbl-wrap" style="overflow-x:auto; border:1px solid var(--border-default); border-radius:10px; background:var(--bg-secondary);">
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead><tr><th style="padding:10px 14px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary);">Element</th><th style="padding:10px 14px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary);">Stage 2 → Stage 4-এ কী হলো?</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Broad context</td><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Bangladesh বজায় থাকল</td></tr>
+              <tr><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Research focus</td><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Local Politics and Governance বজায় থাকল</td></tr>
+              <tr><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Main phenomenon</td><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Environmental Displacement বজায় থাকল</td></tr>
+              <tr><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">New focus</td><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Adaptation Resource Access</td></tr>
+              <tr><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">New question</td><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Political relationships-এর সম্ভাব্য ভূমিকা</td></tr>
+              <tr><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">Unresolved</td><td style="padding:10px 14px; border-bottom:1px solid var(--border-default);">বাস্তব সম্পর্ক, mechanism, conditions, evidence</td></tr>
+              <tr><td style="padding:10px 14px;">Rejected certainty</td><td style="padding:10px 14px;">কোনো causal relationship বা research gap এখনো প্রতিষ্ঠিত নয়</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Problem Statement Revision — Bad → Better → Candidate</h3>
+        <div class="draft-progression">
+          <div class="draft-card weak">
+            <span class="dr-label">Draft 1 · Weak</span>
+            <div class="dr-text">"Local politics controls all adaptation resources for displaced communities in Bangladesh."</div>
+            <div class="dr-notes"><b>সমস্যা:</b> "controls all" — অতি বিস্তৃত, evidence-ছাড়া causal conclusion। কারা, কোন resource, কোথায়, কখন — সব অস্পষ্ট।</div>
+          </div>
+          <div class="draft-card better">
+            <span class="dr-label">Draft 2 · More Cautious</span>
+            <div class="dr-text">"Local political processes may be relevant to understanding access to adaptation resources among communities affected by environmental displacement in Bangladesh."</div>
+            <div class="dr-notes"><b>উন্নতি:</b> Causal certainty বাদ। Scope সীমাবদ্ধ। কিন্তু এখনো যথেষ্ট স্পষ্ট problem নয় — scholarly significance যাচাই প্রয়োজন।</div>
+          </div>
+          <div class="draft-card candidate">
+            <span class="dr-label">Draft 3 · Candidate Formulation</span>
+            <div class="dr-text">"The relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh requires closer examination — particularly how such processes are conceptualised and investigated in existing scholarship."</div>
+            <div class="dr-notes"><b>কার্যকারণ:</b> Focused, cautious, defensible ভাষা। তবে এটিও candidate — "requires closer examination" একটি formulation, validated gap claim নয়।</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 10: VERIFICATION & FEEDBACK ===== -->
+      <section id="s10">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 10</div>
+          <h2>Verification, Feedback & Evidence Governance</h2>
+          <p class="lede">Claim যাচাই এবং ভুল হলে আগের ধাপে ফিরে যাওয়া।</p>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:12px;">Claim Verification Pathway — ৭টি ধাপ</h3>
+        <div class="verify-steps">
+          <div class="verify-step"><span class="vs-num">1</span><div class="vs-text"><b>Identify the claim</b><span>কোন empirical বা scholarly claim যাচাই করতে হবে?</span></div></div>
+          <div class="verify-step"><span class="vs-num">2</span><div class="vs-text"><b>Locate the original source</b><span>মূল scholarly বা authoritative source খুঁজুন।</span></div></div>
+          <div class="verify-step"><span class="vs-num">3</span><div class="vs-text"><b>Check bibliographic identity</b><span>Author, title, year, publication, source type যাচাই করুন।</span></div></div>
+          <div class="verify-step"><span class="vs-num">4</span><div class="vs-text"><b>Inspect the evidence</b><span>Relevant passage, data, method, context পরীক্ষা করুন।</span></div></div>
+          <div class="verify-step"><span class="vs-num">5</span><div class="vs-text"><b>Compare AI representation</b><span>AI-এর summary মূল source-এর সঙ্গে মেলে কি?</span></div></div>
+          <div class="verify-step"><span class="vs-num">6</span><div class="vs-text"><b>Record uncertainty</b><span>Limitation, disagreement, missing evidence নথিভুক্ত করুন।</span></div></div>
+          <div class="verify-step"><span class="vs-num">7</span><div class="vs-text"><b>Make a human decision</b><span>Accept / Revise / Reject / Further Checking।</span></div></div>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Evidence Status Panel</h3>
+        <div class="evidence-grid">
+          <div class="ev-card"><div class="ev-head"><span class="ev-label">AI-generated suggestion</span><span class="ev-badge ev-unverified">Unverified</span></div><p>AI সম্ভাব্য problem তৈরি করেছে — যাচাই হয়নি।</p></div>
+          <div class="ev-card"><div class="ev-head"><span class="ev-label">Researcher-proposed idea</span><span class="ev-badge ev-proposed">Proposed</span></div><p>গবেষক নিজে problem direction প্রস্তাব করেছেন।</p></div>
+          <div class="ev-card"><div class="ev-head"><span class="ev-label">Source-supported information</span><span class="ev-badge ev-source">Source inspected</span></div><p>মূল উৎস পরীক্ষা করে তথ্য সমর্থিত।</p></div>
+          <div class="ev-card"><div class="ev-head"><span class="ev-label">Unverified assumption</span><span class="ev-badge ev-check">Check required</span></div><p>ধারণাটি এখনো যাচাই হয়নি।</p></div>
+          <div class="ev-card"><div class="ev-head"><span class="ev-label">Researcher-approved decision</span><span class="ev-badge ev-approved">Approved</span></div><p>গবেষক problem/question গ্রহণ করেছেন — approval ≠ proof।</p></div>
+          <div class="ev-card"><div class="ev-head"><span class="ev-label">Potential evidence gap</span><span class="ev-badge ev-gap">Further search</span></div><p>সংগৃহীত উপাদানে evidence সীমিত।</p></div>
+          <div class="ev-card" style="grid-column:1/-1;"><div class="ev-head"><span class="ev-label">Potential research gap</span><span class="ev-badge ev-research">Validation needed</span></div><p>সম্ভাব্য scholarly gap — আরও systematic validation প্রয়োজন।</p></div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-banner"><b>⚠️ Simulated Verification Exercise — Learning only, not a live query.</b></div>
+          <div class="sim-claim">
+            <b style="font-family:var(--font-ui); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-primary); display:block; margin-bottom:6px;">AI-Generated Claim</b>
+            "Recent studies suggest that local patronage networks dominate adaptation aid distribution across Bangladesh."
+          </div>
+          <div class="sim-actions">
+            <button class="btn btn-primary btn-sm" onclick="simVerify('source')">Check Against Source</button>
+            <button class="btn btn-outline btn-sm" onclick="simVerify('assume')">Assume as Valid</button>
+            <button class="btn btn-outline btn-sm" onclick="simVerify('reject')">Reject as Overstated</button>
+          </div>
+          <div class="sim-result" id="simResult"></div>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Feedback Loop Laboratory — ৬টি Trigger</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">যেকোনো trigger-এ ক্লিক করে দেখুন কোথায় ফিরতে হবে, কেন, এবং কী সংশোধন হবে।</p>
+        <div class="feedback-grid" id="feedbackGrid">
+          <!-- Populated by JS -->
+        </div>
+        <div class="feedback-detail" id="feedbackDetail"></div>
+      </section>
+
+      <!-- ===== EXIT + HANDOFF ===== -->
+      <section id="exit">
+        <div class="sec-head">
+          <div class="sec-kicker">Exit Criteria & Handoff</div>
+          <h2>Stage 3 & Stage 4 Completion Checklists</h2>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h3 style="font-size:15px; margin-bottom:12px;">Stage 3 — Problem Area</h3>
+            <div class="chk-list" id="stage3List">
+              <label class="chk-item"><input type="checkbox" class="s3-cb"><span>Stage 2-এর approved Research Area ব্যবহার করা হয়েছে</span></label>
+              <label class="chk-item"><input type="checkbox" class="s3-cb"><span>একাধিক possible Problem Area বিবেচনা করা হয়েছে</span></label>
+              <label class="chk-item"><input type="checkbox" class="s3-cb"><span>Tensions / unresolved issues / neglected relationships অনুসন্ধান</span></label>
+              <label class="chk-item"><input type="checkbox" class="s3-cb"><span>Empirical ও conceptual difficulty আলাদা করে দেখা হয়েছে</span></label>
+              <label class="chk-item"><input type="checkbox" class="s3-cb"><span>Assumptions ও alternative explanations চিহ্নিত</span></label>
+              <label class="chk-item"><input type="checkbox" class="s3-cb"><span>প্রয়োজনীয় evidence ও literature শনাক্ত</span></label>
+              <label class="chk-item"><input type="checkbox" class="s3-cb"><span>এক বা একাধিক Problem Area অনুমোদিত</span></label>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px; margin-bottom:12px;">Stage 4 — Problem Identification</h3>
+            <div class="chk-list" id="stage4List">
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>Selected Problem Area স্পষ্ট</span></label>
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>Observed Issue ও Scholarly Puzzle আলাদা</span></label>
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>Problem Statement-এ unsupported knowledge-gap claim নেই</span></label>
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>Candidate Research Question স্পষ্ট ও focused</span></label>
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>প্রশ্নটি গবেষণাযোগ্য কি না বিবেচনা</span></label>
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>Hidden assumptions ও causal presuppositions পরীক্ষা</span></label>
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>Evidence requirements ও uncertainty নথিভুক্ত</span></label>
+              <label class="chk-item"><input type="checkbox" class="s4-cb"><span>Final candidate problem ও question অনুমোদিত</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== HANDOFF ===== -->
+      <div class="handoff">
+        <h3>Handoff to Stage 5 — Research Design / Review Configuration</h3>
+        <p>আপনার কাছে এখন আছে: একটি সুস্পষ্ট candidate problem, একটি focused research question, এবং যাচাইয়ের নথি। Stage 5-এ দুটি আলাদা বিষয় নির্ধারণ করবেন:</p>
+        <div class="distinction-box">
+          <div>
+            <b>1 · Empirical Research Design</b>
+            যদি ভবিষ্যতে primary data collect করেন — interviews, surveys, ethnography, archival work — সেগুলোর পদ্ধতি ও নকশা। SLR-এর অংশ নয়।
+          </div>
+          <div>
+            <b>2 · Literature Review Configuration</b>
+            SLR-এর search strings, eligibility criteria, screening workflow, PRISMA registration। এই দুটি একে অপরের বিকল্প নয়।
+          </div>
+        </div>
+        <div class="ho-output">
+          <b>Illustrative Output from Stage 4</b><br>
+          <em>Candidate Problem:</em> The relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh requires closer examination.<br><br>
+          <em>Candidate Research Question (A):</em> How do existing studies examine the relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh?
+        </div>
+        <p>Stage 5-এ আমরা এই question-এর জন্য SLR configuration তৈরি করব — Boolean strings, eligibility criteria, protocol lock, এবং OSF registration। Empirical research design (যদি প্রযোজ্য হয়) আলাদা partition-এ থাকবে।</p>
+        <a href="05-stage-5-screening.html" class="btn btn-ghost" style="margin-top:12px;">Open Module 05 →</a>
+      </div>
+
+      <footer>
+        <p><strong>Methodological References:</strong> PRISMA 2020 (Page et al., 2021) · PRISMA-S (Rethlefsen et al., 2021) · Cochrane Handbook v6.5 · Booth, Sutton & Papaioannou (2016) Systematic Approaches to a Successful Literature Review</p>
+        <p style="margin-top:12px;">© 2026 SLR Master Course · Module 04 of 09</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <button id="toTop" aria-label="উপরে">↑</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== Theme =====
+      const themeBtn = document.getElementById('themeToggle');
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ Light Mode';
+      }
+      themeBtn.addEventListener('click', () => {
+        if (document.body.getAttribute('data-theme') === 'dark') {
+          document.body.removeAttribute('data-theme');
+          themeBtn.textContent = '🌙 Dark Mode';
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.body.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = '☀️ Light Mode';
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ===== Mobile Sidebar =====
+      const menuBtn = document.getElementById('menuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sbOverlay');
+      function toggleSb() { sidebar.classList.toggle('open'); overlay.classList.toggle('open'); }
+      menuBtn.addEventListener('click', toggleSb);
+      overlay.addEventListener('click', toggleSb);
+      document.querySelectorAll('.sb-link').forEach(l => l.addEventListener('click', () => {
+        if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) toggleSb();
+      }));
+
+      // ===== Progress + To Top =====
+      const progressBar = document.getElementById('progressbar');
+      const toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const s = h.scrollTop || document.body.scrollTop;
+        progressBar.style.width = (s / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+        if (s > 400) toTop.classList.add('show'); else toTop.classList.remove('show');
+      });
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // ===== Copy Buttons =====
+      document.addEventListener('click', (e) => {
+        if (e.target.matches('[data-copy]')) {
+          const pre = e.target.closest('.prompt-box').querySelector('pre');
+          navigator.clipboard.writeText(pre.innerText).then(() => {
+            e.target.textContent = '✓ কপি হয়েছে';
+            e.target.classList.add('copied');
+            setTimeout(() => { e.target.textContent = 'কপি'; e.target.classList.remove('copied'); }, 1800);
+          });
+        }
+      });
+
+      // ===== Classification Exercise =====
+      window.classify = function(el, correct) {
+        el.closest('.ce-options').querySelectorAll('.ce-opt').forEach(o => o.classList.remove('correct', 'incorrect'));
+        el.classList.add(correct ? 'correct' : 'incorrect');
+        const fb = document.getElementById('ceFeedback');
+        fb.classList.add('show', correct ? 'pass' : 'fail');
+        if (correct) {
+          fb.innerHTML = '✅ সঠিক! এটি একটি <strong>preliminary observation</strong> — কোনো established puzzle বা final research problem নয়। এটি Stage 3-এ যাচাই করতে হবে।';
+        } else {
+          fb.innerHTML = '❌ ভুল। এখনো এটি শুধু একটি observation — Stage 3-এ এটিকে scholarly puzzle-এ রূপান্তর করতে হবে এবং source দিয়ে যাচাই করতে হবে।';
+        }
+      };
+
+      // ===== Dimension Explorer =====
+      const dimData = {
+        empirical: '<b>Empirical Difficulty:</b> কোনো বাস্তব ঘটনার ধরন, মাত্রা, স্থানভেদ বা প্রমাণ নিয়ে অনিশ্চয়তা। <br><br><em>Example:</em> displacement-affected communities-এর institutional responses সম্পর্কে কী ধরনের empirical evidence পাওয়া যায়? آیا এটা systematically documented হয়েছে?',
+        conceptual: '<b>Conceptual Difficulty:</b> গুরুত্বপূর্ণ ধারণাগুলো কীভাবে সংজ্ঞায়িত বা পরিমাপ করা হয়েছে, তা অস্পষ্ট। <br><br><em>Example:</em> "Environmental displacement", "adaptation assistance", "local political participation" — এই ধারণাগুলো বিভিন্ন গবেষণায় কীভাবে ব্যবহৃত হয়? একই শব্দ কি একই অর্থে?',
+        relational: '<b>Relational Difficulty:</b> দুই বা তার বেশি বিষয়ের সম্পর্ক অমীমাংসিত। <br><br><em>Example:</em> Local political relationships এবং adaptation resource access-এর সম্পর্ক কীভাবে ব্যাখ্যা করা হয়েছে? একাধিক competing explanation আছে কি?',
+        theoretical: '<b>Theoretical/Explanatory Tension:</b> কোনো প্রচলিত ব্যাখ্যা নির্দিষ্ট পরিস্থিতি বুঝতে যথেষ্ট নয়। <br><br><em>Example:</em> Institutional explanations এবং local political-process explanations কি একই phenomenon ভিন্নভাবে ব্যাখ্যা করে? Neither can be rejected without examining mechanism.',
+        neglected: '<b>Neglected Relationship:</b> দুটি প্রাসঙ্গিক বিষয় আলাদা আলাদা এসেছে, কিন্তু তাদের সংযোগ অনুসন্ধিত হয়নি। <br><br><em>Example:</em> Environmental displacement, local patronage, এবং access to adaptation aid — এই তিনটির সম্ভাব্য সংযোগ কি consolidated scholarship-এ দেখা গেছে? <em>*এই সম্পর্কের গবেষণাগত অবস্থা Literature Discovery ছাড়া নিশ্চিত করা যাবে না।</em>'
+      };
+      window.showDim = function(key, card) {
+        document.querySelectorAll('.dim-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const detail = document.getElementById('dimDetail');
+        detail.innerHTML = dimData[key];
+        detail.classList.add('show');
+      };
+
+      // ===== Candidate Problem Areas =====
+      const candidates = [
+        {
+          id: 'adaptation',
+          title: 'Access to Adaptation Resources',
+          subtitle: 'Selected — Local political relationships এবং adaptation resources-এর সম্ভাব্য সম্পর্ক',
+          status: 'Researcher-proposed idea',
+          statusClass: 'ev-proposed',
+          fields: [
+            { label: 'Why', value: 'Researcher-এর মূল curiosity-র সঙ্গে সংগতিপূর্ণ — governance ও political processes কীভাবে resource distribution-কে প্রভাবিত করে।' },
+            { label: 'Type', value: 'Relational Difficulty + Neglected Relationship' },
+            { label: 'Assumptions', value: 'Political relationships access-কে প্রভাবিত করতে পারে — তবে 이것 এখনো <strong>unverified</strong>।' },
+            { label: 'Alternatives', value: 'Access-এর pattern প্রকৃতপক্ষে administrative capacity, geography, বা donor procedures দিয়েও ব্যাখ্যা করা যেতে পারে।' },
+            { label: 'Evidence needed', value: 'Local political economy studies, adaptation finance literature, empirical studies of aid distribution in Bangladesh।' },
+            { label: 'Search vocab', value: '"adaptation aid", patronage, "elite capture", "khas land", "Union Parishad"' },
+            { label: 'Verification', value: '⚠️ Unverified — literature discovery প্রয়োজন।' }
+          ],
+          warning: '⚠️ এখানে political influence আছে ধরে নেওয়া যাবে না — বাস্তব access process ও source evidence পরীক্ষা করতে হবে।'
+        },
+        {
+          id: 'institutional',
+          title: 'Institutional Responses to Displacement',
+          subtitle: 'Local institutions কী ধরনের ভূমিকা পালন করে?',
+          status: 'AI-generated suggestion',
+          statusClass: 'ev-unverified',
+          fields: [
+            { label: 'Why', value: 'Institutional response pattern বোঝা governance-focused research-এর জন্য কেন্দ্রীয়।' },
+            { label: 'Type', value: 'Empirical Difficulty (patterns may be unobserved) + Conceptual (what counts as institutional response?)' },
+            { label: 'Assumptions', value: 'Local institutions define their role in a consistent way — likely oversimplification।' },
+            { label: 'Alternatives', value: 'Institutional response may be shaped primarily by national policy, donor conditionality, or humanitarian actors।' },
+            { label: 'Evidence needed', value: 'Institutional ethnography, policy implementation studies, local government studies।' },
+            { label: 'Search vocab', value: '"local government", "disaster response", "adaptation governance", Upazila' },
+            { label: 'Verification', value: '⚠️ Unverified — AI suggestion; literature discovery প্রয়োজন।' }
+          ]
+        },
+        {
+          id: 'conceptual',
+          title: 'Conceptualisation of Displacement',
+          subtitle: 'Environmental displacement-এর ধারণা বিভিন্ন গবেষণায় কীভাবে সংজ্ঞায়িত হয়েছে?',
+          status: 'AI-generated suggestion',
+          statusClass: 'ev-unverified',
+          fields: [
+            { label: 'Why', value: 'Conceptual confusion থাকলে empirical comparison অসম্ভব।' },
+            { label: 'Type', value: 'Conceptual Difficulty' },
+            { label: 'Assumptions', value: 'একই শব্দ ভিন্ন অর্থে ব্যবহৃত — তবে এটি যাচাই করা প্রয়োজন, অনুমান নয়।' },
+            { label: 'Alternatives', value: 'Terminological diversity প্রকৃত অর্থে disciplinary necessity, confusion নয়।' },
+            { label: 'Evidence needed', value: 'Systematic review of how "environmental displacement", "climate migration", "climate mobility" used across disciplines।' },
+            { label: 'Search vocab', value: '"environmental displacement", "climate migration", "climate mobility", "forced migration"' },
+            { label: 'Verification', value: '⚠️ Unverified — concept usage pattern যাচাই করতে হবে।' }
+          ]
+        }
+      ];
+
+      const cl = document.getElementById('candidateList');
+      if (cl) {
+        const saved = JSON.parse(localStorage.getItem('stage3_candidates') || '{}');
+        candidates.forEach(c => {
+          const card = document.createElement('div');
+          card.className = 'candidate-card';
+          card.innerHTML = `
+            <div class="cc-head" onclick="this.parentElement.classList.toggle('open')">
+              <span class="cc-badge">${c.id === 'adaptation' ? '1' : c.id === 'institutional' ? '2' : '3'}</span>
+              <div class="cc-title">
+                <b>${c.title}</b>
+                <span>${c.subtitle}</span>
+              </div>
+              <span class="cc-arrow">▾</span>
+            </div>
+            <div class="cc-body">
+              <div style="margin-bottom:10px;"><span class="tag ${c.statusClass === 'ev-proposed' ? 'tag-amber' : 'tag-teal'}" style="font-size:10px;">${c.status}</span></div>
+              ${c.fields.map(f => `
+                <div class="cc-field">
+                  <div class="cf-label">${f.label}</div>
+                  <div class="cf-value">${f.value}</div>
+                </div>
+              `).join('')}
+              ${c.warning ? `<div class="callout callout-warn" style="margin-top:12px; font-size:12.5px;">${c.warning}</div>` : ''}
+              <div class="cc-decisions">
+                <button class="cc-btn keep ${saved[c.id]==='keep'?'active':''}" data-candidate="${c.id}" data-val="keep">Keep</button>
+                <button class="cc-btn revise ${saved[c.id]==='revise'?'active':''}" data-candidate="${c.id}" data-val="revise">Revise</button>
+                <button class="cc-btn reject ${saved[c.id]==='reject'?'active':''}" data-candidate="${c.id}" data-val="reject">Reject</button>
+                <button class="cc-btn evidence ${saved[c.id]==='evidence'?'active':''}" data-candidate="${c.id}" data-val="evidence">Needs More Evidence</button>
+              </div>
+            </div>
+          `;
+          cl.appendChild(card);
+        });
+
+        cl.querySelectorAll('.cc-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const candId = btn.dataset.candidate;
+            const siblings = btn.closest('.cc-decisions').querySelectorAll('.cc-btn');
+            siblings.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const state = JSON.parse(localStorage.getItem('stage3_candidates') || '{}');
+            state[candId] = btn.dataset.val;
+            localStorage.setItem('stage3_candidates', JSON.stringify(state));
+          });
+        });
+      }
+
+      // ===== Problem Statement Builder =====
+      window.buildStatement = function() {
+        const context = document.getElementById('psContext').value.trim();
+        const focus = document.getElementById('psFocus').value.trim();
+        const concern = document.getElementById('psConcern').value.trim();
+        const significance = document.getElementById('psSignificance').value.trim();
+        const scope = document.getElementById('psScope').value.trim();
+        const evidence = document.getElementById('psEvidence').value.trim();
+        const output = document.getElementById('psOutput');
+        if (!context || !focus || !concern) {
+          output.innerHTML = '<b>⚠️ অসম্পূর্ণ</b>অন্তত প্রথম তিনটি field পূরণ করুন।';
+          output.classList.add('show');
+          return;
+        }
+        let statement = `In the context of ${context}, this review examines ${focus}. `;
+        statement += `Existing scholarship suggests ${concern} — a tension that has not been systematically synthesised. `;
+        if (significance) statement += `This matters because ${significance}. `;
+        if (scope) statement += `The review is bounded to ${scope}. `;
+        if (evidence) statement += `Evidence will include ${evidence}.`;
+        output.innerHTML = `<b>Draft Problem Statement</b>${statement}<div style="margin-top:10px; font-family:var(--font-ui); font-style:normal; font-size:11.5px; color:var(--accent-secondary); text-transform:uppercase; letter-spacing:.05em;">⚠️ Verify each claim against original sources before adopting.</div>`;
+        output.classList.add('show');
+      };
+
+      // ===== Candidate Question Selection =====
+      window.selectCQ = function(letter, card) {
+        document.querySelectorAll('.cq-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        localStorage.setItem('stage4_candidate_question', letter);
+      };
+
+      // ===== Evaluator =====
+      window.evalDim = function(btn, val) {
+        const parent = btn.closest('.eval-options');
+        parent.querySelectorAll('.eval-opt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      };
+
+      // ===== Progressive Example =====
+      const progSteps = [
+        { num: '01', title: 'Stage 2 Output (from Module 03)', tag: 'input', tagLabel: 'Input',
+          body: '<p><strong>Research Area:</strong> Local Politics and Governance in the Context of Environmental Displacement in Bangladesh.</p><p>এটি একটি focused area — এখনো কোনো সমস্যা বা প্রশ্ন নয়।</p>' },
+        { num: '02', title: 'Stage 3 — Explore Possible Problems', tag: 'ai', tagLabel: 'AI + Human Exploration',
+          body: '<p>বিভিন্ন candidate problem area পরীক্ষা করা হয়:</p><ul style="padding-left:20px; font-size:13px; line-height:1.7;"><li>Access to Adaptation Resources (relational)</li><li>Institutional Responses (empirical)</li><li>Conceptualisation of Displacement (conceptual)</li></ul><p><em>* কোনোটি এখনো established problem নয়।</em></p>' },
+        { num: '03', title: 'Stage 3 — Candidate Problem Area Selected', tag: 'human', tagLabel: 'Researcher Decision',
+          body: '<p>গবেষক "Access to Adaptation Resources" candidate-টি বেছে নেন — কারণ এটি তার curiosity-র সঙ্গে সবচেয়ে সামঞ্জস্যপূর্ণ, এবং একটি identifiable literature-এর সঙ্গে যুক্ত হওয়ার সম্ভাবনা আছে।</p><p>কিন্তু এই সম্পর্ক এখনো <strong>unverified</strong>।</p>' },
+        { num: '04', title: 'Stage 4 — Four-Part Formulation', tag: 'output', tagLabel: 'Structured Output',
+          body: '<p><strong>Observed Issue:</strong> Adaptation resources-এর access-এ variation documented।</p><p><strong>Scholarly Puzzle:</strong> এই variation-এ political processes-এর ভূমিকা কী? এটি কি systematic?</p><p><strong>Problem Statement:</strong> Local political processes এবং adaptation resource access-এর সম্পর্ক — particularly how existing scholarship has conceptualised and investigated this — requires closer examination।</p><p><strong>Candidate Question (A):</strong> <em>"How do existing studies examine the relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh?"</em></p>' },
+        { num: '05', title: 'Stage 4 — Question Evaluation & Approval', tag: 'human', tagLabel: 'Evaluator Result',
+          body: '<p>Candidate A evaluator-এ:</p><ul style="padding-left:20px; font-size:13px; line-height:1.7;"><li>Clarity: ✓</li><li>Focus: ✓</li><li>Answerability: ✓ (existing scholarship-কে জিজ্ঞেস করা যায়)</li><li>Presupposition: ✓ (কোনো unverified causality ধরে নেয়নি)</li></ul><p>Candidate approved as <strong>candidate</strong> — final decision Stage 5-এ configuration-এর সাথে।</p>' },
+        { num: '06', title: 'Stage 4 — Handoff to Stage 5', tag: 'output', tagLabel: 'Handoff',
+          body: '<p>Stage 5-এ যাচ্ছে:</p><ul style="padding-left:20px; font-size:13px; line-height:1.7;"><li>Approved candidate problem statement</li><li>Approved candidate research question (A)</li><li>Unverified assumptions list</li><li>Evidence requirements</li></ul><p>Stage 5-এ Boolean strings, eligibility criteria, protocol lock — এসব তৈরি হবে।</p>' }
+      ];
+      const ps = document.getElementById('progressiveSteps');
+      if (ps) {
+        progSteps.forEach((s, i) => {
+          const div = document.createElement('div');
+          div.className = 'step-accordion' + (i === 0 ? ' open' : '');
+          div.innerHTML = `
+            <div class="sa-head" onclick="this.parentElement.classList.toggle('open')">
+              <span class="sa-num">${s.num}</span>
+              <span>${s.title}</span>
+              <span class="sa-arrow">▾</span>
+            </div>
+            <div class="sa-body">
+              <span class="sa-tag ${s.tag}">${s.tagLabel}</span>
+              ${s.body}
+            </div>
+          `;
+          ps.appendChild(div);
+        });
+        // Add styles for step accordion
+        const style = document.createElement('style');
+        style.textContent = `
+          .step-accordion { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); margin-bottom: 10px; overflow: hidden; }
+          .step-accordion .sa-head { display: flex; align-items: center; gap: 14px; padding: 14px 18px; cursor: pointer; font-family: var(--font-ui); font-size: 14px; font-weight: 700; color: var(--text-primary); background: var(--bg-tertiary); transition: background .15s; }
+          .step-accordion .sa-head:hover { background: var(--accent-primary-soft); }
+          .step-accordion .sa-num { width: 26px; height: 26px; background: var(--accent-primary); color: #fff; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: 0 0 auto; }
+          .step-accordion .sa-arrow { margin-left: auto; color: var(--accent-primary-mid); font-size: 12px; transition: transform .2s; }
+          .step-accordion.open .sa-arrow { transform: rotate(180deg); }
+          .step-accordion .sa-body { display: none; padding: 16px 22px; font-size: 13.5px; line-height: 1.75; }
+          .step-accordion.open .sa-body { display: block; }
+          .sa-body .sa-tag { display: inline-block; font-family: var(--font-ui); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; margin-right: 6px; letter-spacing: .05em; }
+          .sa-body .sa-tag.input { background: var(--accent-primary-soft); color: var(--accent-primary); }
+          .sa-body .sa-tag.ai { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+          .sa-body .sa-tag.human { background: var(--success-soft); color: var(--success); }
+          .sa-body .sa-tag.output { background: var(--bg-tertiary); color: var(--text-secondary); }
+        `;
+        document.head.appendChild(style);
+      }
+
+      // ===== Verification Simulator =====
+      window.simVerify = function(action) {
+        const result = document.getElementById('simResult');
+        result.classList.add('show');
+        const messages = {
+          source: '<b style="color:var(--success);">✓ সঠিক পন্থা।</b> "Recent studies suggest" — এই ধরনের দাবি যাচাই করতে হবে। যদি একাধিক source থাকে, mechanism ও sample characteristics দেখতে হবে। যদি না থাকে, claim-টি revise করতে হবে।',
+          assume: '<b style="color:var(--danger);">⚠️ বিপজ্জনক।</b> "dominate" একটি শক্তিশালী শব্দ। এই ধরনের over-claiming-ই Confirmation Bias তৈরি করে। Source ছাড়া এটিকে যাচাই করা যায় না।',
+          reject: '<b style="color:var(--accent-secondary);">◐ সম্ভাব্য কিন্তু too quick।</b> পুরোপুরি reject না করে "unverified assumption" হিসেবে চিহ্নিত করুন — Stage 5-এ literature discovery-তে যাচাই হবে।'
+        };
+        result.innerHTML = messages[action] || '';
+        result.style.background = action === 'source' ? 'var(--success-soft)' : (action === 'reject' ? 'var(--accent-secondary-soft)' : 'var(--danger-soft)');
+      };
+
+      // ===== Feedback Loops =====
+      const feedbacks = [
+        { id: 'fb1', title: 'Problem Area অতিরিক্ত বিস্তৃত', returnPath: '→ Stage 2',
+          detail: '<b>কেন?</b> যদি Problem Area পুরো Research Area-কে পুনরাবৃত্তি করে এবং কোনো নির্দিষ্ট analytical focus না থাকে।<br><br><b>কী সংশোধন?</b> Stage 2-এ ফিরে scope statement পুনর্বিবেচনা করুন — geographic, institutional, বা conceptual সীমা যোগ করুন।<br><br><b>পুনঃপ্রবেশ:</b> নতুন scope থেকে Stage 3-এ আবার problem area explore করুন।' },
+        { id: 'fb2', title: 'Interesting topic-কে problem বলা হয়েছে', returnPath: '→ Stage 3',
+          detail: '<b>কেন?</b> যদি কোনো candidate-এ নির্দিষ্ট scholarly বা empirical tension নেই — শুধু "interesting" বা "important"।<br><br><b>কী সংশোধন?</b> Stage 3-এ ফিরে ৫টি dimension দিয়ে candidate-কে পুনরায় যাচাই করুন। যদি কোনো tension না থাকে, reject করুন।<br><br><b>পুনঃপ্রবেশ:</b> অন্য candidate থেকে শুরু করুন।' },
+        { id: 'fb3', title: 'Problem Statement শুধু বর্ণনামূলক', returnPath: '→ Stage 3/4',
+          detail: '<b>কেন?</b> যদি statement বলে "X happens" কিন্তু বলে না "কেন এটি সমস্যা" বা "কোন tension"।<br><br><b>কী সংশোধন?</b> Stage 3-এ ফিরে দেখুন scholarly puzzle কী। তারপর Stage 4-এ analytical focus যোগ করুন।<br><br><b>পুনঃপ্রবেশ:</b> Stage 4-এ নতুন statement লিখুন।' },
+        { id: 'fb4', title: 'Research Question অতিরিক্ত বিস্তৃত', returnPath: '→ Stage 4',
+          detail: '<b>কেন?</b> যদি প্রশ্ন "what is X" বা "how does X happen" — কোনো নির্দিষ্ট analytical boundary নেই।<br><br><b>কী সংশোধন?</b> Time frame, geographic context, population, বা mechanism যোগ করুন।<br><br><b>পুনঃপ্রবেশ:</b> Stage 4-এ revised question evaluate করুন।' },
+        { id: 'fb5', title: 'Causal claim-এর evidence নেই', returnPath: '→ Stage 3',
+          detail: '<b>কেন?</b> যদি question "does X cause Y" ধরে নেয় — যেখানে X→Y সম্পর্ক এখনো established নয়।<br><br><b>কী সংশোধন?</b> Causal language বাদ দিন। "may relate to", "is associated with", "in what ways" — এই ধরনের cautious language ব্যবহার করুন।<br><br><b>পুনঃপ্রবেশ:</b> Stage 3-এ ফিরে causal assumption যাচাই করুন।' },
+        { id: 'fb6', title: 'Literature discovery candidate problem সমর্থন করে না', returnPath: '→ Stage 3/4',
+          detail: '<b>কেন?</b> Stage 5-এর search চালিয়ে দেখলেন — candidate relationship সমর্থিত নয় বা ইতিমধ্যে extensively studied।<br><br><b>কী সংশোধন?</b> Stage 3-এ ফিরে অন্য candidate বিবেচনা করুন, অথবা Stage 4-এ question narrower করুন।<br><br><b>পুনঃপ্রবেশ:</b> সংশোধিত candidate নিয়ে আবার শুরু করুন।' }
+      ];
+      const fg = document.getElementById('feedbackGrid');
+      if (fg) {
+        feedbacks.forEach(f => {
+          const card = document.createElement('div');
+          card.className = 'feedback-trigger';
+          card.innerHTML = `
+            <div class="ft-title">${f.title}</div>
+            <div class="ft-return">${f.returnPath}</div>
+          `;
+          card.addEventListener('click', () => {
+            fg.querySelectorAll('.feedback-trigger').forEach(t => t.classList.remove('active'));
+            card.classList.add('active');
+            const detail = document.getElementById('feedbackDetail');
+            detail.innerHTML = `<h4 style="font-size:14.5px; margin-bottom:8px;">${f.title}</h4>${f.detail}`;
+            detail.classList.add('show');
+          });
+          fg.appendChild(card);
+        });
+      }
+
+      // ===== Exit Checklists =====
+      const s3Cbs = document.querySelectorAll('.s3-cb');
+      const s4Cbs = document.querySelectorAll('.s4-cb');
+      s3Cbs.forEach((cb, i) => {
+        cb.checked = localStorage.getItem('m4_s3_exit_' + i) === 'true';
+        if (cb.checked) cb.closest('.chk-item').classList.add('checked');
+        cb.addEventListener('change', () => {
+          localStorage.setItem('m4_s3_exit_' + i, cb.checked);
+          cb.closest('.chk-item').classList.toggle('checked', cb.checked);
+        });
+      });
+      s4Cbs.forEach((cb, i) => {
+        cb.checked = localStorage.getItem('m4_s4_exit_' + i) === 'true';
+        if (cb.checked) cb.closest('.chk-item').classList.add('checked');
+        cb.addEventListener('change', () => {
+          localStorage.setItem('m4_s4_exit_' + i, cb.checked);
+          cb.closest('.chk-item').classList.toggle('checked', cb.checked);
+        });
+      });
+
+      // ===== Section Reveal =====
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const sections = document.querySelectorAll('section');
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = '1';
+              e.target.style.transform = 'translateY(0)';
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        sections.forEach(s => {
+          s.style.opacity = '0';
+          s.style.transform = 'translateY(12px)';
+          s.style.transition = 'opacity .4s ease, transform .4s ease';
+          obs.observe(s);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2426 @@
+{
+  "sourceFile": "deepseek_html_20261124_28828f_8f57dff8.html",
+  "docTitle": "Module 08 — Governance, Ethics & Research Integrity · SLR Master Course",
+  "hero": {
+    "kicker": "Module 08 · Governance, Ethics & Research Integrity",
+    "title": "Responsible AI-Assisted Research: Governance, Ethics & Integrity",
+    "subtitle": "Researcher accountability → AI assistance → source verification → audit trail.",
+    "paragraphs": [
+      "এই পেজ AI ethics নিয়ে সাধারণ আলোচনা নয়। এখানে দেখানো হবে কীভাবে পুরো Generative AI-assisted SLR workflow-এ transparency, source verification, data protection, human accountability এবং reproducibility বজায় রাখা যায়।",
+      "মূল নীতি: AI-generated suggestion ≠ Source-supported evidence ≠ Researcher-approved decision."
+    ],
+    "chips": [
+      "AI Use Log",
+      "Citation Verification",
+      "Data Classification",
+      "Bias Audit",
+      "Six-Stage Funnel",
+      "Incident Response"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01",
+      "title": "Research Governance Framework",
+      "lede": "AI-assistance, human accountability ও reproducibility-এর সম্পর্ক।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "🔍 Researcher Accountability"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Final intellectual and ethical responsibility rests with the researcher. কোনো সিদ্ধান্তের দায়িত্ব AI-কে transfer করা যায় না।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "🤖 AI Assistance"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Search support, summarisation, coding assistance, provisional classification. Output = suggestion, not fact।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "📚 Evidence Verification"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Original sources, methodological inspection, citation and data checks. সমস্ত গুরুত্বপূর্ণ claim source-based যাচাই।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "🔗 Audit Trail & Reproducibility"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Search logs · AI logs · decision logs · verification records. ছয় মাস পরেও পুনরুৎপাদনযোগ্য।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI ব্যবহারের নৈতিকতা কোনো আলাদা শেষ ধাপ নয়। এটি Research Funnel, Literature Mapping এবং R Analysis — সব জায়গায় কার্যকর থাকে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Evidence Status — remember these distinctions"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Status",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "🤖 AI-generated suggestion"
+                }
+              ],
+              [
+                {
+                  "text": "AI তৈরি করেছে, যাচাই হয়নি।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "💡 Researcher-proposed idea"
+                }
+              ],
+              [
+                {
+                  "text": "গবেষক conceptual ভাবে প্রস্তাব করেছেন, empirical support স্পষ্ট নয়।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "📖 Source-supported information"
+                }
+              ],
+              [
+                {
+                  "text": "Original source থেকে যাচাই করা তথ্য।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "⚠️ Unverified assumption"
+                }
+              ],
+              [
+                {
+                  "text": "ধরে নেওয়া হয়েছে, source-নির্ভর নয়।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "✔ Researcher-approved decision"
+                }
+              ],
+              [
+                {
+                  "text": "গবেষক অনুমোদন করেছেন — তবে এটি empirical proof নয়।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "🔍 Potential evidence gap"
+                }
+              ],
+              [
+                {
+                  "text": "সম্ভাব্য শূন্যতা; আরও যাচাই দরকার।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "🎯 Potential research gap"
+                }
+              ],
+              [
+                {
+                  "text": "সম্ভাব্য গবেষণা-শূন্যতা; source-based justification প্রয়োজন।"
+                }
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Human–AI Responsibility Matrix",
+      "lede": "প্রতিটি research activity-তে AI ও researcher-এর দায়িত্ব স্পষ্ট।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি row click করুন — विस्तारিত তথ্য দেখবেন।"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI কখনো স্বাধীনভাবে final inclusion / exclusion / theoretical / methodological decision নেবে না। এই ধরনের প্রতিটি সিদ্ধান্ত researcher-এর documented decision।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03",
+      "title": "AI Use Disclosure & Documentation",
+      "lede": "AI ব্যবহার করলেই গবেষণা অগ্রহণযোগ্য হয় না — কিন্তু কীভাবে, কোথায়, কী উদ্দেশ্যে ব্যবহার হয়েছে তা নথিবদ্ধ করা জরুরি।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Use Log — editable example"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের log-টি একটি প্রস্তাবিত স্ট্রাকচার। আপনার নিজের project folder-এ এটি রাখুন (যেমন "
+            },
+            {
+              "text": "00_admin/ai_use_log.csv",
+              "code": true
+            },
+            {
+              "text": ")। কোনো entry server-এ persist হয় না।"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Date",
+            "Platform",
+            "Model/Ver",
+            "Stage",
+            "Task",
+            "Prompt ref",
+            "Output",
+            "Action",
+            "Verification",
+            "Notes",
+            ""
+          ],
+          "rows": [
+            [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "সব AI interaction-এর সম্পূর্ণ transcript সংরক্ষণ সব ক্ষেত্রে বাধ্যতামূলক — এমন দাবি সঠিক নয়। Research requirement, institutional policy এবং journal guideline অনুযায়ী উপযুক্ত documentation রাখুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "\"AI দ্বারা সম্পূর্ণভাবে সম্পন্ন\" — বরং সুনির্দিষ্টভাবে লিখুন কোন task-এ, কী উদ্দেশ্যে, কী সীমাবদ্ধতায় ব্যবহার হয়েছে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04",
+      "title": "Source Verification & Hallucination Control",
+      "lede": "AI-generated claim যাচাইয়ের সাতটি ধাপ এবং একটি interactive simulator।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Verification Pathway"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 1"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন নির্দিষ্ট তথ্য, citation, quotation বা interpretation যাচাই করতে হবে — লিখে ফেলুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 2"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "DOI, publisher page, repository, official document।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 3"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Author, title, year, journal, DOI, document type।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 4"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Page number, context, methodology, limitation মিলিয়ে দেখুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 5"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI অর্থ বদলেছে? অতিরঞ্জিত করেছে? Context বাদ দিয়েছে?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "সব পার্থক্য স্পষ্টভাবে লিপিবদ্ধ করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 7"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Accept / Revise / Reject / Further verification required — যেটি বেছে নিন, তার কারণ লিখুন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Citation Verification Simulator"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের simulation-এ একটি "
+            },
+            {
+              "text": "সম্পূর্ণ কাল্পনিক",
+              "bold": true
+            },
+            {
+              "text": " AI-generated citation দেওয়া আছে। ধাপে ধাপে যাচাই করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "SIMULATED"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Citation Verification — exercise"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠ SIMULATED EXAMPLE — NOT A REAL SOURCE"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI assistant আপনাকে নিচের citation দিয়েছে:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI দাবি করছে:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 1 — প্রথমে কী করবেন?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI দাবিটা সরাসরি গ্রহণ করব — দেখতে বিশ্বাসযোগ্য"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Original source-টা খুঁজে বের করব (DOI দিয়ে)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Title-এর ভিত্তিতে দাবিটা মেনে নেব"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "SIMULATED — continuing exercise"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "আপনি DOI"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "চেক করলেন এবং দেখলেন:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "তাহলে আপনি কীভাবে আরও verify করবেন?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 2 — DOI resolve না হলে কী করবেন?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Citation-টা বাতিল করে দেব — সবই ভুয়া"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Author + title + journal search করব (Google Scholar, Crossref, publisher site-এ)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Author-কে সরাসরি email করব"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "SIMULATED — final decision"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "আপনি author + title search করলেন এবং"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "(এই simulation-এ)।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-এর দাবি:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Citation-টি real নয় — সম্ভবত hallucinated। এখন আপনার চূড়ান্ত সিদ্ধান্ত কী?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 3 — চূড়ান্ত decision কী?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Citation & claim সরাসরি বাদ দেব — verification log-এ record করব"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Citation রাখব, শুধু \"may be related\" লিখে soften করব"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-কে জিজ্ঞেস করব citation-টা সঠিক কিনা"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এই simulation-এ ব্যবহৃত citation একটি সম্পূর্ণ কাল্পনিক উদাহরণ। কোনো বাস্তব scholarly source হিসেবে ব্যবহার করা যাবে না। Simulator কোনো live database verification করে না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05",
+      "title": "Privacy, Confidentiality & Personal Data",
+      "lede": "কোন data AI-tool-এ দেওয়া নিরাপদ, কোনটা নয় — স্পষ্ট শ্রেণীবিভাগ।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Data Classification"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Data category",
+            "AI tool-এ ব্যবহারের আগে"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Publicly available bibliographic metadata",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Tool terms & intended use পরীক্ষা করুন"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Publicly available article abstracts",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Platform terms & copyright context পরীক্ষা করুন"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Copyrighted full-text PDFs",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Licence, institutional access & tool terms পরীক্ষা করুন"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Unpublished research data",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Permission, consent & institutional policy পরীক্ষা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Personal or identifiable data",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Data minimisation, protection & approval নিশ্চিত করুন"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Confidential interviews / sensitive field notes",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "অনুমোদন ছাড়া public AI-তে upload করা যাবে না"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Data Safety Decision Tool"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "আপনার data category বেছে নিন — সংশ্লিষ্ট সতর্কতা দেখাবে।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Select a data category above"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Personal identifiers অপ্রয়োজনে সংগ্রহ বা upload করা যাবে না"
+                  }
+                ],
+                [
+                  {
+                    "text": "Pseudonymisation এবং anonymisation এক নয় — pseudonymised data-তেও re-identification risk থাকে"
+                  }
+                ],
+                [
+                  {
+                    "text": "Platform-এর data-use, retention & training terms সময়ে সময়ে পরিবর্তিত হয় — current official terms যাচাই করুন"
+                  }
+                ],
+                [
+                  {
+                    "text": "Copyrighted PDF upload করার অধিকার আছে — ধরে নেওয়া যাবে না"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06",
+      "title": "Copyright, Attribution & Academic Integrity",
+      "lede": "চারটি মূল violation এবং একটি case study।",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Violation",
+            "Description"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Plagiarism",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "অন্যের ধারণা, ভাষা বা কাজ যথাযথ attribution ছাড়া নিজের নামে উপস্থাপন।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Fabricated citation",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "বাস্তবে নেই বা যাচাই করা হয়নি — এমন citation তৈরি বা ব্যবহার।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Quotation distortion",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "মূল লেখার বক্তব্য বা context বদলে quotation ব্যবহার।"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Undisclosed AI assistance",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "প্রযোজ্য institutional/journal policy অনুযায়ী AI ব্যবহার গোপন রাখা।"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Case Study — interactive"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "SCENARIO · Environmental Displacement and Local Politics in Bangladesh"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI একটি paper-এর summary দিয়েছে। Summary-তে একজন author-এর বক্তব্যকে এমনভাবে উপস্থাপন করা হয়েছে যেন তিনি"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "(\"local government decisions caused increased displacement\")। কিন্তু আপনি original paper দেখলেন — সেখানে শুধু"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "দেখানো হয়েছে, causation নয়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "আপনি কী করবেন?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI summary সরাসরি ব্যবহার করব — AI ভুল করবে না"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Original paper-এর ভাষা অনুযায়ী claim revise করব (\"associated with\" / \"correlated with\")"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Claim পুরোপুরি বাদ দেব"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Original source-এ ফিরে যাব, methodology যাচাই করব, তারপর যেটি appropriate সেটি করব"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI-generated text-কে নিজে থেকেই \"plagiarism-free\" বা \"copyright-safe\" বলা যাবে না। AI ব্যবহারের disclosure requirement সব journal-এ অভিন্ন — এমন দাবিও করা যাবে না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07",
+      "title": "Bias & Literature Coverage",
+      "lede": "AI-সহায়ক search-ও bias-মুক্ত নয়। Coverage audit করুন।",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Bias type",
+            "Risk"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Language bias",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "শুধু ইংরেজি search — বাংলা ও অন্যান্য ভাষার গবেষণা বাদ পড়ে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Geographic bias",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Global North-এর source বেশি prominent"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Database indexing bias",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "কিছু journal/repository index-এ নেই"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Disciplinary bias",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Interdisciplinary work কম দেখা যায়"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Citation & visibility bias",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "বেশি cited = বেশি prominent"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Algorithmic ranking bias",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Search engine-এর ranking opaque"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Publication bias",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Negative/inconclusive findings কম প্রকাশিত"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Continuous example — Coverage audit"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বিষয়: "
+                },
+                {
+                  "text": "Environmental Displacement and Local Politics in Bangladesh",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI যদি শুধু ইংরেজি journal literature এবং international citation ranking-এ বেশি থাকা source সামনে আনে, তাহলে নিচের materials বাদ পড়তে পারে:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "বাংলা ভাষার রিপোর্ট"
+                  }
+                ],
+                [
+                  {
+                    "text": "সরকারি নথি (Ministry of Environment, Forest and Climate Change, etc.)"
+                  }
+                ],
+                [
+                  {
+                    "text": "স্থানীয় NGO / research institute-এর প্রকাশনা"
+                  }
+                ],
+                [
+                  {
+                    "text": "Regional repositories ও conference proceedings"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Coverage audit checklist"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "1English & Bangla search terms তুলনা করেছি",
+            "2একাধিক database & repository ব্যবহার করেছি",
+            "3Government & institutional sources আলাদাভাবে অনুসন্ধান করেছি",
+            "4Search date & database coverage record করেছি",
+            "5Missing perspectives & exclusion reasons নথিবদ্ধ করেছি"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কম সংখ্যক publication পাওয়া মানেই research gap নয়। এটি database coverage, language, search strategy বা indexing-এর সীমাবদ্ধতাও হতে পারে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08",
+      "title": "Integrity Across the Six-Stage Funnel",
+      "lede": "প্রতিটি stage-এ integrity risk, researcher responsibility ও documentation checkpoint।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 1"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Subject Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Risk:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-এর প্রস্তাবকে গবেষকের নির্বাচিত বিষয় হিসেবে ভুলভাবে উপস্থাপন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Task:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "বিষয় নির্বাচনের কারণ লিপিবদ্ধ করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Document:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "selection rationale in"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 2"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Research Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Risk:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Scope নির্বাচনে AI-এর প্রভাব অপ্রকাশিত।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Task:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Scope selection-এর rationale নথিবদ্ধ করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Document:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "scope rationale in protocol"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 3"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Problem Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Risk:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-generated tension-কে established scholarly problem বলা।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Task:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি সমস্যাকে source-supported হিসেবে যাচাই করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Document:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "evidence status per claim"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 4"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Problem Identification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Risk:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Problem statement & research question-এর source basis যাচাই না করা।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Task:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি key term-এর source-based justification রাখুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Document:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "RQ justification log"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 5"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Research Design"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Empirical Research Design এবং Literature Review Configuration conceptually আলাদা রাখুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Risk:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Methodological decision-এর source ভিত্তি অপরিষ্কার।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Task:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Search protocol, inclusion criteria & methodological decisions সুনির্দিষ্টভাবে লিখুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Document:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "protocol, search log, decision log"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Literature Mapping"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Risk:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Candidate theme, source-supported pattern ও potential gap গুলিয়ে ফেলা।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Task:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি theme-এর evidence status tag রাখুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Document:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "mapping worksheet with evidence-status column"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Stage 5-এ"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এবং"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "— এই দুইটি আলাদা বিষয়। একটিকে অন্যটির সঙ্গে মিশিয়ে ফেলা যাবে না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "R, Data & Technical Security",
+      "lede": "Page 8-এর R Laboratory-এর সঙ্গে সরাসরি যুক্ত। Credentials, private files ও data separation।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Environment security checklist"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "1Credentials in .Renviron / .envAPI keys, DB passwords কখনো public HTML, GitHub, বা shared prompt-এ রাখবেন না",
+            "2.gitignore configured.env, .Renviron, *.key, private PDFs, sensitive data",
+            "3Bibliographic metadata ↔ personal data separatedদুই ধরনের data আলাদা folder-এ রাখুন",
+            "4Encrypted backupVersioned & encrypted backup রাখুন; access control ব্যবহার করুন",
+            "5Package versions & script versions documentedrenv.lock, Git commits, Quarto reports"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Zotero safety note"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Zotero-এর active data directory সরাসরি Dropbox, OneDrive বা Google Drive-এর synced folder-এ রাখা উচিত নয়। এতে database corruption-এর ঝুঁকি রয়েছে। Zotero-এর নিজস্ব sync এবং সঠিক backup workflow অনুসরণ করুন। Sync ও backup — এই দুটি আলাদা function।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Practice",
+            "Why"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Zotero sync ব্যবহার করুন (cloud drive নয়)"
+                }
+              ],
+              [
+                {
+                  "text": "Database integrity protected"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Regular local backup রাখুন"
+                }
+              ],
+              [
+                {
+                  "text": "Sync-এর বাইরে recovery option"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "PDF folder আলাদা রাখুন"
+                }
+              ],
+              [
+                {
+                  "text": "Selective sync & storage management"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Shared library-এ sensitive files এড়ান"
+                }
+              ],
+              [
+                {
+                  "text": "Collaborator access control"
+                }
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Research Integrity Incident Response",
+      "lede": "Risk register ও চার-ধাপের incident response flow।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Risk register"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Risk",
+            "Possible response"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Fabricated citation detected"
+                }
+              ],
+              [
+                {
+                  "text": "Citation বাদ/সংশোধন, verification log update"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Incorrect AI summary"
+                }
+              ],
+              [
+                {
+                  "text": "Original source পুনরায় পরীক্ষা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Confidential data uploaded"
+                }
+              ],
+              [
+                {
+                  "text": "Tool use বন্ধ, supervisor/data officer-এর নির্দেশনা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "API key exposed"
+                }
+              ],
+              [
+                {
+                  "text": "Key revoke/rotate, repository & logs পরীক্ষা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Duplicate records incorrectly deleted"
+                }
+              ],
+              [
+                {
+                  "text": "Raw data থেকে recovery, deduplication rule revise"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Undisclosed AI use discovered"
+                }
+              ],
+              [
+                {
+                  "text": "Journal/institution policy অনুযায়ী disclosure বা correction"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Misleading quotation"
+                }
+              ],
+              [
+                {
+                  "text": "Original passage-এ ফিরে যাওয়া, quotation context পুনরুদ্ধার"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Incident Response Flow"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Stop"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ঝুঁকিপূর্ণ কাজ বন্ধ করুন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Contain"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "তথ্যের আরও বিস্তার বা ক্ষতি সীমিত করুন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Document"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কী ঘটেছে, কখন, কোন data/tool জড়িত — রেকর্ড করুন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Escalate & Correct"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Supervisor, institution, data protection authority বা publisher-এর নির্দেশনা অনুসরণ করুন।"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এটি একটি শিক্ষামূলক protocol। বাস্তব incident-এ প্রতিষ্ঠানের নির্ধারিত policy অগ্রাধিকার পাবে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "AI Policy & Publication Governance",
+      "lede": "ICMJE, PRISMA 2020, UNESCO — reference হিসেবে, সর্বজনীন আইন হিসেবে নয়।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "ICMJE"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI ব্যবহারের disclosure, human authorship accountability, এবং AI-কে author না করার নির্দেশনা। Medical journal কেন্দ্রিক — অন্যান্য discipline-এ reference হিসেবে ব্যবহার্য।"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "PRISMA 2020"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Systematic review-এর "
+                },
+                {
+                  "text": "reporting guideline",
+                  "bold": true
+                },
+                {
+                  "text": " — review methodology নয়। Reporting completeness-এর জন্য checklist ও flow diagram।"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "UNESCO"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Human-centred, accountable এবং privacy-conscious GenAI use-এর নীতি। Education ও research-এর জন্য।"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Zotero"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Data storage, sync এবং database protection-এর official documentation।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি প্রতিষ্ঠান বা journal-এর policy অন্য প্রতিষ্ঠান বা journal-এ স্বয়ংক্রিয়ভাবে প্রযোজ্য নয়। আপনার বিশ্ববিদ্যালয়, supervisor, funder এবং target journal-এর"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "policy আলাদাভাবে পরীক্ষা করুন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kicker": "Section 12",
+      "title": "Governance Readiness Assessment",
+      "lede": "Self-assessment checklist — external certification নয়।",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "01AI ব্যবহারের উদ্দেশ্য ও সীমা নির্ধারণ করেছি",
+            "02AI Use Log তৈরি করেছি",
+            "03AI-generated citation ও quotation যাচাই করেছি",
+            "04Original source ছাড়া গুরুত্বপূর্ণ claim গ্রহণ করিনি",
+            "05Sensitive data ব্যবহারের আগে consent & institutional policy যাচাই করেছি",
+            "06Copyright ও licence-এর সীমাবদ্ধতা বিবেচনা করেছি",
+            "07Search coverage ও language bias পরীক্ষা করেছি",
+            "08Screening ও research decisions-এর log রেখেছি",
+            "09API credentials ও private files সুরক্ষিত রেখেছি",
+            "10Journal ও institutional AI disclosure requirements পরীক্ষা করেছি",
+            "11Final analysis ও conclusions-এর জন্য মানবিক accountability বজায় রেখেছি"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 / 11"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "items complete"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Checklist completion কেবল self-reported readiness। এটি কোনো external ethics approval, legal compliance certification বা গবেষণার integrity certification নয়। Institutional Ethics Committee বা supervisor-এর অনুমোদন আলাদা প্রক্রিয়া।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "আপনার progress শুধু এই browser-এ save হয়। Export করে রাখলে পরে অন্য browser-এ Import করা যাবে।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "kicker": "Reference & Policy Library",
+      "title": "Reference & Policy Library",
+      "lede": "Primary guidance — সর্বদা current version যাচাই করুন।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "ICMJE — Use of AI by Authors"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI disclosure, authorship, human accountability।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "ICMJE — Recommendations"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Authors, reviewers ও editors-এর দায়িত্ব।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "PRISMA 2020"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Systematic review reporting checklist & flow diagram।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "UNESCO — GenAI in Education & Research"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Human-centred AI use guidance।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "Zotero — Data Directory"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Data storage, backup ও database protection।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "Zotero — Syncing"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Safe syncing practices।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "ICMJE মূলত medical journal কেন্দ্রিক — অন্যান্য discipline-এর জন্য এটি একটি গুরুত্বপূর্ণ reference, সর্বজনীন বাধ্যতামূলক policy নয়। PRISMA-কে reporting guideline হিসেবে ব্যবহার করুন — research methodology বা literature search-এর বিকল্প হিসেবে নয়। UNESCO-র নির্দেশনা general principle দেয় — specific institutional policy নয়।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "kicker": "",
+      "title": "handoff",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Governance Module Completion"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Page 9 Learning Output — আপনি এখন:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "AI-use boundaries নির্ধারণ করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "একটি functional AI Use Log তৈরি ও পরিচালনা করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "AI-generated citation/claim যাচাইয়ের সাত-ধাপ প্রক্রিয়া প্রয়োগ করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "Sensitive data-র শ্রেণীবিভাগ ও সুরক্ষা বুঝতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "Copyright, bias ও coverage-related risk চিহ্নিত করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "ছয়টি research stage-এ integrity control প্রয়োগ করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "Incident হলে চার-ধাপ response প্রয়োগ করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "Journal/institution-নির্দিষ্ট AI disclosure প্রস্তুত করতে পারবেন"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Next: Page 10 — Complete Research Workflow Checklist & Final QA",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Subject Area থেকে Literature Mapping, R Analysis এবং final reporting পর্যন্ত প্রতিটি কাজের completion, deliverables, verification ও readiness এক জায়গায় পরীক্ষা করবেন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Continue to Page 10 →",
+              "href": "09-checklist.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

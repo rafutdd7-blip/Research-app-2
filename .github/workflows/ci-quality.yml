@@ -1,0 +1,27 @@
+name: RIL CI Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Generate dist SHA-256 checksums
+        run: find dist -type f | sort | xargs sha256sum > dist-SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ril-dist-checksums
+          path: dist-SHA256SUMS.txt

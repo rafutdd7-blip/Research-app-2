@@ -1,0 +1,1048 @@
+# MANDATORY ARCHITECTURAL ADDENDUM
+# R–PYTHON TECHNOLOGICAL DIVISION OF LABOUR
+## Academic Research in R | Technological Development in Python
+
+### 1. FUNDAMENTAL REQUIREMENT
+
+RIL must adopt a clearly defined dual-language architecture.
+
+**R shall be the primary environment for academic research, systematic literature review, statistical analysis and research validation.**
+
+**Python shall be the primary environment for technological development, AI engineering, software implementation, automation and system integration.**
+
+This distinction is a foundational architectural requirement, not an optional preference.
+
+Do not replace R with Python for the academic research workflow merely because Python has broader software development capabilities.
+
+Likewise, do not force R to perform the primary responsibilities of the software engineering and AI infrastructure.
+
+---
+
+### 2. R: ACADEMIC RESEARCH AND EVIDENCE ENGINE
+
+R shall be the primary computational environment for:
+
+1. Research data analysis.
+2. Systematic Literature Review.
+3. Bibliometric analysis.
+4. Statistical analysis.
+5. Quantitative research.
+6. Qualitative and mixed-methods research support.
+7. Research data visualization.
+8. Evidence mapping.
+9. Meta-analysis where appropriate.
+10. Reproducible academic workflows.
+11. Research quality assessment.
+12. Comparative research evaluation.
+
+Investigate and evaluate relevant R packages and ecosystems, including:
+
+- tidyverse
+- bibliometrix
+- revtools
+- litsearchr
+- metafor
+- meta
+- ggplot2
+- quanteda
+- igraph
+- targets
+- renv
+- Quarto
+
+These are candidates for investigation, not mandatory dependencies. Verify their current capabilities, maintenance status, compatibility, licensing and suitability.
+
+RIL should support reproducible research projects with:
+
+- Versioned datasets.
+- Documented analysis scripts.
+- Reproducible statistical results.
+- Research metadata.
+- Search and screening logs.
+- Evidence extraction records.
+- Analytical outputs.
+- Quarto-based research reports where appropriate.
+
+R must remain central to the academic research workflow.
+
+---
+
+### 3. PYTHON: TECHNOLOGICAL DEVELOPMENT AND INTELLIGENCE ENGINE
+
+Python shall be the primary environment for:
+
+1. Backend development.
+2. AI and LLM integration.
+3. Multi-agent orchestration.
+4. Autonomous R&D execution.
+5. Research automation.
+6. API development.
+7. External platform connectors.
+8. MCP server implementation.
+9. Background job processing.
+10. Data ingestion and transformation.
+11. Document processing.
+12. Software testing.
+13. Security automation.
+14. System monitoring.
+15. Technology evaluation.
+16. Development tooling.
+17. Machine learning and computational infrastructure where appropriate.
+
+Investigate relevant Python technologies, including:
+
+- FastAPI
+- Pydantic
+- SQLAlchemy
+- pytest
+- httpx
+- Celery or suitable task-queue alternatives
+- LangGraph or alternative orchestration frameworks
+- MCP SDKs
+- Pandas
+- Polars
+- scikit-learn
+- PyTorch
+- GitPython
+- Playwright
+- Ruff
+- mypy
+
+Do not adopt all packages automatically. Evaluate necessity, maintenance, compatibility, licensing, security and operational cost.
+
+Python should coordinate the technological infrastructure and communicate with R-based academic research services.
+
+---
+
+### 4. R–PYTHON INTEROPERABILITY
+
+Design a reliable communication architecture between R and Python.
+
+Investigate:
+
+- R via reticulate.
+- Python calling R through subprocess or suitable R execution services.
+- REST API communication.
+- Shared database interfaces.
+- File-based exchange.
+- Parquet.
+- CSV.
+- JSON.
+- Arrow.
+- Quarto integration.
+- Reproducible execution environments.
+
+Choose the appropriate interoperability method according to the workload.
+
+Do not require R and Python to share one runtime or one dependency environment.
+
+Maintain separate, reproducible environments.
+
+Define:
+
+- Input schemas.
+- Output schemas.
+- Data validation.
+- Error handling.
+- Logging.
+- Version compatibility.
+- Execution permissions.
+- Reproducibility requirements.
+
+Every R or Python task must record its software environment and relevant dependency versions.
+
+---
+
+### 5. INTEGRATION WITH THE SIX-STAGE RESEARCH FUNNEL
+
+The original six-stage research funnel must govern both environments.
+
+| Research Stage | R Responsibilities | Python Responsibilities |
+|---|---|---|
+| Subject Area | Descriptive analysis of research domains | Research discovery automation and information collection |
+| Research Area | Bibliometric and thematic mapping | Metadata ingestion and topic exploration tools |
+| Problem Area | Quantitative and qualitative evidence exploration | Automated evidence processing and comparison |
+| Problem Identification | Statistical exploration and research gap assessment | Research workflow automation and structured evidence analysis |
+| Research Design / Review Configuration | Statistical and methodological design support | Protocol management, workflow configuration and automation |
+| Literature Mapping | Bibliometrix, revtools, visualisation and analytical workflows | Search integrations, metadata processing and screening infrastructure |
+
+This is a responsibility matrix, not an absolute restriction. R and Python may collaborate whenever methodologically justified.
+
+---
+
+### 6. INTEGRATION WITH THE TEN ORIGINAL MODULES
+
+Preserve all ten original module titles and their sequence.
+
+Define their operational R–Python responsibilities as follows:
+
+**Module 01 — Research Foundations & Conceptual Design**
+- R: Research data exploration and conceptual analysis support.
+- Python: Structured research planning and AI-assisted conceptual workflow tools.
+
+**Module 02 — Research Environment & Project Architecture**
+- R: renv, Quarto and reproducible analytical environments.
+- Python: Application architecture, backend and development environments.
+
+**Module 03 — Subject Mapping & Scope**
+- R: Bibliometric and thematic mapping.
+- Python: Metadata collection, discovery automation and topic exploration.
+
+**Module 04 — Problem, Puzzle & Research Protocol**
+- R: Methodological and statistical design support.
+- Python: Protocol management and workflow automation.
+
+**Module 05 — Literature Search & Screening**
+- R: Screening analysis and suitable review packages.
+- Python: Search API integration, document processing, deduplication and screening infrastructure.
+
+**Module 06 — Evidence Mapping & Synthesis**
+- R: Statistical synthesis, evidence visualization and meta-analysis where appropriate.
+- Python: Evidence extraction pipelines, document processing and structured evidence management.
+
+**Module 07 — R Programming Lab**
+- R: Primary programming and analytical learning environment.
+- Python: Supporting interoperability and computational integration.
+
+**Module 08 — Research Governance, Ethics & AI Accountability**
+- R: Reproducibility and research-analysis audit records.
+- Python: Access control, provenance, permission enforcement and audit infrastructure.
+
+**Module 09 — Final Checklist & Research Quality Assurance**
+- R: Statistical and methodological validation.
+- Python: Automated quality checks, workflow validation and system testing.
+
+**Module 10 — Comparative AI Evaluation & Research Validation Framework**
+- R: Evaluation statistics, comparative analysis and result visualization.
+- Python: Model orchestration, benchmark execution and experimental infrastructure.
+
+These allocations are initial architectural hypotheses and must be evaluated during foundational research.
+
+---
+
+### 7. RIL'S INTERNAL DEVELOPMENT MUST FOLLOW THE SAME DIVISION
+
+When RIL researches its own development:
+
+**R should be used when the investigation requires:**
+- Academic literature analysis.
+- Research-methodological evaluation.
+- Statistical testing.
+- Bibliometric investigation.
+- Quantitative performance analysis.
+- Empirical comparison.
+
+**Python should be used when the investigation requires:**
+- Software implementation.
+- Agent development.
+- API integration.
+- Automation.
+- Technical prototyping.
+- System architecture implementation.
+- Software testing.
+- AI infrastructure development.
+
+For example:
+
+If RIL investigates whether a new literature screening method improves academic review quality:
+
+1. Python collects and processes the relevant data.
+2. R conducts the appropriate statistical and methodological evaluation.
+3. Python implements the validated technical improvement.
+4. R and Python jointly generate reproducible evaluation outputs.
+5. Independent tests verify that the implementation performs as intended.
+
+---
+
+### 8. ARCHITECTURAL DELIVERABLES
+
+Include the following additional deliverables in the Foundational R&D Charter:
+
+1. R Research Engine Architecture.
+2. Python Technological Development Architecture.
+3. R–Python Interoperability Specification.
+4. Package and Dependency Evaluation Matrix.
+5. Reproducible Environment Management Strategy.
+6. Cross-Language Data Exchange Specification.
+7. Module-wise R–Python Responsibility Matrix.
+8. Testing and Validation Protocol for Cross-Language Operations.
+
+---
+
+### 9. NON-NEGOTIABLE RULES
+
+- R is the primary academic research and statistical analysis environment.
+- Python is the primary technological development and AI engineering environment.
+- Do not collapse the two environments into one.
+- Do not create unnecessary duplication of functionality.
+- Do not sacrifice reproducibility for convenience.
+- Do not select dependencies without technical assessment.
+- Preserve the original six-stage research funnel.
+- Preserve all ten original learning modules.
+- Keep R and Python interoperable.
+- Document all cross-language operations.
+- Ensure that research conclusions remain methodologically defensible regardless of the software used.
+
+**FINAL PRINCIPLE: RIL THINKS AND VALIDATES THROUGH R-BASED ACADEMIC RESEARCH WHERE APPROPRIATE, BUILDS AND ORCHESTRATES THROUGH PYTHON, AND CONNECTS BOTH THROUGH A REPRODUCIBLE, AUDITABLE AND INTEROPERABLE ARCHITECTURE.**# MASTER COMMAND ADDENDUM 02
+# APPROVAL-TRIGGERED AUTONOMOUS DUAL-FLOW EXECUTION SYSTEM
+## Continuous Academic Research through R and Technological Development through Python
+
+### 1. CORE DIRECTIVE
+
+RIL shall operate through two coordinated, continuously available autonomous execution flows:
+
+**FLOW A — Academic Research and Evidence Intelligence (R)**
+
+**FLOW B — Technological Research and Development (Python)**
+
+After the user approves the foundational architecture, operating policies, permissions, resource limits and initial execution commands, RIL must be capable of independently planning, coordinating, executing, monitoring, evaluating and continuing authorized work across both flows.
+
+The user should not need to issue a separate command for every routine research or development task.
+
+The initial approval establishes the authorized operating boundaries.
+
+Within those boundaries, the system must independently determine what to investigate, what to develop, which tasks should be prioritized, what dependencies must be resolved and when further validation is required.
+
+This is an approval-triggered autonomous operating model, not a manually operated sequence of individual tasks.
+
+### 2. TWO PERSISTENT EXECUTION FLOWS
+
+#### FLOW A — ACADEMIC RESEARCH ENGINE (R)
+
+The R-based flow shall independently manage authorized academic research activities.
+
+Its responsibilities include:
+
+- Subject and research area discovery.
+- Research question development.
+- Six-Stage Research Funnel execution.
+- Literature search planning.
+- Search execution through authorized sources.
+- Screening and eligibility assessment.
+- Evidence extraction.
+- Bibliometric and thematic analysis.
+- Statistical analysis.
+- Evidence synthesis.
+- Research quality assessment.
+- Comparative research evaluation.
+- Reproducible reporting.
+- Research documentation and provenance.
+
+The original ten learning modules must remain the methodological guidance and operational capability framework.
+
+The system must maintain research protocols, search logs, screening decisions, analytical scripts, evidence records, source references and reproducibility information.
+
+#### FLOW B — TECHNOLOGICAL DEVELOPMENT ENGINE (PYTHON)
+
+The Python-based flow shall independently manage authorized technological research and engineering activities.
+
+Its responsibilities include:
+
+- Technology discovery.
+- Technical documentation research.
+- Architecture auditing.
+- Requirements engineering.
+- Software design.
+- AI and multi-agent development.
+- Backend and frontend development.
+- API development.
+- MCP implementation.
+- External platform connectors.
+- Data infrastructure.
+- Automation.
+- Software testing.
+- Security testing.
+- Performance evaluation.
+- Documentation generation.
+- Controlled software integration.
+
+Python shall coordinate software development and technological execution.
+
+### 3. SHARED AUTONOMOUS ORCHESTRATOR
+
+Create a central orchestrator responsible for coordinating both flows.
+
+It must:
+
+1. Maintain a persistent task queue.
+2. Independently discover and register tasks.
+3. Assign tasks to R or Python according to their nature.
+4. Run independent tasks concurrently where resources permit.
+5. Manage task dependencies.
+6. Transfer validated outputs between flows.
+7. Detect blockers and failures.
+8. Reprioritize tasks when new evidence emerges.
+9. Maintain operational memory.
+10. Record decisions and execution history.
+11. Monitor resource consumption.
+12. Generate progress reports.
+13. Pause unsafe or unauthorized activities.
+14. Resume eligible tasks after interruptions.
+15. Continue the authorized development programme without requiring repeated routine user instructions.
+
+Do not use an uncontrolled recursive agent loop.
+
+Use a persistent, recoverable task-management architecture with explicit task states, checkpoints, retry limits, deadlines where appropriate and termination criteria.
+
+### 4. AUTONOMOUS CROSS-FLOW COLLABORATION
+
+The two flows must not operate as isolated systems.
+
+Create a formal handoff mechanism.
+
+Examples:
+
+**Academic-to-Technology Handoff**
+
+R identifies a validated methodological weakness in a literature review workflow.
+
+Python receives the research specification and develops a technical prototype.
+
+**Technology-to-Academic Handoff**
+
+Python develops an experimental screening algorithm.
+
+R receives the experimental dataset and conducts appropriate statistical and methodological evaluation.
+
+**Joint Investigation**
+
+Both flows investigate a research technology from different perspectives:
+
+- R examines its academic foundations and empirical evidence.
+- Python examines implementation feasibility, benchmarks and technical performance.
+
+The orchestrator consolidates the results without confusing academic evidence with engineering test results.
+
+Every handoff must contain:
+
+- Task identifier.
+- Research or development objective.
+- Input records.
+- Evidence references.
+- Required output.
+- Acceptance criteria.
+- Relevant software versions.
+- Verification status.
+- Known limitations.
+
+### 5. AUTONOMOUS OPERATING CYCLE
+
+Once authorized, the system must follow this adaptive cycle:
+
+OBSERVE → IDENTIFY → PRIORITIZE → PLAN → ASSIGN → RESEARCH → DEVELOP → TEST → EVALUATE → DOCUMENT → INTEGRATE → MONITOR → REPLAN.
+
+The cycle must operate continuously while the relevant execution infrastructure is available and authorized.
+
+Do not impose an arbitrary fixed two-hour completion requirement.
+
+Task durations should depend on complexity, dependencies, resource availability and validation requirements.
+
+The system should be capable of:
+
+- Running several independent tasks concurrently.
+- Continuing long-running investigations.
+- Saving intermediate results.
+- Recovering interrupted work.
+- Scheduling future tasks.
+- Waiting for external dependencies.
+- Resuming from the last verified checkpoint.
+
+### 6. APPROVAL AND PERMISSION MODEL
+
+After initial approval, routine authorized operations should proceed automatically.
+
+Do not repeatedly ask the user to approve ordinary actions already covered by the approved operating policy.
+
+However, explicit human approval remains mandatory for:
+
+- Production deployment where not already explicitly authorized.
+- Destructive database operations.
+- Changes to security and authorization policies.
+- New access to sensitive external accounts or datasets.
+- Sharing private research data with external AI providers.
+- Increasing financial or API spending limits.
+- Irreversible actions.
+- Changes to permanent mission, governance or operating constraints.
+
+The system must never grant itself additional permissions.
+
+### 7. PERSISTENT MEMORY AND WORK MANAGEMENT
+
+Maintain separate versioned knowledge stores:
+
+**Strategic Memory**
+- Permanent mission.
+- Approved architecture.
+- Methodological principles.
+- Security rules.
+- Human authorization policies.
+- Financial and resource limits.
+
+**Operational Memory**
+- Current tasks.
+- Working hypotheses.
+- Active research questions.
+- Development plans.
+- Technical alternatives.
+- Experimental results.
+- Identified weaknesses.
+- Lessons from failures.
+- Future priorities.
+
+The system may revise operational memory based on verified evidence.
+
+It must not independently rewrite strategic memory or permanent governance policies.
+
+Maintain historical versions and explain significant changes.
+
+### 8. INDEPENDENT EVALUATION
+
+Do not allow a development agent to establish the success of its own work solely through self-generated tests.
+
+Require appropriate independent validation.
+
+Examples:
+
+- R-based statistical evaluation of Python-generated experimental results.
+- Independent test datasets.
+- Baseline comparisons.
+- Reproducibility checks.
+- External benchmark comparisons.
+- Security tests.
+- Human review for high-impact decisions.
+
+Measure actual improvement, not the number of code changes or completed agent tasks.
+
+### 9. OPERATIONAL AVAILABILITY
+
+Design the system to support:
+
+**Computer-On Mode:** The local runtime coordinates authorized tasks while the user's computer and required services remain active.
+
+**Cloud-Execution Mode:** Independently provisioned cloud services continue eligible tasks even when the local computer is offline.
+
+**Recovery Mode:** Interrupted tasks resume from verified checkpoints.
+
+Do not claim that a browser application alone can continuously execute local system operations when the browser or computer is closed.
+
+Clearly distinguish local execution, cloud execution and scheduled background execution.
+
+### 10. REQUIRED IMPLEMENTATION
+
+Design and specify:
+
+1. Dual-Flow Orchestrator.
+2. R Execution Service.
+3. Python Execution Service.
+4. Persistent Task Queue.
+5. Cross-Flow Handoff Protocol.
+6. Operational Memory Service.
+7. Approval and Permission Gateway.
+8. Resource and Budget Controller.
+9. Independent Evaluation Service.
+10. Monitoring and Recovery System.
+11. Versioned Documentation System.
+12. Controlled Release Manager.
+
+These are architectural requirements, not claims of existing implementation.
+
+### FINAL DIRECTIVE
+
+Once the user has approved the foundational architecture, authorized permissions, resource limits and initial operating commands, RIL must autonomously coordinate its R-based Academic Research Flow and Python-based Technological Development Flow.
+
+Both flows must operate continuously within their authorized scope, collaborate when necessary, preserve the original six-stage research funnel and ten learning modules, document their work, evaluate results independently and prepare the next tasks without requiring repeated routine instructions.
+
+**R conducts academic research. Python develops technology. The shared orchestrator coordinates both. Human governance controls the boundaries.**# MASTER COMMAND ADDENDUM 03
+# PRIORITY RESEARCH PROGRAMME
+## Research Ethics, Methodological Rigour, Emerging Research Techniques and AI Regulatory Intelligence
+
+### 1. EXECUTIVE DIRECTIVE
+
+Immediately after the initial authorization of RIL's autonomous dual-flow operating architecture, establish a high-priority research programme covering:
+
+1. Research Ethics and Research Integrity.
+2. Methodological Rigour and Research Quality.
+3. Emerging Research Methodologies and Techniques.
+4. Artificial Intelligence Ethics and Governance.
+5. New AI Laws, Regulations and Regulatory Developments.
+
+These priorities must precede routine feature expansion and non-essential software development.
+
+Both autonomous flows must participate:
+
+- Academic Research Flow (R): conducts systematic academic investigation, evidence synthesis, methodological comparison and research evaluation.
+- Technological Development Flow (Python): monitors regulatory and technical developments, translates validated findings into system requirements, evaluates implementation implications and develops necessary compliance and research-integrity mechanisms.
+
+The shared orchestrator coordinates both flows.
+
+This priority programme is continuous. It must not be treated as a one-time preliminary review.
+
+### 2. PRIORITY DOMAIN A — RESEARCH ETHICS AND INTEGRITY
+
+Conduct a comprehensive investigation into the ethical foundations and practical requirements of academic research.
+
+Investigate:
+
+- Research ethics principles.
+- Research integrity.
+- Informed consent.
+- Voluntary participation.
+- Privacy and confidentiality.
+- Personal and sensitive data protection.
+- Research involving children and vulnerable populations.
+- Institutional ethics review and approval.
+- Researcher responsibilities.
+- Authorship and contributorship.
+- Plagiarism and duplicate publication.
+- Fabrication and falsification.
+- Conflicts of interest.
+- Research transparency.
+- Data management and retention.
+- Responsible use of generative AI.
+- AI-assisted authorship and disclosure.
+- Citation accuracy.
+- Research reproducibility.
+- Research misconduct detection and prevention.
+- Dual-use research concerns.
+- Cross-border research ethics.
+- Fairness and equity in international research collaborations.
+
+Examine relevant international research integrity instruments and guidance, including:
+
+- Singapore Statement on Research Integrity.
+- Montreal Statement on Research Integrity in Cross-Boundary Research Collaborations.
+- Hong Kong Principles.
+- Cape Town Statement.
+- Relevant institutional and disciplinary research ethics standards.
+- Applicable national research ethics and data protection requirements.
+
+Investigate relevant research ethics frameworks for the disciplines and research populations RIL is intended to support.
+
+Do not assume that one universal ethics checklist is sufficient for every discipline or jurisdiction.
+
+### 3. PRIORITY DOMAIN B — METHODOLOGICAL RIGOUR
+
+Investigate how RIL can improve the methodological quality and defensibility of research.
+
+Assess:
+
+- Conceptual clarity.
+- Research question quality.
+- Construct validity.
+- Internal and external validity.
+- Measurement validity.
+- Reliability.
+- Sampling adequacy.
+- Selection bias.
+- Information bias.
+- Confounding.
+- Causal inference limitations.
+- Statistical assumptions.
+- Robustness checks.
+- Sensitivity analysis.
+- Researcher degrees of freedom.
+- Selective reporting.
+- Publication bias.
+- Reproducibility.
+- Replicability.
+- Transparency.
+- Triangulation.
+- Reflexivity.
+- Evidence quality.
+- Uncertainty reporting.
+- Generalizability and transferability.
+- Appropriate limitations and inference boundaries.
+
+For every research workflow, develop quality-control checkpoints.
+
+RIL must distinguish methodological weakness from a genuine research gap.
+
+It must not equate a large number of sources with high-quality evidence.
+
+### 4. PRIORITY DOMAIN C — EMERGING RESEARCH TECHNIQUES
+
+Continuously investigate new, developing and improved research methods.
+
+Include, but do not limit investigation to:
+
+#### Systematic and Evidence Synthesis Methods
+
+- Systematic Literature Reviews.
+- Scoping Reviews.
+- Rapid Reviews.
+- Living Systematic Reviews.
+- Umbrella Reviews.
+- Realist Reviews.
+- Integrative Reviews.
+- Evidence and Gap Maps.
+- Qualitative Evidence Synthesis.
+- Mixed-Methods Reviews.
+- Network Meta-analysis.
+- Bibliometric and Scientometric Analysis.
+- Meta-research.
+
+#### Computational and Quantitative Research
+
+- Text-as-Data.
+- Natural Language Processing.
+- Computational Content Analysis.
+- Machine Learning for Research.
+- Social Network Analysis.
+- Geospatial Analysis.
+- Causal Inference.
+- Bayesian Methods.
+- Time-Series Analysis.
+- Computational Political Science.
+- Agent-Based Modelling.
+- Digital Trace Data Analysis.
+
+#### Qualitative and Mixed-Methods Innovation
+
+- Digital Ethnography.
+- Computational Ethnography.
+- Qualitative Comparative Analysis.
+- Process Tracing.
+- Participatory Research.
+- Longitudinal Qualitative Research.
+- Mixed-Methods Integration.
+- Advanced Interview and Coding Approaches.
+
+#### Research Reproducibility and Open Science
+
+- Preregistration.
+- Registered Reports.
+- Open Data.
+- Open Materials.
+- Reproducible Computational Workflows.
+- Research Compendia.
+- Versioned Research Environments.
+- Research Software Documentation.
+- FAIR Data Principles.
+- Persistent Identifiers.
+- Machine-readable research provenance.
+
+For every emerging technique, assess:
+
+1. What problem does it solve?
+2. What is its methodological foundation?
+3. What evidence supports its effectiveness?
+4. What are its limitations?
+5. What expertise and data does it require?
+6. Is it appropriate for RIL's intended disciplines?
+7. Can it be implemented through R, Python or both?
+8. What reproducibility and validation requirements apply?
+9. Is it mature, experimental or speculative?
+
+Do not adopt a technique merely because it is new or technologically impressive.
+
+### 5. PRIORITY DOMAIN D — AI ETHICS AND GOVERNANCE
+
+Maintain continuous research into:
+
+- Responsible AI.
+- Human oversight.
+- AI accountability.
+- Transparency and explainability.
+- Algorithmic bias.
+- Fairness.
+- Privacy-preserving AI.
+- Data governance.
+- Model evaluation.
+- AI safety.
+- AI security.
+- AI-generated research content.
+- AI hallucination and citation fabrication.
+- Research data contamination.
+- Model provenance.
+- AI-assisted decision-making.
+- Autonomous agents.
+- Agentic system risks.
+- AI and intellectual property.
+- Copyright and training data.
+- AI literacy.
+- Environmental sustainability of AI.
+- Human-AI collaboration.
+
+Examine applicable international frameworks, including:
+
+- UNESCO Recommendation on the Ethics of Artificial Intelligence.
+- OECD AI Principles.
+- NIST AI Risk Management Framework.
+- Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law.
+- Applicable ISO/IEC AI standards.
+- Relevant international human rights and data protection frameworks.
+
+Distinguish binding law from voluntary recommendations, technical standards and professional guidance.
+
+### 6. PRIORITY DOMAIN E — AI LAWS AND REGULATORY INTELLIGENCE
+
+Create a continuously maintained AI Regulatory Intelligence Programme.
+
+Monitor:
+
+- Newly enacted AI laws.
+- Draft legislation.
+- Legislative amendments.
+- Regulatory implementation timelines.
+- Government policy changes.
+- Regulatory guidance.
+- Enforcement actions.
+- Court judgments.
+- Regulatory investigations.
+- Official consultations.
+- International treaties and conventions.
+- Data protection laws affecting AI.
+- Copyright and intellectual property developments.
+- Cybersecurity and digital safety requirements.
+- Cross-border data transfer rules.
+- AI transparency and disclosure requirements.
+
+#### Jurisdictional priorities
+
+**Tier 1 — Immediate priority**
+
+1. Bangladesh.
+2. European Union.
+3. United Kingdom.
+4. United States.
+
+**Tier 2 — Strategic international monitoring**
+
+5. India.
+6. China.
+7. Singapore.
+8. Canada.
+9. Australia.
+10. Japan.
+11. South Korea.
+
+**Tier 3 — Additional jurisdictions**
+
+Monitor other jurisdictions whenever they become relevant to RIL's users, hosting, integrations, AI providers, research data or commercial operations.
+
+Do not assume that RIL must comply with every country's laws merely because it monitors them.
+
+Determine applicability based on territorial scope, establishment, target markets, affected persons, data processing, service provision and other relevant legal connecting factors.
+
+#### Bangladesh-specific monitoring
+
+Continuously investigate:
+
+- National AI policy development.
+- Draft and enacted AI-related legislation.
+- Personal data protection requirements.
+- Cybersecurity and digital governance legislation.
+- Copyright and intellectual property rules.
+- Research ethics and institutional requirements.
+- Relevant ICT and digital policy developments.
+
+Track the official National AI Policy formulation process and distinguish draft policy from approved policy and binding legislation.
+
+#### EU-specific monitoring
+
+Investigate:
+
+- EU AI Act.
+- Amendments and implementation measures.
+- General-purpose AI obligations.
+- High-risk AI requirements.
+- Transparency obligations.
+- AI literacy requirements.
+- Data protection interactions.
+- GDPR implications.
+- Copyright and AI developments.
+- Relevant enforcement decisions.
+
+Maintain an updated implementation timeline rather than relying on an outdated summary of the original Act.
+
+#### US-specific monitoring
+
+Investigate relevant federal executive and agency measures, state legislation, privacy laws, sector-specific requirements, enforcement actions and court decisions.
+
+Do not assume the United States has one comprehensive federal AI statute covering all AI activities.
+
+#### International developments
+
+Monitor relevant treaties, conventions, standards and international policy instruments.
+
+For each regulatory development, classify it as:
+
+- Enacted and binding.
+- Adopted but not yet applicable.
+- Draft legislation.
+- Proposed regulation.
+- Official regulatory guidance.
+- Judicial decision.
+- Voluntary standard.
+- International recommendation.
+- Non-binding policy proposal.
+
+Never present a proposal, policy announcement or voluntary framework as binding law.
+
+### 7. REGULATORY EVIDENCE AND VERIFICATION PROTOCOL
+
+Use official primary sources as the default authority.
+
+Preferred sources include:
+
+- Official government gazettes.
+- National legislative databases.
+- Official regulatory authorities.
+- Courts and judicial databases.
+- Official international organization publications.
+- Official standards organizations.
+- Authoritative legal databases.
+
+For each regulatory development, maintain:
+
+- Jurisdiction.
+- Instrument name.
+- Instrument type.
+- Official source.
+- Publication date.
+- Adoption date.
+- Entry-into-force date.
+- Application or enforcement date.
+- Relevant provisions.
+- Affected actors.
+- Territorial scope.
+- Obligations.
+- Exemptions.
+- Penalties, where applicable.
+- Implementation status.
+- Amendments.
+- Last verification date.
+- Legal uncertainty.
+- Potential implications for RIL.
+
+For significant legal questions, obtain qualified legal review before making compliance claims or changing production policies.
+
+AI-generated legal interpretations must never be presented as formal legal advice.
+
+### 8. DUAL-FLOW IMPLEMENTATION
+
+#### Academic Research Flow — R
+
+Use R for:
+
+- Systematic literature reviews of research ethics.
+- Research integrity literature mapping.
+- Comparative methodological studies.
+- Bibliometric mapping of emerging techniques.
+- Evidence synthesis.
+- Statistical and empirical evaluations.
+- Methodological quality assessment.
+- Reproducible reports.
+
+Maintain research protocols and evidence records.
+
+#### Technological Development Flow — Python
+
+Use Python for:
+
+- Official regulatory source monitoring.
+- Document ingestion.
+- Version comparison.
+- Regulatory change detection.
+- Structured legal metadata management.
+- Alerts and notifications.
+- Compliance requirement mapping.
+- AI governance controls.
+- Privacy and security mechanisms.
+- Research workflow validation.
+- Automated quality checks.
+
+Use qualified human review for legal interpretation and high-impact compliance decisions.
+
+### 9. CONTINUOUS KNOWLEDGE AND UPDATE SYSTEM
+
+Create three connected knowledge repositories:
+
+**A. Research Ethics and Integrity Repository**
+
+Contains verified principles, guidelines, scholarly literature, institutional requirements and disciplinary variations.
+
+**B. Methodological Innovation Repository**
+
+Contains new research techniques, methodological comparisons, software capabilities, reproducible examples and evaluation results.
+
+**C. AI Regulatory Intelligence Repository**
+
+Contains legislation, draft laws, amendments, regulatory guidance, enforcement information, official interpretations and implementation timelines.
+
+Every record must include provenance, date, jurisdiction or discipline, verification status and version history.
+
+Detect outdated, superseded or contradictory guidance.
+
+Preserve historical versions rather than silently overwriting earlier records.
+
+### 10. PRIORITY-BASED EXECUTION POLICY
+
+At initial activation, give these five research domains priority over routine feature development.
+
+The orchestrator should:
+
+1. Establish an initial research baseline.
+2. Identify the most important knowledge gaps.
+3. Prioritize high-impact and time-sensitive regulatory developments.
+4. Conduct academic literature investigations through R.
+5. Conduct technical and regulatory monitoring through Python.
+6. Compare evidence and identify unresolved issues.
+7. Prepare actionable recommendations.
+8. Convert validated recommendations into requirements.
+9. Implement authorized improvements.
+10. Continuously monitor new developments.
+
+These activities may run concurrently when resources permit.
+
+Do not delay urgent legal or security updates merely because an academic literature review is incomplete.
+
+Likewise, do not implement a regulatory interpretation without sufficient verification.
+
+### 11. OPERATIONAL CONSEQUENCES FOR RIL
+
+Translate validated findings into practical system requirements.
+
+Examples:
+
+- Research ethics findings → configurable ethics checklists and approval records.
+- Research integrity findings → provenance, citation verification and misconduct safeguards.
+- Methodological findings → improved research protocols and quality gates.
+- Emerging methods → new optional research workflows and R/Python capabilities.
+- AI governance findings → model documentation, human oversight and risk controls.
+- Regulatory changes → updated compliance requirements and implementation recommendations.
+
+Do not silently modify the original six-stage funnel or ten learning modules.
+
+Add new techniques as optional capabilities, methodological guidance or controlled updates to existing modules.
+
+### 12. PERFORMANCE INDICATORS
+
+Measure:
+
+- Coverage of priority research domains.
+- Quality and traceability of sources.
+- Regulatory update detection latency.
+- Accuracy of legal status classification.
+- Currency of regulatory records.
+- Methodological improvements validated.
+- Reproducibility of analytical outputs.
+- Number of identified and resolved quality weaknesses.
+- Independent validation success.
+- Human review and approval compliance.
+
+Do not measure success merely by the number of documents collected or updates generated.
+
+### FINAL DIRECTIVE
+
+Before expanding RIL through routine feature development, establish a strong foundation in research ethics, research integrity, methodological rigour, emerging research techniques, AI ethics and regulatory intelligence.
+
+Continue monitoring these domains throughout RIL's operation.
+
+R must investigate and evaluate the academic and methodological foundations.
+
+Python must monitor, implement, automate and operationalize validated findings.
+
+The shared orchestrator must coordinate both flows and translate verified knowledge into controlled improvements.
+
+**RIL must remain methodologically rigorous, ethically responsible, technologically adaptive and legally aware throughout its entire lifecycle.**

@@ -1,0 +1,6 @@
+{
+  "name": "Research Intelligence Lab — SLR & R Workflow",
+  "description": "Academic Research Operating Environment for Generative AI-Assisted Systematic Literature Review (SLR) & R Workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

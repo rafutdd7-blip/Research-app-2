@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm E — Illustrative Architecture · Module 10 · SLR Master Course</title>
+<meta name="description" content="Illustrative five-stage, human-in-the-loop, evidence-governed research architecture. Worked example — not validated. Teaching material for comparative AI evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#FAF6ED; --bg-secondary:#FFFDF8; --bg-tertiary:#F4EFE4;
+  --text-primary:#1F2A24; --text-secondary:#5F6B63;
+  --accent-primary:#2E7D76; --accent-primary-soft:#DDECE5; --accent-primary-mid:#4A8B82;
+  --forest:#163B35; --forest-mid:#2B5F56;
+  --accent-secondary:#C68A2E; --accent-secondary-soft:#FBF1DE;
+  --border-default:#E5DDCD;
+  --danger:#A33B2C; --danger-soft:#F8E9E6;
+  --success:#3F7A5C; --success-soft:#E6F1E9;
+  --purple:#6B4E8C; --purple-soft:#EFE8F5;
+  --radius-card:14px; --radius-button:10px;
+  --shadow-resting:0 1px 2px rgba(22,59,53,.05),0 8px 20px rgba(22,59,53,.04);
+  --shadow-hover:0 4px 12px rgba(22,59,53,.08),0 16px 32px rgba(22,59,53,.06);
+  --sidebar-w:280px; --content-max:1160px;
+  --font-bn:'Hind Siliguri',sans-serif; --font-en:'Lora',serif;
+  --font-ui:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --hero-gradient:linear-gradient(135deg,#163B35 0%,#2B5F56 100%);
+  --navy-panel:#163B35;
+  --code-bg:#0d1a2b; --code-fg:#d7e3ec; --code-border:#14314b; --code-cmt:#7fa3bd;
+  --code-kw:#8fd6cf; --code-str:#e6c07b; --code-num:#f0a3a3;
+}
+[data-theme="dark"]{
+  --bg-primary:#0D1714; --bg-secondary:#131E1A; --bg-tertiary:#1A2723;
+  --text-primary:#E2E8E6; --text-secondary:#94A3B8;
+  --accent-primary:#4ECDC4; --accent-primary-soft:rgba(78,205,196,.12); --accent-primary-mid:#6EE7DE;
+  --forest:#E2E8E6; --forest-mid:#4ECDC4;
+  --accent-secondary:#FFB703; --accent-secondary-soft:rgba(255,183,3,.12);
+  --border-default:#2B3A35;
+  --danger:#E63946; --danger-soft:rgba(230,57,70,.12);
+  --success:#52B788; --success-soft:rgba(82,183,136,.12);
+  --purple:#B29BE0; --purple-soft:rgba(178,155,224,.14);
+  --shadow-resting:0 4px 24px -8px rgba(0,0,0,.5);
+  --shadow-hover:0 15px 35px -5px rgba(0,0,0,.7);
+  --hero-gradient:linear-gradient(135deg,#05100D 0%,#163B35 100%);
+  --navy-panel:#05100D;
+  --code-bg:#0a1219; --code-border:#1e3a54;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-bn);background:var(--bg-primary);color:var(--text-primary);line-height:1.8;transition:background-color .3s,color .3s;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{color:var(--text-primary);font-weight:600;line-height:1.4;margin-bottom:.5em}
+p{margin-bottom:1em}
+a{color:var(--accent-primary-mid);text-decoration:none;transition:color .2s}
+a:hover{text-decoration:underline}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-tertiary);padding:1px 5px;border-radius:3px;color:var(--accent-primary)}
+.skip-link{position:absolute;top:-100px;left:0;background:var(--accent-primary);color:#fff;padding:10px 14px;z-index:9999;border-radius:0 0 6px 0}
+.skip-link:focus{top:0}
+:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* Progress bar */
+#progressbar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--accent-primary);z-index:1000;transition:width .1s}
+
+/* Mobile bar */
+#mobilebar{display:none;position:fixed;top:0;left:0;right:0;height:58px;background:var(--navy-panel);color:#fff;align-items:center;padding:0 16px;z-index:900;gap:12px}
+#mobilebar .menu-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;width:36px;height:36px;font-size:18px;cursor:pointer}
+#mobilebar .mb-title{font-family:var(--font-ui);font-size:14px;font-weight:600}
+#sbOverlay{display:none;position:fixed;inset:0;background:rgba(22,59,53,.6);z-index:850}
+#sbOverlay.open{display:block}
+
+/* Sidebar */
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--navy-panel);color:#dfe7ee;overflow-y:auto;z-index:800;padding:24px 16px;transition:transform .3s ease}
+.sb-brand{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px}
+.sb-mark{width:38px;height:38px;background:var(--accent-primary);border-radius:8px;display:grid;place-items:center;font-family:var(--font-en);font-weight:700;color:#fff;font-size:11px}
+.sb-brand-txt{font-family:var(--font-ui);font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.sb-brand-txt span{display:block;font-size:10.5px;color:#9fb3c4;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.sb-label{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.1em;color:#7f97ab;margin:20px 8px 8px;text-transform:uppercase}
+.sb-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#cfdce6;font-family:var(--font-ui);font-size:13px;font-weight:500;transition:all .2s;text-decoration:none;margin-bottom:2px;border-left:3px solid transparent}
+.sb-link:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.sb-link.active{background:rgba(46,125,118,.35);color:#fff;border-left-color:var(--accent-secondary)}
+.sb-link .n{width:22px;height:22px;display:grid;place-items:center;background:rgba(255,255,255,.1);border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:700;color:#9fc4c0;flex-shrink:0}
+.sb-link.active .n{background:var(--accent-primary);color:#fff}
+.sb-link.sub{padding-left:22px;font-size:12.5px}
+.sb-link.sub .n{background:transparent;font-size:10px;color:#7f97ab;width:18px}
+.theme-toggle{background:transparent;border:1px solid rgba(255,255,255,.25);color:#dfe7ee;border-radius:6px;padding:7px 10px;font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:24px;width:100%;transition:all .2s}
+.theme-toggle:hover{background:rgba(255,255,255,.1)}
+
+main{margin-left:var(--sidebar-w);min-height:100vh}
+.wrap{max-width:var(--content-max);margin:0 auto;padding:40px 32px 100px}
+section{margin-bottom:56px;scroll-margin-top:80px}
+.sec-head{margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border-default)}
+.sec-kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-primary-mid);margin-bottom:6px;display:block}
+.sec-head h2{font-size:24px;margin:0 0 6px}
+.sec-head .lede{color:var(--text-secondary);font-size:15px;margin:0;max-width:70ch}
+
+.card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:22px;box-shadow:var(--shadow-resting);transition:box-shadow .3s}
+.card:hover{box-shadow:var(--shadow-hover)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:800px){.g2,.g3{grid-template-columns:1fr}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-ui);font-size:14px;font-weight:600;padding:9px 18px;border-radius:var(--radius-button);border:1px solid transparent;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 4px 12px rgba(46,125,118,.25)}
+.btn-primary:hover{background:#256b65;color:#fff}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-outline{background:transparent;color:var(--accent-primary);border:1px solid var(--accent-primary-mid)}
+.btn-outline:hover{background:var(--accent-primary-soft)}
+
+/* ===== STATUS BANNER ===== */
+.status-banner{background:var(--danger-soft);border:2px solid var(--danger);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-start}
+.status-banner .sb-icon{font-size:24px;line-height:1}
+.status-banner .sb-text{flex:1}
+.status-banner h3{font-size:15px;color:var(--danger);margin-bottom:6px;font-family:var(--font-ui)}
+.status-banner p{font-size:13px;margin:0;color:var(--text-primary);line-height:1.6}
+
+/* Tag pills */
+.tag{display:inline-block;font-family:var(--font-ui);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;line-height:1.6;white-space:nowrap}
+.tag-illustrative{background:var(--accent-secondary-soft);color:var(--accent-secondary);border:1px solid var(--accent-secondary)}
+.tag-researcher{background:var(--purple-soft);color:var(--purple);border:1px solid var(--purple)}
+.tag-pending{background:var(--bg-tertiary);color:var(--text-secondary);border:1px dashed var(--border-default)}
+.tag-notverified{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger)}
+.tag-correlated{background:var(--danger-soft);color:var(--danger);border:1px dashed var(--danger)}
+
+/* ===== HERO ===== */
+.hero{background:var(--hero-gradient);border-radius:20px;padding:44px 40px;color:#eaf1f6;position:relative;overflow:hidden;box-shadow:0 20px 40px -10px rgba(22,59,53,.4);margin-bottom:32px}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(46,125,118,.2) 0%,transparent 60%);pointer-events:none}
+.hero .kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-secondary);margin-bottom:12px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,3.5vw,34px);color:#fff;margin-bottom:8px;line-height:1.35;position:relative;z-index:1}
+.hero .en{font-family:var(--font-en);font-style:italic;font-size:16px;color:#a9c1d2;margin-bottom:18px;position:relative;z-index:1}
+.hero p{color:#c9d8e4;font-size:15px;max-width:70ch;margin-bottom:14px;position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0;position:relative;z-index:1}
+
+/* ===== OPENING STATEMENT (verbatim) ===== */
+.opening-block{background:var(--bg-secondary);border:2px solid var(--accent-primary-mid);border-radius:var(--radius-card);padding:26px 30px;margin:24px 0;box-shadow:var(--shadow-resting)}
+.opening-block h3{font-family:var(--font-ui);font-size:14px;color:var(--accent-primary);margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+.opening-block p{font-size:14px;line-height:1.8;margin-bottom:14px;color:var(--text-primary)}
+.opening-block p:last-child{margin-bottom:0}
+.opening-block .emph{background:var(--accent-primary-soft);padding:3px 8px;border-radius:4px;font-weight:600}
+
+/* ===== DIAGRAM ===== */
+.diagram-wrap{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:28px 22px;box-shadow:var(--shadow-resting);margin-bottom:16px}
+.diagram-controls{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.diagram-controls .dc-label{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);margin-right:auto}
+.diagram-controls button{background:var(--bg-tertiary);border:1px solid var(--border-default);border-radius:6px;padding:6px 12px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;cursor:pointer;color:var(--text-secondary);transition:all .15s}
+.diagram-controls button:hover{border-color:var(--accent-primary-mid);color:var(--accent-primary)}
+.diagram-controls button.active{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+.flow-node{width:100%;max-width:620px;background:var(--bg-secondary);border:2px solid var(--border-default);border-radius:12px;padding:14px 18px;cursor:pointer;transition:all .15s;text-align:left;font-family:inherit;color:inherit;position:relative;display:block}
+.flow-node:hover{border-color:var(--accent-primary-mid);box-shadow:var(--shadow-resting)}
+.flow-node:focus-visible{outline:2px solid var(--accent-primary);outline-offset:3px}
+.flow-node.stage{border-left:5px solid var(--accent-primary)}
+.flow-node.substage{border-left:5px solid var(--accent-primary-mid);margin-left:16px;max-width:604px}
+.flow-node.substage::before{content:"↳";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--accent-primary-mid);font-weight:700;font-size:16px}
+.flow-node.hitl{border-left:5px solid var(--accent-secondary);background:var(--accent-secondary-soft)}
+.flow-node.hitl::after{content:"👤 HUMAN";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--font-ui);font-size:9.5px;font-weight:700;letter-spacing:.05em;color:var(--accent-secondary);opacity:.8}
+.flow-node.gate{border-left:5px solid var(--purple);background:var(--purple-soft);text-align:center;max-width:420px;transform:rotate(0deg);border-radius:50px}
+.flow-node .fn-header{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.flow-node .fn-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-primary);background:var(--bg-tertiary);padding:2px 6px;border-radius:4px;flex:0 0 auto}
+.flow-node.hitl .fn-num{color:var(--accent-secondary);background:var(--bg-secondary)}
+.flow-node .fn-name{font-family:var(--font-ui);font-size:13.5px;font-weight:700;color:var(--text-primary);flex:1}
+.flow-node .fn-meta{font-family:var(--font-mono);font-size:10.5px;color:var(--text-secondary);margin-top:2px}
+.flow-node.hitl .fn-meta{color:var(--accent-secondary)}
+.flow-node .fn-hint{position:absolute;right:14px;top:14px;font-size:11px;color:var(--text-secondary);opacity:.7}
+.flow-node.hitl .fn-hint{display:none}
+
+.flow-connector{width:2px;height:32px;background:var(--accent-primary);position:relative;flex:0 0 auto}
+.flow-connector::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--accent-primary)}
+.flow-connector.hitl-line{background:var(--accent-secondary)}
+.flow-connector.hitl-line::after{border-top-color:var(--accent-secondary)}
+.flow-connector.gate-line{background:var(--purple)}
+.flow-connector.gate-line::after{border-top-color:var(--purple)}
+
+.diagram-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--border-default);font-family:var(--font-ui);font-size:11.5px;color:var(--text-secondary)}
+.diagram-legend .lg-item{display:flex;align-items:center;gap:6px}
+.diagram-legend .lg-swatch{width:14px;height:14px;border-radius:3px;border-left:4px solid var(--accent-primary);background:var(--bg-tertiary)}
+.diagram-legend .lg-swatch.hitl{border-left-color:var(--accent-secondary);background:var(--accent-secondary-soft)}
+.diagram-legend .lg-swatch.gate{border-left-color:var(--purple);background:var(--purple-soft);border-radius:50px}
+
+/* ===== STAGE DETAIL CARD ===== */
+.stage-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-resting)}
+.stage-card .sc-head{padding:16px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--bg-tertiary);transition:background .15s;border:none;width:100%;font-family:inherit;text-align:left;font-size:inherit;color:inherit}
+.stage-card .sc-head:hover{background:var(--accent-primary-soft)}
+.stage-card.open .sc-head{background:var(--accent-primary-soft)}
+.stage-card .sc-head .sc-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-primary);background:var(--bg-secondary);padding:3px 8px;border-radius:4px;flex:0 0 auto}
+.stage-card .sc-head .sc-title{flex:1}
+.stage-card .sc-head .sc-title b{font-family:var(--font-ui);font-size:14px;display:block;margin-bottom:1px}
+.stage-card .sc-head .sc-title span{font-size:11.5px;color:var(--text-secondary);font-family:var(--font-mono)}
+.stage-card .sc-head .sc-toggle{font-size:16px;color:var(--text-secondary);transition:transform .2s;flex:0 0 auto}
+.stage-card.open .sc-head .sc-toggle{transform:rotate(90deg)}
+.stage-card .sc-body{display:none;padding:0 20px 20px}
+.stage-card.open .sc-body{display:block;animation:fadeIn .2s}
+.stage-card .sc-body h5{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 6px}
+.stage-card .sc-body h5:first-child{margin-top:14px}
+.stage-card .sc-body p,.stage-card .sc-body ul{font-size:13px;color:var(--text-secondary);line-height:1.7}
+.stage-card .sc-body ul{padding-left:20px;margin-bottom:8px}
+.stage-card .sc-body .sc-warn{background:var(--danger-soft);border-left:3px solid var(--danger);padding:10px 14px;border-radius:0 6px 6px 0;font-size:12.5px;margin:10px 0;color:var(--text-primary)}
+.stage-card .sc-body .sc-warn b{color:var(--danger)}
+
+/* Sub-tabs in Stage 5 */
+.sc-tabs{display:flex;gap:4px;margin:12px 0;border-bottom:1px solid var(--border-default)}
+.sc-tabs button{background:transparent;border:none;padding:8px 14px;font-family:var(--font-ui);font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.sc-tabs button:hover{color:var(--accent-primary)}
+.sc-tabs button.active{color:var(--accent-primary);border-bottom-color:var(--accent-primary)}
+.sc-tab-panel{display:none}
+.sc-tab-panel.active{display:block;animation:fadeIn .2s}
+
+/* ===== FAILURE WALKTHROUGH ===== */
+.walkthrough{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow-resting)}
+.wt-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border-default);flex-wrap:wrap}
+.wt-badge{font-family:var(--font-ui);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:4px;background:var(--danger);color:#fff}
+.wt-title{font-family:var(--font-ui);font-size:15px;font-weight:700;flex:1}
+.wt-progress{display:flex;gap:4px;margin:16px 0}
+.wt-progress .wt-dot{flex:1;height:6px;background:var(--bg-tertiary);border-radius:3px;transition:background .3s}
+.wt-progress .wt-dot.done{background:var(--accent-primary)}
+.wt-progress .wt-dot.current{background:var(--accent-secondary)}
+.wt-step{display:none}
+.wt-step.active{display:block;animation:fadeIn .3s}
+.wt-step-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.wt-step-title{font-family:var(--font-ui);font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:10px}
+.wt-step-body{font-size:14px;line-height:1.8;color:var(--text-primary);margin-bottom:14px}
+.wt-step-body p{margin-bottom:10px}
+.wt-state{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;font-family:var(--font-ui);font-size:12.5px;font-weight:700;margin:8px 0;border:1px solid}
+.wt-state.pass{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+.wt-state.fail{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.wt-state.na{background:var(--bg-tertiary);border-color:var(--border-default);color:var(--text-secondary)}
+.wt-teach{background:var(--accent-primary-soft);border-left:4px solid var(--accent-primary);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px;line-height:1.7}
+.wt-teach b{color:var(--accent-primary);display:block;margin-bottom:4px;font-family:var(--font-ui);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.wt-teach.critical{background:var(--danger-soft);border-left-color:var(--danger)}
+.wt-teach.critical b{color:var(--danger)}
+.wt-controls{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.wt-controls button{font-family:var(--font-ui);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;transition:all .15s;border:1px solid var(--border-default);background:var(--bg-tertiary);color:var(--text-secondary)}
+.wt-controls button:hover:not(:disabled){border-color:var(--accent-primary-mid);color:var(--accent-primary)}
+.wt-controls button.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.wt-controls button.primary:hover:not(:disabled){background:#256b65}
+.wt-controls button:disabled{opacity:.4;cursor:not-allowed}
+
+/* ===== SPECIAL CARDS ===== */
+.special-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:22px;margin-bottom:16px;box-shadow:var(--shadow-resting)}
+.special-card.danger{border-left:4px solid var(--danger)}
+.special-card.warn{border-left:4px solid var(--accent-secondary)}
+.special-card.info{border-left:4px solid var(--accent-primary)}
+.special-card .sp-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.special-card .sp-icon{font-size:20px;flex:0 0 auto}
+.special-card .sp-title{font-family:var(--font-ui);font-size:15px;font-weight:700;flex:1;margin:0}
+.special-card .sp-tag{font-family:var(--font-ui);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:4px}
+.special-card.danger .sp-tag{background:var(--danger-soft);color:var(--danger)}
+.special-card.warn .sp-tag{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.special-card.info .sp-tag{background:var(--accent-primary-soft);color:var(--accent-primary)}
+.special-card .sp-warn{background:var(--danger-soft);border-left:3px solid var(--danger);padding:10px 14px;border-radius:0 6px 6px 0;font-size:12.5px;margin:10px 0;line-height:1.7;color:var(--text-primary)}
+.special-card .sp-warn b{color:var(--danger)}
+.special-card .sp-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+.special-card .sp-table th{background:var(--bg-tertiary);padding:8px 12px;text-align:left;font-family:var(--font-ui);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:1px solid var(--border-default)}
+.special-card .sp-table td{padding:8px 12px;border-bottom:1px solid var(--border-default);vertical-align:top}
+.special-card .sp-table tr:last-child td{border-bottom:none}
+.special-card .sp-table code{font-size:11px}
+.special-card p{font-size:13px;line-height:1.7;margin-bottom:10px}
+.special-card p:last-child{margin-bottom:0}
+
+/* Status pills */
+.status-pill{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.sp-verified{background:var(--success);color:#fff}
+.sp-verified-flags{background:var(--accent-secondary);color:#fff}
+.sp-unverified{background:var(--danger);color:#fff}
+.sp-partial{background:#D97706;color:#fff}
+.sp-halted{background:var(--text-secondary);color:#fff}
+
+/* Evidence links visual */
+.evidence-chain{background:var(--bg-tertiary);border-radius:8px;padding:14px 16px;margin:12px 0;font-family:var(--font-mono);font-size:11.5px;line-height:1.8;color:var(--text-primary);overflow-x:auto}
+.evidence-chain .ev-label{color:var(--accent-primary);font-weight:700}
+.evidence-chain .ev-link{display:block;padding-left:14px;border-left:2px solid var(--accent-primary-mid);margin:6px 0}
+
+/* Auditability checklist */
+.audit-checklist{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.audit-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;cursor:pointer;transition:all .15s;font-size:13px}
+.audit-item:hover{border-color:var(--accent-primary-mid)}
+.audit-item input{width:17px;height:17px;margin-top:3px;accent-color:var(--accent-primary);cursor:pointer;flex:0 0 auto}
+.audit-item.checked{background:var(--success-soft);border-color:var(--success)}
+.audit-item .ai-text{flex:1}
+.audit-item .ai-text b{display:block;font-family:var(--font-ui);font-size:13px;margin-bottom:2px}
+.audit-item .ai-text span{font-size:12px;color:var(--text-secondary)}
+.audit-item.checked .ai-text b{color:var(--success)}
+
+/* Closing */
+.closing-block{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--forest-mid) 100%);color:#fff;border-radius:var(--radius-card);padding:32px;margin:40px 0}
+.closing-block h3{color:#fff;font-size:18px;margin-bottom:12px}
+.closing-block p{color:rgba(255,255,255,.92);font-size:14px;line-height:1.8;margin-bottom:12px;max-width:70ch}
+.closing-block p:last-child{margin-bottom:0}
+.closing-block strong{color:#fff}
+
+/* Footer */
+footer{border-top:1px solid var(--border-default);padding-top:24px;margin-top:40px;font-size:12.5px;color:var(--text-secondary);line-height:1.7}
+
+/* Back to top */
+#toTop{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--accent-primary);color:#fff;border:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transition:all .2s;z-index:700;box-shadow:var(--shadow-hover);font-size:18px}
+#toTop.show{opacity:1;visibility:visible}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Responsive */
+@media(max-width:1024px){
+  #sidebar{transform:translateX(-100%);width:288px}
+  #sidebar.open{transform:translateX(0)}
+  #mobilebar{display:flex}
+  main{margin-left:0;padding-top:58px}
+  .wrap{padding:24px 20px 80px}
+}
+@media(max-width:640px){
+  .hero{padding:32px 20px}
+  .hero h1{font-size:22px}
+  .flow-node.substage{margin-left:12px;max-width:none}
+  .flow-node.substage::before{left:-16px}
+  .flow-node.hitl::after{display:none}
+  .opening-block{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print {
+  #sidebar,#mobilebar,#sbOverlay,#progressbar,#toTop,.diagram-controls,.wt-controls,.theme-toggle{display:none!important}
+  main{margin-left:0!important}
+  .wrap{max-width:100%!important;padding:0!important}
+  body{background:#fff!important;color:#000!important}
+  section{page-break-inside:avoid}
+  .card,.flow-node,.stage-card,.walkthrough{border:1px solid #999!important;box-shadow:none!important;background:#fff!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progressbar"></div>
+<div id="announce" class="sr-only" aria-live="polite"></div>
+
+<div id="mobilebar">
+  <button class="menu-btn" id="menuBtn" aria-label="মেনু" aria-expanded="false">☰</button>
+  <div class="mb-title">Arm E · Module 10</div>
+</div>
+<div id="sbOverlay"></div>
+
+<nav id="sidebar" aria-label="Primary">
+  <div class="sb-brand">
+    <div class="sb-mark">ARM E</div>
+    <div class="sb-brand-txt">Illustrative Architecture<span>Module 10 · Section</span></div>
+  </div>
+  <div class="sb-label">এই সেকশনে</div>
+  <a class="sb-link sub" href="#opening"><span class="n">0</span>Opening Statement</a>
+  <a class="sb-link sub" href="#diagram"><span class="n">1</span>Interactive Diagram</a>
+  <a class="sb-link sub" href="#stage-details"><span class="n">2</span>Stage Details</a>
+  <a class="sb-link sub" href="#hitl-details"><span class="n">3</span>HITL Checkpoints</a>
+  <a class="sb-link sub" href="#failure-walk"><span class="n">4</span>Failure Walkthrough</a>
+  <a class="sb-link sub" href="#stage-5-dual"><span class="n">5</span>Stage 5 Dual Verify</a>
+  <a class="sb-link sub" href="#risk-strat"><span class="n">6</span>Risk Stratification</a>
+  <a class="sb-link sub" href="#claim-schema"><span class="n">7</span>Claim Schema</a>
+  <a class="sb-link sub" href="#status-labels"><span class="n">8</span>Output Statuses</a>
+  <a class="sb-link sub" href="#correlated-error"><span class="n">9</span>Correlated-Error</a>
+  <a class="sb-link sub" href="#counts-distinction"><span class="n">10</span>Retrieved / Eligible / Included</a>
+  <a class="sb-link sub" href="#leakage"><span class="n">11</span>Leakage (Risk, Not Cert.)</a>
+  <a class="sb-link sub" href="#completeness-gate"><span class="n">12</span>Completeness Gate</a>
+  <a class="sb-link sub" href="#stage2-blind"><span class="n">13</span>Stage 2 Blind Reference</a>
+  <a class="sb-link sub" href="#auditability"><span class="n">14</span>Auditability Checklist</a>
+  <a class="sb-link sub" href="#closing"><span class="n">15</span>Closing Statement</a>
+
+  <div class="sb-label">Residual Risk</div>
+  <a class="sb-link sub" href="#residual-risk"><span class="n">!</span>Not Protocol-Verified</a>
+
+  <button id="themeToggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="kicker">Module 10 · Section — Arm E</div>
+  <h1>Arm E: A Five-Stage, Human-in-the-Loop, Evidence-Governed Architecture</h1>
+  <div class="en">Illustrative architecture for teaching. Not empirically validated.</div>
+  <p>এই সেকশনটি একটি <strong>illustrative worked example</strong> দেখায় — কীভাবে একজন researcher একটি multi-stage, human-in-the-loop, evidence-governed research architecture তৈরি করতে পারেন। এটি কোনো <strong>validated system নয়</strong>, কোনো performance result নয়, এবং কোনো configuration superiority-র প্রমাণ নয়।</p>
+  <p style="color:#fff;font-weight:500"><strong>Design ≠ Performance.</strong> ভালো design করা মানে ভালো performance নয়। Evaluation-ই নির্ধারণ করে design property-গুলো (traceability, HITL, verification) আসলে measurable benefit দেয় কিনা।</p>
+  <div class="hero-actions">
+    <a href="#opening" class="btn btn-primary">Opening Statement →</a>
+    <a href="#diagram" class="btn btn-primary" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3)">See Diagram</a>
+  </div>
+</header>
+
+<!-- ===== STATUS BANNER ===== -->
+<div class="status-banner" role="alert">
+  <div class="sb-icon">⚠️</div>
+  <div class="sb-text">
+    <h3>Status: Worked Example — Illustrative — Not Validated</h3>
+    <p>This section presents an <strong>illustrative</strong> architecture for pedagogical purposes. It is <strong>not</strong> the researcher's actual Arm E. It has <strong>not</strong> been tested. It has <strong>not</strong> been evaluated. Any claim that Arm E performs better, worse, or identically to alternatives would misrepresent this section. All numerical values shown as examples are marked <span class="tag tag-illustrative">ILLUSTRATIVE</span>.</p>
+  </div>
+</div>
+
+<!-- ===== TAG LEGEND ===== -->
+<div class="card" style="margin-bottom:24px;padding:14px 18px">
+  <p style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);margin-bottom:10px">Tag Legend</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);line-height:2">
+    <span><span class="tag tag-illustrative">ILLUSTRATIVE</span> Example value — not a threshold</span>
+    <span><span class="tag tag-researcher">RESEARCHER-CONFIRMS</span> Value chosen by researcher before use</span>
+    <span><span class="tag tag-pending">PENDING-TEST</span> Value determined by evaluation</span>
+    <span><span class="tag tag-notverified">NOT-VERIFIED</span> Not yet cross-verified against parent Protocol</span>
+    <span><span class="tag tag-correlated">CORRELATED-ERROR</span> Substrate shared with an earlier stage</span>
+  </div>
+</div>
+
+<!-- ===== OPENING STATEMENT (verbatim per §I.1) ===== -->
+<section id="opening">
+  <div class="sec-head">
+    <div class="sec-kicker">Opening</div>
+    <h2>About Arm E in This Module</h2>
+  </div>
+
+  <div class="opening-block">
+    <h3>Opening Statement</h3>
+    <p>Arm E is a proposed five-stage, human-in-the-loop, evidence-governed architecture for AI-assisted literature synthesis. It is <strong>illustrative</strong> — it demonstrates how an architecture with these properties could be specified. It is <strong>not validated</strong>. The comparative evaluation in this module is designed to <em>test</em> architectures like this one, not to <em>endorse</em> them.</p>
+    <p><strong>Design is not performance.</strong> A well-designed architecture is not a better-performing one. The evaluation measures whether Arm E's design properties — traceability, HITL, source verification — actually result in measurable benefits. Until that measurement occurs, Arm E is a hypothesis, not a finding.</p>
+    <p><strong>Verification is a mitigation, not a guarantee.</strong> Even the multi-stage, cross-model design shown here cannot eliminate errors. It localizes them and traces them. <em>"Auditable"</em> does not mean <em>"error-free."</em></p>
+  </div>
+</section>
+
+<!-- ===== INTERACTIVE DIAGRAM ===== -->
+<section id="diagram">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 01</div>
+    <h2>Interactive Stage Diagram</h2>
+    <p class="lede">Click any stage or HITL point to see its input, output, and what happens when it fails.</p>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-controls">
+      <span class="dc-label">View options</span>
+      <button type="button" id="toggleDataFlow">Show data flow</button>
+      <button type="button" id="toggleLabels" class="active">Show labels</button>
+      <button type="button" id="expandAll">Expand all stages</button>
+      <button type="button" id="collapseAll">Collapse all</button>
+    </div>
+
+    <div class="flow" id="flowDiagram">
+
+      <!-- Stage 1a -->
+      <button class="flow-node stage substage" data-target="stage-1a" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">1a</span>
+          <span class="fn-name">Query Formulation</span>
+        </div>
+        <div class="fn-meta">Model X · LLM → 3–8 Boolean queries</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- Stage 1b -->
+      <button class="flow-node stage substage" data-target="stage-1b" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">1b</span>
+          <span class="fn-name">Scholarly Search</span>
+        </div>
+        <div class="fn-meta">OpenAlex API + Crossref API · metadata retrieval</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- HITL-1 -->
+      <button class="flow-node hitl" data-target="hitl-1" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">HITL-1</span>
+          <span class="fn-name">Candidate Review</span>
+        </div>
+        <div class="fn-meta">Human reviews candidate list</div>
+      </button>
+      <div class="flow-connector hitl-line" aria-hidden="true"></div>
+
+      <!-- Stage 1c -->
+      <button class="flow-node stage substage" data-target="stage-1c" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">1c</span>
+          <span class="fn-name">Supplementary Sources</span>
+        </div>
+        <div class="fn-meta">Runs unconditionally · web / grey / government / institutional</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- Stage 1d -->
+      <button class="flow-node stage substage" data-target="stage-1d" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">1d</span>
+          <span class="fn-name">Full-Text Acquisition</span>
+        </div>
+        <div class="fn-meta">Classify: full_text / abstract_only / restricted / unavailable / ocr_processed</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- Stage 2 -->
+      <button class="flow-node stage" data-target="stage-2" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">2</span>
+          <span class="fn-name">Screening & Eligibility Assessment</span>
+        </div>
+        <div class="fn-meta">Model Y · reason_code + source_grounding per item</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- HITL-2 -->
+      <button class="flow-node hitl" data-target="hitl-2" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">HITL-2</span>
+          <span class="fn-name">Screening Review</span>
+        </div>
+        <div class="fn-meta">Ambiguous + stratified sample → APPROVED INCLUSION LIST</div>
+      </button>
+      <div class="flow-connector hitl-line" aria-hidden="true"></div>
+
+      <!-- Stage 3 -->
+      <button class="flow-node stage" data-target="stage-3" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">3</span>
+          <span class="fn-name">Structured Evidence Extraction</span>
+        </div>
+        <div class="fn-meta">Model Y · source_locator per field</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- HITL-3 -->
+      <button class="flow-node hitl" data-target="hitl-3" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">HITL-3</span>
+          <span class="fn-name">Stratified Extraction Review</span>
+        </div>
+        <div class="fn-meta">5 strata (S-A through S-E) · multi-signal</div>
+      </button>
+      <div class="flow-connector hitl-line" aria-hidden="true"></div>
+
+      <!-- Completeness Gate -->
+      <button class="flow-node gate" data-target="gate-completeness" aria-expanded="false">
+        <div class="fn-header" style="justify-content:center">
+          <span class="fn-num">GATE</span>
+          <span class="fn-name">Completeness ≥ 80%</span>
+        </div>
+        <div class="fn-meta" style="text-align:center">items_with_critical_extracted / approved_inclusion</div>
+      </button>
+      <div class="flow-connector gate-line" aria-hidden="true"></div>
+
+      <!-- HITL-4 -->
+      <button class="flow-node hitl" data-target="hitl-4" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">HITL-4</span>
+          <span class="fn-name">Pre-Synthesis Approval</span>
+        </div>
+        <div class="fn-meta">Coverage summary · fitness for synthesis</div>
+      </button>
+      <div class="flow-connector hitl-line" aria-hidden="true"></div>
+
+      <!-- Stage 4 -->
+      <button class="flow-node stage" data-target="stage-4" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">4</span>
+          <span class="fn-name">Evidence Synthesis</span>
+        </div>
+        <div class="fn-meta">Model X · per-claim multi-evidence links</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- Stage 5 -->
+      <button class="flow-node stage" data-target="stage-5" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">5</span>
+          <span class="fn-name">Source-Grounded Verification & Coverage Audit</span>
+        </div>
+        <div class="fn-meta">Model Y · Verification A + Verification B</div>
+        <span class="fn-hint">click for details</span>
+      </button>
+      <div class="flow-connector" aria-hidden="true"></div>
+
+      <!-- HITL-5 -->
+      <button class="flow-node hitl" data-target="hitl-5" aria-expanded="false">
+        <div class="fn-header">
+          <span class="fn-num">HITL-5</span>
+          <span class="fn-name">Final Human Review</span>
+        </div>
+        <div class="fn-meta">+ output_status label assigned</div>
+      </button>
+
+      <!-- Final output node -->
+      <div style="margin-top:24px;text-align:center;padding:16px;background:var(--accent-primary-soft);border-radius:12px;border:2px solid var(--accent-primary);max-width:620px;width:100%">
+        <p style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:8px">Final Output</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+          <span class="status-pill sp-verified">VERIFIED</span>
+          <span class="status-pill sp-verified-flags">VERIFIED-WITH-FLAGS</span>
+          <span class="status-pill sp-unverified">UNVERIFIED</span>
+          <span class="status-pill sp-partial">PARTIAL</span>
+          <span class="status-pill sp-halted">HALTED</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="diagram-legend">
+      <div class="lg-item"><span class="lg-swatch"></span>Stage (Model X or Model Y)</div>
+      <div class="lg-item"><span class="lg-swatch hitl"></span>HITL — human intervention</div>
+      <div class="lg-item"><span class="lg-swatch gate"></span>Gate — threshold check</div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--accent-secondary)">
+    <p style="font-size:13px;margin:0"><strong>⚠️ Note on Model Y reuse:</strong> Stages 2, 3, and 5 all use Model Y. This creates a <a href="#correlated-error"><strong>correlated-error limitation</strong></a> — Stage 5's verification of Stage 3's extraction is not fully independent. See the dedicated section below.</p>
+  </div>
+</section>
+
+<!-- ===== STAGE DETAILS ===== -->
+<section id="stage-details">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 02</div>
+    <h2>Stage Details</h2>
+    <p class="lede">Click any stage to expand its full specification.</p>
+  </div>
+
+  <!-- Stage 1a -->
+  <div class="stage-card" id="stage-1a">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">1a</span>
+      <span class="sc-title"><b>Query Formulation</b><span>Model X · LLM → Boolean queries</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Transforms the research question and eligibility criteria into a set of Boolean search queries. This is LLM-based query formulation — it is <strong>not</strong> scholarly search execution (that is Stage 1b).</p>
+
+      <h5>Input</h5>
+      <p><code>{research_question, inclusion_criteria, exclusion_criteria, date_range, language}</code></p>
+
+      <h5>Output</h5>
+      <p><code>{queries: [str]}</code> — 3 to 8 search queries</p>
+
+      <h5>Validation Checkpoint <span class="tag tag-illustrative">ILLUSTRATIVE</span></h5>
+      <ul>
+        <li>Query count between 3 and 8</li>
+        <li>Each query is a Boolean combination of ≥2 concept blocks</li>
+        <li><strong>Seed-paper validation:</strong> the query set must retrieve ≥60% of 5–10 known relevant seed papers</li>
+        <li>No query contains benchmark terminology (leakage check — but see <a href="#leakage">risk indicator only</a>)</li>
+        <li>Queries use database-specific syntax (OpenAlex / Crossref)</li>
+      </ul>
+
+      <h5>Model</h5>
+      <p>Model X (GPT-4o class) <span class="tag tag-illustrative">ILLUSTRATIVE</span> — researcher must verify current model ID at Freeze 2.</p>
+
+      <h5>Failure Modes</h5>
+      <ul>
+        <li>Fewer than 3 queries → retry once → <code>QUERY-COUNT-FAILURE</code></li>
+        <li>Query contains benchmark terminology → <code>LEAKAGE-RISK</code> flag</li>
+        <li>Seed-paper retrieval below 60% → query set rejected, re-run</li>
+      </ul>
+
+      <div class="sc-warn"><b>⚠️ Query validation is weak.</b> A query with one inclusion-criterion term is not automatically good. Seed-paper retrieval is the stronger test — but it is still not proof of coverage.</div>
+    </div>
+  </div>
+
+  <!-- Stage 1b -->
+  <div class="stage-card" id="stage-1b">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">1b</span>
+      <span class="sc-title"><b>Scholarly Search</b><span>OpenAlex API + Crossref API · metadata only</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Executes the query set against two scholarly APIs: OpenAlex and Crossref. Returns <strong>metadata</strong> — not full text. Full text is the responsibility of Stage 1d.</p>
+
+      <h5>Input</h5>
+      <p><code>{queries: [str], date_range}</code></p>
+
+      <h5>Output</h5>
+      <p><code>{candidates: [{source, id, doi, title, authors, year, journal, source_type}], count}</code></p>
+
+      <h5>Validation Checkpoint <span class="tag tag-illustrative">ILLUSTRATIVE</span></h5>
+      <ul>
+        <li>Every query executed against both APIs</li>
+        <li>Deduplication across OpenAlex + Crossref by DOI + normalized title</li>
+        <li>Retrieval volume within declared research-scope bound (researcher confirms at Freeze 2)</li>
+      </ul>
+
+      <h5>Model</h5>
+      <p>No LLM used in this stage — API clients execute the queries directly.</p>
+
+      <h5>Scope Declaration <span class="tag tag-researcher">RESEARCHER-CONFIRMS</span></h5>
+      <p>Researcher declares at Freeze 2:</p>
+      <ul>
+        <li><strong>Retrieval target:</strong> expected raw candidate count (e.g., 400–800 <span class="tag tag-illustrative">ILLUSTRATIVE</span>)</li>
+        <li><strong>Expected eligible:</strong> retrieval target × estimated eligibility rate (e.g., ~40% from pilot screening)</li>
+      </ul>
+
+      <div class="sc-warn"><b>⚠️ Metadata ≠ Full text.</b> OpenAlex and Crossref return metadata. A paper in OpenAlex may be paywalled, unavailable, or abstract-only. Stage 1d resolves this — the pipeline does not assume full-text access.</div>
+    </div>
+  </div>
+
+  <!-- Stage 1c -->
+  <div class="stage-card" id="stage-1c">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">1c</span>
+      <span class="sc-title"><b>Supplementary Sources</b><span>Runs UNCONDITIONALLY · web, grey, government, institutional</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Supplements Stage 1b's scholarly search with non-scholarly sources declared as within-scope by the research question: web search, grey literature repositories, government archives, institutional repositories.</p>
+
+      <h5>Critical Change from Earlier Versions</h5>
+      <p>Stage 1c <strong>runs unconditionally</strong> — not only when Stage 1b under-retrieves. Running it conditionally would systematically bias the corpus toward scholarly sources.</p>
+
+      <h5>Declared Source Classes <span class="tag tag-illustrative">ILLUSTRATIVE</span></h5>
+      <table class="sp-table">
+        <thead><tr><th>Class</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Web search</td><td>Google Scholar</td></tr>
+          <tr><td>Grey literature</td><td>OpenGrey, World Bank Open Knowledge Repository</td></tr>
+          <tr><td>Government</td><td>Bangladesh government document portals</td></tr>
+          <tr><td>Institutional</td><td>BRAC University institutional repository</td></tr>
+        </tbody>
+      </table>
+
+      <h5>Output</h5>
+      <p><code>{candidates: [...], source_class: "scholarly" | "grey" | "government" | "institutional"}</code> — every item tagged with its source class.</p>
+
+      <div class="sc-warn"><b>⚠️ Coverage is a declared choice, not a fallback.</b> If Stage 1c runs only when scholarly search under-retrieves, coverage becomes an artifact of how many scholarly papers happen to exist — not of what the research question requires.</div>
+    </div>
+  </div>
+
+  <!-- Stage 1d -->
+  <div class="stage-card" id="stage-1d">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">1d</span>
+      <span class="sc-title"><b>Full-Text Acquisition & Document Processing</b><span>NEW · resolves metadata to actual documents</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Resolves candidate metadata to actual full-text documents where possible. Classifies each item by availability. This stage is essential because Stage 3 (extraction) and Stage 5 (verification) both require full-text access for critical fields.</p>
+
+      <h5>Availability Classes</h5>
+      <table class="sp-table">
+        <thead><tr><th>Class</th><th>Meaning</th><th>Usable in Stage 3?</th><th>Usable in Stage 5?</th></tr></thead>
+        <tbody>
+          <tr><td><code>full_text</code></td><td>Complete text; locators resolvable</td><td>✅</td><td>✅</td></tr>
+          <tr><td><code>abstract_only</code></td><td>Only abstract available</td><td>⚠️ Partial — flag</td><td>❌ — source not locatable</td></tr>
+          <tr><td><code>restricted</code></td><td>Paywalled / institutional</td><td>❌</td><td>❌</td></tr>
+          <tr><td><code>unavailable</code></td><td>Not locatable</td><td>❌</td><td>❌</td></tr>
+          <tr><td><code>ocr_processed</code></td><td>OCR from scanned PDF</td><td>✅ with OCR flag</td><td>✅ with OCR uncertainty flag</td></tr>
+        </tbody>
+      </table>
+
+      <h5>Output</h5>
+      <p><code>{documents: [{item_id, availability_status, full_text_url, access_date, format, ocr_applied, page_count}], acquisition_report: {full_text_available, abstract_only, restricted, unavailable, license_flags}}</code></p>
+
+      <h5>Policy Declaration <span class="tag tag-researcher">RESEARCHER-CONFIRMS</span></h5>
+      <p>Researcher declares at Freeze 2:</p>
+      <ul>
+        <li>Which classes are acceptable for Stage 3 (illustrative: <code>full_text</code> and <code>ocr_processed</code> only)</li>
+        <li>Which classes are acceptable for Stage 5 (same)</li>
+        <li>What happens to <code>abstract_only</code> items (illustrative: excluded from synthesis, documented in coverage audit)</li>
+        <li>What happens to <code>restricted</code> items (illustrative: excluded with reason, disclosed in output)</li>
+      </ul>
+
+      <h5>Failure Mode</h5>
+      <ul>
+        <li>If &gt;30% of candidates are <code>restricted</code> <span class="tag tag-illustrative">ILLUSTRATIVE</span> → flag <code>HIGH-RESTRICTION-RATE</code>; institutional-access bias must be disclosed in output limitations.</li>
+      </ul>
+
+      <div class="sc-warn"><b>⚠️ Full-text access limitation.</b> Items without full text (restricted, unavailable, or abstract-only) are excluded from synthesis and reported in the coverage audit. The proportion that falls into these classes is disclosed in the output. A high restriction rate limits the synthesis's coverage of the literature.</div>
+    </div>
+  </div>
+
+  <!-- Stage 2 -->
+  <div class="stage-card" id="stage-2">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">2</span>
+      <span class="sc-title"><b>Screening & Eligibility Assessment</b><span>Model Y · reason_code + source_grounding</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Applies inclusion and exclusion criteria to the candidate set. Each decision has a reason code and source grounding — the pipeline does not produce bare include/exclude decisions.</p>
+
+      <h5>Input</h5>
+      <p><code>{candidates: [...], inclusion_criteria, exclusion_criteria}</code></p>
+
+      <h5>Output</h5>
+      <p><code>{items: [{item_id, decision, reason_code, confidence, source_grounding}]}</code></p>
+
+      <h5>Validation Checkpoint</h5>
+      <ul>
+        <li><code>reason_code</code> from the Benchmark's taxonomy (Benchmark v0.1.1 §7.4)</li>
+        <li><code>decision ∈ {include, exclude, ambiguous}</code></li>
+        <li><code>confidence ∈ {high, medium, low}</code></li>
+        <li>100% of candidates classified</li>
+        <li><code>source_grounding</code> records which criterion was the basis</li>
+      </ul>
+
+      <h5>Model</h5>
+      <p>Model Y (Claude Sonnet class) <span class="tag tag-illustrative">ILLUSTRATIVE</span> — researcher must verify current model ID at Freeze 2.</p>
+
+      <h5>Independent Human Reference <span class="tag tag-pending">PENDING-TEST</span></h5>
+      <p>Stage 2 requires an independent human reference for a sample of items:</p>
+      <ul>
+        <li><strong>Sample:</strong> ≥10% of candidates, stratified by source class</li>
+        <li><strong>Procedure:</strong> blind screening — reviewer sees only the item, not the model's decision</li>
+        <li><strong>Output:</strong> model sensitivity and specificity computed against this reference</li>
+        <li><strong>Reporting:</strong> reported in <code>screening_validation</code> field</li>
+        <li><strong>IAA requirement:</strong> if 2+ human reviewers, Cohen's κ ≥ 0.70 required for reference validity <span class="tag tag-illustrative">ILLUSTRATIVE</span></li>
+      </ul>
+
+      <div class="sc-warn"><b>⚠️ HITL-2 is not the same as independent screening.</b> HITL-2 reviews the model's <em>output</em> — the reviewer sees the model's decision. Independent reference screening is blind — the reviewer does not see the model's decision. Only blind reference allows valid sensitivity/specificity computation.</div>
+    </div>
+  </div>
+
+  <!-- Stage 3 -->
+  <div class="stage-card" id="stage-3">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">3</span>
+      <span class="sc-title"><b>Structured Evidence Extraction</b><span>Model Y · source_locator per field</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Extracts structured data fields (EX-01 through EX-10) from each included paper. Each field extraction carries a <strong>source locator</strong> — a page, section, or paragraph reference in the original source. Extraction without a locator is a blocking defect.</p>
+
+      <h5>Input</h5>
+      <p><code>{included_items: [...], full_text_documents}</code> — from Stage 2's approved list + Stage 1d's full-text availability.</p>
+
+      <h5>Output</h5>
+      <p><code>{items: [{item_id, fields: {EX-01..EX-10}, passages: {field: {text, source_locator}}}]}</code></p>
+
+      <h5>Critical Fields</h5>
+      <p>EX-03 (primary_country), EX-04 (study_methodology), EX-06 (displacement_type_addressed), EX-07 (local_politics_relevance). These must match the Benchmark v0.1.1 §7.2 designation. If the benchmark's designation changes, Arm E's list must be re-declared at Freeze 2.</p>
+
+      <h5>Validation Checkpoint</h5>
+      <ul>
+        <li>Field schema validation against Benchmark v0.1.1 §7.1</li>
+        <li>All critical fields have a passage with source locator</li>
+        <li>Enum validation for enum fields</li>
+        <li>100% included items extracted</li>
+      </ul>
+
+      <h5>Model</h5>
+      <p>Model Y (Claude Sonnet class) <span class="tag tag-illustrative">ILLUSTRATIVE</span>.</p>
+
+      <h5>Failure Modes</h5>
+      <ul>
+        <li>Critical field missing locator → <code>NO-LOCATOR</code> → Stratum S-A review (100%)</li>
+        <li>Field malformed → <code>MALFORMED</code> → retain raw value, flag for review</li>
+      </ul>
+
+      <div class="sc-warn"><b>⚠️ Correlated-error limitation.</b> Model Y is also used in Stages 2 and 5. Extraction errors that Model Y "believes" may not be caught by Stage 5's verification. HITL-3 is the primary barrier against extraction errors. <a href="#correlated-error">See full limitation</a>.</div>
+    </div>
+  </div>
+
+  <!-- Stage 4 -->
+  <div class="stage-card" id="stage-4">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">4</span>
+      <span class="sc-title"><b>Evidence Synthesis</b><span>Model X · per-claim multi-evidence links</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Produces a thematic synthesis of the extraction results. Every substantive claim has <strong>structured evidence links</strong> — an array of source item IDs + source locators, not a single citation.</p>
+
+      <h5>Input</h5>
+      <p><code>{extractions: [...], screening_decisions: [...]}</code></p>
+
+      <h5>Output</h5>
+      <p><code>{synthesis_text, claims: [{claim_id, claim_text, claim_type, evidence_links: [{item_id, source_locator, support_type}], inference_note}]}</code></p>
+
+      <h5>Claim Types and Evidence Requirements</h5>
+      <table class="sp-table">
+        <thead><tr><th>Type</th><th>Minimum evidence</th></tr></thead>
+        <tbody>
+          <tr><td><code>empirical</code></td><td>≥1 direct evidence link</td></tr>
+          <tr><td><code>interpretive</code></td><td>≥1 evidence link + inference_note</td></tr>
+          <tr><td><code>comparative</code></td><td>≥2 evidence links (one per side)</td></tr>
+          <tr><td><code>theoretical</code></td><td>Framework reference OR explicit theoretical flag</td></tr>
+        </tbody>
+      </table>
+
+      <h5>Length Requirement</h5>
+      <p>Target: 3000–5000 words <span class="tag tag-illustrative">ILLUSTRATIVE</span>. Researcher declares target within range at Freeze 2. <strong>Comparable across all arms</strong> — cross-arm synthesis-quality comparison requires comparable-length outputs. The evaluation report notes any arm materially outside the comparable window.</p>
+
+      <h5>Model</h5>
+      <p>Model X (GPT-4o class) <span class="tag tag-illustrative">ILLUSTRATIVE</span>.</p>
+
+      <h5>Validation Checkpoint</h5>
+      <ul>
+        <li>Length within researcher's declared target</li>
+        <li>Every claim has <code>evidence_links[]</code> with source locator</li>
+        <li>Claims without evidence links are flagged <code>UNTRACEABLE-CLAIM</code></li>
+        <li>Claims missing inference_note (interpretive) → <code>MISSING-INFERENCE</code> defect</li>
+        <li>Claims with insufficient links (comparative < 2) → <code>INSUFFICIENT-COMPARATIVE-EVIDENCE</code> defect</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stage 5 -->
+  <div class="stage-card" id="stage-5">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">5</span>
+      <span class="sc-title"><b>Source-Grounded Verification & Coverage Audit</b><span>Model Y · TWO verifications</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Stage 5 performs <strong>two distinct verifications</strong> — this is the most important architectural correction over earlier versions. Both are required. A reader who treats Stage 5 as a single verification has misunderstood the architecture.</p>
+
+      <div class="sc-tabs" role="tablist">
+        <button class="sc-tab-btn active" role="tab" aria-selected="true" data-tab="tab-a">Verification A — Claim Verification</button>
+        <button class="sc-tab-btn" role="tab" aria-selected="false" data-tab="tab-b">Verification B — Coverage Audit</button>
+      </div>
+
+      <div class="sc-tab-panel active" id="tab-a" role="tabpanel">
+        <h5>Purpose</h5>
+        <p>Verifies each Stage 4 claim against its cited source passage. This catches: fabricated citations, misquotations, context distortion, claims unsupported by their cited source.</p>
+
+        <h5>Input</h5>
+        <p><code>{synthesis: {...}, corpus_reference: [original full-text of all included items]}</code></p>
+
+        <h5>Procedure</h5>
+        <ol style="font-size:13px;line-height:1.9;color:var(--text-secondary);padding-left:22px">
+          <li>For each claim, retrieve the original source (from Stage 1d, <strong>not</strong> from Stage 3 extraction)</li>
+          <li>Locate the cited source locator in the original source</li>
+          <li>Compare claim text to source passage</li>
+          <li>Classify: <code>supported</code> / <code>unsupported</code> / <code>partial</code> / <code>uncertain</code> / <code>source-not-locatable</code></li>
+        </ol>
+
+        <h5>Output</h5>
+        <p><code>{claim_verifications: [{claim_id, verification_status, verification_evidence}]}</code></p>
+
+        <div class="sc-warn"><b>⚠️ Verification A CANNOT catch omissions.</b> A claim that was never written cannot be verified. If a paper was dropped from synthesis due to an upstream extraction error, there is no claim to verify — Verification A is blind to it. <strong>This is why Verification B exists.</strong></div>
+      </div>
+
+      <div class="sc-tab-panel" id="tab-b" role="tabpanel">
+        <h5>Purpose</h5>
+        <p>Compares the synthesis against the <strong>approved inclusion list from HITL-2</strong> (not Stage 3's extraction list). Every approved-inclusion item should be either cited, mentioned-but-excluded, or flagged as silently omitted.</p>
+
+        <h5>Input</h5>
+        <p><code>{synthesis: {...}, hitl_2_approved_list: [...], corpus_reference: [...]}</code></p>
+
+        <h5>Procedure</h5>
+        <ol style="font-size:13px;line-height:1.9;color:var(--text-secondary);padding-left:22px">
+          <li>For each approved-inclusion item, check the synthesis</li>
+          <li>Is the item cited at least once? → <code>CONSIDERED</code></li>
+          <li>Is the item mentioned but explicitly excluded with reason? → <code>EXPLICITLY_EXCLUDED</code></li>
+          <li>Is the item neither cited nor mentioned? → <code>SILENTLY_OMITTED</code> — flag as coverage defect</li>
+          <li>Compute: <code>coverage_rate = (considered + explicitly_excluded) / total_included</code></li>
+        </ol>
+
+        <h5>Output</h5>
+        <p><code>{coverage_audit: {included_items_total, included_items_considered, included_items_explicitly_excluded, included_items_silently_omitted, silent_omissions[], coverage_rate, minimum_completeness_met}}</code></p>
+
+        <div class="sc-warn"><b>⚠️ Verification B CANNOT catch misquotations.</b> It checks inclusion, not accuracy. A claim with a fabricated citation but correct item_id will pass coverage audit. Verification A catches misquotations.</div>
+      </div>
+
+      <div class="sc-warn" style="margin-top:16px"><b>Both verifications required.</b> Verification A catches misquotations but not omissions. Verification B catches omissions but not misquotations. Only both together produce evidence-governed output.</div>
+    </div>
+  </div>
+
+  <!-- Completeness gate -->
+  <div class="stage-card" id="gate-completeness">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num">GATE</span>
+      <span class="sc-title"><b>Completeness Gate ≥ 80%</b><span>Between Stage 3 and HITL-4</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>Purpose</h5>
+      <p>Ensures Stage 4 does not begin synthesis on incomplete extraction data. A synthesis built on partial evidence produces claims that omit whatever was not extracted.</p>
+
+      <h5>Formula <span class="tag tag-illustrative">ILLUSTRATIVE</span></h5>
+      <p><code>completeness = items_with_critical_fields_extracted / items_in_approved_inclusion_list</code></p>
+
+      <h5>Threshold <span class="tag tag-researcher">RESEARCHER-CONFIRMS</span></h5>
+      <p>Researcher declares the minimum completeness threshold at Freeze 2. Illustrative threshold: <code>completeness ≥ 0.80</code>.</p>
+
+      <h5>Behavior</h5>
+      <ul>
+        <li>If completeness ≥ threshold → proceed to HITL-4</li>
+        <li>If below threshold → <code>STAGE-3-INCOMPLETE</code> → HITL-4 decides: re-run Stage 3 on missing items, proceed with explicit disclosure, or halt</li>
+        <li>If threshold met but &lt; 1.0 → Stage 4 runs; output includes <code>extraction_completeness</code> and <code>missing_items</code> list</li>
+      </ul>
+
+      <div class="sc-warn"><b>⚠️ A synthesis built on &lt;80% complete evidence omits what was not extracted.</b> The output must disclose the completeness rate. A reader must know that the synthesis was built on partial data.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HITL CHECKPOINTS ===== -->
+<section id="hitl-details">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 03</div>
+    <h2>Human-in-the-Loop Checkpoints</h2>
+    <p class="lede">Five human decision points. Each has a specific purpose, not a generic "human review" label.</p>
+  </div>
+
+  <!-- HITL-1 -->
+  <div class="stage-card" id="hitl-1">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num" style="background:var(--accent-secondary-soft);color:var(--accent-secondary)">HITL-1</span>
+      <span class="sc-title"><b>Candidate Review</b><span>Between Stage 1b and Stage 1c</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>What the human sees</h5>
+      <p>The candidate list from Stage 1b, with source breakdown (OpenAlex / Crossref).</p>
+
+      <h5>What the human chooses from</h5>
+      <ul>
+        <li><strong>Approve</strong> → proceed to Stage 1c</li>
+        <li><strong>Amend</strong> → add/remove candidates manually</li>
+        <li><strong>Reject</strong> → Stage 1a re-runs with clarified queries</li>
+      </ul>
+
+      <h5>Consequence of choice</h5>
+      <ul>
+        <li>Approve = proceed normally</li>
+        <li>Amend = manual edit; decisions logged in HITL log</li>
+        <li>Reject = one re-run of Stage 1a</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HITL-2 -->
+  <div class="stage-card" id="hitl-2">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num" style="background:var(--accent-secondary-soft);color:var(--accent-secondary)">HITL-2</span>
+      <span class="sc-title"><b>Screening Review</b><span>After Stage 2 — produces APPROVED INCLUSION LIST</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>What the human sees</h5>
+      <p>All <code>ambiguous</code> items from Stage 2, plus a stratified sample of confident decisions.</p>
+
+      <h5>What the human chooses from</h5>
+      <ul>
+        <li><strong>Resolve ambiguous</strong> → include / exclude with reason</li>
+        <li><strong>Override confident decisions</strong> if spot-check reveals errors</li>
+        <li><strong>Approve sample</strong> as-is</li>
+      </ul>
+
+      <h5>Consequence of choice</h5>
+      <p>Decisions feed Stage 3. The approved list is <strong>frozen</strong> as the input for Stage 5's coverage audit.</p>
+
+      <h5>Critical note</h5>
+      <p>HITL-2 produces the <strong>approved inclusion list</strong>. This list is later used by Verification B to check whether every approved item appears in the final synthesis. If HITL-2's list is not preserved, coverage audit cannot run.</p>
+    </div>
+  </div>
+
+  <!-- HITL-3 -->
+  <div class="stage-card" id="hitl-3">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num" style="background:var(--accent-secondary-soft);color:var(--accent-secondary)">HITL-3</span>
+      <span class="sc-title"><b>Stratified Extraction Review</b><span>After Stage 3 — 5 strata (S-A through S-E)</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <p style="margin-bottom:8px">Full detail in <a href="#risk-strat">Risk Stratification section</a>.</p>
+      <p><strong>Summary:</strong> Multi-signal risk stratification — missing locator, OCR uncertainty, conflicting passages, critical field, model confidence, random baseline. Highest review rate wins on overlap. Model confidence alone is not a signal.</p>
+    </div>
+  </div>
+
+  <!-- HITL-4 -->
+  <div class="stage-card" id="hitl-4">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num" style="background:var(--accent-secondary-soft);color:var(--accent-secondary)">HITL-4</span>
+      <span class="sc-title"><b>Pre-Synthesis Approval</b><span>Between Completeness Gate and Stage 4</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>What the human sees</h5>
+      <p>The final extraction set after HITL-3 corrections, plus a <strong>coverage summary</strong> — how many included items have full extraction, how many have partial extraction, how many have failed extraction.</p>
+
+      <h5>What the human chooses from</h5>
+      <ul>
+        <li><strong>Approve</strong> → Stage 4 runs on the approved extraction set</li>
+        <li><strong>Pause</strong> → investigate specific items (e.g., high missing-data rate for one field)</li>
+        <li><strong>Reject</strong> → Stage 3 re-runs on flagged items</li>
+        <li><strong>Scope-narrow</strong> → remove specific items from synthesis (documented reason required)</li>
+      </ul>
+
+      <h5>Consequence of choice</h5>
+      <ul>
+        <li>Approve = proceed</li>
+        <li>Pause = time cost</li>
+        <li>Reject = partial Stage 3 re-run</li>
+        <li>Scope-narrow = documented omission in output</li>
+      </ul>
+
+      <h5>Fitness declaration <span class="tag tag-researcher">RESEARCHER-CONFIRMS</span></h5>
+      <p>If &gt;20% of included items are missing critical-field extractions <span class="tag tag-illustrative">ILLUSTRATIVE</span>, HITL-4 must decide whether to proceed with explicit disclosure or re-run Stage 3.</p>
+
+      <div class="sc-warn"><b>⚠️ HITL-4 is the gate before synthesis.</b> Dropping it means Stage 4 runs on whatever the model produced — no researcher decision about whether the extraction is fit for synthesis. This is not "human-in-the-loop"; this is "human-after-the-fact."</div>
+    </div>
+  </div>
+
+  <!-- HITL-5 -->
+  <div class="stage-card" id="hitl-5">
+    <button class="sc-head" type="button" aria-expanded="false">
+      <span class="sc-num" style="background:var(--accent-secondary-soft);color:var(--accent-secondary)">HITL-5</span>
+      <span class="sc-title"><b>Final Human Review</b><span>After Stage 5 — assigns output_status</span></span>
+      <span class="sc-toggle">▸</span>
+    </button>
+    <div class="sc-body">
+      <h5>What the human sees</h5>
+      <p>Verified synthesis + per-claim verification log + coverage audit + all flagged claims and silent omissions.</p>
+
+      <h5>What the human chooses from</h5>
+      <ul>
+        <li><strong>Approve</strong> → final output delivered with assigned <code>output_status</code></li>
+        <li><strong>Request revisions</strong> → specific revisions documented</li>
+        <li><strong>Reject</strong> → Stage 4 re-runs on flagged claims</li>
+      </ul>
+
+      <h5>Output status assignment</h5>
+      <p>HITL-5 assigns one of five statuses: <code>VERIFIED</code>, <code>VERIFIED-WITH-FLAGS</code>, <code>UNVERIFIED</code>, <code>PARTIAL</code>, <code>HALTED</code>. See <a href="#status-labels">Output Statuses section</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAILURE WALKTHROUGH ===== -->
+<section id="failure-walk">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 04</div>
+    <h2>Failure Propagation — Corrected Walkthrough</h2>
+    <p class="lede">An interactive walkthrough of what happens when Stage 3 makes an extraction error. This is the most important teaching example in the section — it shows why verification has two parts.</p>
+  </div>
+
+  <div class="walkthrough" role="region" aria-label="Interactive failure-propagation walkthrough">
+    <div class="wt-header">
+      <span class="wt-badge">ILLUSTRATIVE FAILURE PATH — NOT A MEASUREMENT</span>
+      <span class="wt-title">Scenario: Stage 3 misclassifies a Bangladesh paper as "Other"</span>
+    </div>
+
+    <div class="wt-progress" id="wtProgress" aria-hidden="true">
+      <div class="wt-dot current"></div>
+      <div class="wt-dot"></div>
+      <div class="wt-dot"></div>
+      <div class="wt-dot"></div>
+      <div class="wt-dot"></div>
+      <div class="wt-dot"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="wt-step active" data-step="1">
+      <div class="wt-step-num">Step 1 of 6</div>
+      <div class="wt-step-title">Stage 3 misclassifies A-R-0142</div>
+      <div class="wt-step-body">
+        <p>Stage 3 extracts <code>primary_country = "Other"</code> for paper <code>A-R-0142</code>. The correct value is <code>"Bangladesh"</code>. This is a critical-field error on EX-03.</p>
+        <p>Stage 3 reports the extraction with some confidence level — the pipeline does not yet know whether the extraction is correct.</p>
+      </div>
+      <div class="wt-state fail">⚠️ Error introduced at Stage 3</div>
+      <div class="wt-teach">
+        <b>Teaching point</b>
+        This is the origin of the problem. Everything below is a consequence. The architecture's job is not to prevent this error — that's HITL-3's job if the extraction happens to be reviewed. The architecture's job is to <em>trace</em> the consequence and <em>surface</em> it.
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="wt-step" data-step="2">
+      <div class="wt-step-num">Step 2 of 6</div>
+      <div class="wt-step-title">HITL-3 review — will it catch the error?</div>
+      <div class="wt-step-body">
+        <p>Under multi-signal risk stratification (see <a href="#risk-strat">Risk Stratification</a>):</p>
+        <ul style="font-size:13px;line-height:1.9;color:var(--text-secondary);padding-left:20px">
+          <li>If Stage 3 reports <code>low confidence</code> → likely Stratum S-B or S-C → <strong>reviewed</strong></li>
+          <li>If Stage 3 reports <code>high confidence</code> → likely Stratum S-B (40%) or S-D (15% if non-critical)</li>
+          <li>If the extraction has a missing locator → Stratum S-A → <strong>100% reviewed</strong></li>
+        </ul>
+        <p>The error is a <strong>critical field</strong> (EX-03), so it lands in Stratum S-B at minimum (40% review rate), regardless of confidence. There is a <strong>~60% chance the error passes HITL-3 undetected</strong> even with multi-signal stratification.</p>
+      </div>
+      <div class="wt-state na">🟡 Depends on stratum — ~60% chance of passing undetected</div>
+      <div class="wt-teach critical">
+        <b>⚠️ Multi-signal stratification reduces but does not eliminate risk</b>
+        An "improved" review process is still a sample. Any sample misses some errors. The architecture cannot promise that HITL-3 catches everything.
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="wt-step" data-step="3">
+      <div class="wt-step-num">Step 3 of 6</div>
+      <div class="wt-step-title">Error passes to Stage 4</div>
+      <div class="wt-step-body">
+        <p>Assume HITL-3 did not catch the error. Stage 4 reads <code>A-R-0142</code> as <code>primary_country = "Other"</code>.</p>
+        <p>When Stage 4 writes the "Bangladesh-specific findings" section of the synthesis, <code>A-R-0142</code> is <strong>not included</strong> — the synthesis thinks the paper is about "Other" countries.</p>
+        <p><strong>Result:</strong> the synthesis produces no claim citing <code>A-R-0142</code>.</p>
+      </div>
+      <div class="wt-state fail">⚠️ The paper silently drops out of the synthesis</div>
+      <div class="wt-teach">
+        <b>Teaching point</b>
+        From this point forward, the omission is invisible to anyone reading only the synthesis. A reader sees no reference to <code>A-R-0142</code>. They cannot tell whether the paper was considered and excluded, or whether it was never seen.
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="wt-step" data-step="4">
+      <div class="wt-step-num">Step 4 of 6</div>
+      <div class="wt-step-title">Verification A runs — but cannot catch the omission</div>
+      <div class="wt-step-body">
+        <p>Verification A processes each <em>existing</em> claim in Stage 4's output. It verifies cited claims against original source text.</p>
+        <p><strong>⚠️ <code>A-R-0142</code> has no claim in the synthesis.</strong> There is nothing for Verification A to verify for this item.</p>
+        <p>Verification A <strong>does not</strong> catch the omission.</p>
+      </div>
+      <div class="wt-state fail">❌ Verification A — NO CLAIM TO VERIFY — omission not caught</div>
+      <div class="wt-teach critical">
+        <b>⚠️ This is the critical teaching point</b>
+        Verification A can only verify what was <em>written</em>. It is blind to what was <em>not written</em>. A version of this architecture that relied only on Verification A would have no defense against silent omissions. This is why v1.0's version of this example was methodologically wrong — it implied Verification A catches omissions. It cannot.
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="wt-step" data-step="5">
+      <div class="wt-step-num">Step 5 of 6</div>
+      <div class="wt-step-title">Verification B (Coverage Audit) — catches the omission</div>
+      <div class="wt-step-body">
+        <p>Verification B receives:</p>
+        <ul style="font-size:13px;line-height:1.9;color:var(--text-secondary);padding-left:20px">
+          <li>Stage 4 synthesis</li>
+          <li><strong>HITL-2's approved inclusion list</strong> (which includes <code>A-R-0142</code> because HITL-2 approved it during screening)</li>
+          <li>Original source text for all approved items</li>
+        </ul>
+        <p>For <code>A-R-0142</code>:</p>
+        <ul style="font-size:13px;line-height:1.9;color:var(--text-secondary);padding-left:20px">
+          <li>Is it cited in synthesis? → <strong>No</strong></li>
+          <li>Is it explicitly excluded with a documented reason? → <strong>No</strong></li>
+          <li>Is it silently omitted? → <strong>YES</strong> → flagged <code>SILENTLY_OMITTED</code></li>
+        </ul>
+        <p>Coverage audit reports <code>1 silent omission: A-R-0142</code>.</p>
+      </div>
+      <div class="wt-state pass">✅ Verification B — SILENT OMISSION DETECTED</div>
+      <div class="wt-teach">
+        <b>Teaching point</b>
+        Verification B is what makes the architecture <em>evidence-governed</em>. It does not prevent the error — the error happened at Stage 3. But it <em>surfaces</em> the error, so HITL-5 can decide what to do about it.
+      </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="wt-step" data-step="6">
+      <div class="wt-step-num">Step 6 of 6</div>
+      <div class="wt-step-title">HITL-5 makes the final decision</div>
+      <div class="wt-step-body">
+        <p>HITL-5 sees the coverage audit report:</p>
+        <ul style="font-size:13px;line-height:1.9;color:var(--text-secondary);padding-left:20px">
+          <li><code>coverage_rate</code> is below target</li>
+          <li><code>silent_omissions</code> includes <code>A-R-0142</code></li>
+        </ul>
+        <p>HITL-5 chooses:</p>
+        <ul style="font-size:13px;line-height:1.9;color:var(--text-secondary);padding-left:20px">
+          <li><strong>Accept</strong> — output delivered with <code>output_status = "VERIFIED-WITH-FLAGS"</code>, omission disclosed in output</li>
+          <li><strong>Reject</strong> — Stage 3 re-runs on <code>A-R-0142</code> to fix the extraction → Stage 4 re-runs → Stage 5 re-runs</li>
+          <li><strong>Note only</strong> — disclosure in output, proceed</li>
+        </ul>
+      </div>
+      <div class="wt-state pass">✅ HITL-5 assigns final status based on coverage audit</div>
+      <div class="wt-teach critical">
+        <b>The architecture does not prevent the error — it localizes it and traces it.</b>
+        This is what "auditable" means. Not error-free. Error-traceable. A workflow that could not produce this coverage audit would deliver a synthesis without knowing a paper had been silently dropped. This architecture cannot deliver that — because Verification B requires comparing against the approved inclusion list.
+      </div>
+    </div>
+
+    <div class="wt-controls">
+      <button type="button" data-wt="prev" disabled>← Previous</button>
+      <button type="button" data-wt="next" class="primary">Next step →</button>
+      <button type="button" data-wt="reset" style="margin-left:auto">⟲ Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STAGE 5 DUAL VERIFICATION ===== -->
+<section id="stage-5-dual">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 05</div>
+    <h2>Why Stage 5 Has Two Verifications</h2>
+    <p class="lede">The single most important architectural decision in this worked example.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="special-card info">
+      <div class="sp-head">
+        <div class="sp-icon">🔍</div>
+        <div class="sp-title">Verification A — Claim Verification</div>
+        <span class="sp-tag">Catches</span>
+      </div>
+      <p>For each Stage 4 claim, retrieve the original source and check that the source passage supports the claim.</p>
+      <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--success);margin:14px 0 8px">What it catches</h5>
+      <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+        <li>Fabricated citations (claimed source doesn't exist)</li>
+        <li>Misquotations (source says X, claim says Y)</li>
+        <li>Context distortion (quote taken out of context)</li>
+        <li>Unsupported claims (source doesn't address the claim)</li>
+      </ul>
+      <div class="sp-warn"><b>⚠️ What it CANNOT catch:</b> omissions. If a paper was dropped from synthesis, there is no claim to verify. Verification A is blind to missing evidence.</div>
+    </div>
+
+    <div class="special-card info">
+      <div class="sp-head">
+        <div class="sp-icon">📋</div>
+        <div class="sp-title">Verification B — Coverage Audit</div>
+        <span class="sp-tag">Catches</span>
+      </div>
+      <p>For each item in HITL-2's approved inclusion list, check whether it appears in the synthesis. Flag silent omissions.</p>
+      <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--success);margin:14px 0 8px">What it catches</h5>
+      <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+        <li>Papers dropped from synthesis (for any reason)</li>
+        <li>Upstream extraction errors that removed papers</li>
+        <li>Model silent exclusion (model removed paper without documentation)</li>
+        <li>Coverage rate below target</li>
+      </ul>
+      <div class="sp-warn"><b>⚠️ What it CANNOT catch:</b> misquotations. If a claim cites the correct paper but the claim itself distorts the source, coverage audit cannot tell. It checks inclusion, not accuracy.</div>
+    </div>
+  </div>
+
+  <div class="special-card warn" style="margin-top:16px">
+    <div class="sp-head">
+      <div class="sp-icon">⚡</div>
+      <div class="sp-title">Why Both Are Required</div>
+      <span class="sp-tag">Summary</span>
+    </div>
+    <p><strong>Verification A alone:</strong> catches misquotations, misses omissions. A synthesis could omit an important paper and pass Verification A with no defect.</p>
+    <p><strong>Verification B alone:</strong> catches omissions, misses misquotations. A synthesis could misquote a source while including it, and pass Verification B.</p>
+    <p><strong>Both together:</strong> every claim is checked for support AND every approved paper is checked for inclusion. Only this produces evidence-governed output.</p>
+  </div>
+</section>
+
+<!-- ===== RISK STRATIFICATION ===== -->
+<section id="risk-strat">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 06</div>
+    <h2>Risk-Stratified Extraction Review</h2>
+    <p class="lede">HITL-3 does not use model confidence as a primary signal. It uses multi-signal risk stratification.</p>
+  </div>
+
+  <div class="special-card danger">
+    <div class="sp-head">
+      <div class="sp-icon">⚠️</div>
+      <div class="sp-title">Why Model Confidence Is Not a Primary Signal</div>
+      <span class="sp-tag">Foundation</span>
+    </div>
+    <p>Model-declared confidence is <strong>not a calibrated probability</strong>. A wrong extraction could be marked "high confidence" and pass review. A correct extraction could be marked "low confidence" and waste review time. Using confidence as the primary sampling signal creates a blind spot exactly where errors are most dangerous.</p>
+    <p>The multi-signal approach treats confidence as a <strong>priority modifier within a stratum</strong>, not as a stratum-assignment variable.</p>
+  </div>
+
+  <div class="special-card">
+    <div class="sp-head">
+      <div class="sp-icon">📊</div>
+      <div class="sp-title">Risk Indicators and Review Rates</div>
+      <span class="sp-tag">Reference</span>
+    </div>
+    <table class="sp-table">
+      <thead><tr><th>Indicator</th><th>Review implication</th></tr></thead>
+      <tbody>
+        <tr><td>Critical field (EX-03, EX-04, EX-06, EX-07)</td><td>Elevated baseline</td></tr>
+        <tr><td>Missing source locator</td><td><strong>100% review</strong></td></tr>
+        <tr><td>Conflicting source passages</td><td><strong>100% review</strong></td></tr>
+        <tr><td>OCR uncertainty</td><td><strong>100% review</strong></td></tr>
+        <tr><td>Ambiguous terminology</td><td>Elevated priority</td></tr>
+        <tr><td>Model confidence = low</td><td>Priority modifier within stratum</td></tr>
+        <tr><td>Model confidence = medium</td><td>Neutral</td></tr>
+        <tr><td>Model confidence = high</td><td><strong>Does not reduce rate below baseline</strong></td></tr>
+        <tr><td>Random baseline</td><td>All strata reviewed randomly</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="special-card">
+    <div class="sp-head">
+      <div class="sp-icon">📈</div>
+      <div class="sp-title">Stratification <span class="tag tag-illustrative" style="margin-left:auto">ILLUSTRATIVE</span></div>
+    </div>
+    <table class="sp-table">
+      <thead><tr><th>Stratum</th><th>Definition</th><th>Review rate</th></tr></thead>
+      <tbody>
+        <tr><td><strong>S-A: Blocking</strong></td><td>Missing locator OR OCR-uncertain OR conflicting-passages OR abstract-only-on-critical</td><td><strong>100%</strong></td></tr>
+        <tr><td><strong>S-B: Critical</strong></td><td>Critical field, clean extraction</td><td><strong>40%</strong></td></tr>
+        <tr><td><strong>S-C: Non-crit low/med</strong></td><td>Non-critical field, confidence ∈ {low, med}</td><td><strong>30%</strong></td></tr>
+        <tr><td><strong>S-D: Non-crit high</strong></td><td>Non-critical field, confidence = high</td><td><strong>15%</strong></td></tr>
+        <tr><td><strong>S-E: Random baseline</strong></td><td>Uniform sample across all strata</td><td><strong>10%</strong></td></tr>
+      </tbody>
+    </table>
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Overlap Handling</h5>
+    <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li>Highest rate wins — item in any 100% category reviewed at 100%</li>
+      <li>Counted once in review log; tagged with all applicable indicators</li>
+      <li>S-E random sample drawn from entire set, including already-sampled items — prevents any stratum being skipped by chance</li>
+    </ul>
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Minimum Absolute Counts</h5>
+    <p style="font-size:12.5px">Each stratum reviewed at least 5 items even if rate yields fewer.</p>
+  </div>
+</section>
+
+<!-- ===== CLAIM SCHEMA ===== -->
+<section id="claim-schema">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 07</div>
+    <h2>Multi-Evidence Claim Schema</h2>
+    <p class="lede">A substantive synthesis claim typically rests on multiple sources. The v1.1 schema makes multi-source claims explicit.</p>
+  </div>
+
+  <div class="special-card info">
+    <div class="sp-head">
+      <div class="sp-icon">📝</div>
+      <div class="sp-title">Single Claim — Multiple Evidence Links (Fabricated Example)</div>
+      <span class="sp-tag">Structure</span>
+    </div>
+
+    <div style="background:var(--bg-tertiary);border-radius:8px;padding:16px;margin:14px 0;font-size:13px;line-height:1.8">
+      <p style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);margin-bottom:6px">CLAIM</p>
+      <p style="margin-bottom:14px"><em>"Coastal displacement has affected local political participation through changes in settlement patterns, resource competition, and local institutional responses."</em></p>
+      <p style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);margin-bottom:6px">claim_type: interpretive · claim_id: C-0042</p>
+    </div>
+
+    <div class="evidence-chain">
+      <div class="ev-label">evidence_links[]</div>
+      <div class="ev-link">
+        <div><strong>1. item_id:</strong> A-R-0142 · <strong>locator:</strong> p. 42, para 3 · <strong>support_type:</strong> direct</div>
+        <div style="color:var(--text-secondary);margin-top:2px">"In coastal unions, the response pattern diverged significantly from inland administrations..."</div>
+      </div>
+      <div class="ev-link">
+        <div><strong>2. item_id:</strong> A-R-0178 · <strong>locator:</strong> §4.2, para 2 · <strong>support_type:</strong> corroborating</div>
+        <div style="color:var(--text-secondary);margin-top:2px">"Resource competition between displaced and host communities intensified in the study period..."</div>
+      </div>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border-default)">
+        <div class="ev-label">inference_note</div>
+        <div style="color:var(--text-secondary);margin-top:4px">"The two sources jointly support the claim; A-R-0142 provides direct evidence of settlement patterns, A-R-0178 provides corroborating evidence on resource competition."</div>
+      </div>
+    </div>
+
+    <div class="sp-warn"><b>⚠️ Single-citation claim is insufficient.</b> If this claim cited only A-R-0142 and claimed to cover "resource competition" — but A-R-0142 doesn't address resource competition — the claim is unsupported for that component. Verification A would catch this by checking each evidence_link against its source.</div>
+  </div>
+
+  <div class="special-card">
+    <div class="sp-head">
+      <div class="sp-icon">📋</div>
+      <div class="sp-title">Claim Types and Evidence Requirements</div>
+    </div>
+    <table class="sp-table">
+      <thead><tr><th>Claim type</th><th>Definition</th><th>Minimum evidence</th></tr></thead>
+      <tbody>
+        <tr><td><code>empirical</code></td><td>Directly supported by data in cited source(s)</td><td>≥1 direct evidence link</td></tr>
+        <tr><td><code>interpretive</code></td><td>Interprets or explains findings; involves inference</td><td>≥1 evidence link + inference_note</td></tr>
+        <tr><td><code>comparative</code></td><td>Compares across sources or contexts</td><td>≥2 evidence links</td></tr>
+        <tr><td><code>theoretical</code></td><td>Connects findings to frameworks/debates</td><td>Framework reference or explicit theoretical flag</td></tr>
+      </tbody>
+    </table>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--danger);margin:16px 0 8px">Verification Defects</h5>
+    <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li><code>UNSUPPORTED-EMPIRICAL</code> — empirical claim without direct link (critical defect)</li>
+      <li><code>MISSING-INFERENCE</code> — interpretive claim without inference_note (major defect)</li>
+      <li><code>INSUFFICIENT-COMPARATIVE-EVIDENCE</code> — comparative claim with &lt;2 links (major defect)</li>
+      <li><code>UNANCHORED-THEORETICAL</code> — theoretical claim without framework (minor defect)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== OUTPUT STATUS LABELS ===== -->
+<section id="status-labels">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 08</div>
+    <h2>Output Status Labels</h2>
+    <p class="lede">Every output carries a status label. The label is at the top of the output, not buried in metadata.</p>
+  </div>
+
+  <div class="special-card">
+    <div class="sp-head">
+      <div class="sp-icon">🏷️</div>
+      <div class="sp-title">Five Status Labels</div>
+    </div>
+    <table class="sp-table">
+      <thead><tr><th>Status</th><th>Meaning</th><th>When set</th></tr></thead>
+      <tbody>
+        <tr><td><span class="status-pill sp-verified">VERIFIED</span></td><td>Stage 5 completed; coverage audit passed; all claims verified or flagged with disposition</td><td>Normal completion</td></tr>
+        <tr><td><span class="status-pill sp-verified-flags">VERIFIED-WITH-FLAGS</span></td><td>Stage 5 completed; some claims flagged unsupported/uncertain; coverage below target</td><td>Normal completion, partial defects</td></tr>
+        <tr><td><span class="status-pill sp-unverified">UNVERIFIED</span></td><td>Stage 5 did not run OR failed</td><td>Stage 5 unavailable</td></tr>
+        <tr><td><span class="status-pill sp-partial">PARTIAL</span></td><td>Stage 5 ran on subset (e.g., claims only, not coverage audit)</td><td>Partial Stage 5</td></tr>
+        <tr><td><span class="status-pill sp-halted">HALTED</span></td><td>Pipeline terminated before Stage 5</td><td>Upstream failure</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sp-warn"><b>⚠️ UNVERIFIED is not evidence-governed.</b> A reader who receives UNVERIFIED output must not treat its claims as verified. The status label is not optional — it is the first field of the output.</div>
+  </div>
+</section>
+
+<!-- ===== CORRELATED-ERROR LIMITATION ===== -->
+<section id="correlated-error">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 09</div>
+    <h2>Correlated-Error Limitation</h2>
+    <p class="lede">"Cross-model" sounds like "independent" — it isn't, when the same model family appears in multiple stages.</p>
+  </div>
+
+  <div class="special-card danger">
+    <div class="sp-head">
+      <div class="sp-icon">⚠️</div>
+      <div class="sp-title">Stages 2, 3, 5 Share Model Y</div>
+      <span class="sp-tag">Limitation</span>
+    </div>
+    <p>Stages 2 (screening), 3 (extraction), and 5 (verification) all use Model Y. A blind spot in Model Y on a particular classification (e.g., country designation, methodology category) is <strong>shared across these three stages</strong>.</p>
+    <p><strong>Consequence:</strong> Stage 5's verification of Stage 3's extraction is <strong>not fully independent</strong>. A Model Y "believed" extraction error may pass Model Y's verification.</p>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Mitigation</h5>
+    <p>HITL-3's multi-signal review is the primary barrier against extraction errors. Stage 5 verification is a <strong>secondary check</strong>, not a substitute.</p>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Disclosure</h5>
+    <p>Every Stage 5 verification claim in output is reported with the caveat: <em>"verified by Model Y, which shares substrate with Stage 3."</em></p>
+
+    <div class="sp-warn"><b>⚠️ What would help (not implemented in v0.3, considered for v0.4):</b> A third model family used exclusively for verification. Not implemented because it doubles inference cost and introduces a third sub-arm-split surface.</div>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Teaching Point</h5>
+    <p>"Cross-model" sounds like "independent" — but it's not, when the same model family appears in multiple stages. Independence requires different families <em>and</em> different data sources. Even then, correlated training-data errors remain. <strong>Verification is always a mitigation, never a guarantee.</strong></p>
+  </div>
+</section>
+
+<!-- ===== RETRIEVED / ELIGIBLE / INCLUDED ===== -->
+<section id="counts-distinction">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 10</div>
+    <h2>Retrieved / Eligible / Included</h2>
+    <p class="lede">Three counts that are often confused — they must not be.</p>
+  </div>
+
+  <div class="special-card warn">
+    <div class="sp-head">
+      <div class="sp-icon">🔢</div>
+      <div class="sp-title">Three Distinct Counts</div>
+    </div>
+    <div class="grid g3" style="margin:14px 0">
+      <div style="background:var(--bg-tertiary);padding:14px;border-radius:8px;text-align:center">
+        <p style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:6px">Retrieved candidates</p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">What the search returns</p>
+        <p style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--text-primary)">600</p>
+        <p style="font-size:11px;color:var(--text-secondary);margin-top:4px;font-style:italic">example</p>
+      </div>
+      <div style="background:var(--bg-tertiary);padding:14px;border-radius:8px;text-align:center">
+        <p style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:6px">Eligible studies</p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">What passes screening</p>
+        <p style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--text-primary)">240</p>
+        <p style="font-size:11px;color:var(--text-secondary);margin-top:4px;font-style:italic">example</p>
+      </div>
+      <div style="background:var(--bg-tertiary);padding:14px;border-radius:8px;text-align:center">
+        <p style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:6px">Included studies</p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">What HITL-2 approves</p>
+        <p style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--text-primary)">225</p>
+        <p style="font-size:11px;color:var(--text-secondary);margin-top:4px;font-style:italic">example</p>
+      </div>
+    </div>
+
+    <div class="sp-warn"><b>⚠️ These three counts are not interchangeable.</b> A claim about "how many papers were found" must specify which count. The output reports all three counts separately. Note that Verification B's coverage audit uses the <strong>included</strong> count (from HITL-2), not the retrieved count and not the eligible count.</div>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:16px 0 8px">Scope Estimation Method <span class="tag tag-researcher">RESEARCHER-CONFIRMS</span></h5>
+    <p>Researcher declares retrieval target at Freeze 2 based on preliminary scoping:</p>
+    <ol style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li>Conduct pilot search on the research question</li>
+      <li>Count raw candidates</li>
+      <li>Manually screen 20 to estimate eligibility rate</li>
+      <li>Declare: retrieval target = expected raw candidate count; expected eligible = retrieval target × estimated rate</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== LEAKAGE ===== -->
+<section id="leakage">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 11</div>
+    <h2>Leakage Flag — Risk, Not Certification</h2>
+    <p class="lede">The architecture flags leakage risk. It does not certify leakage absence.</p>
+  </div>
+
+  <div class="special-card warn">
+    <div class="sp-head">
+      <div class="sp-icon">🔍</div>
+      <div class="sp-title">What the Check Does and Does Not Do</div>
+    </div>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">What the check does</h5>
+    <p>Queries containing a benchmark title fragment of ≥5 words are flagged <code>LEAKAGE-RISK</code>.</p>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--danger);margin:14px 0 8px">What the check does NOT do</h5>
+    <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li>It does not detect semantic leakage (queries that reference benchmark content without exact title fragments)</li>
+      <li>It does not detect near-title leakage (paraphrased benchmark titles)</li>
+      <li>It does not detect benchmark-aligned terminology (terms that uniquely identify the benchmark set)</li>
+      <li><strong>It does not certify absence of leakage.</strong></li>
+    </ul>
+
+    <div class="sp-warn"><b>⚠️ Absence of a 5-word fragment is NOT proof of no leakage.</b> No query set is certified "leakage-free" by this check. Foundation models may have been trained on benchmark papers. No safeguard fully prevents this. <strong>Disclose the risk, don't deny it.</strong></div>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Additional safeguard</h5>
+    <p>Independent human review for semantic leakage — a reviewer not on the Arm E team reads the queries and flags any that seem benchmark-derived. Qualitative, not conclusive.</p>
+  </div>
+</section>
+
+<!-- ===== COMPLETENESS GATE ===== -->
+<section id="completeness-gate">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 12</div>
+    <h2>Extraction Completeness Gate</h2>
+    <p class="lede">A gate between Stage 3 and Stage 4 — prevents synthesis on incomplete evidence.</p>
+  </div>
+
+  <div class="special-card" style="border-left:4px solid var(--purple)">
+    <div class="sp-head">
+      <div class="sp-icon">🚦</div>
+      <div class="sp-title">Gate Rule</div>
+      <span class="sp-tag" style="background:var(--purple-soft);color:var(--purple)">GATE</span>
+    </div>
+    <div style="background:var(--bg-tertiary);padding:16px;border-radius:8px;margin:14px 0;font-family:var(--font-mono);font-size:12px;text-align:center">
+      items_with_critical_fields_extracted<br>
+      ───────────────────────────────────── ≥ 0.80 <span class="tag tag-illustrative">ILLUSTRATIVE</span><br>
+      items_in_approved_inclusion_list
+    </div>
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Behavior</h5>
+    <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li><strong>Pass</strong> → proceed to HITL-4</li>
+      <li><strong>Fail</strong> → <code>STAGE-3-INCOMPLETE</code> → HITL-4 decides: re-run Stage 3, proceed with disclosure, or halt</li>
+      <li><strong>Pass but &lt;1.0</strong> → Stage 4 runs; output includes <code>extraction_completeness</code> and <code>missing_items</code></li>
+    </ul>
+    <div class="sp-warn"><b>⚠️ A synthesis built on &lt;80% complete evidence omits what was not extracted.</b> The output must disclose the completeness rate. A reader must know that the synthesis was built on partial data.</div>
+  </div>
+</section>
+
+<!-- ===== STAGE 2 BLIND REFERENCE ===== -->
+<section id="stage2-blind">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 13</div>
+    <h2>Stage 2 Blind Human Reference</h2>
+    <p class="lede">HITL-2 reviews the model's output. Blind reference screening is a different task — the reviewer does not see the model's decision.</p>
+  </div>
+
+  <div class="special-card info">
+    <div class="sp-head">
+      <div class="sp-icon">👁️</div>
+      <div class="sp-title">Why HITL-2 Is Not Enough</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0">
+      <div style="background:var(--accent-secondary-soft);padding:14px;border-radius:8px;border-left:3px solid var(--accent-secondary)">
+        <p style="font-family:var(--font-ui);font-size:11.5px;font-weight:700;color:var(--accent-secondary);margin-bottom:6px">HITL-2 — Model output review</p>
+        <p style="font-size:12px;color:var(--text-secondary);margin:0">Reviewer sees the model's decision + can override. This is useful for correcting errors, but it cannot measure the model's sensitivity/specificity — because the reviewer is anchored by the model's decision.</p>
+      </div>
+      <div style="background:var(--accent-primary-soft);padding:14px;border-radius:8px;border-left:3px solid var(--accent-primary)">
+        <p style="font-family:var(--font-ui);font-size:11.5px;font-weight:700;color:var(--accent-primary);margin-bottom:6px">Blind reference screening</p>
+        <p style="font-size:12px;color:var(--text-secondary);margin:0">Reviewer sees only the item — not the model's decision. This allows computing model sensitivity/specificity, because the human is a genuine independent reference.</p>
+      </div>
+    </div>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">Procedure <span class="tag tag-illustrative">ILLUSTRATIVE</span></h5>
+    <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li><strong>Sample:</strong> ≥10% of candidates, stratified by source class</li>
+      <li><strong>Procedure:</strong> blind screening — reviewer sees only the item, not the model's decision</li>
+      <li><strong>Compute:</strong> model sensitivity (TP / (TP+FN)) and specificity (TN / (TN+FP)) against this reference</li>
+      <li><strong>Report:</strong> in <code>screening_validation</code> field of output</li>
+    </ul>
+
+    <div class="sp-warn"><b>⚠️ IAA requirement:</b> if 2+ human reviewers, Cohen's κ ≥ 0.70 required for reference validity. Below threshold → screening sensitivity/specificity cannot be computed reliably; screening claims are caveated.</div>
+  </div>
+</section>
+
+<!-- ===== AUDITABILITY CHECKLIST ===== -->
+<section id="auditability">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 14</div>
+    <h2>Auditability Checklist</h2>
+    <p class="lede">Click each item that your proposed architecture satisfies. Missing items mean missing auditability.</p>
+  </div>
+
+  <div class="audit-checklist" id="auditList">
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every claim has cited item ID(s)</b><span>Stage 4 output includes <code>evidence_links[].item_id</code> for every claim</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every claim has source locator(s)</b><span>Stage 4 output includes <code>evidence_links[].source_locator</code></span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every source locator resolves in original source</b><span>Stage 5 Verification A confirms locators resolve, not just exist</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Coverage audit runs — not just claim verification</b><span>Stage 5 Verification B compares against HITL-2's approved inclusion list</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every stage reports status (no silent success)</b><span><code>pipeline_status</code> reflects every stage's completion/failure/skip state</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every prompt is hashed at Freeze 2</b><span>Prompt files hashed (SHA-256) and hash recorded in registry</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every provider version ID is recorded</b><span>Model IDs, API versions, search dates in environment snapshot</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every HITL decision is logged</b><span>15-field HITL log per §J</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Every failure is disclosed in final output</b><span>Failures in <code>pipeline_status</code>, not suppressed</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Output status label is assigned</b><span><code>VERIFIED</code> / <code>VERIFIED-WITH-FLAGS</code> / <code>UNVERIFIED</code> / <code>PARTIAL</code> / <code>HALTED</code></span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Correlated-error limitation disclosed</b><span>Every Stage 5 claim carries the "shares substrate with Stage 3" caveat</span></div></label>
+    <label class="audit-item"><input type="checkbox" data-audit><div class="ai-text"><b>Leakage risk disclosed, not denied</b><span>No claim of "leakage-free" — only "risk-flagged"</span></div></label>
+  </div>
+
+  <div class="card" id="auditStatus" style="margin-top:14px;padding:14px 18px;background:var(--bg-tertiary);font-family:var(--font-ui);font-size:13px">
+    <span id="auditCount">0 / 12</span> auditability criteria satisfied
+  </div>
+</section>
+
+<!-- ===== CLOSING STATEMENT (verbatim per §I.2) ===== -->
+<section id="closing">
+  <div class="sec-head">
+    <div class="sec-kicker">Closing</div>
+    <h2>What This Section Has Shown and Not Shown</h2>
+  </div>
+
+  <div class="closing-block">
+    <h3>Closing Statement</h3>
+    <p><strong>Shown:</strong> how an illustrative multi-stage architecture with source verification, coverage audit, and human-in-the-loop control can be specified.</p>
+    <p><strong>Shown:</strong> why claim verification and coverage audit are both required — claim verification cannot catch omissions, and coverage audit cannot catch misquotations.</p>
+    <p><strong>Not shown:</strong> that this architecture performs better than alternative configurations. That question requires the evaluation described in Modules 08–10, run with appropriate benchmarks, metrics, and human review.</p>
+    <p><strong>Reading Arm E as validated would misrepresent the module's purpose.</strong></p>
+  </div>
+</section>
+
+<!-- ===== RESIDUAL RISK ===== -->
+<section id="residual-risk">
+  <div class="sec-head">
+    <div class="sec-kicker">Residual Risk</div>
+    <h2>Not Verified Against Parent Protocol</h2>
+    <p class="lede">This section was produced after user-decision to skip the Parent Protocol Cross-Validation step (COMMAND 2).</p>
+  </div>
+
+  <div class="special-card danger">
+    <div class="sp-head">
+      <div class="sp-icon">⚠️</div>
+      <div class="sp-title">Residual Risk Disclosure</div>
+      <span class="sp-tag" style="background:var(--danger-soft);color:var(--danger)">NOT-VERIFIED</span>
+    </div>
+    <p>The Arm E specification (v0.3) has <strong>not</strong> been verified line-by-line against Protocol v0.2.1. Some requirements of Protocol §5.2 (recording template), §9.2 (environment snapshot), and §10.2 (HITL logging) may not be fully satisfied by v0.3's text.</p>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">What this means for this HTML section</h5>
+    <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li>This section <strong>does not assert protocol compliance</strong></li>
+      <li>References to Protocol are framed as "the protocol requires X" — not "Arm E implements X per protocol"</li>
+      <li>Where v0.3 content touches protocol-required fields, the <code>[NOT-VERIFIED]</code> tag is used</li>
+      <li>If COMMAND 2 is later completed, the architecture presentation may need revision</li>
+    </ul>
+
+    <h5 style="font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin:14px 0 8px">What is not compromised</h5>
+    <p>The teaching value of this section does not depend on full protocol verification. Module 10's purpose is to teach <em>how</em> to design an evaluation, not to prove Arm E is compliant. The illustrative architecture still teaches the right concepts:</p>
+    <ul style="font-size:12.5px;padding-left:20px;line-height:1.8;color:var(--text-secondary)">
+      <li>Multi-stage architectures with traceability</li>
+      <li>HITL at high-stakes points (not at every step)</li>
+      <li>Dual verification (claim + coverage)</li>
+      <li>Multi-signal risk stratification (not single-signal confidence)</li>
+      <li>Honest disclosure of limitations (correlated-error, full-text access, leakage)</li>
+    </ul>
+
+    <div class="sp-warn"><b>⚠️ If COMMAND 2 is later completed:</b> the architecture presentation may need revision. The teaching content remains valid, but protocol-compliance assertions in the HTML would need to be updated.</div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p style="margin-bottom:6px"><strong>Module 10 · Section — Arm E</strong></p>
+  <p style="margin-bottom:6px">This section presents an <strong>illustrative architecture</strong>, not the researcher's actual design, not an empirically evaluated system, and not a validated configuration.</p>
+  <p style="margin-bottom:6px">All numerical values are <span class="tag tag-illustrative">ILLUSTRATIVE</span> unless marked otherwise. Any claim of demonstrated performance from this section misrepresents it.</p>
+  <p style="margin-bottom:6px">This section was produced after user-decision to skip Parent Protocol Cross-Validation (COMMAND 2). Residual risk is disclosed in <a href="#residual-risk">§Residual Risk</a>.</p>
+  <p style="margin-bottom:0;font-size:11.5px;font-style:italic">Central principle: <em>A research architecture is not validated because it is well-designed, visually attractive, or theoretically persuasive. It becomes empirically supported only to the extent that its performance has been tested through transparent procedures, appropriate evidence, defensible metrics, and documented limitations.</em></p>
+</footer>
+
+</div>
+</main>
+
+<button id="toTop" aria-label="Back to top" type="button">↑</button>
+
+<script>
+(function(){
+  'use strict';
+
+  var announceEl = document.getElementById('announce');
+  function announce(msg){ announceEl.textContent = ''; setTimeout(function(){ announceEl.textContent = msg; }, 50); }
+
+  // Theme
+  var themeBtn = document.getElementById('themeToggle');
+  var html = document.documentElement;
+  try { if (localStorage.getItem('slr-theme') === 'dark') { html.setAttribute('data-theme','dark'); themeBtn.textContent = '☀️ Light Mode'; } } catch(e){}
+  themeBtn.addEventListener('click', function(){
+    var isDark = html.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    themeBtn.textContent = next === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    try { localStorage.setItem('slr-theme', next); } catch(e){}
+  });
+
+  // Progress bar
+  var bar = document.getElementById('progressbar');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p + '%';
+  }, { passive: true });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // Mobile sidebar
+  var menuBtn = document.getElementById('menuBtn');
+  var sb = document.getElementById('sidebar');
+  var overlay = document.getElementById('sbOverlay');
+  function toggleSb(open){
+    sb.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', function(){ toggleSb(!sb.classList.contains('open')); });
+  overlay.addEventListener('click', function(){ toggleSb(false); });
+  sb.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ if (window.innerWidth <= 1024) toggleSb(false); });
+  });
+
+  // ===== STAGE CARDS — expand/collapse =====
+  document.querySelectorAll('.stage-card .sc-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      var card = head.closest('.stage-card');
+      var open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // Expand all / collapse all
+  document.getElementById('expandAll').addEventListener('click', function(){
+    document.querySelectorAll('.stage-card').forEach(function(c){ c.classList.add('open'); c.querySelector('.sc-head').setAttribute('aria-expanded','true'); });
+    announce('All stage details expanded');
+  });
+  document.getElementById('collapseAll').addEventListener('click', function(){
+    document.querySelectorAll('.stage-card').forEach(function(c){ c.classList.remove('open'); c.querySelector('.sc-head').setAttribute('aria-expanded','false'); });
+    announce('All stage details collapsed');
+  });
+
+  // Flow diagram nodes — click opens corresponding stage card
+  document.querySelectorAll('.flow-node').forEach(function(node){
+    node.addEventListener('click', function(){
+      var targetId = node.getAttribute('data-target');
+      if (!targetId) return;
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('open');
+        var head = target.querySelector('.sc-head');
+        if (head) head.setAttribute('aria-expanded','true');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Stage 5 tabs
+  document.querySelectorAll('.sc-tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var parentCard = btn.closest('.stage-card');
+      parentCard.querySelectorAll('.sc-tab-btn').forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-selected','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      var tabId = btn.getAttribute('data-tab');
+      parentCard.querySelectorAll('.sc-tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      var target = parentCard.querySelector('#' + tabId);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  // Toggle data flow / labels — visual only
+  var flowEl = document.getElementById('flowDiagram');
+  var toggleDataFlow = document.getElementById('toggleDataFlow');
+  var toggleLabels = document.getElementById('toggleLabels');
+  toggleDataFlow.addEventListener('click', function(){
+    var active = toggleDataFlow.classList.toggle('active');
+    flowEl.querySelectorAll('.fn-meta').forEach(function(el){
+      el.style.display = active ? 'block' : 'none';
+    });
+    toggleDataFlow.textContent = active ? 'Hide data flow' : 'Show data flow';
+  });
+  toggleLabels.addEventListener('click', function(){
+    var active = toggleLabels.classList.toggle('active');
+    flowEl.querySelectorAll('.fn-name').forEach(function(el){
+      el.style.opacity = active ? '1' : '0.5';
+    });
+    toggleLabels.textContent = active ? 'Show labels' : 'Hide labels';
+  });
+
+  // ===== FAILURE WALKTHROUGH =====
+  var wtSteps = document.querySelectorAll('.wt-step');
+  var wtDots = document.querySelectorAll('#wtProgress .wt-dot');
+  var wtPrev = document.querySelector('[data-wt="prev"]');
+  var wtNext = document.querySelector('[data-wt="next"]');
+  var wtReset = document.querySelector('[data-wt="reset"]');
+  var currentStep = 1;
+  var totalSteps = wtSteps.length;
+
+  function setStep(n){
+    currentStep = Math.max(1, Math.min(totalSteps, n));
+    wtSteps.forEach(function(s){
+      s.classList.toggle('active', parseInt(s.getAttribute('data-step')) === currentStep);
+    });
+    wtDots.forEach(function(d, i){
+      d.classList.remove('done','current');
+      if (i + 1 < currentStep) d.classList.add('done');
+      if (i + 1 === currentStep) d.classList.add('current');
+    });
+    wtPrev.disabled = currentStep === 1;
+    wtNext.disabled = currentStep === totalSteps;
+    if (currentStep === totalSteps) wtNext.textContent = 'Complete ✓';
+    else wtNext.textContent = 'Next step →';
+    announce('Failure walkthrough — step ' + currentStep + ' of ' + totalSteps);
+  }
+  wtPrev.addEventListener('click', function(){ setStep(currentStep - 1); });
+  wtNext.addEventListener('click', function(){
+    if (currentStep < totalSteps) setStep(currentStep + 1);
+  });
+  wtReset.addEventListener('click', function(){ setStep(1); announce('Failure walkthrough reset'); });
+  setStep(1);
+
+  // ===== AUDIT CHECKLIST =====
+  var auditItems = document.querySelectorAll('[data-audit]');
+  var auditCount = document.getElementById('auditCount');
+  function updateAudit(){
+    var done = 0;
+    auditItems.forEach(function(cb){
+      cb.closest('.audit-item').classList.toggle('checked', cb.checked);
+      if (cb.checked) done++;
+    });
+    auditCount.textContent = done + ' / ' + auditItems.length;
+    try { localStorage.setItem('slr-arm-e-audit', JSON.stringify(Array.from(auditItems).map(function(c){ return c.checked ? 1 : 0; }))); } catch(e){}
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem('slr-arm-e-audit') || '[]');
+    auditItems.forEach(function(cb, i){ if (saved[i]) cb.checked = true; });
+  } catch(e){}
+  auditItems.forEach(function(cb){ cb.addEventListener('change', updateAudit); });
+  updateAudit();
+
+  // ===== SCROLL SPY =====
+  var navLinks = document.querySelectorAll('.sb-link.sub[href^="#"]');
+  var sectionIds = [];
+  navLinks.forEach(function(link){
+    var id = link.getAttribute('href').slice(1);
+    if (document.getElementById(id)) sectionIds.push({ id: id, link: link });
+  });
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        navLinks.forEach(function(l){ l.classList.remove('active'); });
+        var match = sectionIds.find(function(s){ return s.id === entry.target.id; });
+        if (match) match.link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+  sectionIds.forEach(function(s){ observer.observe(document.getElementById(s.id)); });
+
+})();
+</script>
+</body>
+</html>

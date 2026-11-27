@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   RESEARCH INTELLIGENCE LAB — UNIFIED DESIGN SYSTEM TOKENS
+   Academic Research Operating Environment (Light Theme Default)
+   ============================================================================ */
+:root {
+  /* Core Surfaces & Navigation */
+  --bg-canvas: #F3F5F8;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EAEFF4;
+  --bg-nav: #101B2B;
+  --bg-nav-hover: #192940;
+  --bg-code: #0D1928;
+
+  /* Text Hierarchy */
+  --text-primary: #101B2B;
+  --text-secondary: #526174;
+  --text-muted: #64748B;
+  --text-nav: #DCE5F0;
+  --text-nav-muted: #8EA1B8;
+
+  /* Brand & Focal Accents */
+  --accent-teal: #176B65;
+  --accent-teal-hover: #125651;
+  --accent-teal-soft: #E5F2F0;
+  --accent-amber: #D6A34A;
+  --accent-amber-ink: #8A5E14;
+  --accent-amber-soft: #FCF4E4;
+
+  /* Borders & Dividers */
+  --border-subtle: #DCE2EA;
+  --border-strong: #C2CCD8;
+
+  /* Semantic Statuses (Always paired with explicit icon + text label) */
+  --status-success: #247A55;
+  --status-success-soft: #E8F5EE;
+  --status-warning: #A96C17;
+  --status-warning-soft: #FDF4E3;
+  --status-error: #B64040;
+  --status-error-soft: #FCECEC;
+  --status-info: #3268A8;
+  --status-info-soft: #EAF1FA;
+  --status-neutral: #64748B;
+  --status-neutral-soft: #EEF1F5;
+
+  /* Typography */
+  --font-display: 'Manrope', 'Noto Sans Bengali', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Lora', 'Noto Sans Bengali', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout Dimensions */
+  --sidebar-width: 268px;
+  --header-height: 68px;
+  --content-max: 1040px;
+}
+
+.dark {
+  --bg-canvas: #0B121D;
+  --bg-surface: #131E2E;
+  --bg-subtle: #1A283C;
+  --bg-nav: #080E17;
+  --bg-nav-hover: #121F31;
+  --bg-code: #080F1A;
+
+  --text-primary: #E7EDF5;
+  --text-secondary: #9FB0C4;
+  --text-muted: #7F92A8;
+  --text-nav: #DCE5F0;
+  --text-nav-muted: #8498B0;
+
+  --accent-teal: #2FA198;
+  --accent-teal-hover: #3AB7AD;
+  --accent-teal-soft: rgba(47, 161, 152, 0.14);
+  --accent-amber: #E2B35B;
+  --accent-amber-ink: #F2C97D;
+  --accent-amber-soft: rgba(226, 179, 91, 0.14);
+
+  --border-subtle: #253449;
+  --border-strong: #364A66;
+
+  --status-success: #45A87D;
+  --status-success-soft: rgba(69, 168, 125, 0.14);
+  --status-warning: #DDA044;
+  --status-warning-soft: rgba(221, 160, 68, 0.14);
+  --status-error: #DF6666;
+  --status-error-soft: rgba(223, 102, 102, 0.14);
+  --status-info: #629BE0;
+  --status-info-soft: rgba(98, 155, 224, 0.14);
+  --status-neutral: #94A3B8;
+  --status-neutral-soft: rgba(148, 163, 184, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+  }
+
+  code, pre, .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif-academic {
+  font-family: var(--font-serif);
+}
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-measure {
+  max-width: 78ch;
+}
+
+/* Focus ring consistency for keyboard accessibility (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Stylesheet */
+@media print {
+  aside,
+  header[data-app-header="true"],
+  nav[data-breadcrumb-nav="true"],
+  .no-print,
+  button[data-copy-btn="true"] {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .research-surface {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+    background: #FFFFFF !important;
+  }
+}

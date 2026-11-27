@@ -1,0 +1,3124 @@
+{
+  "sourceFile": "deepseek_html_20261124_1a4d15_c5872105.html",
+  "docTitle": "Stage 5 — Research Design / Review Configuration — SLR Master Course",
+  "hero": {
+    "kicker": "Module 05 · Stage 5",
+    "title": "Stage 5 — Research Design / Review Configuration",
+    "subtitle": "Two tracks, one question, zero premature decisions.",
+    "paragraphs": [
+      "Stage 4-এ আপনি একটি candidate research question অনুমোদন করেছেন। Stage 5-এ আমরা সেই প্রশ্নকে দুটি স্বতন্ত্র planning output-এ রূপান্তর করব — একটি Empirical Research Design Memo (প্রযোজ্য হলে) এবং অন্যটি Literature Review Configuration Protocol।",
+      "মূল প্রশ্ন: How should a researcher design an empirical investigation and configure a literature review to address this question — without letting either decision silently determine the other?"
+    ],
+    "chips": [
+      "Track A · Empirical Design",
+      "Track B · Review Configuration",
+      "Deferred is allowed",
+      "No auto-selected methods",
+      "Unvalidated terms labelled",
+      "Handoff → Stage 6 Mapping"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01",
+      "title": "Introduction — From Research Question to Research Configuration",
+      "lede": "Stage 4-এর প্রশ্ন এখানে designable architecture-এ রূপান্তরিত হবে। কোনো method এখনো বাছা হয়নি।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Stage 4 Illustrative Research Question"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "\"Under what conditions, if any, do local political relationships shape access to adaptation resources among communities affected by environmental displacement in Bangladesh?\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "A research question does not automatically dictate one research method or one review methodology. একই প্রশ্নের জন্য একাধিক design সম্ভব। কোনটি গ্রহণযোগ্য হবে তা নির্ভর করবে "
+                },
+                {
+                  "text": "analytical objective",
+                  "bold": true
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "evidence needs",
+                  "bold": true
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "feasibility",
+                  "bold": true
+                },
+                {
+                  "text": " এবং "
+                },
+                {
+                  "text": "methodological justification",
+                  "bold": true
+                },
+                {
+                  "text": "-এর উপর।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Database search চালাবে না"
+                  }
+                ],
+                [
+                  {
+                    "text": "Records retrieve বা screen করবে না"
+                  }
+                ],
+                [
+                  {
+                    "text": "Kappa বা PRISMA flow তৈরি করবে না"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোনো review type বা empirical method-কে \"সেরা\" ঘোষণা করবে না"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এই কাজগুলো Stage 6 এবং তার পরবর্তী operational phase-এ হবে। Stage 5 হলো "
+                },
+                {
+                  "text": "configuration",
+                  "bold": true
+                },
+                {
+                  "text": "।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Research Design vs Literature Review Configuration",
+      "lede": "এই page-এর সবচেয়ে গুরুত্বপূর্ণ conceptual distinction।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Track A · Deferrable"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Empirical Research Design"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "যদি গবেষণায় নিজস্ব empirical inquiry থাকে। না থাকলে "
+            },
+            {
+              "text": "Not Applicable / Deferred",
+              "bold": true
+            },
+            {
+              "text": " হিসেবে চিহ্নিত করা যাবে।"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Research purpose ও inference type"
+              }
+            ],
+            [
+              {
+                "text": "Unit of analysis ও case selection"
+              }
+            ],
+            [
+              {
+                "text": "Evidence ও data sources"
+              }
+            ],
+            [
+              {
+                "text": "Research strategy ও analytical approach"
+              }
+            ],
+            [
+              {
+                "text": "Ethics, access ও limitations"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Track B · Required for SLR"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Literature Review Configuration"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "SLR-এর জন্য কীভাবে literature সংগ্রহ, সংগঠিত ও বিশ্লেষণ করা হবে — তার planned configuration।"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Review objective ও question"
+              }
+            ],
+            [
+              {
+                "text": "Review approach ও justification"
+              }
+            ],
+            [
+              {
+                "text": "Conceptual facets ও literature layers"
+              }
+            ],
+            [
+              {
+                "text": "Scope, eligibility ও search architecture"
+              }
+            ],
+            [
+              {
+                "text": "Screening, extraction ও synthesis plan"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি empirical study qualitative হলেই review-টি qualitative-only হতে হবে না। আবার systematic review করলেই empirical study quantitative হবে — এমন কোনো নিয়ম নেই। Output দুটি"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "হিসেবে থাকবে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Dimension-by-dimension comparison"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Dimension",
+                "Empirical Research Design",
+                "Literature Review Configuration"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "উদ্দেশ্য",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "নিজস্ব empirical investigation পরিকল্পনা"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Existing literature-এর structured examination পরিকল্পনা"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "মূল প্রশ্ন",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কীভাবে empirical question অনুসন্ধান করব?"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কীভাবে literature সংগ্রহ ও বিশ্লেষণ করব?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Focus",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Cases, actors, variables, evidence, data"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Review question, sources, scope, concepts, layers"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Possible strategies",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Case study, comparative, qualitative, quantitative, mixed methods"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Systematic, scoping, integrative, critical, mapping"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Output",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Research Design Memo"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Review Configuration Protocol"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Evidence",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Empirical observations, records, interviews, surveys"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Published scholarship ও নির্ধারিত eligible sources"
+                    }
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একই research question নিয়ে একজন researcher একটি বাংলাদেশি locality বেছে নিয়ে interviews করতে পারেন (Track A), এবং একই সাথে environmental displacement ও local politics-এর scholarship সংগঠিত করতে পারেন (Track B)। এরা"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03",
+      "title": "Track A — Empirical Research Design",
+      "lede": "যদি project-এ নিজস্ব empirical inquiry থাকে, এই track-এ সেই investigation-এর architecture নির্ধারিত হবে।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "যদি বর্তমান project কেবল একটি literature review হয় — অথবা empirical phase ভবিষ্যতে হবে — তাহলে এই track-টি"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "হিসেবে চিহ্নিত করুন। জোর করে empirical design বানানোর প্রয়োজন নেই। Stage 5-এর মূল্য Track B-তেও সম্পূর্ণভাবে অর্জিত হবে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Empirical Design Blueprint — Components"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Component",
+                "Researcher-এর সিদ্ধান্ত"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Research purpose",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Descriptive, explanatory, exploratory, evaluative, interpretive — কোনটি?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Unit of analysis",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Individual, household, institution, state, event, document, policy — কী?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Case selection",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন case বা cases? কেন এই case?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Scope",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Geographic ও temporal boundaries"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Research strategy",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Case study, comparative, survey, historical, process-tracing, ইত্যাদি"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Evidence / Data",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Interviews, documents, administrative records, observations, datasets"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Data collection methods",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Strategy-এর চেয়ে আলাদা — interview, survey, archival, observation"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Analytical strategy",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Thematic, statistical, process-tracing, discourse analysis — উদ্দেশ্য অনুযায়ী"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Ethics & access",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Consent, privacy, safety, institutional permission"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Inference limits",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Evidence থেকে কী বলা যাবে, কী বলা যাবে না"
+                    }
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Case study, qualitative research, এবং interview method"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "। Case study হলো broad research strategy; qualitative হলো methodological approach; interview হলো data collection method। এগুলোকে interchangeable option হিসেবে দেখানো যাবে না।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "বিবেচনাযোগ্য research strategies (illustrative)"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এক বা অল্প কেসের গভীর analysis।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একাধিক কেস জুড়ে systematic comparison।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "সময়ের সাথে causal process অনুসরণ।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Meaning, experience, interpretation।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Measurement ও statistical inference।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Qualitative ও quantitative একত্রে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Policy, archival ও textual records।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Language, framing ও power in text।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04",
+      "title": "Empirical Design Selection Laboratory",
+      "lede": "Guided decision environment। কোনো method স্বয়ংক্রিয়ভাবে সুপারিশ করা হচ্ছে না।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "1. এই project-এ কি নিজস্ব empirical research আছে?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "হ্যাঁ — empirical inquiry থাকবে"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "না — আপাতত literature review-ই মূল কাজ"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এখনো সিদ্ধান্ত হয়নি"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "2. প্রধান analytical purpose কী?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Describe a phenomenon"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Explain a relationship or process"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Compare cases or contexts"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Interpret meanings or discourse"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Evaluate a programme or institution"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "3. সম্ভাব্য evidence type"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Documents and policy records"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Interviews and field observations"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Quantitative datasets"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Multiple evidence types"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Undecided"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "4. সম্ভাব্য unit of analysis"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Institutions / governance arrangements"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Communities / households"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Individuals / decision-makers"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Documents / discourse"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Multiple units"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Your provisional design profile"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Applicable:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Purpose:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Evidence:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Unit:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এটি একটি প্রাথমিক profile; পূর্ণ Research Design নয়। Method নির্বাচন ও justification researcher-কে করতে হবে।"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "— research objective, unit, case rationale, scope, strategy, evidence sources, analytical approach, ethics, limitations, এবং decisions requiring justification সহ। Track A deferred হলে এই memo তৈরি হয় না।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Prompt Laboratory A — Empirical Research Design Architect"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt A · Empirical Design Memo"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are assisting with the EMPIRICAL RESEARCH DESIGN component of Stage 5.\nDo not fabricate data, findings, access permissions, or methodological justification.\nKeep this memo strictly separate from the Literature Review Configuration.\n\nAPPROVED RESEARCH PROBLEM:\n[INSERT]\n\nAPPROVED RESEARCH QUESTION:\n[INSERT]\n\nRESEARCH OBJECTIVE:\n[INSERT]\n\nDISCIPLINE:\n[INSERT]\n\nCONTEXT AND SCOPE:\n[INSERT]\n\nAVAILABLE EVIDENCE AND DATA ACCESS:\n[INSERT]\n\nRESEARCHER CONSTRAINTS:\n[INSERT]\n\nPrepare a provisional Empirical Research Design Memo.\n\n1. Clarify the research purpose and intended type of inference.\n2. Identify possible units of analysis.\n3. Compare plausible case-selection strategies, if relevant.\n4. Clarify geographic and temporal boundaries.\n5. Compare potentially suitable research strategies.\n6. Identify possible data and evidence sources.\n7. Distinguish data collection methods from broader research strategies.\n8. Compare possible analytical approaches.\n9. Identify ethical considerations and access limitations.\n10. Identify limitations and claims the proposed design cannot support.\n\nFor every proposed design option, explain:\n- Why it could fit the question.\n- Its assumptions.\n- Its limitations.\n- What data would be required.\n- Whether it is feasible under the researcher's constraints.\n\nDo not assume qualitative, quantitative, mixed-methods, case-study, or\ncomparative approaches are automatically appropriate.\n\nThe researcher must make the final selection and approval.\nLabel every provisional recommendation clearly."
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* AI-এর output হবে provisional memo — final design নয়। প্রতিটি decision researcher অনুমোদন করবেন।",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05",
+      "title": "Track B — Literature Review Configuration",
+      "lede": "শুধু \"Systematic Review করব\" বলে দেওয়া যথেষ্ট নয় — দশটি configuration decision থাকতে হবে।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "Review-এর উদ্দেশ্য কী?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কী ধরনের question-এর উত্তর খোঁজা হচ্ছে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন review approach উপযুক্ত?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন concepts ও conceptual facets অন্তর্ভুক্ত হবে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Literature-এর scope কী?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কী inclusion/exclusion criteria থাকবে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন source ও database ব্যবহার করা হবে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Literature কীভাবে thematic বা methodological layers-এ সাজানো হবে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Search strategy কীভাবে তৈরি ও পরীক্ষা করা হবে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Screening, extraction ও synthesis-এর plan কী?"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এগুলো"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "— actual search execution, screening results, বা PRISMA flow নয়। Stage 5-এ আমরা শুধু পরিকল্পনা তৈরি করছি।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Review Objective Selector — আপনি কী অর্জন করতে চান?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি নির্দিষ্ট, সীমাবদ্ধ প্রশ্ন নিয়ে বিদ্যমান empirical evidence পরীক্ষা। → Systematic Review বিবেচনা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বিস্তৃত বা fragmented field-এর পরিধি, ধারণা ও গবেষণার ধরন বোঝা। → Scoping / Mapping Review বিবেচনা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বিভিন্ন theoretical perspectives, concepts ও interpretations তুলনা। → Critical Review বিবেচনা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বিভিন্ন ধরনের evidence ও scholarship একত্রে সমন্বিতভাবে বোঝা। → Integrative Review বিবেচনা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* এটি preliminary orientation, automated decision নয়।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06",
+      "title": "Review Approach Selection Laboratory",
+      "lede": "Approach তুলনা করুন, justification লিখুন, তারপর researcher সিদ্ধান্ত নেবেন।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Review approach",
+                "সম্ভাব্য উদ্দেশ্য",
+                "কখন বিবেচনা করা যেতে পারে"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Systematic Review",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "নির্দিষ্ট question নিয়ে structured evidence synthesis"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Focused question, নির্ধারিত scope ও eligibility criteria"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Scoping Review",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Field-এর breadth, concepts ও evidence types map করা"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "বিস্তৃত, evolving বা fragmented research field"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Mapping Review",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Literature-এর distribution, coverage ও research landscape চিহ্নিত করা"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন বিষয়, context, method বা evidence কোথায় পাওয়া যায় তা বোঝা"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Critical Review",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Conceptual ও theoretical assumptions সমালোচনামূলকভাবে পরীক্ষা"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Competing traditions বা conceptual tensions"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Integrative Review",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "বিভিন্ন ধরনের scholarship সমন্বিতভাবে synthesize করা"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "ভিন্ন ধরনের literature থেকে broader interpretation তৈরি"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Approach তুলনা করতে একটি row-এ ক্লিক করুন। কোনোটি automatic selection নয়।",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Selected candidate approach"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "— None selected —"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Justification (why this approach fits your objective)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* Selection without justification একটি অসম্পূর্ণ configuration।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "এগুলো একমাত্র বা সর্বজনীন taxonomy নয়।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Review type নির্বাচন করলেই তার methodology সম্পূর্ণ নির্ধারিত হয় না — search strategy, eligibility, synthesis approach আলাদাভাবে ব্যাখ্যা করতে হবে।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07",
+      "title": "Topic Decomposition & Conceptual Facets",
+      "lede": "Research question-কে search-ready architecture-এ রূপান্তর — তবে প্রতিটি term must be validated।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Example Decomposition"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cols": 2,
+              "items": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Displacement-affected communities"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Environmental displacement"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Local political relationships"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Bangladesh"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Access to adaptation resources"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* এটি candidate search architecture — সব facet-এর প্রতিটি term indexed বা relevant হবে এমন নয়।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "PCC vs SPIDER — কোনটি কখন?"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "PCC — Population, Concept, Context"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "Population / Actor",
+                        "bold": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Concept / Mechanism",
+                        "bold": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Context / Geography-Time",
+                        "bold": true
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Social science, IR, policy, scoping review-এ উপযোগী।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "SPIDER — Sample, Phenomenon, Design, Evaluation, Research Type"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "Sample",
+                        "bold": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Phenomenon of Interest",
+                        "bold": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Design",
+                        "bold": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Evaluation",
+                        "bold": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Research Type",
+                        "bold": true
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Qualitative / mixed-methods systematic review-এ উপযোগী।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Concept Facet Builder — নিজের terms যোগ করুন"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* AI-generated term সরাসরি search-এ ব্যবহার করা যাবে না। Status dropdown দিয়ে চিহ্নিত রাখুন।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Climate migration, environmental displacement, planned relocation, climate mobility — এগুলোকে সব ক্ষেত্রে interchangeable synonym হিসেবে দেখবেন না। প্রত্যেকটির disciplinary meaning ও context আলাদা।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Prompt Laboratory — Topic Decomposition"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt · Topic Decomposition Architecture"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are assisting with Stage 5 — Topic Decomposition.\nDo not invent literature citations or claim any term is commonly indexed.\n\nAPPROVED RESEARCH QUESTION:\n[INSERT]\n\nRESEARCH AREA:\n[INSERT]\n\nSELECTED PROBLEM AREA:\n[INSERT]\n\nDISCIPLINE(S):\n[INSERT]\n\nDevelop a provisional topic decomposition architecture.\n\nIdentify:\n1. Core conceptual facets.\n2. Actors or populations.\n3. Main phenomenon or concepts.\n4. Possible mechanisms and relationships.\n5. Geographic and temporal context.\n6. Outcome or analytical focus, where relevant.\n7. Cross-disciplinary synonyms and terminology variations.\n8. Ambiguous or contested terms.\n9. Candidate Boolean search blocks.\n10. Terms that require empirical validation before use.\n\nWhere appropriate, compare PCC and SPIDER as decomposition frameworks.\nExplain why a framework may or may not fit the question.\n\nRESTRICTIONS:\n- Do not treat all related terms as exact synonyms.\n- Do not assume every candidate term belongs in the final search string.\n- Mark all unverified terms as [UNVALIDATED_AI_DRAFT].\n- Explain possible semantic differences across disciplines.\n\nReturn a structured table suitable for researcher review."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08",
+      "title": "Adaptive Literature Layer Architecture",
+      "lede": "Fixed 10টি layer নয় — topic-এর nature অনুযায়ী layer নির্বাচন।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Literature layer কী?",
+                  "bold": true
+                },
+                {
+                  "text": " এটি review-এর একটি organisational dimension — একটি conceptual বা thematic category, যার মাধ্যমে relevant sources-কে একটি নির্দিষ্ট analytical purpose অনুযায়ী সংগঠিত করা হয়।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এটি database, search query, Zotero collection বা screening stage-এর সমার্থক নয়।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Topic profile নির্বাচন করুন"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Topic profile নির্বাচন করলে suggested layer-গুলো highlight হবে। কিন্তু researcher-কে প্রতিটি layer-এর প্রয়োজনীয়তা আলাদাভাবে justify করতে হবে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Adaptive Layer Builder"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* প্রতিটি নির্বাচিত layer-এর জন্য rationale ও source types লিখুন। Essential / Optional status নির্ধারণ করুন।",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রতিটি topic-এর জন্য 10টি layer তৈরি করার প্রয়োজন নেই। Review question ও preliminary literature discovery অনুযায়ী layer বাড়ানো, কমানো বা একত্র করা যাবে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "Scope, Inclusion / Exclusion & Search Configuration",
+      "lede": "Review approach নির্ধারণের পর scope operational করুন। EC criteria আগেই draft করুন।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Review-এর উদ্দেশ্য ও প্রশ্নের সঙ্গে সামঞ্জস্য রেখে আগেই draft করতে হবে। পরে pilot search বা methodological problem-এর কারণে পরিবর্তন করা যেতে পারে, তবে পরিবর্তনের কারণ decision log-এ রাখতে হবে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Scope Builder"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Geography"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন দেশ, অঞ্চল বা global context?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Time period"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন publication period?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Language"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন ভাষার sources?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source type"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Journal articles, books, reports, theses?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Subject scope"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন concepts/phenomena relevant?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Disciplinary scope"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন disciplines?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Evidence type"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Qualitative, quantitative, theoretical, policy?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Population / actors"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন actors relevant?"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Inclusion / Exclusion Matrix"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Dimension"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Possible inclusion"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Possible exclusion"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Uncertain / Needs Full-Text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Geography"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Subject"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source type"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Language"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Period"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Relevance"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "দ্ব্যর্থক record-কে জোর করে Include বা Exclude করা উচিত নয়। সবসময় তৃতীয় category রাখুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Search Architecture Matrix"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Core concept"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Political concept"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Resource concept"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Context"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OpenAlex, Crossref, Scopus, DOAJ — প্রতিটির syntax ভিন্ন। সব database-এ একই query copy-paste করবেন না। এই preview শুধু architecture বোঝানোর জন্য।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "(Boolean preview will appear here)"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Search Validation Workflow"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Conceptual facets থেকে preliminary terms সংগ্রহ।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-generated terms correct বা reject করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "উপযুক্ত হলে একটি small naive search চালান।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Retrieved records-এ terms কীভাবে ব্যবহৃত হচ্ছে দেখুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Candidate vocabulary systematicভাবে পরীক্ষা।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Known relevant papers দিয়ে query recall পরীক্ষা।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Final query log করুন — validation status সহ।"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Validation-এর record রাখতে হবে — কে, কখন, কোন database-এ, কী ফলাফলে validate করেছে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Prompt Laboratory B — Literature Review Configuration Architect"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt B · Review Configuration Protocol"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are AGENT A — Research Architect — assisting with Stage 5:\nLiterature Review Configuration.\n\nUse only the following researcher-approved material:\n\nAPPROVED RESEARCH AREA: [INSERT]\nAPPROVED PROBLEM STATEMENT: [INSERT]\nAPPROVED RESEARCH QUESTION: [INSERT]\nDISCIPLINE(S): [INSERT]\nRESEARCH OBJECTIVE: [INSERT]\nCONTEXT AND SCOPE: [INSERT]\n\nPrepare a provisional Literature Review Configuration.\n\nPART A — Review Objective\nClarify what the review is intended to accomplish (evidence synthesis,\nscope mapping, conceptual mapping, critical examination, integrative\nsynthesis, or another justified purpose).\n\nPART B — Review Approach\nCompare possible approaches where relevant: Systematic, Scoping, Mapping,\nCritical, Integrative. For each candidate: suitability, limitations,\nrequirements, relationship to the research question.\nDo NOT automatically select one.\n\nPART C — Topic Decomposition\nIdentify: core conceptual facets, actors/populations, concepts/mechanisms,\ncontext, outcomes, cross-disciplinary terminology.\nWhere useful, compare PCC and SPIDER without forcing either.\n\nPART D — Adaptive Literature Layers\nPropose ONLY the layers required by the topic. For each layer provide:\nname, analytical purpose, why it is needed, relevant concepts, possible\nsource types, what may be excluded, essential vs optional status.\n\nPART E — Scope and Eligibility\nDraft: geographic boundary, temporal boundary, language scope, source\ntypes, inclusion criteria, exclusion criteria, uncertain / full-text route.\nJustify each and mark undecided items.\n\nPART F — Search Architecture\nPropose: candidate search terms, synonyms, Boolean blocks, potential\ndatabases/repositories, database-specific translation issues, pilot-search\nand seed-study validation plan. Mark EVERY unvalidated term and query.\n\nPART G — Screening, Extraction, Synthesis Plan\nDescribe how records may be screened, information extracted, findings\nsynthesised — at a later operational phase. Do NOT execute searches or\ninvent results.\n\nPART H — Documentation\nPrepare a draft protocol structure: review objective, question, approach\nand rationale, scope, eligibility, sources, search strategy, cutoff and\nupdate plan, screening approach, extraction fields, synthesis approach,\nverification and AI-disclosure rules, decision-log requirements.\n\nRESTRICTIONS:\n- Do not invent publications, authors, years, DOIs, search counts, findings.\n- Do not claim a research gap.\n- Do not treat candidate keywords as validated.\n- Do not confuse review configuration with empirical research design.\n- Do not select a final review approach without researcher approval.\n- Label every provisional recommendation clearly.\n\nReturn a structured configuration draft for researcher evaluation."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Integrated Bangladesh Worked Example",
+      "lede": "Stage 1 থেকে Stage 5 পর্যন্ত একই example — continuous transformation।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Continuous Workflow — Stage 5"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Environmental Displacement and Local Politics in Bangladesh"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Local Politics and Governance in the Context of Environmental Displacement in Bangladesh"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Local political relationships এবং adaptation resource access-এর সম্ভাব্য সম্পর্ক"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Candidate question: \"Under what conditions, if any, do local political relationships shape access to adaptation resources among communities affected by environmental displacement in Bangladesh?\""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "যদি researcher নিজস্ব empirical study পরিচালনা করেন, case selection, evidence access, data collection, analysis plan আলাদাভাবে তৈরি করবেন। এই demonstration-এ চূড়ান্ত design নির্ধারিত নয়।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Provisional"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Existing scholarship কীভাবে environmental displacement, local political processes এবং adaptation resource access-এর সম্পর্ক পরীক্ষা করেছে — তার configuration প্রস্তুত।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Provisional"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "তিনটি সম্ভাব্য Review Configuration"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Candidate configuration",
+            "প্রধান উদ্দেশ্য",
+            "কী পরীক্ষা করতে হবে"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "A — Systematic",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Focused empirical question-এর literature-এর structured examination"
+                }
+              ],
+              [
+                {
+                  "text": "পর্যাপ্ত eligible empirical literature আছে কি? Scope operational করা যায় কি?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "B — Scoping / Mapping",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Field-এর breadth, concepts, evidence ও context map করা"
+                }
+              ],
+              [
+                {
+                  "text": "Topic fragmented বা conceptually diverse কি?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "C — Critical / Integrative",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Theoretical perspectives ও alternative explanations তুলনা"
+                }
+              ],
+              [
+                {
+                  "text": "Relevant theoretical traditions ও evidence কীভাবে আলাদা বা সংযুক্ত?"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রথমে preliminary search ও seed literature দিয়ে field-এর nature বোঝা প্রয়োজন। তারপর researcher নিজের review objective অনুযায়ী approach অনুমোদন করবেন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Illustrative Configuration Draft Provisional"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Review objective:",
+                  "bold": true
+                },
+                {
+                  "text": " Environmental displacement-এর প্রেক্ষাপটে local political processes ও adaptation resource access নিয়ে existing scholarship-এর scope, concepts এবং analytical approaches বোঝা।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Candidate review approach:",
+                  "bold": true
+                },
+                {
+                  "text": " Scoping / Mapping approach বিবেচনা করা যেতে পারে — বিশেষত যদি field-এর scope ও conceptual coverage প্রথমে map করা প্রয়োজন হয়।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Potential literature layers:",
+                  "bold": true
+                },
+                {
+                  "text": " Conceptual, Theoretical, Global Empirical, Regional Empirical, Country-Specific, Policy / Institutional, Methodological"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Unresolved configuration decisions:",
+                  "bold": true
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Final review approach"
+                  }
+                ],
+                [
+                  {
+                    "text": "Publication period"
+                  }
+                ],
+                [
+                  {
+                    "text": "Language scope"
+                  }
+                ],
+                [
+                  {
+                    "text": "Policy / grey literature inclusion"
+                  }
+                ],
+                [
+                  {
+                    "text": "Eligibility boundaries"
+                  }
+                ],
+                [
+                  {
+                    "text": "Search database selection"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* এটি demonstration configuration, approved protocol নয়।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "Protocol Output, Verification & Handoff",
+      "lede": "Stage 5-এর final product হলো একটি Documented Research Configuration — শুধু একটি নির্বাচিত method নয়।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Stage 5 Deliverable Package"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Output A · Optional"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "যদি empirical study প্রযোজ্য হয়। Project literature-only হলে Deferred হিসেবে চিহ্নিত হবে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Output B · Required"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Review objective, question, approach + justification, scope, EC, sources, layers, search strategy, screening/extraction/synthesis plan, verification rules।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Output C · Required"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Researcher decisions, unverified assumptions, candidate search terms, query validation status, revision history।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Suggested project files"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "code",
+              "lang": "TEXT/CODE",
+              "code": "slr_project/\n│\n├── 00_admin/\n│   ├── protocol_draft.md\n│   ├── empirical_design_memo.md          ← Track A deferred হলে তৈরি হবে না\n│   ├── topic_architecture.json\n│   ├── literature_layers.csv\n│   ├── inclusion_exclusion_criteria.md\n│   ├── decision_log.md\n│   └── search_log.csv\n│\n├── 01_raw_searches/\n│   └── pilot_search/\n│\n├── 02_screening/\n│   └── screening_criteria.md\n│\n└── 07_outputs/\n    └── configuration_summary.md"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Verification Checklist"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ Review objective ও question কি একই analytical purpose অনুসরণ করছে?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ নির্বাচিত review approach-এর যথেষ্ট methodological justification আছে?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ Inclusion/exclusion criteria কি research question-এর সঙ্গে সামঞ্জস্যপূর্ণ?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ Literature layers কি topic-specific, নাকি অকারণে অনেকগুলো category?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ Cross-disciplinary terms-এর meaning পরীক্ষা হয়েছে?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ AI-generated search terms validation-এর জন্য চিহ্নিত?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ সম্ভাব্য databases ও repositories-এর উপযুক্ততা বিবেচনা করা হয়েছে?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ Empirical Research Design ও Literature Review Configuration আলাদা document ও decision হিসেবে আছে?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ Unresolved assumptions ও limitations লিখিতভাবে রাখা হয়েছে?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "✔ Researcher final decisions অনুমোদন করেছেন?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Stage 5-এর ১০টি Required Workflow Element"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Element",
+            "Stage 5-এ কী দেখাবে"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "1. Stage Purpose"
+                }
+              ],
+              [
+                {
+                  "text": "Research ও Review Configuration তৈরি"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "2. Researcher Input"
+                }
+              ],
+              [
+                {
+                  "text": "Approved Research Problem ও Question"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "3. AI Tasks"
+                }
+              ],
+              [
+                {
+                  "text": "Alternative design, review approach, facets, layer প্রস্তাব"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "4. AI Output"
+                }
+              ],
+              [
+                {
+                  "text": "Provisional configuration drafts"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "5. Human Evaluation"
+                }
+              ],
+              [
+                {
+                  "text": "Suitability, scope ও feasibility বিচার"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "6. Refinement Loop"
+                }
+              ],
+              [
+                {
+                  "text": "Researcher feedback দিয়ে configuration সংশোধন"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "7. Verification"
+                }
+              ],
+              [
+                {
+                  "text": "Source coverage, search terms, methodological fit পরীক্ষা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "8. Approved Stage Output"
+                }
+              ],
+              [
+                {
+                  "text": "Separate empirical design memo ও review configuration"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "9. Handoff"
+                }
+              ],
+              [
+                {
+                  "text": "Stage 6-এর Literature Mapping-এর জন্য approved framework"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "10. Exit Criteria"
+                }
+              ],
+              [
+                {
+                  "text": "Required decisions ও documentation সম্পন্ন"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Stage 5 Exit Checklist"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Track A — Empirical Research Design"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এই track deferred / not applicable হলে নিচের checklist skip করতে পারেন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Empirical research প্রযোজ্য কি না নির্ধারিত হয়েছে"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Research purpose ও intended inference পরিষ্কার"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Unit of analysis ও case selection বিবেচিত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Evidence ও data requirements চিহ্নিত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Strategy ও analytical approach-এর justification তৈরি"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Ethical ও feasibility constraints নথিভুক্ত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher decision অনুমোদিত অথবা deferred হিসেবে চিহ্নিত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 of 7 Track A items complete"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Track B — Literature Review Configuration"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "SLR-এর জন্য এই track বাধ্যতামূলক।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Review objective ও question নির্দিষ্ট"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Review approach নির্বাচন এবং justification তৈরি"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Conceptual facets তৈরি"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Relevant terminology ও synonyms পর্যালোচিত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Literature layers topic অনুযায়ী নির্বাচিত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Scope ও eligibility criteria draft সম্পন্ন"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Search sources ও query architecture তৈরি"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Search validation plan নির্ধারিত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Screening, extraction, synthesis plan draft"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Protocol ও decision log প্রস্তুত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 of 10 Track B items complete"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এই checklist complete হওয়া মানে Literature Review সম্পন্ন নয়, database search-ও সম্পন্ন নয়। এর অর্থ হলো — পরবর্তী কাজের জন্য একটি"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রস্তুত।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "kicker": "",
+      "title": "handoff",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Handoff → Stage 6 — Literature Mapping"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 5-এ আপনি তৈরি করলেন:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Approved review objective"
+              }
+            ],
+            [
+              {
+                "text": "Review approach with justification"
+              }
+            ],
+            [
+              {
+                "text": "Concepts and search facets"
+              }
+            ],
+            [
+              {
+                "text": "Literature layers"
+              }
+            ],
+            [
+              {
+                "text": "Scope and eligibility criteria"
+              }
+            ],
+            [
+              {
+                "text": "Search and screening plan"
+              }
+            ],
+            [
+              {
+                "text": "Proposed extraction and synthesis dimensions"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Literature clusters"
+              }
+            ],
+            [
+              {
+                "text": "Conceptual relationships"
+              }
+            ],
+            [
+              {
+                "text": "Theoretical debates"
+              }
+            ],
+            [
+              {
+                "text": "Methodological patterns"
+              }
+            ],
+            [
+              {
+                "text": "Contextual coverage"
+              }
+            ],
+            [
+              {
+                "text": "Evidence limitations"
+              }
+            ],
+            [
+              {
+                "text": "Candidate gaps requiring validation"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Sequence-related caution:",
+              "bold": true
+            },
+            {
+              "text": " Stage 6-এর mapping demonstration-এ যদি প্রকৃত discovered ও screened sources না থাকে, তবে শুধু একটি "
+            },
+            {
+              "text": "provisional mapping framework",
+              "bold": true
+            },
+            {
+              "text": " দেখানো হবে। Fake sources বা invented findings দিয়ে evidence-confirmed literature map তৈরি করা যাবে না।"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

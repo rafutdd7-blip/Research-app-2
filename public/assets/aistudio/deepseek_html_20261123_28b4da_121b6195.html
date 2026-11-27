@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Assisted SLR & R Workflow — Master Interactive Guide</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. DESIGN TOKENS & THEMES
+   ========================================================= */
+:root {
+  --ivory: #f8f7f4;
+  --paper: rgba(255, 255, 255, 0.75);
+  --navy: #0f2438;
+  --navy-2: #1b3a5c;
+  --navy-3: #2c4f73;
+  --teal: #2e7d76;
+  --teal-soft: #e4f0ee;
+  --amber: #c68a2e;
+  --amber-soft: #fbf1de;
+  --ink: #1f2933;
+  --muted: #5f6b76;
+  --line: #e5ddcd;
+  --danger: #a33b2c;
+  --danger-soft: #f8e9e6;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px -8px rgba(15, 36, 56, 0.08);
+  --shadow-hover: 0 15px 35px -5px rgba(15, 36, 56, 0.15);
+  --font-bn: 'Hind Siliguri', sans-serif;
+  --font-en: 'Lora', serif;
+  --mono: 'JetBrains Mono', monospace;
+  --sidebar-w: 280px;
+  --bg-glow: radial-gradient(circle at 15% 50%, rgba(46, 125, 118, 0.08), transparent 30%), radial-gradient(circle at 85% 30%, rgba(198, 138, 46, 0.08), transparent 30%);
+}
+
+[data-theme="dark"] {
+  --ivory: #0a121e;
+  --paper: rgba(27, 38, 59, 0.75);
+  --navy: #e0e1dd;
+  --navy-2: #8ecae6;
+  --navy-3: #bde0fe;
+  --teal: #48cae4;
+  --teal-soft: rgba(72, 202, 228, 0.15);
+  --amber: #ffb703;
+  --amber-soft: rgba(255, 183, 3, 0.15);
+  --ink: #c9d6df;
+  --muted: #8d99ae;
+  --line: #2b3a4a;
+  --danger: #e63946;
+  --danger-soft: rgba(230, 57, 70, 0.15);
+  --shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 15px 35px -5px rgba(0, 0, 0, 0.7);
+  --bg-glow: radial-gradient(circle at 15% 50%, rgba(72, 202, 228, 0.05), transparent 30%), radial-gradient(circle at 85% 30%, rgba(255, 183, 3, 0.05), transparent 30%);
+}
+
+/* =========================================================
+   2. BASE STYLES
+   ========================================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: var(--font-bn);
+  background-color: var(--ivory);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
+  color: var(--ink);
+  line-height: 1.8;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+h1, h2, h3, h4, h5 { color: var(--navy); font-weight: 600; line-height: 1.4; margin-bottom: 0.5em; }
+p { margin-bottom: 1em; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code:not(pre code) { font-family: var(--mono); font-size: 0.85em; background: var(--teal-soft); color: var(--teal); padding: 0.15em 0.4em; border-radius: 4px; }
+
+/* =========================================================
+   3. LAYOUT & SIDEBAR
+   ========================================================= */
+#progressbar { position: fixed; top: 0; left: 0; height: 4px; width: 0%; background: linear-gradient(90deg, var(--teal), var(--amber)); z-index: 1000; transition: width 0.1s linear; }
+
+#sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+  background: var(--navy); color: #dfe7ee; z-index: 900;
+  overflow-y: auto; padding: 24px 16px; scrollbar-width: thin;
+  transition: transform 0.3s ease;
+}
+[data-theme="dark"] #sidebar { background: #060d17; border-right: 1px solid var(--line); }
+.sb-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sb-mark { width: 40px; height: 40px; border-radius: 10px; background: var(--teal); display: grid; place-items: center; font-weight: 700; color: #fff; font-family: var(--font-en); }
+.sb-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #7f97ab; margin: 20px 8px 8px; font-weight: 600; }
+.sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; color: #cfdce6; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.sb-link:hover { background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; }
+.sb-link.active { background: rgba(46,125,118,0.3); color: #fff; border-left: 3px solid var(--amber); font-weight: 600; }
+.sb-link .n { width: 22px; height: 22px; background: rgba(255,255,255,0.1); border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #9fc4c0; }
+.sb-link.sub { padding-left: 20px; font-size: 13px; }
+.sb-link.done .n { background: var(--teal); color: #fff; }
+
+main { margin-left: var(--sidebar-w); min-height: 100vh; padding-top: 40px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px 100px; }
+
+/* =========================================================
+   4. COMPONENTS (Cards, Buttons, Tables)
+   ========================================================= */
+.hero {
+  background: linear-gradient(135deg, #0f2438 0%, #1b3a5c 100%);
+  border-radius: 24px; padding: 50px 40px; color: #eaf1f6; position: relative; overflow: hidden;
+  box-shadow: 0 20px 40px -10px rgba(15,36,56,0.4); margin-bottom: 40px;
+}
+.hero::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(46,125,118,0.2) 0%, transparent 60%); animation: rotateGlow 20s linear infinite; pointer-events: none; }
+.hero h1 { font-size: clamp(28px, 4vw, 40px); background: linear-gradient(to right, #fff, #9fb3c4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; position: relative; z-index: 1; }
+.hero p { color: #c9d8e4; font-size: 16px; max-width: 65ch; position: relative; z-index: 1; }
+
+.card { background: var(--paper); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.grid { display: grid; gap: 20px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 10px; font-family: var(--font-bn); font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: 0.3s; }
+.btn-primary { background: linear-gradient(135deg, var(--teal) 0%, #1c5a55 100%); color: #fff; box-shadow: 0 4px 15px rgba(46,125,118,0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(46,125,118,0.5); }
+.btn-soft { background: var(--teal-soft); color: var(--teal); border-color: rgba(46,125,118,0.2); }
+.btn-soft:hover { background: var(--teal); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); margin-bottom: 20px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.tbl th { background: rgba(46, 125, 118, 0.05); color: var(--navy); padding: 14px; text-align: left; border-bottom: 1px solid var(--line); }
+table.tbl td { padding: 14px; border-bottom: 1px solid var(--line); }
+table.tbl tr:last-child td { border-bottom: 0; }
+
+/* =========================================================
+   5. INTERACTIVE ELEMENTS (Accordion, Tabs, Prompts)
+   ========================================================= */
+.acc { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.acc-head { display: flex; align-items: center; gap: 16px; padding: 20px; cursor: pointer; background: transparent; border: none; width: 100%; text-align: left; transition: background 0.2s; }
+.acc-head:hover { background: rgba(46,125,118,0.05); }
+.acc-head .num { width: 40px; height: 40px; background: var(--navy); color: #fff; border-radius: 10px; display: grid; place-items: center; font-weight: 600; font-size: 18px; font-family: var(--font-en); }
+.acc-head .htxt b { display: block; font-size: 17px; color: var(--navy); }
+.acc-head .htxt span { font-size: 13px; color: var(--muted); }
+.acc-head .arrow { margin-left: auto; color: var(--teal); transition: transform 0.3s; }
+.acc.open .acc-head .arrow { transform: rotate(180deg); }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.acc.open .acc-body { grid-template-rows: 1fr; }
+.acc-body > div { overflow: hidden; padding: 0 24px; }
+.acc.open .acc-body > div { padding: 0 24px 24px; }
+
+.sub { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 12px; background: var(--paper); }
+.sub h5 { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--teal); margin-bottom: 10px; }
+.sub h5::before { content: ""; width: 4px; height: 16px; background: var(--teal); border-radius: 2px; }
+
+.codebox { position: relative; margin: 16px 0; }
+.copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #cfe0ec; padding: 4px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; z-index: 10; transition: 0.2s; }
+.copy-btn:hover { background: var(--teal); color: #fff; }
+pre.code, pre.prompt { background: #0d2033; color: #d7e3ec; padding: 20px; border-radius: 12px; font-family: var(--mono); font-size: 13px; overflow-x: auto; line-height: 1.6; border: 1px solid #14314b; }
+pre.prompt { background: #f6fbfa; color: #1d3b3a; border-left: 4px solid var(--teal); white-space: pre-wrap; }
+[data-theme="dark"] pre.prompt { background: #1b263b; color: #c9d6df; border-left-color: var(--teal); }
+
+/* =========================================================
+   6. ANIMATIONS & CANVAS
+   ========================================================= */
+@keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(198,138,46,0.7); } 70% { box-shadow: 0 0 0 20px rgba(198,138,46,0); } 100% { box-shadow: 0 0 0 0 rgba(198,138,46,0); } }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.stage-node { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; background: var(--paper); padding: 12px 20px; border-radius: 50px; border: 1px solid var(--line); transition: 0.3s; font-weight: bold; color: var(--navy); }
+.stage-node:hover { transform: scale(1.1) translateY(-5px); box-shadow: 0 10px 20px -5px rgba(46,125,118,0.3); border-color: var(--teal); }
+.stage-node .dot { width: 16px; height: 16px; background: var(--teal); border-radius: 50%; box-shadow: 0 0 0 4px var(--teal-soft); transition: 0.3s; }
+.stage-node:hover .dot { background: var(--amber); }
+
+/* =========================================================
+   7. MOBILE RESPONSIVENESS
+   ========================================================= */
+@media (max-width: 1024px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.5); }
+  main { margin-left: 0; padding-top: 70px; }
+  .wrap { padding: 0 20px 80px; }
+  .g3, .g4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .hero { padding: 30px 20px; }
+}
+
+/* =========================================================
+   8. PRINT STYLES
+   ========================================================= */
+@media print {
+  #sidebar, .hero::before, .btn, .copy-btn, #toTop, #mobilebar, .search-row, .acc-tools { display: none !important; }
+  main { margin-left: 0 !important; padding: 0 !important; }
+  .wrap { max-width: 100% !important; padding: 0 !important; }
+  .card, .acc { box-shadow: none !important; border: 1px solid #000 !important; break-inside: avoid; background: #fff !important; }
+  .acc-body { display: block !important; grid-template-rows: 1fr !important; }
+  .acc-body > div { overflow: visible !important; padding-bottom: 20px !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+
+/* Floating Elements */
+#toTop { position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: var(--navy); color: #fff; border: none; cursor: pointer; opacity: 0; transition: 0.3s; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+#toTop.show { opacity: 1; }
+#mobilebar { display: none; position: fixed; top: 0; left: 0; right: 0; height: 60px; background: var(--navy); color: #fff; align-items: center; padding: 0 20px; z-index: 950; }
+@media (max-width: 1024px) { #mobilebar { display: flex; } }
+</style>
+</head>
+<body>
+
+<div id="progressbar"></div>
+
+<!-- Mobile Nav -->
+<div id="mobilebar">
+  <button class="btn btn-ghost" id="menuBtn" style="padding: 5px 10px;">☰</button>
+  <span style="margin-left: 10px; font-weight: 600;">SLR Master Guide</span>
+</div>
+
+<!-- Sidebar -->
+<nav id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-mark">SLR</div>
+    <div style="font-size: 14px; font-weight: 600; color: #fff;">AI & R Workflow<br><span style="font-size: 11px; color: #9fb3c4; font-weight: 400;">Master Guide</span></div>
+  </div>
+  <div class="sb-label">শুরু করুন</div>
+  <a class="sb-link" href="#dashboard"><span class="n">A</span> ড্যাশবোর্ড</a>
+  <a class="sb-link" href="#foundations"><span class="n">B</span> গবেষণা ভিত্তি</a>
+  <div class="sb-label">ছয় স্তরের ফানেল</div>
+  <a class="sb-link sub" href="#stage-1" data-stage="1"><span class="n">১</span> বিষয়বস্তু নির্ধারণ</a>
+  <a class="sb-link sub" href="#stage-2" data-stage="2"><span class="n">২</span> গবেষণার ক্ষেত্র</a>
+  <a class="sb-link sub" href="#stage-3" data-stage="3"><span class="n">৩</span> সমস্যা ক্ষেত্র</a>
+  <a class="sb-link sub" href="#stage-4" data-stage="4"><span class="n">৪</span> প্রশ্ন ও প্রোটোকল</a>
+  <a class="sb-link sub" href="#stage-5" data-stage="5"><span class="n">৫</span> অনুসন্ধান ও স্ক্রিনিং</a>
+  <a class="sb-link sub" href="#stage-6" data-stage="6"><span class="n">৬</span> ম্যাপ ও সংশ্লেষণ</a>
+  <div class="sb-label">সিস্টেম</div>
+  <a class="sb-link" href="#loop"><span class="n">D</span> ৬-ধাপ সহযোগিতা লুপ</a>
+  <a class="sb-link" href="#governance"><span class="n">E</span> প্রমাণ শাসনব্যবস্থা</a>
+  <a class="sb-link" href="#rbac"><span class="n">E2</span> RBAC ডেটা গভর্নেন্স</a>
+  <a class="sb-link" href="#feedback"><span class="n">F</span> ফিডব্যাক লুপ</a>
+  <div class="sb-label">প্রয়োগ</div>
+  <a class="sb-link" href="#rlab"><span class="n">G</span> R প্রোগ্রামিং ল্যাব</a>
+  <a class="sb-link" href="#gates"><span class="n">H</span> ৫-গেট গবেষণা-ফাঁক</a>
+  <a class="sb-link" href="#ethics"><span class="n">I</span> নীতি ও ডিসক্লোজার</a>
+  <a class="sb-link" href="#checklist"><span class="n">J</span> চূড়ান্ত চেকলিস্ট</a>
+</nav>
+
+<main>
+  <div class="wrap">
+    
+    <!-- HERO -->
+    <header class="hero">
+      <button id="themeToggle" class="btn btn-ghost" style="position: absolute; top: 20px; right: 20px; z-index: 10;">🌙 Dark Mode</button>
+      <div style="font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); font-weight: 700; margin-bottom: 10px;">Interactive Academic Training</div>
+      <h1>এআই-সহায়তায় সিস্টেমেটিক লিটারেচার রিভিউ (SLR) এবং R ওয়ার্কফ্লো</h1>
+      <p style="font-family: var(--font-en); font-style: italic; margin-bottom: 20px;">Generative AI-Assisted Systematic Literature Review & R Workflow</p>
+      <p>এই ইন্টারঅ্যাকটিভ গাইডটি একটি প্রশিক্ষণ ম্যানুয়াল। প্রতিটি স্তরে আপনি জানবেন কী করতে হবে, এআই-কে কী কমান্ড দিতে হবে, এবং কীভাবে মূল উৎসের সাথে যাচাই করবেন।</p>
+    </header>
+
+    <!-- SECTION A: DASHBOARD -->
+    <section id="dashboard" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">A. ইন্টারঅ্যাকটিভ ড্যাশবোর্ড</h2>
+      
+      <!-- Animated Stage Map -->
+      <div style="position: relative; padding: 30px 0; margin-bottom: 30px;">
+        <div style="position: absolute; top: 50%; left: 5%; right: 5%; height: 2px; background: linear-gradient(90deg, var(--teal), var(--amber)); z-index: 0;"></div>
+        <div style="display: flex; justify-content: space-between; position: relative; z-index: 1;">
+          <div class="stage-node" onclick="location.href='#stage-1'"><div class="dot"></div><span>১</span></div>
+          <div class="stage-node" onclick="location.href='#stage-2'"><div class="dot"></div><span>২</span></div>
+          <div class="stage-node" onclick="location.href='#stage-3'"><div class="dot"></div><span>৩</span></div>
+          <div class="stage-node" onclick="location.href='#stage-4'"><div class="dot"></div><span>৪</span></div>
+          <div class="stage-node" onclick="location.href='#stage-5'"><div class="dot"></div><span>৫</span></div>
+          <div class="stage-node" onclick="location.href='#stage-6'"><div class="dot"></div><span>৬</span></div>
+        </div>
+      </div>
+
+      <div class="grid g3" style="margin-bottom: 30px;">
+        <div class="card">
+          <span style="color: var(--teal); font-size: 12px; font-weight: 700;">MACRO</span>
+          <h4>৬-স্তরের ফানেল</h4>
+          <p style="font-size: 14px; color: var(--muted);">বিস্তৃত Subject Area থেকে শুরু করে যাচাইকৃত Literature Map & Gap পর্যন্ত সামগ্রিক যাত্রা।</p>
+        </div>
+        <div class="card">
+          <span style="color: var(--amber); font-size: 12px; font-weight: 700;">MICRO</span>
+          <h4>৬-ধাপের সহযোগিতা লুপ</h4>
+          <p style="font-size: 14px; color: var(--muted);">প্রতিটি স্তরের ভেতরে গবেষক ও এআই-এর কাজের নির্দিষ্ট ক্রম: ইনপুট → সহায়তা → v1 → সমালোচনা → যাচাই → অনুমোদন।</p>
+        </div>
+        <div class="card">
+          <span style="color: var(--danger); font-size: 12px; font-weight: 700;">META</span>
+          <h4>অ-রৈখিক ফিডব্যাক লুপ</h4>
+          <p style="font-size: 14px; color: var(--muted);">পরবর্তী স্তরে ত্রুটি ধরা পড়লে পূর্ববর্তী স্তরে ফিরে সংশোধনের ছয়টি নির্দিষ্ট রুট।</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 30px;">
+        <h4>প্রস্তুতি-সূচক (Stage Progress)</h4>
+        <div style="background: var(--line); height: 12px; border-radius: 6px; margin: 10px 0; overflow: hidden;">
+          <div id="stageBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), #63b3ab); transition: width 0.5s;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--muted);">
+          <span>০ / ৬ স্তর সম্পন্ন</span>
+          <span id="stageCount">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: FOUNDATIONS -->
+    <section id="foundations" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">B. গবেষণা ভিত্তি</h2>
+      
+      <div class="card" style="margin-bottom: 20px;">
+        <h4>🌳 Question Framework Selector</h4>
+        <p style="font-size: 14px; margin-bottom: 15px;">আপনার গবেষণার ধরন বেছে নিন:</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+          <button class="btn btn-soft" onclick="showFramework('pico')">চিকিৎসা / হস্তক্ষেপ</button>
+          <button class="btn btn-soft" onclick="showFramework('pcc')">স্কোপিং / সামাজিক বিজ্ঞান</button>
+          <button class="btn btn-soft" onclick="showFramework('spider')">গুণগত / মিশ্র-পদ্ধতি</button>
+          <button class="btn btn-soft" onclick="showFramework('peo')">ঝুঁকি / পর্যবেক্ষণমূলক</button>
+        </div>
+        <div id="framework-result" style="padding: 15px; background: var(--teal-soft); border-radius: 8px; display: none; border-left: 4px solid var(--teal);">
+          <h5 id="fw-title" style="margin-top: 0; color: var(--teal);"></h5>
+          <p id="fw-desc" style="font-size: 14px; margin-bottom: 0;"></p>
+        </div>
+      </div>
+
+      <div class="search-row" style="margin-bottom: 15px;">
+        <input type="search" id="glossSearch" placeholder="পরিভাষা খুঁজুন… (যেমন: Hallucination, DOI, Kappa, PCC)" style="flex: 1; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);">
+      </div>
+      <div class="grid g2" id="glossGrid">
+        <div class="gloss-item card" style="padding: 15px;"><b>Open Source</b><p style="font-size: 13px; margin: 0; color: var(--muted);">সোর্স কোড উন্মুক্ত সফটওয়্যার। যেমন R, Zotero।</p></div>
+        <div class="gloss-item card" style="padding: 15px;"><b>Open Access</b><p style="font-size: 13px; margin: 0; color: var(--muted);">বিনামূল্যে পড়া যায় এমন গবেষণা নিবন্ধ।</p></div>
+        <div class="gloss-item card" style="padding: 15px;"><b>Hallucination</b><p style="font-size: 13px; margin: 0; color: var(--muted);">এআই কর্তৃক বানোয়াট রেফারেন্স বা তথ্য তৈরি।</p></div>
+        <div class="gloss-item card" style="padding: 15px;"><b>Cohen's Kappa</b><p style="font-size: 13px; margin: 0; color: var(--muted);">দুই রিভিউয়ারের সিদ্ধান্তের সামঞ্জস্যের মাপকাঠি (≥0.80 ভালো)।</p></div>
+        <div class="gloss-item card" style="padding: 15px;"><b>RBAC</b><p style="font-size: 13px; margin: 0; color: var(--muted);">Role-Based Access Control। কে কোন ডেটা অ্যাক্সেস করবে তার নিয়ম।</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION C: STAGES (Accordion) -->
+    <section id="stages" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">C. ছয় স্তরের গবেষণা ফানেল</h2>
+      
+      <!-- STAGE 1 -->
+      <div class="acc" id="stage-1">
+        <button class="acc-head"><span class="num">১</span><span class="htxt"><b>স্তর ১ — বিষয়বস্তু নির্ধারণ</b><span>শিক্ষার লক্ষ্য: একাধিক ডিসিপ্লিনের পরিভাষা ও উপক্ষেত্র চিহ্নিত করা।</span></span><span class="arrow">▼</span></button>
+        <div class="acc-body"><div>
+          <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>এই স্তরে গবেষক একটি বিস্তৃত বিষয়ের ভেতরে ঢোকার <em>শব্দভাণ্ডার</em> তৈরি করেন। এখানে প্রশ্ন নির্ধারণ করা হয় না।</p></div>
+          <div class="sub"><h5>কপি-পেস্ট এআই কমান্ড</h5>
+            <div class="codebox"><button class="copy-btn" data-copy>কপি</button><pre class="prompt">You are assisting a systematic literature review. Do NOT produce citations or DOIs.
+TASK: Vocabulary and subfield mapping.
+TOPIC: "Environmental displacement and local politics in Bangladesh".
+Output:
+1. FIVE candidate disciplines...
+2. Key terms and synonyms...
+3. CONTESTED TERMS...
+4. FIVE questions the human researcher must answer...</pre></div>
+          </div>
+          <label class="chk" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;"><input type="checkbox" class="stage-done" data-stage="1"> <span style="font-weight: bold; color: var(--teal);">স্তর ১ সম্পন্ন হিসেবে চিহ্নিত করুন</span></label>
+        </div></div>
+      </div>
+
+      <!-- STAGE 2 -->
+      <div class="acc" id="stage-2">
+        <button class="acc-head"><span class="num">২</span><span class="htxt"><b>স্তর ২ — গবেষণার ক্ষেত্র সংকোচন</b><span>শিক্ষার লক্ষ্য: শৃঙ্খলাগত সামঞ্জস্য ও সম্ভাব্যতা যাচাই।</span></span><span class="arrow">▼</span></button>
+        <div class="acc-body"><div>
+          <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>বিস্তৃত বিষয় থেকে একটি নির্দিষ্ট গবেষণা-ক্ষেত্র কাটা হয়। এখানে তিনটি প্রশ্নের উত্তর লাগে: বিষয়টি কি এক শৃঙ্খলার ভেতরে থাকছে? ভৌগোলিক সীমা কী? সময়ের মধ্যে কি এটি শেষ করা সম্ভব?</p></div>
+          <label class="chk" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;"><input type="checkbox" class="stage-done" data-stage="2"> <span style="font-weight: bold; color: var(--teal);">স্তর ২ সম্পন্ন হিসেবে চিহ্নিত করুন</span></label>
+        </div></div>
+      </div>
+
+      <!-- STAGE 3 -->
+      <div class="acc" id="stage-3">
+        <button class="acc-head"><span class="num">৩</span><span class="htxt"><b>স্তর ৩ — সমস্যা ক্ষেত্র চিহ্নিতকরণ</b><span>শিক্ষার লক্ষ্য: প্রকৃত তাত্ত্বিক দ্বন্দ্ব বা Analytical Puzzle বের করা।</span></span><span class="arrow">▼</span></button>
+        <div class="acc-body"><div>
+          <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>একটি গবেষণা-ফাঁক তখনই অর্থবহ হয় যখন সেটি কোনো অমীমাংসিত দ্বন্দ্ব নির্দেশ করে। "অমুক জেলায় কম গবেষণা হয়েছে" — এটি গবেষণা-ফাঁক নয়, এটি ভৌগোলিক শূন্যতা।</p></div>
+          <label class="chk" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;"><input type="checkbox" class="stage-done" data-stage="3"> <span style="font-weight: bold; color: var(--teal);">স্তর ৩ সম্পন্ন হিসেবে চিহ্নিত করুন</span></label>
+        </div></div>
+      </div>
+
+      <!-- STAGE 4 -->
+      <div class="acc" id="stage-4">
+        <button class="acc-head"><span class="num">৪</span><span class="htxt"><b>স্তর ৪ — গবেষণা প্রশ্ন ও প্রোটোকল ডিজাইন</b><span>শিক্ষার লক্ষ্য: Puzzle-কে উত্তরযোগ্য প্রশ্নে রূপান্তর এবং প্রোটোকল লক করা।</span></span><span class="arrow">▼</span></button>
+        <div class="acc-body"><div>
+          <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>এখানে দুটি কাজ একসাথে হয়: (১) গবেষণা প্রশ্ন তৈরি (PCC কাঠামোতে); (২) রিভিউ প্রোটোকল লক করা — যাতে পরে মাঝপথে মানদণ্ড না বদলায়।</p></div>
+          <label class="chk" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;"><input type="checkbox" class="stage-done" data-stage="4"> <span style="font-weight: bold; color: var(--teal);">স্তর ৪ সম্পন্ন হিসেবে চিহ্নিত করুন</span></label>
+        </div></div>
+      </div>
+
+      <!-- STAGE 5 -->
+      <div class="acc" id="stage-5">
+        <button class="acc-head"><span class="num">৫</span><span class="htxt"><b>স্তর ৫ — সাহিত্য অনুসন্ধান ও স্ক্রিনিং</b><span>শিক্ষার লক্ষ্য: একাধিক ডেটাবেস থেকে সংগ্রহ, ডুপ্লিকেট বাদ, এবং মূল পৃষ্ঠার সাথে মিলিয়ে নেওয়া।</span></span><span class="arrow">▼</span></button>
+        <div class="acc-body"><div>
+          <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>এটি ওয়ার্কফ্লোর সবচেয়ে শ্রমসাধ্য স্তর। এখানে এআই-এর একটি ভুল বাদ দেওয়া মানে একটি গুরুত্বপূর্ণ গবেষণা চিরতরে হারিয়ে যাওয়া।</p></div>
+          
+          <!-- Interactive CYOA Game -->
+          <div class="card" style="margin-top: 20px; border-left: 4px solid var(--amber);">
+            <h4 style="margin-top: 0; color: var(--amber);">🎮 Scenario: The "Foreign Language" Trap</h4>
+            <p><strong>পরিস্থিতি:</strong> আপনার এআই স্ক্রিনিং এজেন্ট একটি পেপারকে <code>EXCLUDE</code> করেছে কারণ এর অ্যাবস্ট্রাক্ট ইংরেজিতে নয় (বাংলায়)। কিন্তু পেপারটির শিরোনাম দেখে মনে হচ্ছে এটি খুবই গুরুত্বপূর্ণ। আপনি কী করবেন?</p>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+              <button class="btn btn-soft" onclick="cyoaChoice('A')">A) এআই-এর সিদ্ধান্ত মেনে নেব এবং পেপারটি বাদ দেব।</button>
+              <button class="btn btn-soft" onclick="cyoaChoice('B')">B) পেপারটি জোর করে ইনক্লুড করব।</button>
+              <button class="btn btn-soft" onclick="cyoaChoice('C')">C) পেপারটি <code>UNCERTAIN</code> হিসেবে চিহ্নিত করব এবং ম্যানুয়ালি চেক করব।</button>
+            </div>
+            <div id="cyoa-result" style="margin-top: 15px; padding: 15px; border-radius: 8px; display: none;"></div>
+          </div>
+
+          <!-- Interactive PRISMA Flow -->
+          <div class="card" style="margin-top: 20px;">
+            <h4>📊 Interactive PRISMA Flow Diagram</h4>
+            <div class="grid g4" style="margin-bottom: 15px;">
+              <input type="number" id="p-id" placeholder="Identified (n)" class="prisma-inp" style="padding: 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%;">
+              <input type="number" id="p-dup" placeholder="Duplicates (n)" class="prisma-inp" style="padding: 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%;">
+              <input type="number" id="p-ex" placeholder="Excluded Title (n)" class="prisma-inp" style="padding: 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%;">
+              <input type="number" id="p-inc" placeholder="Included (n)" class="prisma-inp" style="padding: 8px; border: 1px solid var(--line); border-radius: 6px; width: 100%;">
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="updatePrismaSVG()">Update Diagram</button>
+            
+            <div style="margin-top: 20px; padding: 20px; background: var(--ivory); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--font-en);">
+              <div style="border: 2px solid var(--navy); padding: 10px 20px; border-radius: 6px; text-align: center; width: 200px; background: var(--paper);">
+                <small>Records identified</small><br><strong id="svg-id">0</strong>
+              </div>
+              <div style="font-size: 24px; color: var(--muted);">↓</div>
+              <div style="display: flex; gap: 20px;">
+                <div style="border: 2px solid var(--danger); padding: 10px 20px; border-radius: 6px; text-align: center; width: 150px; background: var(--paper);">
+                  <small>Duplicates removed</small><br><strong id="svg-dup">0</strong>
+                </div>
+                <div style="border: 2px solid var(--navy); padding: 10px 20px; border-radius: 6px; text-align: center; width: 150px; background: var(--paper);">
+                  <small>Records screened</small><br><strong id="svg-screen">0</strong>
+                </div>
+              </div>
+              <div style="font-size: 24px; color: var(--muted);">↓</div>
+              <div style="display: flex; gap: 20px;">
+                <div style="border: 2px solid var(--danger); padding: 10px 20px; border-radius: 6px; text-align: center; width: 150px; background: var(--paper);">
+                  <small>Excluded</small><br><strong id="svg-ex">0</strong>
+                </div>
+                <div style="border: 2px solid var(--teal); padding: 10px 20px; border-radius: 6px; text-align: center; width: 150px; background: var(--paper);">
+                  <small>Included</small><br><strong id="svg-inc">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <label class="chk" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;"><input type="checkbox" class="stage-done" data-stage="5"> <span style="font-weight: bold; color: var(--teal);">স্তর ৫ সম্পন্ন হিসেবে চিহ্নিত করুন</span></label>
+        </div></div>
+      </div>
+
+      <!-- STAGE 6 -->
+      <div class="acc" id="stage-6">
+        <button class="acc-head"><span class="num">৬</span><span class="htxt"><b>স্তর ৬ — লিটারেচার ম্যাপ ও সংশ্লেষণ</b><span>শিক্ষার লক্ষ্য: যাচাইকৃত তথ্য থিমেটিক ক্লাস্টারে সাজানো এবং ৫-গেট পদ্ধতিতে ফাঁক নিশ্চিত করা।</span></span><span class="arrow">▼</span></button>
+        <div class="acc-body"><div>
+          <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>এখন যাচাইকৃত তথ্যগুলোকে বিষয়ভিত্তিক ক্লাস্টারে সাজিয়ে সাহিত্যের একটি মানচিত্র তৈরি করা হয়। এখানে প্যারাডাইম ফ্ল্যাটেনিং পরিহার করতে হবে।</p></div>
+          <label class="chk" style="display: flex; align-items: center; gap: 10px; margin-top: 15px; cursor: pointer;"><input type="checkbox" class="stage-done" data-stage="6"> <span style="font-weight: bold; color: var(--teal);">স্তর ৬ সম্পন্ন হিসেবে চিহ্নিত করুন</span></label>
+        </div></div>
+      </div>
+
+    </section>
+
+    <!-- SECTION D: LOOP -->
+    <section id="loop" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">D. ৬-ধাপের মানব–এআই সহযোগিতা চক্র</h2>
+      
+      <!-- Animated SVG Loop -->
+      <div class="card" style="text-align: center; background: #0d2033; overflow: hidden;">
+        <h4 style="color: #fff; margin-bottom: 20px;">Animated Human-in-the-Loop Cycle</h4>
+        <div style="position: relative; width: 280px; height: 280px; margin: 0 auto;">
+          <svg width="280" height="280" viewBox="0 0 280 280" style="position: absolute; top: 0; left: 0; animation: spin 20s linear infinite;">
+            <circle cx="140" cy="140" r="110" fill="none" stroke="#2e7d76" stroke-width="2" stroke-dasharray="10 10" opacity="0.5"></circle>
+          </svg>
+          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; background: var(--amber); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; animation: pulse 2s infinite; text-align: center; font-size: 12px;">
+            Human<br>Decision
+          </div>
+          <div style="position: absolute; top: 15px; left: 50%; transform: translateX(-50%); background: #1b3a5c; color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 11px; border: 1px solid var(--teal);">১. Input</div>
+          <div style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: #1b3a5c; color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 11px; border: 1px solid var(--teal);">২. AI Assist</div>
+          <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); background: #1b3a5c; color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 11px; border: 1px solid var(--teal);">৩. Provisional v1</div>
+          <div style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: #1b3a5c; color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 11px; border: 1px solid var(--teal);">৪. Critique</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E: GOVERNANCE -->
+    <section id="governance" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">E. প্রমাণ শাসনব্যবস্থা</h2>
+      <div class="grid g2">
+        <div class="card" style="border-left: 4px solid var(--teal);">
+          <div style="font-size: 12px; color: var(--amber); font-weight: 700;">01</div>
+          <h4 style="margin-top: 5px;">Zero-Autonomous-Override</h4>
+          <p style="font-size: 14px; color: var(--muted);">এআই কোনো পেপার বাদ দেওয়া বা সংশ্লেষণের প্রস্তাব দিতে পারে — কিন্তু চূড়ান্ত সিদ্ধান্ত কখনোই নিতে পারে না।</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--amber);">
+          <div style="font-size: 12px; color: var(--amber); font-weight: 700;">02</div>
+          <h4 style="margin-top: 5px;">verified_by_human == TRUE</h4>
+          <p style="font-size: 14px; color: var(--muted);">মূল মুদ্রিত উৎস মানুষের চোখে যাচাই না হওয়া পর্যন্ত কোনো ডেটা রো চূড়ান্ত সংশ্লেষণে প্রবেশ করতে পারবে না।</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--navy);">
+          <div style="font-size: 12px; color: var(--amber); font-weight: 700;">03</div>
+          <h4 style="margin-top: 5px;">Page-Level Anchoring</h4>
+          <p style="font-size: 14px; color: var(--muted);">নিষ্কাশিত প্রতিটি তথ্য বা দাবির সাথে মূল নথির সুনির্দিষ্ট মুদ্রিত পৃষ্ঠা নম্বর যুক্ত থাকতে হবে।</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--danger);">
+          <div style="font-size: 12px; color: var(--amber); font-weight: 700;">04</div>
+          <h4 style="margin-top: 5px;">Bias Counter-Measures</h4>
+          <p style="font-size: 14px; color: var(--muted);">কেবল ইংরেজি ও গ্লোবাল নর্থের ডেটাবেসের ওপর নির্ভর না করে আঞ্চলিক ও উন্মুক্ত উৎস (DOAJ) যাচাই করতে হবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E2: RBAC -->
+    <section id="rbac" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">E2. SLR ডেটা গভর্নেন্স: Role-Based Access Control (RBAC)</h2>
+      <p style="margin-bottom: 20px;">এআই এবং মানব গবেষকদের মধ্যে দায়িত্ব ভাগ করার সময় "Principle of Least Privilege" মেনে চলা জরুরি। ফাইল ট্রিতে ক্লিক করে দেখুন কে কোন অ্যাক্সেস পাবে।</p>
+      
+      <div class="card" style="background: #0d2033; color: #c9dbe8; font-family: var(--mono); font-size: 14px; padding: 20px; border-radius: 12px;">
+        <div style="margin-bottom: 15px; color: #7fa3bd;">📁 Project Directory (Click a folder)</div>
+        <div style="cursor: pointer; padding: 6px; border-radius: 4px;" onclick="showRBAC('raw')" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📂 01_raw_searches/ <span style="color: #e6c07b;">[Read-Only for AI]</span></div>
+        <div style="cursor: pointer; padding: 6px; border-radius: 4px;" onclick="showRBAC('screen')" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📂 02_screening/ <span style="color: #8fd6cf;">[Write-Only for Human]</span></div>
+        <div style="cursor: pointer; padding: 6px; border-radius: 4px;" onclick="showRBAC('extract')" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📂 05_extraction/ <span style="color: #e6c07b;">[Propose-Only for AI]</span></div>
+        <div style="cursor: pointer; padding: 6px; border-radius: 4px;" onclick="showRBAC('output')" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">📂 07_outputs/ <span style="color: #a33b2c;">[No Access for AI]</span></div>
+        
+        <div id="rbac-detail" style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-left: 4px solid var(--amber); font-family: var(--font-bn); display: none; color: #fff; border-radius: 0 8px 8px 0;">
+          <p id="rbac-text" style="margin: 0; font-size: 14px;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: FEEDBACK -->
+    <section id="feedback" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">F. অ-রৈখিক ফিডব্যাক লুপ</h2>
+      <div class="card">
+        <h4>Recall Blind Spot (5 → 4)</h4>
+        <p><strong>ট্রিগার:</strong> আঞ্চলিক পেপারে ভিন্ন শব্দ থাকায় বেঞ্চমার্ক রিকল ৯০%-এর নিচে নেমে গেলে।</p>
+        <p><strong>সংশোধন:</strong> সমার্থক শব্দের অভিধান ও বুলিয়ান স্ট্রিং আপডেট করে পুনরায় সার্চ চালানো।</p>
+      </div>
+    </section>
+
+    <!-- SECTION G: R LAB -->
+    <section id="rlab" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">G. R প্রোগ্রামিং ল্যাব</h2>
+      
+      <div class="card" style="margin-bottom: 20px;">
+        <h4>১১. Quarto দিয়ে প্রকাশনা</h4>
+        <div class="codebox">
+          <button class="copy-btn" data-copy>কপি</button>
+          <pre class="code">---
+title: "AI-Assisted Systematic Literature Review"
+format:
+  pdf:
+    toc: true
+bibliography: 00_admin/references.bib
+---
+
+<span class="code-tooltip" data-tip="প্রজেক্টের জন্য আলাদা লাইব্রেরি তৈরি করে">renv::init()</span>
+<span class="code-tooltip" data-tip="বর্তমানে ব্যবহৃত প্যাকেজের ভার্সন লক করে">renv::snapshot()</span></pre>
+        </div>
+      </div>
+
+      <!-- Bibliometric Network Canvas -->
+      <div class="card">
+        <h4>🕸️ Interactive Bibliometric Network Graph</h4>
+        <p style="font-size: 14px; margin-bottom: 15px;">এটি একটি লাইভ ফোর্স-ডিরেক্টেড গ্রাফ। নোডগুলো মাউস দিয়ে ধরে সরাতে পারেন।</p>
+        <canvas id="networkCanvas" width="800" height="300" style="width: 100%; height: auto; background: #0d2033; border-radius: 8px; cursor: grab; border: 1px solid #14314b;"></canvas>
+      </div>
+    </section>
+
+    <!-- SECTION H: 5-GATE LAB -->
+    <section id="gates" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">H. ৫-গেট গবেষণা-ফাঁক ল্যাব</h2>
+      
+      <div class="grid g2">
+        <div class="card">
+          <h4>গবেষণা-ফাঁক যাচাই</h4>
+          <p style="font-size: 14px;">নিচের প্রতিটি গেটে আপনার প্রমাণের মান নির্বাচন করুন:</p>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+            <select class="gate-sel" style="padding: 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);">
+              <option value="">Gate 1: Search-Artifact (আপনি কি DOAJ-তে সার্চ করেছেন?)</option>
+              <option value="pass">হ্যাঁ, সমস্ত আঞ্চলিক উৎস যাচাই করেছি</option>
+              <option value="fail">না, শুধু একটি ইংরেজি ডেটাবেস ব্যবহার করেছি</option>
+            </select>
+            <select class="gate-sel" style="padding: 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);">
+              <option value="">Gate 2: Triviality (এটি কি নতুন তাত্ত্বিক অবদান রাখবে?)</option>
+              <option value="pass">হ্যাঁ, স্পষ্ট তাত্ত্বিক অবদান আছে</option>
+              <option value="fail">না, এটি শুধু ভিন্ন এলাকায় একই গবেষণা</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top: 15px;" onclick="evalGates()">মূল্যায়ন করুন</button>
+          <div id="gate-result" style="margin-top: 15px; display: none; font-weight: bold;"></div>
+        </div>
+        
+        <div class="card" style="text-align: center;">
+          <h4>Research Gap Strength</h4>
+          <canvas id="radarChart" width="300" height="300" style="width: 100%; max-width: 300px; margin: 0 auto; display: block;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION I: ETHICS -->
+    <section id="ethics" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">I. প্রকাশনা-নীতি ও এআই ডিসক্লোজার</h2>
+      <div class="card">
+        <h4>AI Use Disclosure Template</h4>
+        <div class="codebox">
+          <button class="copy-btn" data-copy>কপি</button>
+          <pre class="code">Generative AI tools were used only as assistive instruments.
+Tool: [Model Name], Version: [x.x], Date: [YYYY-MM-DD].
+Tasks: Vocabulary mapping, Boolean search drafting, Title/abstract screening proposals.
+Human Verification: Every AI-generated exclusion proposal was re-checked. No data row entered synthesis unless verified_by_human == TRUE. All DOIs validated via Crossref API.
+The AI was not used to generate references or research findings.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION J: CHECKLIST -->
+    <section id="checklist" style="margin-bottom: 50px;">
+      <h2 style="font-size: 24px; border-bottom: 2px solid var(--line); padding-bottom: 10px; margin-bottom: 20px;">J. চূড়ান্ত গবেষণা সম্পাদন চেকলিস্ট</h2>
+      
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+          <span style="font-weight: 600;">চেকলিস্ট সম্পন্ন</span>
+          <span id="chkCount" style="font-weight: bold; color: var(--teal);">০ / ১০</span>
+        </div>
+        <div style="background: var(--line); height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 20px;">
+          <div id="chkBar" style="height: 100%; width: 0%; background: var(--teal); transition: width 0.3s;"></div>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <label style="display: flex; gap: 12px; cursor: pointer;"><input type="checkbox" class="chk-item" data-chk="1"> <span>রিভিউয়ের ধরন (Systematic/Scoping) এবং প্রশ্ন কাঠামো (PICO/PCC/SPIDER) নির্ধারণ করা হয়েছে।</span></label>
+          <label style="display: flex; gap: 12px; cursor: pointer;"><input type="checkbox" class="chk-item" data-chk="2"> <span>OSF বা PROSPERO-তে রিভিউ প্রোটোকল নথিবদ্ধ করা হয়েছে।</span></label>
+          <label style="display: flex; gap: 12px; cursor: pointer;"><input type="checkbox" class="chk-item" data-chk="3"> <span>01_raw_searches, Zotero ভল্ট এবং স্ক্রিনিং লগের ফোল্ডার কাঠামো তৈরি করা হয়েছে।</span></label>
+          <label style="display: flex; gap: 12px; cursor: pointer;"><input type="checkbox" class="chk-item" data-chk="4"> <span>মূল বিষয়কে ৩–৫টি ভাগে ভেঙে বুলিয়ান সার্চ স্ট্রিং তৈরি এবং বেঞ্চমার্ক পেপারে ≥ 90% রিকল যাচাই করা হয়েছে।</span></label>
+          <label style="display: flex; gap: 12px; cursor: pointer;"><input type="checkbox" class="chk-item" data-chk="5"> <span>ইংরেজি ডেটাবেসের পাশাপাশি DOAJ ও আঞ্চলিক উৎস থেকে তথ্য সংগ্রহ এবং সার্চ লগ সংরক্ষণ করা হয়েছে।</span></label>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--line); padding-top: 20px; text-align: center; color: var(--muted); font-size: 13px;">
+      <p>© 2026 AI-Assisted SLR Master Guide. Built with Vanilla HTML/CSS/JS.</p>
+    </footer>
+
+  </div>
+</main>
+
+<button id="toTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+/* =========================================================
+   DATA & STATE
+   ========================================================= */
+const Store = {
+  get: (k, f) => { try { return JSON.parse(localStorage.getItem(k)) || f; } catch(e) { return f; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+};
+
+/* =========================================================
+   1. THEME TOGGLE
+   ========================================================= */
+const themeBtn = document.getElementById('themeToggle');
+if (Store.get('theme') === 'dark') {
+  document.body.setAttribute('data-theme', 'dark');
+  themeBtn.textContent = '☀️ Light Mode';
+}
+themeBtn.addEventListener('click', () => {
+  if (document.body.getAttribute('data-theme') === 'dark') {
+    document.body.removeAttribute('data-theme');
+    themeBtn.textContent = '🌙 Dark Mode';
+    Store.set('theme', 'light');
+  } else {
+    document.body.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️ Light Mode';
+    Store.set('theme', 'dark');
+  }
+});
+
+/* =========================================================
+   2. NAVIGATION & SCROLL
+   ========================================================= */
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+document.querySelectorAll('.sb-link').forEach(l => l.addEventListener('click', () => {
+  if (window.innerWidth <= 1024) sidebar.classList.remove('open');
+}));
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = h.scrollTop || document.body.scrollTop;
+  const pct = (scrolled / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressbar').style.width = pct + '%';
+  document.getElementById('toTop').style.opacity = scrolled > 400 ? '1' : '0';
+});
+
+/* =========================================================
+   3. ACCORDIONS
+   ========================================================= */
+document.querySelectorAll('.acc-head').forEach(head => {
+  head.addEventListener('click', () => {
+    const acc = head.closest('.acc');
+    acc.classList.toggle('open');
+  });
+});
+
+/* =========================================================
+   4. COPY TO CLIPBOARD
+   ========================================================= */
+document.addEventListener('click', e => {
+  if (e.target.matches('[data-copy]')) {
+    const pre = e.target.closest('.codebox').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      e.target.textContent = 'কপি হয়েছে ✓';
+      setTimeout(() => e.target.textContent = 'কপি', 2000);
+    });
+  }
+});
+
+/* =========================================================
+   5. QUESTION FRAMEWORK SELECTOR
+   ========================================================= */
+function showFramework(type) {
+  const res = document.getElementById('framework-result');
+  const title = document.getElementById('fw-title');
+  const desc = document.getElementById('fw-desc');
+  res.style.display = 'block';
+  if (type === 'pico') { title.textContent = 'PICO'; desc.textContent = 'চিকিৎসা বা নির্দিষ্ট হস্তক্ষেপের কার্যকারিতা পরিমাপের জন্য।'; }
+  else if (type === 'pcc') { title.textContent = 'PCC'; desc.textContent = 'বিষয়ের পরিধি বা সামাজিক প্রেক্ষাপট বোঝার জন্য (যেমন এই গাইডের বাংলাদেশের উদাহরণ)।'; }
+  else if (type === 'spider') { title.textContent = 'SPIDER'; desc.textContent = 'মানুষের অভিজ্ঞতা বা গুণগত ডেটা নিয়ে কাজ করার জন্য।'; }
+  else if (type === 'peo') { title.textContent = 'PEO'; desc.textContent = 'ঝুঁকি, পরিবেশগত প্রভাব বা এক্সপোজারের সাথে ফলাফলের সম্পর্ক দেখার জন্য।'; }
+}
+
+/* =========================================================
+   6. GLOSSARY SEARCH
+   ========================================================= */
+document.getElementById('glossSearch').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.gloss-item').forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+  });
+});
+
+/* =========================================================
+   7. STAGE PROGRESS TRACKER
+   ========================================================= */
+const stageChks = document.querySelectorAll('.stage-done');
+function updateProgress() {
+  let done = 0;
+  stageChks.forEach(c => { if (c.checked) done++; });
+  document.getElementById('stageBar').style.width = (done / 6 * 100) + '%';
+  document.getElementById('stageCount').textContent = Math.round(done / 6 * 100) + '%';
+}
+stageChks.forEach(c => {
+  c.checked = Store.get('stage_' + c.dataset.stage, false);
+  c.addEventListener('change', () => { Store.set('stage_' + c.dataset.stage, c.checked); updateProgress(); });
+});
+updateProgress();
+
+/* =========================================================
+   8. CYOA SCENARIO
+   ========================================================= */
+function cyoaChoice(choice) {
+  const res = document.getElementById('cyoa-result');
+  res.style.display = 'block';
+  if (choice === 'A') { res.style.background = 'var(--danger-soft)'; res.style.color = 'var(--danger)'; res.innerHTML = '<b>❌ ভুল!</b> এটি Zero-Autonomous-Override নীতি লঙ্ঘন করে।'; }
+  else if (choice === 'B') { res.style.background = 'var(--amber-soft)'; res.style.color = 'var(--amber)'; res.innerHTML = '<b>⚠️ ঝুঁকিপূর্ণ!</b> যাচাই ছাড়া জোর করে ইনক্লুড করা ঠিক নয়।'; }
+  else if (choice === 'C') { res.style.background = 'var(--teal-soft)'; res.style.color = 'var(--teal)'; res.innerHTML = '<b>✅ সঠিক!</b> এআই-এর সিদ্ধান্ত চ্যালেঞ্জ করা এবং ম্যানুয়ালি যাচাই করাই Human-in-the-Loop।'; }
+}
+
+/* =========================================================
+   9. PRISMA FLOW CALCULATOR
+   ========================================================= */
+function updatePrismaSVG() {
+  const id = parseInt(document.getElementById('p-id').value) || 0;
+  const dup = parseInt(document.getElementById('p-dup').value) || 0;
+  const ex = parseInt(document.getElementById('p-ex').value) || 0;
+  const inc = parseInt(document.getElementById('p-inc').value) || 0;
+  document.getElementById('svg-id').textContent = id;
+  document.getElementById('svg-dup').textContent = dup;
+  document.getElementById('svg-screen').textContent = Math.max(0, id - dup);
+  document.getElementById('svg-ex').textContent = ex;
+  document.getElementById('svg-inc').textContent = inc;
+}
+
+/* =========================================================
+   10. RBAC FILE TREE
+   ========================================================= */
+function showRBAC(folder) {
+  const box = document.getElementById('rbac-detail');
+  const text = document.getElementById('rbac-text');
+  box.style.display = 'block';
+  if (folder === 'raw') text.innerHTML = '<b>01_raw_searches/</b>: এআই এবং মানুষের জন্য Read-Only। কাঁচা ডেটা কখনোই এডিট করা যাবে না।';
+  else if (folder === 'screen') text.innerHTML = '<b>02_screening/</b>: মানুষের জন্য Write-Only। এআই শুধু "প্রস্তাব" পাঠাতে পারবে, চূড়ান্ত সিদ্ধান্ত মানুষের।';
+  else if (folder === 'extract') text.innerHTML = '<b>05_extraction/</b>: এআই-এর জন্য Propose-Only। মানুষের verified_by_human == TRUE ছাড়া তা সেভ হবে না।';
+  else if (folder === 'output') text.innerHTML = '<b>07_outputs/</b>: এআই-এর জন্য No Access। চূড়ান্ত পাণ্ডুলিপিতে এআই সরাসরি কিছু লিখতে পারবে না।';
+}
+
+/* =========================================================
+   11. 5-GATE RADAR CHART
+   ========================================================= */
+function evalGates() {
+  const sels = document.querySelectorAll('.gate-sel');
+  let passCount = 0;
+  sels.forEach(s => { if (s.value === 'pass') passCount++; });
+  const res = document.getElementById('gate-result');
+  res.style.display = 'block';
+  if (passCount === 2) { res.style.color = 'var(--teal)'; res.textContent = '✅ পাস! ফাঁকটি শক্তিশালী।'; drawRadar([90, 80]); }
+  else { res.style.color = 'var(--danger)'; res.textContent = '❌ ব্যর্থ! আরও প্রমাণ প্রয়োজন।'; drawRadar([40, 30]); }
+}
+
+function drawRadar(scores) {
+  const canvas = document.getElementById('radarChart');
+  const ctx = canvas.getContext('2d');
+  const cx = 150, cy = 150, radius = 100;
+  ctx.clearRect(0, 0, 300, 300);
+  
+  // Draw web
+  ctx.strokeStyle = 'rgba(46,125,118,0.2)';
+  for (let i = 1; i <= 5; i++) {
+    ctx.beginPath();
+    for (let j = 0; j < 5; j++) {
+      const angle = (Math.PI * 2 * j) / 5 - Math.PI / 2;
+      const r = (radius / 5) * i;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+  
+  // Draw data
+  ctx.beginPath();
+  ctx.fillStyle = 'rgba(46, 125, 118, 0.4)';
+  ctx.strokeStyle = 'var(--teal)';
+  ctx.lineWidth = 2;
+  for (let j = 0; j < 2; j++) { // Only 2 gates for demo
+    const angle = (Math.PI * 2 * j) / 5 - Math.PI / 2;
+    const r = (scores[j] / 100) * radius;
+    const x = cx + r * Math.cos(angle);
+    const y = cy + r * Math.sin(angle);
+    j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+}
+// Init radar
+drawRadar([50, 50]);
+
+/* =========================================================
+   12. CANVAS NETWORK GRAPH (Physics)
+   ========================================================= */
+const canvas = document.getElementById('networkCanvas');
+const ctx = canvas.getContext('2d');
+const nodes = [
+  { id: 1, x: 200, y: 150, label: 'Paper A', color: '#2e7d76', vx: 0, vy: 0 },
+  { id: 2, x: 400, y: 100, label: 'Paper B', color: '#c68a2e', vx: 0, vy: 0 },
+  { id: 3, x: 600, y: 200, label: 'Paper C', color: '#2e7d76', vx: 0, vy: 0 },
+  { id: 4, x: 300, y: 250, label: 'Paper D', color: '#5b3d8a', vx: 0, vy: 0 }
+];
+const edges = [ { s: 1, t: 2 }, { s: 2, t: 3 }, { s: 1, t: 4 } ];
+let dragged = null;
+
+canvas.addEventListener('mousedown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+  nodes.forEach(n => { if (Math.hypot(n.x - mx, n.y - my) < 20) dragged = n; });
+});
+canvas.addEventListener('mousemove', e => {
+  if (!dragged) return;
+  const rect = canvas.getBoundingClientRect();
+  dragged.x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  dragged.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+});
+canvas.addEventListener('mouseup', () => dragged = null);
+
+function animateNetwork() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Physics
+  nodes.forEach(n => {
+    if (n === dragged) return;
+    n.vx *= 0.95; n.vy *= 0.95;
+    n.x += n.vx; n.y += n.vy;
+  });
+  
+  // Draw Edges
+  ctx.strokeStyle = 'rgba(127, 163, 189, 0.3)';
+  edges.forEach(e => {
+    const s = nodes.find(n => n.id === e.s); const t = nodes.find(n => n.id === e.t);
+    ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+  });
+  
+  // Draw Nodes
+  nodes.forEach(n => {
+    ctx.beginPath(); ctx.arc(n.x, n.y, 14, 0, Math.PI * 2);
+    ctx.fillStyle = n.color; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(n.label, n.x, n.y - 20);
+  });
+  
+  requestAnimationFrame(animateNetwork);
+}
+animateNetwork();
+
+/* =========================================================
+   13. FINAL CHECKLIST
+   ========================================================= */
+const chkItems = document.querySelectorAll('.chk-item');
+function updateChk() {
+  let done = 0;
+  chkItems.forEach(c => { if (c.checked) done++; });
+  document.getElementById('chkBar').style.width = (done / chkItems.length * 100) + '%';
+  document.getElementById('chkCount').textContent = done + ' / ' + chkItems.length;
+}
+chkItems.forEach(c => {
+  c.addEventListener('change', updateChk);
+});
+updateChk();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 08 — Governance, Ethics & Research Integrity · SLR Master Course</title>
+<meta name="description" content="Responsible AI-assisted research governance: human accountability, AI Use Log, source verification, data protection, bias audits, incident response, R/Zotero security, and readiness assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#FAF6ED; --bg-secondary:#FFFDF8; --bg-tertiary:#F4EFE4;
+  --text-primary:#1F2A24; --text-secondary:#5F6B63;
+  --accent-primary:#2E7D76; --accent-primary-soft:#DDECE5; --accent-primary-mid:#4A8B82;
+  --forest:#163B35; --forest-mid:#2B5F56;
+  --accent-secondary:#C68A2E; --accent-secondary-soft:#FBF1DE;
+  --border-default:#E5DDCD;
+  --danger:#A33B2C; --danger-soft:#F8E9E6;
+  --success:#3F7A5C; --success-soft:#E6F1E9;
+  --purple:#6B4E8C; --purple-soft:#EFE8F5;
+  --radius-card:14px; --radius-button:10px;
+  --shadow-resting:0 1px 2px rgba(22,59,53,.05),0 8px 20px rgba(22,59,53,.04);
+  --shadow-hover:0 4px 12px rgba(22,59,53,.08),0 16px 32px rgba(22,59,53,.06);
+  --sidebar-w:280px; --content-max:1160px;
+  --font-bn:'Hind Siliguri',sans-serif; --font-en:'Lora',serif;
+  --font-ui:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --hero-gradient:linear-gradient(135deg,#163B35 0%,#2B5F56 100%);
+  --navy-panel:#163B35;
+  --code-bg:#0d1a2b; --code-fg:#d7e3ec; --code-border:#14314b; --code-cmt:#7fa3bd;
+  --code-kw:#8fd6cf; --code-str:#e6c07b; --code-num:#f0a3a3;
+}
+[data-theme="dark"]{
+  --bg-primary:#0D1714; --bg-secondary:#131E1A; --bg-tertiary:#1A2723;
+  --text-primary:#E2E8E6; --text-secondary:#94A3B8;
+  --accent-primary:#4ECDC4; --accent-primary-soft:rgba(78,205,196,.12); --accent-primary-mid:#6EE7DE;
+  --forest:#E2E8E6; --forest-mid:#4ECDC4;
+  --accent-secondary:#FFB703; --accent-secondary-soft:rgba(255,183,3,.12);
+  --border-default:#2B3A35;
+  --danger:#E63946; --danger-soft:rgba(230,57,70,.12);
+  --success:#52B788; --success-soft:rgba(82,183,136,.12);
+  --purple:#B29BE0; --purple-soft:rgba(178,155,224,.14);
+  --shadow-resting:0 4px 24px -8px rgba(0,0,0,.5);
+  --shadow-hover:0 15px 35px -5px rgba(0,0,0,.7);
+  --hero-gradient:linear-gradient(135deg,#05100D 0%,#163B35 100%);
+  --navy-panel:#05100D;
+  --code-bg:#0a1219; --code-border:#1e3a54;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-bn);background:var(--bg-primary);color:var(--text-primary);line-height:1.8;transition:background-color .3s,color .3s;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{color:var(--text-primary);font-weight:600;line-height:1.4;margin-bottom:.5em}
+p{margin-bottom:1em}
+a{color:var(--accent-primary-mid);text-decoration:none;transition:color .2s}
+a:hover{text-decoration:underline}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-tertiary);padding:1px 5px;border-radius:3px;color:var(--accent-primary)}
+.skip-link{position:absolute;top:-100px;left:0;background:var(--accent-primary);color:#fff;padding:10px 14px;z-index:9999;border-radius:0 0 6px 0}
+.skip-link:focus{top:0}
+:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+#progressbar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--accent-primary);z-index:1000;transition:width .1s}
+
+#mobilebar{display:none;position:fixed;top:0;left:0;right:0;height:58px;background:var(--navy-panel);color:#fff;align-items:center;padding:0 16px;z-index:900;gap:12px}
+#mobilebar .menu-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;width:36px;height:36px;font-size:18px;cursor:pointer}
+#mobilebar .mb-title{font-family:var(--font-ui);font-size:14px;font-weight:600}
+#sbOverlay{display:none;position:fixed;inset:0;background:rgba(22,59,53,.6);z-index:850}
+#sbOverlay.open{display:block}
+
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--navy-panel);color:#dfe7ee;overflow-y:auto;z-index:800;padding:24px 16px;transition:transform .3s ease}
+.sb-brand{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px}
+.sb-mark{width:38px;height:38px;background:var(--accent-primary);border-radius:8px;display:grid;place-items:center;font-family:var(--font-en);font-weight:700;color:#fff;font-size:12px}
+.sb-brand-txt{font-family:var(--font-ui);font-size:14px;font-weight:600;color:#fff;line-height:1.3}
+.sb-brand-txt span{display:block;font-size:11px;color:#9fb3c4;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.sb-label{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.1em;color:#7f97ab;margin:20px 8px 8px;text-transform:uppercase}
+.sb-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#cfdce6;font-family:var(--font-ui);font-size:13px;font-weight:500;transition:all .2s;text-decoration:none;margin-bottom:2px;border-left:3px solid transparent}
+.sb-link:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.sb-link.active{background:rgba(46,125,118,.35);color:#fff;border-left-color:var(--accent-secondary)}
+.sb-link .n{width:22px;height:22px;display:grid;place-items:center;background:rgba(255,255,255,.1);border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:700;color:#9fc4c0;flex-shrink:0}
+.sb-link.active .n{background:var(--accent-primary);color:#fff}
+.sb-link.sub{padding-left:22px;font-size:12.5px}
+.sb-link.sub .n{background:transparent;font-size:10px;color:#7f97ab;width:18px}
+.sb-path-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent-secondary);margin-left:auto;flex:0 0 auto;opacity:0;transition:opacity .2s}
+.sb-link.in-path .sb-path-dot{opacity:1}
+.theme-toggle{background:transparent;border:1px solid rgba(255,255,255,.25);color:#dfe7ee;border-radius:6px;padding:7px 10px;font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:24px;width:100%;transition:all .2s}
+.theme-toggle:hover{background:rgba(255,255,255,.1)}
+
+main{margin-left:var(--sidebar-w);min-height:100vh}
+.wrap{max-width:var(--content-max);margin:0 auto;padding:40px 32px 100px}
+section{margin-bottom:56px;scroll-margin-top:80px;transition:opacity .3s}
+section.dimmed{opacity:.45}
+section.dimmed:hover{opacity:.9}
+.sec-head{margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border-default)}
+.sec-kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-primary-mid);margin-bottom:6px;display:block}
+.sec-head h2{font-size:24px;margin:0 0 6px}
+.sec-head .lede{color:var(--text-secondary);font-size:15px;margin:0;max-width:70ch}
+.sec-badges{display:flex;gap:4px;margin-top:8px}
+.lv-badge{font-family:var(--font-ui);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.lv-b{background:var(--success-soft);color:var(--success)}
+.lv-i{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.lv-a{background:var(--danger-soft);color:var(--danger)}
+.card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:22px;box-shadow:var(--shadow-resting);transition:box-shadow .3s}
+.card:hover{box-shadow:var(--shadow-hover)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:800px){.g2,.g3{grid-template-columns:1fr}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-ui);font-size:14px;font-weight:600;padding:9px 18px;border-radius:var(--radius-button);border:1px solid transparent;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 4px 12px rgba(46,125,118,.25)}
+.btn-primary:hover{background:#256b65;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-outline{background:transparent;color:var(--accent-primary);border:1px solid var(--accent-primary-mid)}
+
+/* HERO */
+.hero{background:var(--hero-gradient);border-radius:20px;padding:44px 40px;color:#eaf1f6;position:relative;overflow:hidden;box-shadow:0 20px 40px -10px rgba(22,59,53,.4);margin-bottom:32px}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(46,125,118,.2) 0%,transparent 60%);pointer-events:none}
+.hero .kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-secondary);margin-bottom:12px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,3.5vw,34px);color:#fff;margin-bottom:8px;line-height:1.35;position:relative;z-index:1}
+.hero .en{font-family:var(--font-en);font-style:italic;font-size:16px;color:#a9c1d2;margin-bottom:18px;position:relative;z-index:1}
+.hero p{color:#c9d8e4;font-size:15px;max-width:70ch;margin-bottom:14px;position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px;position:relative;z-index:1}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.chip{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#dce8f0}
+
+/* PATH SELECTOR */
+.path-selector{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:20px 22px;margin-bottom:32px;box-shadow:var(--shadow-resting)}
+.path-selector h3{font-size:14px;margin-bottom:4px;color:var(--accent-primary)}
+.path-selector .ps-sub{font-size:12px;color:var(--text-secondary);margin-bottom:14px}
+.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:800px){.path-grid{grid-template-columns:1fr}}
+.path-card{background:var(--bg-tertiary);border:2px solid transparent;border-radius:10px;padding:14px;cursor:pointer;transition:all .15s;text-align:left;font-family:inherit;color:inherit;width:100%}
+.path-card:hover{border-color:var(--accent-primary-mid)}
+.path-card.active{border-color:var(--accent-primary);background:var(--accent-primary-soft)}
+.path-card .pc-name{font-family:var(--font-ui);font-size:13px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px;color:var(--text-primary)}
+.path-card .pc-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-secondary);background:var(--accent-secondary-soft);padding:2px 6px;border-radius:3px}
+.path-card .pc-desc{font-size:11.5px;color:var(--text-secondary);line-height:1.5}
+.path-card.active .pc-desc{color:var(--accent-primary)}
+
+/* CALLOUTS */
+.callout{padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;margin:16px 0;line-height:1.7}
+.callout-info{background:var(--accent-primary-soft);border-left:4px solid var(--accent-primary)}
+.callout-info b{color:var(--accent-primary)}
+.callout-warn{background:var(--danger-soft);border-left:4px solid var(--danger)}
+.callout-warn b{color:var(--danger)}
+.callout-success{background:var(--success-soft);border-left:4px solid var(--success)}
+.callout-success b{color:var(--success)}
+.callout-amber{background:var(--accent-secondary-soft);border-left:4px solid var(--accent-secondary)}
+.callout-amber b{color:var(--accent-secondary)}
+.callout-purple{background:var(--purple-soft);border-left:4px solid var(--purple)}
+.callout-purple b{color:var(--purple)}
+.callout ul{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.8}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0}
+.data-table th{background:var(--bg-tertiary);padding:9px 12px;text-align:left;font-family:var(--font-ui);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:1px solid var(--border-default)}
+.data-table td{padding:9px 12px;border-bottom:1px solid var(--border-default);vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.tbl-wrap{overflow-x:auto}
+
+/* RESPONSIBILITY MATRIX */
+.resp-item{border:1px solid var(--border-default);border-radius:10px;margin-bottom:8px;overflow:hidden;background:var(--bg-secondary)}
+.resp-head{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;background:var(--bg-tertiary);transition:background .15s;width:100%;border:none;font-family:inherit;color:inherit;text-align:left;font-size:13px}
+.resp-head:hover{background:var(--accent-primary-soft)}
+.resp-head .rh-icon{font-size:16px;flex:0 0 auto}
+.resp-head b{flex:1;font-family:var(--font-ui);font-size:13.5px;font-weight:600}
+.resp-head .rh-toggle{font-size:14px;color:var(--text-secondary);transition:transform .2s;flex:0 0 auto}
+.resp-item.open .resp-head .rh-toggle{transform:rotate(90deg)}
+.resp-body{display:none;padding:14px 16px;font-size:13px}
+.resp-item.open .resp-body{display:block;animation:fadeIn .2s}
+.resp-row{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border-default);align-items:flex-start}
+.resp-row:last-child{border-bottom:none}
+.resp-row .rr-label{font-family:var(--font-ui);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--accent-primary);line-height:1.5}
+.resp-row .rr-text{font-size:12.5px;color:var(--text-primary);line-height:1.6}
+.resp-row.researcher .rr-label{color:var(--success)}
+.resp-row.verify .rr-label{color:var(--accent-secondary)}
+.resp-row.doc .rr-label{color:var(--purple)}
+@media(max-width:640px){.resp-row{grid-template-columns:1fr}}
+
+/* EVIDENCE STATUS PILLS */
+.st-pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:5px;white-space:nowrap}
+.st-ai{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.st-src{background:var(--success-soft);color:var(--success)}
+.st-unv{background:var(--danger-soft);color:var(--danger)}
+.st-app{background:var(--purple-soft);color:var(--purple)}
+.st-gap{background:var(--bg-tertiary);color:var(--text-secondary);border:1px dashed var(--border-default)}
+
+/* AI USE LOG */
+.ailog-wrap{overflow-x:auto;border:1px solid var(--border-default);border-radius:10px;margin:14px 0}
+.ailog{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:11.5px;min-width:900px}
+.ailog th{background:var(--bg-tertiary);padding:8px 10px;text-align:left;font-family:var(--font-ui);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:1px solid var(--border-default);white-space:nowrap}
+.ailog td{padding:8px 10px;border-bottom:1px solid var(--border-default);vertical-align:top;color:var(--text-primary)}
+.ailog td input{width:100%;border:none;background:transparent;font-family:var(--font-mono);font-size:11.5px;color:var(--text-primary);outline:none;padding:2px 0}
+.ailog td input:focus{background:var(--accent-primary-soft)}
+.ailog tr:last-child td{border-bottom:none}
+.ailog .add-row-row td{padding:8px 10px;border-top:1px dashed var(--border-default)}
+.ailog button{background:transparent;border:1px solid var(--border-default);color:var(--accent-primary);border-radius:4px;padding:3px 8px;font-family:var(--font-ui);font-size:11px;font-weight:600;cursor:pointer}
+.ailog button:hover{background:var(--accent-primary-soft)}
+
+/* SIMULATOR */
+.simulator{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:20px;margin:16px 0;box-shadow:var(--shadow-resting)}
+.sim-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.sim-badge{font-family:var(--font-ui);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:4px;background:var(--accent-secondary);color:#fff}
+.sim-title{font-family:var(--font-ui);font-size:14px;font-weight:700}
+.sim-step{display:none}
+.sim-step.active{display:block;animation:fadeIn .2s}
+.sim-progress{display:flex;gap:4px;margin-bottom:16px}
+.sim-dot{flex:1;height:6px;background:var(--bg-tertiary);border-radius:3px;transition:background .3s}
+.sim-dot.done{background:var(--accent-primary)}
+.sim-dot.current{background:var(--accent-secondary)}
+.sim-question{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--text-primary)}
+.sim-context{background:var(--bg-tertiary);border-left:4px solid var(--accent-secondary);border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:14px;font-size:12.5px;line-height:1.7}
+.sim-context .sim-fictional{font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--danger);display:block;margin-bottom:6px}
+.sim-choices{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.sim-choice{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--bg-tertiary);border:1px solid var(--border-default);border-radius:8px;cursor:pointer;font-size:13px;transition:all .15s}
+.sim-choice:hover{border-color:var(--accent-primary-mid)}
+.sim-choice.selected{border-color:var(--accent-primary);background:var(--accent-primary-soft)}
+.sim-choice input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent-primary);flex:0 0 auto}
+.sim-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sim-actions button{font-family:var(--font-ui);font-size:12.5px;font-weight:600;padding:7px 16px;border-radius:6px;cursor:pointer;transition:all .15s;border:1px solid var(--border-default);background:var(--bg-tertiary);color:var(--text-secondary)}
+.sim-actions button:hover{border-color:var(--accent-primary-mid);color:var(--accent-primary)}
+.sim-actions button.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.sim-actions button.primary:hover{background:#256b65}
+.sim-actions button:disabled{opacity:.5;cursor:not-allowed}
+.sim-result{background:var(--success-soft);border-left:4px solid var(--success);border-radius:0 8px 8px 0;padding:14px 18px;font-size:13px;margin-top:14px}
+.sim-result.warn{background:var(--danger-soft);border-left-color:var(--danger)}
+.sim-result h5{font-family:var(--font-ui);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;color:var(--success)}
+.sim-result.warn h5{color:var(--danger)}
+
+/* DATA SAFETY TOOL */
+.data-tool{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:20px;margin:16px 0;box-shadow:var(--shadow-resting)}
+.data-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(max-width:640px){.data-cats{grid-template-columns:1fr}}
+.data-cat{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;background:var(--bg-tertiary);border:2px solid transparent;border-radius:8px;cursor:pointer;font-size:13px;transition:all .15s;text-align:left;font-family:inherit;color:inherit;width:100%}
+.data-cat:hover{border-color:var(--accent-primary-mid)}
+.data-cat.active{border-color:var(--accent-primary);background:var(--accent-primary-soft)}
+.data-cat .dc-icon{font-size:18px;flex:0 0 auto}
+.data-cat .dc-name{flex:1;font-family:var(--font-ui);font-size:12.5px;font-weight:600}
+.data-cat.active .dc-name{color:var(--accent-primary)}
+.data-guidance{background:var(--bg-tertiary);border-radius:8px;padding:16px 18px;margin-top:14px;font-size:13px;line-height:1.7;display:none;border-left:4px solid var(--accent-primary)}
+.data-guidance.show{display:block;animation:fadeIn .2s}
+.data-guidance h5{font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:8px}
+.data-guidance .dg-risk{color:var(--danger);font-weight:600}
+.data-guidance ul{margin:6px 0 8px;padding-left:20px;font-size:12.5px;line-height:1.7}
+.data-guidance .dg-disclaimer{font-size:11.5px;font-style:italic;color:var(--text-secondary);margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-default)}
+
+/* CASE STUDY */
+.case-study{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:22px;margin:16px 0;box-shadow:var(--shadow-resting)}
+.cs-scenario{background:var(--accent-secondary-soft);border-left:4px solid var(--accent-secondary);border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:16px;font-size:13.5px;line-height:1.7}
+.cs-scenario .cs-label{font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-secondary);display:block;margin-bottom:6px}
+.cs-options{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.cs-option{display:flex;align-items:flex-start;gap:10px;padding:11px 15px;background:var(--bg-tertiary);border:1px solid var(--border-default);border-radius:8px;cursor:pointer;font-size:13px;transition:all .15s}
+.cs-option:hover{border-color:var(--accent-primary-mid)}
+.cs-option input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent-primary);flex:0 0 auto}
+.cs-option.correct{background:var(--success-soft);border-color:var(--success)}
+.cs-option.incorrect{background:var(--danger-soft);border-color:var(--danger)}
+.cs-feedback{display:none;padding:14px 18px;border-radius:8px;font-size:13px;margin-top:12px;line-height:1.7}
+.cs-feedback.show{display:block;animation:fadeIn .2s}
+.cs-feedback.correct{background:var(--success-soft);border-left:4px solid var(--success)}
+.cs-feedback.incorrect{background:var(--danger-soft);border-left:4px solid var(--danger)}
+.cs-feedback h5{font-family:var(--font-ui);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.cs-feedback.correct h5{color:var(--success)}
+.cs-feedback.incorrect h5{color:var(--danger)}
+.cs-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* INCIDENT FLOW */
+.incident-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:800px){.incident-flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.incident-flow{grid-template-columns:1fr}}
+.inc-step{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:16px;text-align:center;position:relative;box-shadow:var(--shadow-resting)}
+.inc-step .is-num{font-family:var(--font-mono);font-size:24px;font-weight:700;color:var(--accent-primary);margin-bottom:6px;line-height:1}
+.inc-step h4{font-family:var(--font-ui);font-size:14px;margin-bottom:6px}
+.inc-step p{font-size:11.5px;color:var(--text-secondary);line-height:1.5;margin:0}
+.inc-step::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--accent-primary-mid);font-size:18px;font-weight:700}
+.inc-step:last-child::after{display:none}
+@media(max-width:800px){.inc-step::after{display:none}}
+
+/* STAGE TABLE */
+.stage-list{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.stage-item{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:flex-start}
+.stage-item .st-num{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-secondary);line-height:1.4}
+.stage-item .st-content{font-size:12.5px;line-height:1.65}
+.stage-item .st-content b{font-family:var(--font-ui);font-size:13px;display:block;margin-bottom:4px}
+.stage-item .st-content .st-risk{color:var(--danger);font-weight:600;font-size:11.5px;display:inline-block;margin-right:6px}
+.stage-item .st-content .st-task{color:var(--success);font-weight:600;font-size:11.5px;display:inline-block;margin-right:6px}
+.stage-item .st-content .st-doc{color:var(--purple);font-weight:600;font-size:11.5px;display:inline-block}
+@media(max-width:640px){.stage-item{grid-template-columns:1fr;gap:6px}}
+
+/* POLICY / REFERENCE CARDS */
+.policy-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:16px 18px;margin-bottom:10px}
+.policy-card h4{font-family:var(--font-ui);font-size:14px;margin-bottom:6px;color:var(--accent-primary)}
+.policy-card p{font-size:12.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:8px}
+.policy-card a{font-family:var(--font-ui);font-size:11.5px;font-weight:600}
+.ref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+@media(max-width:700px){.ref-grid{grid-template-columns:1fr}}
+.ref-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:14px 16px;transition:all .15s}
+.ref-card:hover{border-color:var(--accent-primary-mid);box-shadow:var(--shadow-hover)}
+.ref-card h5{font-family:var(--font-ui);font-size:13px;margin-bottom:4px}
+.ref-card p{font-size:12px;color:var(--text-secondary);margin-bottom:8px;line-height:1.5}
+.ref-card a{font-family:var(--font-ui);font-size:11.5px;font-weight:600;word-break:break-all}
+
+/* CHECKLIST */
+.check-list{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:11px 15px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;cursor:pointer;transition:all .15s;text-align:left;font-family:inherit;color:inherit;font-size:13px}
+.check-item:hover{border-color:var(--accent-primary-mid)}
+.check-item.checked{background:var(--success-soft);border-color:var(--success)}
+.check-item input{width:17px;height:17px;margin-top:3px;accent-color:var(--accent-primary);cursor:pointer;flex:0 0 auto}
+.check-item .ci-num{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent-secondary);flex:0 0 24px}
+.check-item .ci-body{flex:1}
+.check-item .ci-body b{display:block;font-size:13.5px;margin-bottom:2px}
+.check-item .ci-body span{font-size:12px;color:var(--text-secondary)}
+.check-item.checked .ci-body b{color:var(--success)}
+.check-progress{padding:12px 16px;border-radius:8px;background:var(--bg-tertiary);font-family:var(--font-ui);font-size:13px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.check-progress .cp-bar{flex:1;height:8px;background:rgba(22,59,53,.1);border-radius:4px;overflow:hidden;min-width:120px}
+.check-progress .cp-fill{height:100%;background:var(--accent-primary);border-radius:4px;transition:width .4s ease;width:0%}
+.check-progress.done{background:var(--success-soft)}
+.check-progress.done .cp-fill{background:var(--success)}
+
+/* HANDOFF */
+.handoff{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--forest-mid) 100%);color:#fff;border-radius:var(--radius-card);padding:32px;margin:40px 0}
+.handoff h3{color:#fff;font-size:20px;margin-bottom:8px}
+.handoff p{color:rgba(255,255,255,.92);font-size:14px;max-width:70ch}
+.handoff .ho-output{background:rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:13.5px}
+.handoff .ho-output ul{margin:6px 0 0;padding-left:20px}
+.handoff a{color:#fff;text-decoration:underline}
+
+footer{border-top:1px solid var(--border-default);padding-top:24px;margin-top:40px;font-size:13px;color:var(--text-secondary)}
+#toTop{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--accent-primary);color:#fff;border:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transition:all .2s;z-index:700;box-shadow:var(--shadow-hover);font-size:18px}
+#toTop.show{opacity:1;visibility:visible}
+
+.settings-box{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:16px 18px;margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.settings-box .sb-note{font-size:12px;color:var(--text-secondary);flex:1;min-width:200px}
+.settings-box button{font-family:var(--font-ui);font-size:12px;font-weight:600;padding:7px 14px;border-radius:6px;cursor:pointer;transition:all .15s;border:1px solid var(--border-default);background:var(--bg-tertiary);color:var(--text-secondary)}
+.settings-box button:hover{border-color:var(--accent-primary-mid);color:var(--accent-primary)}
+.settings-box button.danger{color:var(--danger);border-color:var(--danger)}
+.settings-box button.danger:hover{background:var(--danger);color:#fff}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1024px){
+  #sidebar{transform:translateX(-100%);width:288px}
+  #sidebar.open{transform:translateX(0)}
+  #mobilebar{display:flex}
+  main{margin-left:0;padding-top:58px}
+  .wrap{padding:24px 20px 80px}
+  .path-selector{position:static}
+}
+@media(max-width:640px){
+  .hero{padding:32px 20px}
+  .hero h1{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+@media print {
+  #sidebar,#mobilebar,#sbOverlay,#progressbar,#toTop,.path-selector,.theme-toggle,.sim-actions,.settings-box,.ailog button{display:none!important}
+  main{margin-left:0!important}
+  .wrap{max-width:100%!important;padding:0!important}
+  body{background:#fff!important;color:#000!important;font-size:11pt}
+  section{page-break-inside:avoid;margin-bottom:20pt}
+  section.dimmed{opacity:1!important}
+  .card,.codebox,.simulator,.data-tool,.case-study{border:1px solid #999!important;box-shadow:none!important;background:#fff!important;color:#000!important}
+  .hero{background:#f0f0f0!important;color:#000!important}
+  .hero h1,.hero p,.hero .kicker{color:#000!important}
+  .sim-step:not(.active){display:block!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progressbar"></div>
+<div id="announce" class="sr-only" aria-live="polite"></div>
+
+<div id="mobilebar">
+  <button class="menu-btn" id="menuBtn" aria-label="মেনু" aria-expanded="false">☰</button>
+  <div class="mb-title">Governance · Module 08</div>
+</div>
+<div id="sbOverlay"></div>
+
+<nav id="sidebar" aria-label="Primary">
+  <div class="sb-brand">
+    <div class="sb-mark">SLR</div>
+    <div class="sb-brand-txt">Master Course<span>Module 08 · Governance</span></div>
+  </div>
+  <div class="sb-label">Learning Modules</div>
+  <a class="sb-link" href="index.html"><span class="n">⌂</span>Dashboard</a>
+  <a class="sb-link" href="01-foundations.html"><span class="n">01</span>Foundations</a>
+  <a class="sb-link" href="02-environment.html"><span class="n">02</span>Environment</a>
+  <a class="sb-link" href="03-stages-1-2.html"><span class="n">03</span>Stages 1–2</a>
+  <a class="sb-link" href="04-stages-3-4.html"><span class="n">04</span>Stages 3–4</a>
+  <a class="sb-link" href="05-stage-5-design-configuration.html"><span class="n">05</span>Stage 5</a>
+  <a class="sb-link" href="06-stage-6-literature-mapping.html"><span class="n">06</span>Stage 6</a>
+  <a class="sb-link" href="07-r-lab.html"><span class="n">07</span>R Lab</a>
+  <a class="sb-link active" href="08-governance-ethics.html"><span class="n">08</span>Governance</a>
+  <a class="sb-link" href="09-checklist.html"><span class="n">09</span>Checklist</a>
+
+  <div class="sb-label">এই মডিউলে</div>
+  <a class="sb-link sub" href="#s1" data-sec="s1"><span class="n">01</span>Governance Framework<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s2" data-sec="s2"><span class="n">02</span>Responsibility Matrix<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s3" data-sec="s3"><span class="n">03</span>AI Use Log<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s4" data-sec="s4"><span class="n">04</span>Source Verification<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s5" data-sec="s5"><span class="n">05</span>Privacy & Data<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s6" data-sec="s6"><span class="n">06</span>Copyright<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s7" data-sec="s7"><span class="n">07</span>Bias & Coverage<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s8" data-sec="s8"><span class="n">08</span>Six-Stage Integrity<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s9" data-sec="s9"><span class="n">09</span>R & Zotero Security<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s10" data-sec="s10"><span class="n">10</span>Incident Response<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s11" data-sec="s11"><span class="n">11</span>AI Policy<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s12" data-sec="s12"><span class="n">12</span>Readiness<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#references"><span class="n">◆</span>References<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#handoff"><span class="n">→</span>Handoff</a>
+
+  <button id="themeToggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="kicker">Module 08 · Governance, Ethics & Research Integrity</div>
+  <h1>Responsible AI-Assisted Research: Governance, Ethics & Integrity</h1>
+  <div class="en">Researcher accountability → AI assistance → source verification → audit trail.</div>
+  <p>এই পেজ AI ethics নিয়ে সাধারণ আলোচনা নয়। এখানে দেখানো হবে কীভাবে পুরো Generative AI-assisted SLR workflow-এ <strong>transparency, source verification, data protection, human accountability এবং reproducibility</strong> বজায় রাখা যায়।</p>
+  <p style="background:rgba(255,255,255,.15);padding:10px 14px;border-radius:8px;color:#fff;font-weight:500"><strong>মূল নীতি:</strong> AI-generated suggestion ≠ Source-supported evidence ≠ Researcher-approved decision.</p>
+  <div class="hero-actions">
+    <a href="#s1" class="btn btn-primary">শুরু করুন →</a>
+    <a href="#s12" class="btn btn-ghost">Readiness Checklist</a>
+  </div>
+  <div class="hero-chips">
+    <span class="chip">AI Use Log</span>
+    <span class="chip">Citation Verification</span>
+    <span class="chip">Data Classification</span>
+    <span class="chip">Bias Audit</span>
+    <span class="chip">Six-Stage Funnel</span>
+    <span class="chip">Incident Response</span>
+  </div>
+</header>
+
+<!-- PATH SELECTOR -->
+<div class="path-selector" id="paths">
+  <h3>Learning path নির্বাচন করুন</h3>
+  <p class="ps-sub">Governance সব researcher-এর জন্য প্রযোজ্য। তবে path অনুযায়ী গভীরতা ভিন্ন।</p>
+  <div class="path-grid">
+    <button class="path-card active" data-path="beginner" type="button">
+      <div class="pc-name"><span class="pc-num">B</span> Beginner</div>
+      <div class="pc-desc">Governance framework → responsibility matrix → AI Use Log → source verification → copyright → readiness</div>
+    </button>
+    <button class="path-card" data-path="intermediate" type="button">
+      <div class="pc-name"><span class="pc-num">I</span> Intermediate</div>
+      <div class="pc-desc">+ Privacy/data classification → bias audit → policy landscape</div>
+    </button>
+    <button class="path-card" data-path="advanced" type="button">
+      <div class="pc-name"><span class="pc-num">A</span> Advanced</div>
+      <div class="pc-desc">+ R/Zotero technical security → incident response → full six-stage integrity</div>
+    </button>
+  </div>
+</div>
+
+<!-- SECTION 01 -->
+<section id="s1" data-path="beginner intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 01</div>
+    <h2>Research Governance Framework</h2>
+    <p class="lede">AI-assistance, human accountability ও reproducibility-এর সম্পর্ক।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card" style="border-color:var(--accent-primary)">
+      <h4 style="font-family:var(--font-ui);font-size:13px;color:var(--accent-primary);margin-bottom:8px">🔍 Researcher Accountability</h4>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0">Final intellectual and ethical responsibility rests with the researcher. কোনো সিদ্ধান্তের দায়িত্ব AI-কে transfer করা যায় না।</p>
+    </div>
+    <div class="card" style="border-color:var(--accent-secondary)">
+      <h4 style="font-family:var(--font-ui);font-size:13px;color:var(--accent-secondary);margin-bottom:8px">🤖 AI Assistance</h4>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0">Search support, summarisation, coding assistance, provisional classification. Output = suggestion, not fact।</p>
+    </div>
+    <div class="card" style="border-color:var(--success)">
+      <h4 style="font-family:var(--font-ui);font-size:13px;color:var(--success);margin-bottom:8px">📚 Evidence Verification</h4>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0">Original sources, methodological inspection, citation and data checks. সমস্ত গুরুত্বপূর্ণ claim source-based যাচাই।</p>
+    </div>
+    <div class="card" style="border-color:var(--purple)">
+      <h4 style="font-family:var(--font-ui);font-size:13px;color:var(--purple);margin-bottom:8px">🔗 Audit Trail & Reproducibility</h4>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0">Search logs · AI logs · decision logs · verification records. ছয় মাস পরেও পুনরুৎপাদনযোগ্য।</p>
+    </div>
+  </div>
+
+  <div class="callout callout-purple">
+    <b>📌 Remember:</b> AI ব্যবহারের নৈতিকতা কোনো আলাদা শেষ ধাপ নয়। এটি Research Funnel, Literature Mapping এবং R Analysis — সব জায়গায় কার্যকর থাকে।
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Evidence Status — remember these distinctions</h3>
+  <div class="tbl-wrap">
+    <table class="data-table">
+      <thead><tr><th style="width:30%">Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="st-pill st-ai">🤖 AI-generated suggestion</span></td><td>AI তৈরি করেছে, যাচাই হয়নি।</td></tr>
+        <tr><td><span class="st-pill st-gap">💡 Researcher-proposed idea</span></td><td>গবেষক conceptual ভাবে প্রস্তাব করেছেন, empirical support স্পষ্ট নয়।</td></tr>
+        <tr><td><span class="st-pill st-src">📖 Source-supported information</span></td><td>Original source থেকে যাচাই করা তথ্য।</td></tr>
+        <tr><td><span class="st-pill st-unv">⚠️ Unverified assumption</span></td><td>ধরে নেওয়া হয়েছে, source-নির্ভর নয়।</td></tr>
+        <tr><td><span class="st-pill st-app">✔ Researcher-approved decision</span></td><td>গবেষক অনুমোদন করেছেন — তবে এটি empirical proof নয়।</td></tr>
+        <tr><td><span class="st-pill st-gap">🔍 Potential evidence gap</span></td><td>সম্ভাব্য শূন্যতা; আরও যাচাই দরকার।</td></tr>
+        <tr><td><span class="st-pill st-gap">🎯 Potential research gap</span></td><td>সম্ভাব্য গবেষণা-শূন্যতা; source-based justification প্রয়োজন।</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 02 -->
+<section id="s2" data-path="beginner intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 02</div>
+    <h2>Human–AI Responsibility Matrix</h2>
+    <p class="lede">প্রতিটি research activity-তে AI ও researcher-এর দায়িত্ব স্পষ্ট।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <p style="font-size:13px;color:var(--text-secondary)">প্রতিটি row click করুন — विस्तारিত তথ্য দেখবেন।</p>
+
+  <div id="respMatrix"></div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Critical boundary:</b> AI কখনো স্বাধীনভাবে final inclusion / exclusion / theoretical / methodological decision নেবে না। এই ধরনের প্রতিটি সিদ্ধান্ত researcher-এর documented decision।
+  </div>
+</section>
+
+<!-- SECTION 03 -->
+<section id="s3" data-path="beginner intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 03</div>
+    <h2>AI Use Disclosure & Documentation</h2>
+    <p class="lede">AI ব্যবহার করলেই গবেষণা অগ্রহণযোগ্য হয় না — কিন্তু কীভাবে, কোথায়, কী উদ্দেশ্যে ব্যবহার হয়েছে তা নথিবদ্ধ করা জরুরি।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">AI Use Log — editable example</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">নিচের log-টি একটি প্রস্তাবিত স্ট্রাকচার। আপনার নিজের project folder-এ এটি রাখুন (যেমন <code>00_admin/ai_use_log.csv</code>)। কোনো entry server-এ persist হয় না।</p>
+
+  <div class="ailog-wrap">
+    <table class="ailog" id="aiLog">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Platform</th>
+          <th>Model/Ver</th>
+          <th>Stage</th>
+          <th>Task</th>
+          <th>Prompt ref</th>
+          <th>Output</th>
+          <th>Action</th>
+          <th>Verification</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="text" placeholder="2026-11-24"></td>
+          <td><input type="text" placeholder="AI Assistant"></td>
+          <td><input type="text" placeholder="model-x"></td>
+          <td><input type="text" placeholder="Stage 5"></td>
+          <td><input type="text" placeholder="Search strategy draft"></td>
+          <td><input type="text" placeholder="04_ai_outputs/prompts/search.md"></td>
+          <td><input type="text" placeholder="04_ai_outputs/dated_outputs/..."></td>
+          <td><input type="text" placeholder="revised"></td>
+          <td><input type="text" placeholder="pending"></td>
+          <td><input type="text" placeholder="verify terms"></td>
+          <td><button type="button" data-ailog-remove>×</button></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="add-row-row">
+          <td colspan="11"><button type="button" id="addLogRow">+ Add row</button> <span style="font-size:11px;color:var(--text-secondary);margin-left:8px">(edits are local to this page — not saved to server)</span></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Documentation scope varies:</b> সব AI interaction-এর সম্পূর্ণ transcript সংরক্ষণ সব ক্ষেত্রে বাধ্যতামূলক — এমন দাবি সঠিক নয়। Research requirement, institutional policy এবং journal guideline অনুযায়ী উপযুক্ত documentation রাখুন।
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ কখনো লিখবেন না:</b> "AI দ্বারা সম্পূর্ণভাবে সম্পন্ন" — বরং সুনির্দিষ্টভাবে লিখুন কোন task-এ, কী উদ্দেশ্যে, কী সীমাবদ্ধতায় ব্যবহার হয়েছে।
+  </div>
+</section>
+
+<!-- SECTION 04 -->
+<section id="s4" data-path="beginner intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 04</div>
+    <h2>Source Verification & Hallucination Control</h2>
+    <p class="lede">AI-generated claim যাচাইয়ের সাতটি ধাপ এবং একটি interactive simulator।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">Verification Pathway</h3>
+  <div class="stage-list">
+    <div class="stage-item"><div class="st-num">Step 1</div><div class="st-content"><b>AI-generated claim শনাক্ত করুন</b> কোন নির্দিষ্ট তথ্য, citation, quotation বা interpretation যাচাই করতে হবে — লিখে ফেলুন।</div></div>
+    <div class="stage-item"><div class="st-num">Step 2</div><div class="st-content"><b>Original source খুঁজে বের করুন</b> DOI, publisher page, repository, official document।</div></div>
+    <div class="stage-item"><div class="st-num">Step 3</div><div class="st-content"><b>Bibliographic identity যাচাই</b> Author, title, year, journal, DOI, document type।</div></div>
+    <div class="stage-item"><div class="st-num">Step 4</div><div class="st-content"><b>Original passage / data পরীক্ষা</b> Page number, context, methodology, limitation মিলিয়ে দেখুন।</div></div>
+    <div class="stage-item"><div class="st-num">Step 5</div><div class="st-content"><b>AI representation-এর সঙ্গে তুলনা</b> AI অর্থ বদলেছে? অতিরঞ্জিত করেছে? Context বাদ দিয়েছে?</div></div>
+    <div class="stage-item"><div class="st-num">Step 6</div><div class="st-content"><b>Distortion / omission / uncertainty চিহ্নিত করুন</b> সব পার্থক্য স্পষ্টভাবে লিপিবদ্ধ করুন।</div></div>
+    <div class="stage-item"><div class="st-num">Step 7</div><div class="st-content"><b>Decision রেকর্ড করুন</b> Accept / Revise / Reject / Further verification required — যেটি বেছে নিন, তার কারণ লিখুন।</div></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:22px 0 8px">Citation Verification Simulator</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">নিচের simulation-এ একটি <strong>সম্পূর্ণ কাল্পনিক</strong> AI-generated citation দেওয়া আছে। ধাপে ধাপে যাচাই করুন।</p>
+
+  <div class="simulator" id="citationSim">
+    <div class="sim-header">
+      <span class="sim-badge">SIMULATED</span>
+      <span class="sim-title">Citation Verification — exercise</span>
+    </div>
+
+    <div class="sim-progress" id="simProgress"></div>
+
+    <!-- Step 1 -->
+    <div class="sim-step active" data-step="1">
+      <div class="sim-context">
+        <span class="sim-fictional">⚠ SIMULATED EXAMPLE — NOT A REAL SOURCE</span>
+        AI assistant আপনাকে নিচের citation দিয়েছে:<br><br>
+        <code style="font-size:11.5px">Rahman, M. (2021). "Climate displacement and local governance in coastal Bangladesh." Journal of Environmental Studies, 45(2), 112–128. https://doi.org/10.9999/jes.2021.04502</code><br><br>
+        AI দাবি করছে: <em>"This study proves that local government decisions caused increased displacement in coastal Bangladesh."</em>
+      </div>
+      <div class="sim-question">Step 1 — প্রথমে কী করবেন?</div>
+      <div class="sim-choices">
+        <label class="sim-choice"><input type="radio" name="sim1" value="a"><span><b>A.</b> AI দাবিটা সরাসরি গ্রহণ করব — দেখতে বিশ্বাসযোগ্য</span></label>
+        <label class="sim-choice"><input type="radio" name="sim1" value="b"><span><b>B.</b> Original source-টা খুঁজে বের করব (DOI দিয়ে)</span></label>
+        <label class="sim-choice"><input type="radio" name="sim1" value="c"><span><b>C.</b> Title-এর ভিত্তিতে দাবিটা মেনে নেব</span></label>
+      </div>
+      <div class="sim-actions">
+        <button type="button" data-sim-next disabled>Next step →</button>
+      </div>
+      <div class="sim-result" id="sim1Result" style="display:none"></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="sim-step" data-step="2">
+      <div class="sim-context">
+        <span class="sim-fictional">SIMULATED — continuing exercise</span>
+        আপনি DOI <code>10.9999/jes.2021.04502</code> চেক করলেন এবং দেখলেন:<br><br>
+        <em>DOI registration record পাওয়া যায়নি (in this simulated scenario)।</em><br><br>
+        তাহলে আপনি কীভাবে আরও verify করবেন?
+      </div>
+      <div class="sim-question">Step 2 — DOI resolve না হলে কী করবেন?</div>
+      <div class="sim-choices">
+        <label class="sim-choice"><input type="radio" name="sim2" value="a"><span><b>A.</b> Citation-টা বাতিল করে দেব — সবই ভুয়া</span></label>
+        <label class="sim-choice"><input type="radio" name="sim2" value="b"><span><b>B.</b> Author + title + journal search করব (Google Scholar, Crossref, publisher site-এ)</span></label>
+        <label class="sim-choice"><input type="radio" name="sim2" value="c"><span><b>C.</b> Author-কে সরাসরি email করব</span></label>
+      </div>
+      <div class="sim-actions">
+        <button type="button" data-sim-prev>← Back</button>
+        <button type="button" data-sim-next disabled>Next step →</button>
+      </div>
+      <div class="sim-result" id="sim2Result" style="display:none"></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="sim-step" data-step="3">
+      <div class="sim-context">
+        <span class="sim-fictional">SIMULATED — final decision</span>
+        আপনি author + title search করলেন এবং <strong>কোনো real publication খুঁজে পাননি</strong> (এই simulation-এ)।<br><br>
+        AI-এর দাবি: <em>"This study proves that local government decisions caused increased displacement."</em><br><br>
+        Citation-টি real নয় — সম্ভবত hallucinated। এখন আপনার চূড়ান্ত সিদ্ধান্ত কী?
+      </div>
+      <div class="sim-question">Step 3 — চূড়ান্ত decision কী?</div>
+      <div class="sim-choices">
+        <label class="sim-choice"><input type="radio" name="sim3" value="a"><span><b>A.</b> Citation &amp; claim সরাসরি বাদ দেব — verification log-এ record করব</span></label>
+        <label class="sim-choice"><input type="radio" name="sim3" value="b"><span><b>B.</b> Citation রাখব, শুধু "may be related" লিখে soften করব</span></label>
+        <label class="sim-choice"><input type="radio" name="sim3" value="c"><span><b>C.</b> AI-কে জিজ্ঞেস করব citation-টা সঠিক কিনা</span></label>
+      </div>
+      <div class="sim-actions">
+        <button type="button" data-sim-prev>← Back</button>
+        <button type="button" data-sim-finish>Finish & see result</button>
+        <button type="button" data-sim-reset style="margin-left:auto">⟲ Reset simulator</button>
+      </div>
+      <div class="sim-result" id="sim3Result" style="display:none"></div>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Simulator reminder:</b> এই simulation-এ ব্যবহৃত citation একটি সম্পূর্ণ কাল্পনিক উদাহরণ। কোনো বাস্তব scholarly source হিসেবে ব্যবহার করা যাবে না। Simulator কোনো live database verification করে না।
+  </div>
+</section>
+
+<!-- SECTION 05 -->
+<section id="s5" data-path="beginner intermediate intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 05</div>
+    <h2>Privacy, Confidentiality & Personal Data</h2>
+    <p class="lede">কোন data AI-tool-এ দেওয়া নিরাপদ, কোনটা নয় — স্পষ্ট শ্রেণীবিভাগ।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">Data Classification</h3>
+  <div class="tbl-wrap">
+    <table class="data-table">
+      <thead><tr><th style="width:40%">Data category</th><th>AI tool-এ ব্যবহারের আগে</th></tr></thead>
+      <tbody>
+        <tr><td><b>Publicly available bibliographic metadata</b></td><td>Tool terms &amp; intended use পরীক্ষা করুন</td></tr>
+        <tr><td><b>Publicly available article abstracts</b></td><td>Platform terms &amp; copyright context পরীক্ষা করুন</td></tr>
+        <tr><td><b>Copyrighted full-text PDFs</b></td><td>Licence, institutional access &amp; tool terms পরীক্ষা করুন</td></tr>
+        <tr><td><b>Unpublished research data</b></td><td>Permission, consent &amp; institutional policy পরীক্ষা</td></tr>
+        <tr><td><b>Personal or identifiable data</b></td><td>Data minimisation, protection &amp; approval নিশ্চিত করুন</td></tr>
+        <tr><td><b>Confidential interviews / sensitive field notes</b></td><td>অনুমোদন ছাড়া public AI-তে upload করা যাবে না</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:22px 0 8px">Data Safety Decision Tool</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">আপনার data category বেছে নিন — সংশ্লিষ্ট সতর্কতা দেখাবে।</p>
+
+  <div class="data-tool">
+    <div class="data-cats" id="dataCats">
+      <button type="button" class="data-cat" data-cat="bibmeta"><span class="dc-icon">📚</span><span class="dc-name">Public bibliographic metadata</span></button>
+      <button type="button" class="data-cat" data-cat="abstracts"><span class="dc-icon">📄</span><span class="dc-name">Public abstracts</span></button>
+      <button type="button" class="data-cat" data-cat="pdfs"><span class="dc-icon">📑</span><span class="dc-name">Copyrighted full-text PDFs</span></button>
+      <button type="button" class="data-cat" data-cat="unpub"><span class="dc-icon">🔒</span><span class="dc-name">Unpublished research data</span></button>
+      <button type="button" class="data-cat" data-cat="personal"><span class="dc-icon">👤</span><span class="dc-name">Personal or identifiable data</span></button>
+      <button type="button" class="data-cat" data-cat="confidential"><span class="dc-icon">🚫</span><span class="dc-name">Confidential interviews / field notes</span></button>
+    </div>
+    <div class="data-guidance" id="dataGuidance">
+      <h5 id="dgTitle">Select a data category above</h5>
+      <div id="dgBody"></div>
+      <div class="dg-disclaimer" id="dgDisc"></div>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Additional principles:</b>
+    <ul>
+      <li>Personal identifiers অপ্রয়োজনে সংগ্রহ বা upload করা যাবে না</li>
+      <li>Pseudonymisation এবং anonymisation এক নয় — pseudonymised data-তেও re-identification risk থাকে</li>
+      <li>Platform-এর data-use, retention &amp; training terms সময়ে সময়ে পরিবর্তিত হয় — current official terms যাচাই করুন</li>
+      <li>Copyrighted PDF upload করার অধিকার আছে — ধরে নেওয়া যাবে না</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 06 -->
+<section id="s6" data-path="beginner intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 06</div>
+    <h2>Copyright, Attribution & Academic Integrity</h2>
+    <p class="lede">চারটি মূল violation এবং একটি case study।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="data-table">
+      <thead><tr><th style="width:25%">Violation</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><b>Plagiarism</b></td><td>অন্যের ধারণা, ভাষা বা কাজ যথাযথ attribution ছাড়া নিজের নামে উপস্থাপন।</td></tr>
+        <tr><td><b>Fabricated citation</b></td><td>বাস্তবে নেই বা যাচাই করা হয়নি — এমন citation তৈরি বা ব্যবহার।</td></tr>
+        <tr><td><b>Quotation distortion</b></td><td>মূল লেখার বক্তব্য বা context বদলে quotation ব্যবহার।</td></tr>
+        <tr><td><b>Undisclosed AI assistance</b></td><td>প্রযোজ্য institutional/journal policy অনুযায়ী AI ব্যবহার গোপন রাখা।</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 8px">Case Study — interactive</h3>
+
+  <div class="case-study" id="caseStudy">
+    <div class="cs-scenario">
+      <span class="cs-label">SCENARIO · Environmental Displacement and Local Politics in Bangladesh</span>
+      AI একটি paper-এর summary দিয়েছে। Summary-তে একজন author-এর বক্তব্যকে এমনভাবে উপস্থাপন করা হয়েছে যেন তিনি <strong>causal relationship প্রমাণ করেছেন</strong> ("local government decisions caused increased displacement")। কিন্তু আপনি original paper দেখলেন — সেখানে শুধু <strong>correlation</strong> দেখানো হয়েছে, causation নয়।<br><br>
+      আপনি কী করবেন?
+    </div>
+    <div class="cs-options">
+      <label class="cs-option"><input type="radio" name="csChoice" value="a"><span><b>A.</b> AI summary সরাসরি ব্যবহার করব — AI ভুল করবে না</span></label>
+      <label class="cs-option"><input type="radio" name="csChoice" value="b"><span><b>B.</b> Original paper-এর ভাষা অনুযায়ী claim revise করব ("associated with" / "correlated with")</span></label>
+      <label class="cs-option"><input type="radio" name="csChoice" value="c"><span><b>C.</b> Claim পুরোপুরি বাদ দেব</span></label>
+      <label class="cs-option"><input type="radio" name="csChoice" value="d"><span><b>D.</b> Original source-এ ফিরে যাব, methodology যাচাই করব, তারপর যেটি appropriate সেটি করব</span></label>
+    </div>
+    <div class="cs-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="csSubmit">Submit answer</button>
+      <button type="button" class="btn btn-outline btn-sm" id="csReset">⟲ Reset</button>
+    </div>
+    <div class="cs-feedback" id="csFeedback"></div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Important:</b> AI-generated text-কে নিজে থেকেই "plagiarism-free" বা "copyright-safe" বলা যাবে না। AI ব্যবহারের disclosure requirement সব journal-এ অভিন্ন — এমন দাবিও করা যাবে না।
+  </div>
+</section>
+
+<!-- SECTION 07 -->
+<section id="s7" data-path="intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 07</div>
+    <h2>Bias & Literature Coverage</h2>
+    <p class="lede">AI-সহায়ক search-ও bias-মুক্ত নয়। Coverage audit করুন।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="data-table">
+      <thead><tr><th style="width:30%">Bias type</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td><b>Language bias</b></td><td>শুধু ইংরেজি search — বাংলা ও অন্যান্য ভাষার গবেষণা বাদ পড়ে</td></tr>
+        <tr><td><b>Geographic bias</b></td><td>Global North-এর source বেশি prominent</td></tr>
+        <tr><td><b>Database indexing bias</b></td><td>কিছু journal/repository index-এ নেই</td></tr>
+        <tr><td><b>Disciplinary bias</b></td><td>Interdisciplinary work কম দেখা যায়</td></tr>
+        <tr><td><b>Citation & visibility bias</b></td><td>বেশি cited = বেশি prominent</td></tr>
+        <tr><td><b>Algorithmic ranking bias</b></td><td>Search engine-এর ranking opaque</td></tr>
+        <tr><td><b>Publication bias</b></td><td>Negative/inconclusive findings কম প্রকাশিত</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--accent-secondary);margin:16px 0">
+    <h4 style="font-family:var(--font-ui);font-size:13px;color:var(--accent-secondary);margin-bottom:8px">Continuous example — Coverage audit</h4>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">বিষয়: <strong>Environmental Displacement and Local Politics in Bangladesh</strong></p>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0">AI যদি শুধু ইংরেজি journal literature এবং international citation ranking-এ বেশি থাকা source সামনে আনে, তাহলে নিচের materials বাদ পড়তে পারে:</p>
+    <ul style="font-size:13px;padding-left:20px;margin-top:8px;line-height:1.8">
+      <li>বাংলা ভাষার রিপোর্ট</li>
+      <li>সরকারি নথি (Ministry of Environment, Forest and Climate Change, etc.)</li>
+      <li>স্থানীয় NGO / research institute-এর প্রকাশনা</li>
+      <li>Regional repositories ও conference proceedings</li>
+    </ul>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">Coverage audit checklist</h3>
+  <div class="check-list">
+    <div class="check-item"><span class="ci-num">1</span><div class="ci-body">English &amp; Bangla search terms তুলনা করেছি</div></div>
+    <div class="check-item"><span class="ci-num">2</span><div class="ci-body">একাধিক database &amp; repository ব্যবহার করেছি</div></div>
+    <div class="check-item"><span class="ci-num">3</span><div class="ci-body">Government &amp; institutional sources আলাদাভাবে অনুসন্ধান করেছি</div></div>
+    <div class="check-item"><span class="ci-num">4</span><div class="ci-body">Search date &amp; database coverage record করেছি</div></div>
+    <div class="check-item"><span class="ci-num">5</span><div class="ci-body">Missing perspectives &amp; exclusion reasons নথিবদ্ধ করেছি</div></div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ সবচেয়ে গুরুত্বপূর্ণ সতর্কতা:</b> কম সংখ্যক publication পাওয়া মানেই research gap নয়। এটি database coverage, language, search strategy বা indexing-এর সীমাবদ্ধতাও হতে পারে।
+  </div>
+</section>
+
+<!-- SECTION 08 -->
+<section id="s8" data-path="beginner intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 08</div>
+    <h2>Integrity Across the Six-Stage Funnel</h2>
+    <p class="lede">প্রতিটি stage-এ integrity risk, researcher responsibility ও documentation checkpoint।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <div class="stage-list">
+    <div class="stage-item"><div class="st-num">Stage 1<br><span style="color:var(--text-secondary);font-weight:400;text-transform:none;font-size:10.5px">Subject Area</span></div><div class="st-content"><b>Subject Area</b><span class="st-risk">Risk:</span> AI-এর প্রস্তাবকে গবেষকের নির্বাচিত বিষয় হিসেবে ভুলভাবে উপস্থাপন।<br><span class="st-task">Task:</span> বিষয় নির্বাচনের কারণ লিপিবদ্ধ করুন।<br><span class="st-doc">Document:</span> selection rationale in <code>00_admin/protocol.md</code></div></div>
+    <div class="stage-item"><div class="st-num">Stage 2<br><span style="color:var(--text-secondary);font-weight:400;text-transform:none;font-size:10.5px">Research Area</span></div><div class="st-content"><b>Research Area</b><span class="st-risk">Risk:</span> Scope নির্বাচনে AI-এর প্রভাব অপ্রকাশিত।<br><span class="st-task">Task:</span> Scope selection-এর rationale নথিবদ্ধ করুন।<br><span class="st-doc">Document:</span> scope rationale in protocol</div></div>
+    <div class="stage-item"><div class="st-num">Stage 3<br><span style="color:var(--text-secondary);font-weight:400;text-transform:none;font-size:10.5px">Problem Area</span></div><div class="st-content"><b>Problem Area</b><span class="st-risk">Risk:</span> AI-generated tension-কে established scholarly problem বলা।<br><span class="st-task">Task:</span> প্রতিটি সমস্যাকে source-supported হিসেবে যাচাই করুন।<br><span class="st-doc">Document:</span> evidence status per claim</div></div>
+    <div class="stage-item"><div class="st-num">Stage 4<br><span style="color:var(--text-secondary);font-weight:400;text-transform:none;font-size:10.5px">Problem Identification</span></div><div class="st-content"><b>Problem Identification</b><span class="st-risk">Risk:</span> Problem statement &amp; research question-এর source basis যাচাই না করা।<br><span class="st-task">Task:</span> প্রতিটি key term-এর source-based justification রাখুন।<br><span class="st-doc">Document:</span> RQ justification log</div></div>
+    <div class="stage-item"><div class="st-num">Stage 5<br><span style="color:var(--text-secondary);font-weight:400;text-transform:none;font-size:10.5px">Research Design</span></div><div class="st-content"><b>Research Design / Review Configuration</b><br>Empirical Research Design এবং Literature Review Configuration conceptually আলাদা রাখুন।<br><span class="st-risk">Risk:</span> Methodological decision-এর source ভিত্তি অপরিষ্কার।<br><span class="st-task">Task:</span> Search protocol, inclusion criteria &amp; methodological decisions সুনির্দিষ্টভাবে লিখুন।<br><span class="st-doc">Document:</span> protocol, search log, decision log</div></div>
+    <div class="stage-item"><div class="st-num">Stage 6<br><span style="color:var(--text-secondary);font-weight:400;text-transform:none;font-size:10.5px">Literature Mapping</span></div><div class="st-content"><b>Literature Mapping</b><span class="st-risk">Risk:</span> Candidate theme, source-supported pattern ও potential gap গুলিয়ে ফেলা।<br><span class="st-task">Task:</span> প্রতিটি theme-এর evidence status tag রাখুন।<br><span class="st-doc">Document:</span> mapping worksheet with evidence-status column</div></div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Remember:</b> Stage 5-এ <b>Empirical Research Design</b> এবং <b>Literature Review Configuration</b> — এই দুইটি আলাদা বিষয়। একটিকে অন্যটির সঙ্গে মিশিয়ে ফেলা যাবে না।
+  </div>
+</section>
+
+<!-- SECTION 09 -->
+<section id="s9" data-path="advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 09</div>
+    <h2>R, Data & Technical Security</h2>
+    <p class="lede">Page 8-এর R Laboratory-এর সঙ্গে সরাসরি যুক্ত। Credentials, private files ও data separation।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">Environment security checklist</h3>
+  <div class="check-list">
+    <div class="check-item"><span class="ci-num">1</span><div class="ci-body"><b>Credentials in <code>.Renviron</code> / <code>.env</code></b><span>API keys, DB passwords কখনো public HTML, GitHub, বা shared prompt-এ রাখবেন না</span></div></div>
+    <div class="check-item"><span class="ci-num">2</span><div class="ci-body"><b>.gitignore configured</b><span><code>.env</code>, <code>.Renviron</code>, <code>*.key</code>, private PDFs, sensitive data</span></div></div>
+    <div class="check-item"><span class="ci-num">3</span><div class="ci-body"><b>Bibliographic metadata ↔ personal data separated</b><span>দুই ধরনের data আলাদা folder-এ রাখুন</span></div></div>
+    <div class="check-item"><span class="ci-num">4</span><div class="ci-body"><b>Encrypted backup</b><span>Versioned &amp; encrypted backup রাখুন; access control ব্যবহার করুন</span></div></div>
+    <div class="check-item"><span class="ci-num">5</span><div class="ci-body"><b>Package versions &amp; script versions documented</b><span><code>renv.lock</code>, Git commits, Quarto reports</span></div></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">Zotero safety note</h3>
+  <div class="callout callout-warn">
+    <b>⚠️ Zotero data directory:</b> Zotero-এর active data directory সরাসরি Dropbox, OneDrive বা Google Drive-এর synced folder-এ রাখা উচিত নয়। এতে database corruption-এর ঝুঁকি রয়েছে। Zotero-এর নিজস্ব sync এবং সঠিক backup workflow অনুসরণ করুন। Sync ও backup — এই দুটি আলাদা function।
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="data-table">
+      <thead><tr><th>Practice</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Zotero sync ব্যবহার করুন (cloud drive নয়)</td><td>Database integrity protected</td></tr>
+        <tr><td>Regular local backup রাখুন</td><td>Sync-এর বাইরে recovery option</td></tr>
+        <tr><td>PDF folder আলাদা রাখুন</td><td>Selective sync &amp; storage management</td></tr>
+        <tr><td>Shared library-এ sensitive files এড়ান</td><td>Collaborator access control</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 10 -->
+<section id="s10" data-path="advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 10</div>
+    <h2>Research Integrity Incident Response</h2>
+    <p class="lede">Risk register ও চার-ধাপের incident response flow।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">Risk register</h3>
+  <div class="tbl-wrap">
+    <table class="data-table">
+      <thead><tr><th style="width:38%">Risk</th><th>Possible response</th></tr></thead>
+      <tbody>
+        <tr><td>Fabricated citation detected</td><td>Citation বাদ/সংশোধন, verification log update</td></tr>
+        <tr><td>Incorrect AI summary</td><td>Original source পুনরায় পরীক্ষা</td></tr>
+        <tr><td>Confidential data uploaded</td><td>Tool use বন্ধ, supervisor/data officer-এর নির্দেশনা</td></tr>
+        <tr><td>API key exposed</td><td>Key revoke/rotate, repository &amp; logs পরীক্ষা</td></tr>
+        <tr><td>Duplicate records incorrectly deleted</td><td>Raw data থেকে recovery, deduplication rule revise</td></tr>
+        <tr><td>Undisclosed AI use discovered</td><td>Journal/institution policy অনুযায়ী disclosure বা correction</td></tr>
+        <tr><td>Misleading quotation</td><td>Original passage-এ ফিরে যাওয়া, quotation context পুনরুদ্ধার</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:22px 0 8px">Incident Response Flow</h3>
+  <div class="incident-flow">
+    <div class="inc-step"><div class="is-num">1</div><h4>Stop</h4><p>ঝুঁকিপূর্ণ কাজ বন্ধ করুন।</p></div>
+    <div class="inc-step"><div class="is-num">2</div><h4>Contain</h4><p>তথ্যের আরও বিস্তার বা ক্ষতি সীমিত করুন।</p></div>
+    <div class="inc-step"><div class="is-num">3</div><h4>Document</h4><p>কী ঘটেছে, কখন, কোন data/tool জড়িত — রেকর্ড করুন।</p></div>
+    <div class="inc-step"><div class="is-num">4</div><h4>Escalate & Correct</h4><p>Supervisor, institution, data protection authority বা publisher-এর নির্দেশনা অনুসরণ করুন।</p></div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Note:</b> এটি একটি শিক্ষামূলক protocol। বাস্তব incident-এ প্রতিষ্ঠানের নির্ধারিত policy অগ্রাধিকার পাবে।
+  </div>
+</section>
+
+<!-- SECTION 11 -->
+<section id="s11" data-path="intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 11</div>
+    <h2>AI Policy & Publication Governance</h2>
+    <p class="lede">ICMJE, PRISMA 2020, UNESCO — reference হিসেবে, সর্বজনীন আইন হিসেবে নয়।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="policy-card">
+      <h4>ICMJE</h4>
+      <p>AI ব্যবহারের disclosure, human authorship accountability, এবং AI-কে author না করার নির্দেশনা। Medical journal কেন্দ্রিক — অন্যান্য discipline-এ reference হিসেবে ব্যবহার্য।</p>
+      <a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html" target="_blank" rel="noopener">Official recommendations ↗</a>
+    </div>
+    <div class="policy-card">
+      <h4>PRISMA 2020</h4>
+      <p>Systematic review-এর <strong>reporting guideline</strong> — review methodology নয়। Reporting completeness-এর জন্য checklist ও flow diagram।</p>
+      <a href="https://www.prisma-statement.org/prisma-2020" target="_blank" rel="noopener">Official website ↗</a>
+    </div>
+    <div class="policy-card">
+      <h4>UNESCO</h4>
+      <p>Human-centred, accountable এবং privacy-conscious GenAI use-এর নীতি। Education ও research-এর জন্য।</p>
+      <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">Official guidance ↗</a>
+    </div>
+    <div class="policy-card">
+      <h4>Zotero</h4>
+      <p>Data storage, sync এবং database protection-এর official documentation।</p>
+      <a href="https://www.zotero.org/support/zotero_data" target="_blank" rel="noopener">Zotero data ↗</a> · <a href="https://www.zotero.org/support/sync" target="_blank" rel="noopener">Sync ↗</a>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ সতর্কতা:</b> একটি প্রতিষ্ঠান বা journal-এর policy অন্য প্রতিষ্ঠান বা journal-এ স্বয়ংক্রিয়ভাবে প্রযোজ্য নয়। আপনার বিশ্ববিদ্যালয়, supervisor, funder এবং target journal-এর <strong>সর্বশেষ</strong> policy আলাদাভাবে পরীক্ষা করুন।
+  </div>
+</section>
+
+<!-- SECTION 12 -->
+<section id="s12" data-path="beginner intermediate advanced">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 12</div>
+    <h2>Governance Readiness Assessment</h2>
+    <p class="lede">Self-assessment checklist — external certification নয়।</p>
+    <div class="sec-badges">
+      <span class="lv-badge lv-b">Beginner</span>
+      <span class="lv-badge lv-i">Intermediate</span>
+      <span class="lv-badge lv-a">Advanced</span>
+    </div>
+  </div>
+
+  <div class="check-list" id="govSkills">
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">01</span><span class="ci-body">AI ব্যবহারের উদ্দেশ্য ও সীমা নির্ধারণ করেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">02</span><span class="ci-body">AI Use Log তৈরি করেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">03</span><span class="ci-body">AI-generated citation ও quotation যাচাই করেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">04</span><span class="ci-body">Original source ছাড়া গুরুত্বপূর্ণ claim গ্রহণ করিনি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">05</span><span class="ci-body">Sensitive data ব্যবহারের আগে consent &amp; institutional policy যাচাই করেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">06</span><span class="ci-body">Copyright ও licence-এর সীমাবদ্ধতা বিবেচনা করেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">07</span><span class="ci-body">Search coverage ও language bias পরীক্ষা করেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">08</span><span class="ci-body">Screening ও research decisions-এর log রেখেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">09</span><span class="ci-body">API credentials ও private files সুরক্ষিত রেখেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">10</span><span class="ci-body">Journal ও institutional AI disclosure requirements পরীক্ষা করেছি</span></label>
+    <label class="check-item"><input type="checkbox" data-gov><span class="ci-num">11</span><span class="ci-body">Final analysis ও conclusions-এর জন্য মানবিক accountability বজায় রেখেছি</span></label>
+  </div>
+  <div class="check-progress" id="govProgress">
+    <span><span id="govCount">0 / 11</span> items complete</span>
+    <div class="cp-bar"><div class="cp-fill" id="govFill"></div></div>
+    <button type="button" class="btn btn-sm" style="background:transparent;border:1px solid var(--border-default);color:var(--text-secondary)" id="govReset">Reset</button>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:16px">
+    <b>⚠️ Disclaimer:</b> Checklist completion কেবল self-reported readiness। এটি কোনো external ethics approval, legal compliance certification বা গবেষণার integrity certification নয়। Institutional Ethics Committee বা supervisor-এর অনুমোদন আলাদা প্রক্রিয়া।
+  </div>
+
+  <div class="settings-box">
+    <div class="sb-note">আপনার progress শুধু এই browser-এ save হয়। Export করে রাখলে পরে অন্য browser-এ Import করা যাবে।</div>
+    <button type="button" id="exportProgress">↓ Export progress</button>
+    <button type="button" id="resetAll" class="danger">⟲ Reset all</button>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="sec-head">
+    <div class="sec-kicker">Reference & Policy Library</div>
+    <h2>Reference & Policy Library</h2>
+    <p class="lede">Primary guidance — সর্বদা current version যাচাই করুন।</p>
+  </div>
+
+  <div class="ref-grid">
+    <div class="ref-card">
+      <h5>ICMJE — Use of AI by Authors</h5>
+      <p>AI disclosure, authorship, human accountability।</p>
+      <a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html" target="_blank" rel="noopener">icmje.org ↗</a>
+    </div>
+    <div class="ref-card">
+      <h5>ICMJE — Recommendations</h5>
+      <p>Authors, reviewers ও editors-এর দায়িত্ব।</p>
+      <a href="https://www.icmje.org/recommendations/" target="_blank" rel="noopener">icmje.org ↗</a>
+    </div>
+    <div class="ref-card">
+      <h5>PRISMA 2020</h5>
+      <p>Systematic review reporting checklist &amp; flow diagram।</p>
+      <a href="https://www.prisma-statement.org/prisma-2020" target="_blank" rel="noopener">prisma-statement.org ↗</a>
+    </div>
+    <div class="ref-card">
+      <h5>UNESCO — GenAI in Education &amp; Research</h5>
+      <p>Human-centred AI use guidance।</p>
+      <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">unesco.org ↗</a>
+    </div>
+    <div class="ref-card">
+      <h5>Zotero — Data Directory</h5>
+      <p>Data storage, backup ও database protection।</p>
+      <a href="https://www.zotero.org/support/zotero_data" target="_blank" rel="noopener">zotero.org ↗</a>
+    </div>
+    <div class="ref-card">
+      <h5>Zotero — Syncing</h5>
+      <p>Safe syncing practices।</p>
+      <a href="https://www.zotero.org/support/sync" target="_blank" rel="noopener">zotero.org ↗</a>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Note:</b> ICMJE মূলত medical journal কেন্দ্রিক — অন্যান্য discipline-এর জন্য এটি একটি গুরুত্বপূর্ণ reference, সর্বজনীন বাধ্যতামূলক policy নয়। PRISMA-কে reporting guideline হিসেবে ব্যবহার করুন — research methodology বা literature search-এর বিকল্প হিসেবে নয়। UNESCO-র নির্দেশনা general principle দেয় — specific institutional policy নয়।
+  </div>
+</section>
+
+<!-- HANDOFF -->
+<section id="handoff">
+  <div class="handoff">
+    <h3>Governance Module Completion</h3>
+    <p>Page 9 Learning Output — আপনি এখন:</p>
+    <div class="ho-output">
+      <ul>
+        <li>AI-use boundaries নির্ধারণ করতে পারবেন</li>
+        <li>একটি functional AI Use Log তৈরি ও পরিচালনা করতে পারবেন</li>
+        <li>AI-generated citation/claim যাচাইয়ের সাত-ধাপ প্রক্রিয়া প্রয়োগ করতে পারবেন</li>
+        <li>Sensitive data-র শ্রেণীবিভাগ ও সুরক্ষা বুঝতে পারবেন</li>
+        <li>Copyright, bias ও coverage-related risk চিহ্নিত করতে পারবেন</li>
+        <li>ছয়টি research stage-এ integrity control প্রয়োগ করতে পারবেন</li>
+        <li>Incident হলে চার-ধাপ response প্রয়োগ করতে পারবেন</li>
+        <li>Journal/institution-নির্দিষ্ট AI disclosure প্রস্তুত করতে পারবেন</li>
+      </ul>
+    </div>
+    <p style="margin-bottom:6px"><strong>Next: Page 10 — Complete Research Workflow Checklist & Final QA</strong></p>
+    <p>Subject Area থেকে Literature Mapping, R Analysis এবং final reporting পর্যন্ত প্রতিটি কাজের completion, deliverables, verification ও readiness এক জায়গায় পরীক্ষা করবেন।</p>
+    <p style="margin-top:14px"><a href="09-checklist.html" class="btn btn-ghost">Continue to Page 10 →</a></p>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:4px"><strong>Module 08 · Governance, Ethics & Research Integrity</strong></p>
+  <p style="font-size:12px">এই page কোনো live scholarly database বা AI tool-এ সংযোগ করে না। সব interactive component browser-only simulation। সংবেদনশীল data এই page-এ store করবেন না।</p>
+</footer>
+
+</div>
+</main>
+
+<button id="toTop" aria-label="Back to top" type="button">↑</button>
+
+<script>
+(function(){
+  'use strict';
+
+  var announceEl = document.getElementById('announce');
+  function announce(msg){ announceEl.textContent = ''; setTimeout(function(){ announceEl.textContent = msg; }, 50); }
+
+  // Theme
+  var themeBtn = document.getElementById('themeToggle');
+  var html = document.documentElement;
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('slr-theme'); } catch(e){}
+  if (savedTheme === 'dark') { html.setAttribute('data-theme','dark'); updateThemeBtn(); }
+  themeBtn.addEventListener('click', function(){
+    var cur = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', cur);
+    try { localStorage.setItem('slr-theme', cur); } catch(e){}
+    updateThemeBtn();
+  });
+  function updateThemeBtn(){
+    var dark = html.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? '☀️ Light Mode' : '🌙 Dark Mode';
+  }
+
+  // Progress bar
+  var bar = document.getElementById('progressbar');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+
+  // Mobile sidebar
+  var menuBtn = document.getElementById('menuBtn');
+  var sb = document.getElementById('sidebar');
+  var overlay = document.getElementById('sbOverlay');
+  function toggleSb(open){
+    sb.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', function(){ toggleSb(!sb.classList.contains('open')); });
+  overlay.addEventListener('click', function(){ toggleSb(false); });
+  sb.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ if (window.innerWidth <= 1024) toggleSb(false); });
+  });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // Learning paths
+  var pathCards = document.querySelectorAll('.path-card');
+  var sections = document.querySelectorAll('section[data-path]');
+  var sideSubLinks = document.querySelectorAll('.sb-link.sub[data-sec]');
+  function applyPath(path){
+    pathCards.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-path') === path); });
+    sections.forEach(function(sec){
+      var paths = (sec.getAttribute('data-path') || '').split(/\s+/);
+      sec.classList.toggle('dimmed', paths.indexOf(path) === -1);
+    });
+    sideSubLinks.forEach(function(link){
+      var sec = document.getElementById(link.getAttribute('data-sec'));
+      var inPath = false;
+      if (sec) {
+        var paths = (sec.getAttribute('data-path') || '').split(/\s+/);
+        inPath = paths.indexOf(path) !== -1;
+      }
+      link.classList.toggle('in-path', inPath);
+    });
+    try { localStorage.setItem('slr-path-08', path); } catch(e){}
+    announce('Path: ' + path);
+  }
+  pathCards.forEach(function(card){ card.addEventListener('click', function(){ applyPath(card.getAttribute('data-path')); }); });
+  var storedPath = null;
+  try { storedPath = localStorage.getItem('slr-path-08'); } catch(e){}
+  applyPath(storedPath && ['beginner','intermediate','advanced'].indexOf(storedPath) !== -1 ? storedPath : 'beginner');
+
+  // Scrollspy
+  var navLinks = document.querySelectorAll('.sb-link.sub[data-sec]');
+  var secObserve = [];
+  navLinks.forEach(function(link){
+    var el = document.getElementById(link.getAttribute('data-sec'));
+    if (el) secObserve.push({ link: link, el: el });
+  });
+  var spyObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        navLinks.forEach(function(l){ l.classList.remove('active'); });
+        var match = secObserve.find(function(s){ return s.el === entry.target; });
+        if (match) match.link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+  secObserve.forEach(function(s){ spyObserver.observe(s.el); });
+
+  // ---- RESPONSIBILITY MATRIX ----
+  var respData = [
+    { icon:'💡', name:'Topic exploration', ai:'সম্ভাব্য বিষয় প্রস্তাব, concept mapping suggestion', researcher:'বিষয় ও scope নির্বাচন', verify:'Breadth of potential topics — source-based rationale', doc:'Selection rationale in protocol' },
+    { icon:'🔍', name:'Literature discovery', ai:'Search query ও candidate source প্রস্তাব', researcher:'Database search & source verification', verify:'Search coverage, source authenticity', doc:'Search log, source list' },
+    { icon:'📋', name:'Screening', ai:'Inclusion/exclusion-এর সম্ভাব্য যুক্তি (candidate)', researcher:'চূড়ান্ত screening decision', verify:'Source inspection against criteria', doc:'Screening decisions with rationale' },
+    { icon:'🗺', name:'Literature mapping', ai:'Candidate themes ও relationships', researcher:'Conceptual interpretation & theme approval', verify:'Source support per theme', doc:'Mapping worksheet with evidence status' },
+    { icon:'📥', name:'Data extraction', ai:'Candidate extraction fields suggestion', researcher:'Extraction & accuracy check', verify:'Original source comparison', doc:'Extraction log' },
+    { icon:'📊', name:'R analysis', ai:'Code suggestion, debugging hints', researcher:'Method selection, validation & interpretation', verify:'Reproducibility, package versions', doc:'renv.lock, scripts, analysis log' },
+    { icon:'✍️', name:'Academic writing', ai:'Drafting & language assistance', researcher:'Argument, accuracy & attribution', verify:'Every claim → source check', doc:'AI Use Log entry per drafting session' },
+    { icon:'📤', name:'Final submission', ai:'Formatting assistance', researcher:'সম্পূর্ণ accountability', verify:'Full manuscript audit', doc:'Disclosure statement per journal' }
+  ];
+  var respContainer = document.getElementById('respMatrix');
+  respData.forEach(function(r, i){
+    var item = document.createElement('div');
+    item.className = 'resp-item';
+    item.innerHTML = '<button class="resp-head" type="button" aria-expanded="false">' +
+      '<span class="rh-icon">' + r.icon + '</span>' +
+      '<b>' + r.name + '</b>' +
+      '<span class="rh-toggle">▸</span>' +
+      '</button>' +
+      '<div class="resp-body">' +
+        '<div class="resp-row"><div class="rr-label">🤖 AI may assist with</div><div class="rr-text">' + r.ai + '</div></div>' +
+        '<div class="resp-row researcher"><div class="rr-label">👤 Researcher decides</div><div class="rr-text">' + r.researcher + '</div></div>' +
+        '<div class="resp-row verify"><div class="rr-label">✓ Verification required</div><div class="rr-text">' + r.verify + '</div></div>' +
+        '<div class="resp-row doc"><div class="rr-label">📝 Must be documented</div><div class="rr-text">' + r.doc + '</div></div>' +
+      '</div>';
+    respContainer.appendChild(item);
+    var head = item.querySelector('.resp-head');
+    head.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // ---- AI USE LOG ----
+  var aiLogBody = document.querySelector('#aiLog tbody');
+  document.getElementById('addLogRow').addEventListener('click', function(){
+    var tr = document.createElement('tr');
+    var fields = ['Date','Platform','Model','Stage','Task','Prompt ref','Output','Action','Verification','Notes'];
+    var html = '';
+    fields.forEach(function(f){ html += '<td><input type="text" placeholder="' + f + '"></td>'; });
+    html += '<td><button type="button" data-ailog-remove>×</button></td>';
+    tr.innerHTML = html;
+    aiLogBody.appendChild(tr);
+    bindRemove(tr);
+  });
+  function bindRemove(tr){
+    var btn = tr.querySelector('[data-ailog-remove]');
+    if (btn) btn.addEventListener('click', function(){ tr.remove(); });
+  }
+  aiLogBody.querySelectorAll('[data-ailog-remove]').forEach(function(btn){
+    btn.addEventListener('click', function(){ btn.closest('tr').remove(); });
+  });
+
+  // ---- CITATION SIMULATOR ----
+  var simSteps = document.querySelectorAll('#citationSim .sim-step');
+  var simProgress = document.getElementById('simProgress');
+  var simResults = {
+    1: { correct: 'b', feedback: { b: 'সঠিক! প্রথম ধাপ সর্বদা original source খুঁজে বের করা — বিশ্বাসযোগ্য দেখানোর ভিত্তিতে গ্রহণ বা প্রত্যাখ্যান নয়।', a: 'ভুল। বিশ্বাসযোগ্য দেখানো মানেই সঠিক নয়। প্রথমে source খুঁজে বের করুন।', c: 'ভুল। Title-এর ভিত্তিতে claim মেনে নেওয়া যাবে না। Source verify করুন।' } },
+    2: { correct: 'b', feedback: { a: 'অতিরিক্ত। DOI না মিললেও metadata search দিয়ে verify করার সুযোগ থাকে।', b: 'সঠিক! DOI না মিললে author + title + journal search করুন (Crossref, Google Scholar, publisher site)।', c: 'উপযুক্ত নয়। Author-কে email করা এখানে অপ্রয়োজনীয় — প্রথমে metadata search করুন।' } },
+    3: { correct: 'a', feedback: { a: 'সঠিক! Real publication না পেলে citation ও claim বাদ দিন এবং verification log-এ রেকর্ড করুন।', b: 'ভুল। Verification-এ ব্যর্থ citation-কে soften করেও রাখা যাবে না।', c: 'ভুল। AI-কে নিজের output verify করতে বললে সেটি source-supported প্রমাণ নয়।' } }
+  };
+  for (var i = 1; i <= 3; i++) {
+    var dot = document.createElement('div');
+    dot.className = 'sim-dot' + (i === 1 ? ' current' : '');
+    simProgress.appendChild(dot);
+  }
+  function showSimStep(n){
+    simSteps.forEach(function(s){ s.classList.toggle('active', parseInt(s.getAttribute('data-step')) === n); });
+    var dots = simProgress.querySelectorAll('.sim-dot');
+    dots.forEach(function(d, idx){ d.classList.remove('done','current'); if (idx + 1 < n) d.classList.add('done'); if (idx + 1 === n) d.classList.add('current'); });
+  }
+  simSteps.forEach(function(stepEl){
+    var stepNum = parseInt(stepEl.getAttribute('data-step'));
+    var radios = stepEl.querySelectorAll('input[type="radio"]');
+    var nextBtn = stepEl.querySelector('[data-sim-next]');
+    var prevBtn = stepEl.querySelector('[data-sim-prev]');
+    var resultBox = document.getElementById('sim' + stepNum + 'Result');
+    radios.forEach(function(r){
+      r.addEventListener('change', function(){
+        if (nextBtn) nextBtn.disabled = false;
+        if (resultBox) {
+          var chosen = stepEl.querySelector('input[type="radio"]:checked');
+          var data = simResults[stepNum];
+          resultBox.style.display = 'block';
+          if (chosen) {
+            var isCorrect = chosen.value === data.correct;
+            resultBox.className = 'sim-result' + (isCorrect ? '' : ' warn');
+            resultBox.innerHTML = '<h5>' + (isCorrect ? '✓ Correct' : '✗ Not the best choice') + '</h5><p>' + data.feedback[chosen.value] + '</p>';
+          }
+        }
+      });
+    });
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function(){
+        if (stepNum < 3) showSimStep(stepNum + 1);
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function(){
+        if (stepNum > 1) showSimStep(stepNum - 1);
+      });
+    }
+  });
+  var finishBtn = document.querySelector('[data-sim-finish]');
+  if (finishBtn) {
+    finishBtn.addEventListener('click', function(){
+      var step3Result = document.getElementById('sim3Result');
+      if (step3Result) step3Result.style.display = 'block';
+    });
+  }
+  var resetSimBtn = document.querySelector('[data-sim-reset]');
+  if (resetSimBtn) {
+    resetSimBtn.addEventListener('click', function(){
+      simSteps.forEach(function(s){ s.querySelectorAll('input[type="radio"]').forEach(function(r){ r.checked = false; }); });
+      simSteps.forEach(function(s){ var r = s.querySelector('.sim-result'); if (r) { r.style.display = 'none'; r.className = 'sim-result'; } });
+      simSteps.forEach(function(s){ var b = s.querySelector('[data-sim-next]'); if (b) b.disabled = true; });
+      showSimStep(1);
+    });
+  }
+
+  // ---- DATA SAFETY TOOL ----
+  var dataGuidanceData = {
+    bibmeta: { title:'Public bibliographic metadata', body:'সাধারণত সবচেয়ে low-risk category। তবে:<ul><li>Tool terms &amp; intended use পরীক্ষা করুন</li><li>Metadata source (OpenAlex, Crossref) এর ব্যবহার-শর্ত মেনে চলুন</li><li>Bulk upload করলে rate limits ও terms দেখুন</li></ul>', risk:'Risk: সাধারণত কম, তবে aggregated metadata থেকে fingerprinting সম্ভব।', disc:'এটি legal advice নয় — institutional policy যাচাই করুন।' },
+    abstracts: { title:'Publicly available abstracts', body:'Abstract সাধারণত public হলেও:<ul><li>Platform terms &amp; copyright context পরীক্ষা করুন</li><li>Abstract verbatim storage copyright-সাপেক্ষ হতে পারে</li><li>Personal data abstract-এ থাকলে সতর্কতা</li></ul>', risk:'Risk: medium — copyright ও aggregate analysis-এ ব্যবহার সীমিত হতে পারে।', disc:'এটি legal advice নয়।' },
+    pdfs: { title:'Copyrighted full-text PDFs', body:'<ul><li>Licence, institutional access &amp; tool terms পরীক্ষা করুন</li><li>অনুমতি ছাড়া PDF upload করা যাবে না</li><li>Publisher/aggregator-এর terms দেখুন</li></ul>', risk:'Risk: HIGH — copyright violation ও redistribution নিষিদ্ধ হতে পারে।', disc:'এটি legal advice নয়।' },
+    unpub: { title:'Unpublished research data', body:'<ul><li>Permission, consent &amp; institutional policy যাচাই করুন</li><li>Co-author permission নিন</li><li>Funder/IP constraints দেখুন</li></ul>', risk:'Risk: HIGH — premature disclosure, IP loss।', disc:'এটি legal advice নয়।' },
+    personal: { title:'Personal or identifiable data', body:'<ul><li>Data minimisation নিশ্চিত করুন — শুধু প্রয়োজনীয় তথ্য</li><li>Institutional ethics approval যাচাই</li><li>Pseudonymised data-তেও re-identification risk থাকে</li></ul>', risk:'Risk: HIGH — GDPR/PDPA-type violation সম্ভব।', disc:'এটি legal advice নয়।' },
+    confidential: { title:'Confidential interviews / sensitive field notes', body:'<ul><li>অনুমোদন ছাড়া public AI-তে upload করা যাবে না</li><li>Consent &amp; institutional policy যাচাই</li><li>Local/private AI solution বিবেচনা করুন</li></ul>', risk:'Risk: VERY HIGH — research integrity violation, human harm সম্ভব।', disc:'এটি legal advice নয়।' }
+  };
+  var dataCatBtns = document.querySelectorAll('#dataCats .data-cat');
+  var dataGuidanceBox = document.getElementById('dataGuidance');
+  var dgTitle = document.getElementById('dgTitle');
+  var dgBody = document.getElementById('dgBody');
+  var dgDisc = document.getElementById('dgDisc');
+  dataCatBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      dataCatBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var key = btn.getAttribute('data-cat');
+      var d = dataGuidanceData[key];
+      if (!d) return;
+      dgTitle.textContent = d.title;
+      dgBody.innerHTML = d.body + '<p class="dg-risk" style="margin-top:10px">' + d.risk + '</p>';
+      dgDisc.textContent = d.disc;
+      dataGuidanceBox.classList.add('show');
+    });
+  });
+
+  // ---- CASE STUDY ----
+  var csSubmit = document.getElementById('csSubmit');
+  var csReset = document.getElementById('csReset');
+  var csFeedback = document.getElementById('csFeedback');
+  var csOptions = document.querySelectorAll('#caseStudy .cs-option');
+  csSubmit.addEventListener('click', function(){
+    var chosen = document.querySelector('#caseStudy input[name="csChoice"]:checked');
+    if (!chosen) { alert('একটি option নির্বাচন করুন।'); return; }
+    csOptions.forEach(function(o){
+      var input = o.querySelector('input');
+      o.classList.remove('correct','incorrect');
+      if (input.value === 'd') o.classList.add('correct');
+      else if (input.checked && input.value !== 'd') o.classList.add('incorrect');
+    });
+    csFeedback.className = 'cs-feedback show ' + (chosen.value === 'd' ? 'correct' : 'incorrect');
+    if (chosen.value === 'd') {
+      csFeedback.innerHTML = '<h5>✓ Best approach</h5><p>Original source-এ ফিরে যাওয়া, methodology যাচাই করা, তারপর appropriate claim তৈরি করা — এটিই standard integrity practice। Correlation → causation-এ উন্নীত করার আগে methodologically justified হতে হবে।</p>';
+    } else {
+      csFeedback.innerHTML = '<h5>✗ Not the best approach</h5><p>AI-তে ভরসা করে claim গ্রহণ (A), অথবা verify না করেই claim রাখা (B), অথবা original না দেখেই পুরোপুরি বাদ দেওয়া (C) — কোনোটিই ideal নয়। Best practice: original source-এ ফিরে যাওয়া, methodology যাচাই করা, তারপর যাচাইকৃত ভাষায় claim রাখা বা বাদ দেওয়া।</p>';
+    }
+  });
+  csReset.addEventListener('click', function(){
+    csOptions.forEach(function(o){ o.querySelector('input').checked = false; o.classList.remove('correct','incorrect'); });
+    csFeedback.className = 'cs-feedback';
+    csFeedback.innerHTML = '';
+  });
+
+  // ---- GOVERNANCE CHECKLIST ----
+  var govChecks = document.querySelectorAll('[data-gov]');
+  var govCount = document.getElementById('govCount');
+  var govFill = document.getElementById('govFill');
+  var govProgress = document.getElementById('govProgress');
+  var govReset = document.getElementById('govReset');
+  function updateGov(){
+    var done = 0;
+    govChecks.forEach(function(cb){ if (cb.checked) done++; cb.closest('.check-item').classList.toggle('checked', cb.checked); });
+    govCount.textContent = done + ' / ' + govChecks.length;
+    govFill.style.width = (done / govChecks.length * 100) + '%';
+    govProgress.classList.toggle('done', done === govChecks.length);
+    try { localStorage.setItem('slr-gov', JSON.stringify(Array.from(govChecks).map(function(c){ return c.checked ? 1 : 0; }))); } catch(e){}
+  }
+  try {
+    var savedGov = JSON.parse(localStorage.getItem('slr-gov') || '[]');
+    govChecks.forEach(function(cb, i){ if (savedGov[i]) { cb.checked = true; cb.closest('.check-item').classList.add('checked'); } });
+  } catch(e){}
+  govChecks.forEach(function(cb){ cb.addEventListener('change', updateGov); });
+  govReset.addEventListener('click', function(){
+    govChecks.forEach(function(cb){ cb.checked = false; cb.closest('.check-item').classList.remove('checked'); });
+    try { localStorage.removeItem('slr-gov'); } catch(e){}
+    updateGov();
+    announce('Governance checklist reset');
+  });
+  updateGov();
+
+  // ---- Export / Reset all ----
+  document.getElementById('exportProgress').addEventListener('click', function(){
+    var payload = {
+      version: 1,
+      exported_at: new Date().toISOString(),
+      module: '08-governance-ethics',
+      theme: (function(){ try { return localStorage.getItem('slr-theme'); } catch(e){ return null; } })(),
+      path: (function(){ try { return localStorage.getItem('slr-path-08'); } catch(e){ return null; } })(),
+      governance_skills: Array.from(govChecks).map(function(c){ return c.checked ? 1 : 0; })
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'slr-module08-progress-' + Date.now() + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    announce('Progress exported');
+  });
+  document.getElementById('resetAll').addEventListener('click', function(){
+    if (!window.confirm('সব progress মুছে ফেলবেন?')) return;
+    ['slr-path-08','slr-gov'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+    govChecks.forEach(function(cb){ cb.checked = false; cb.closest('.check-item').classList.remove('checked'); });
+    updateGov();
+    applyPath('beginner');
+    announce('All progress reset');
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.Renviron
+03_zotero_pdfs/
+public/assets/private/
+.ril-data/
+*.db
+*.db-wal
+*.db-shm
+

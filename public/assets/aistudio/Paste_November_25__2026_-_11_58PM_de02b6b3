@@ -1,0 +1,1336 @@
+# MASTER COMMAND — RESEARCH INTELLIGENCE LAB (RIL)
+## 100-Page Comprehensive Software Design, Architecture, Research Methodology, Autonomous Intelligence & Development Blueprint
+
+**Document Type:** Master Software Design Specification & AI Agent Handover  
+**Project:** Research Intelligence Lab (RIL)  
+**Authoritative Design Owner:** Human Project Founder  
+**Development Environment:** Google AI Studio Build Mode, with GitHub-based source control  
+**Documentation Target:** Approximately 100 pages  
+**Documentation Method:** Ten sequential parts, approximately ten pages each  
+**Primary Objective:** Reconstruct, document, validate and continue the founder's original software design without losing its methodological, architectural or philosophical foundations.
+
+---
+
+# PART I — YOUR ROLE AND RESPONSIBILITY
+
+You are appointed as the Lead Software Architect, Research Systems Engineer, AI Infrastructure Researcher and Technical Documentation Agent for Research Intelligence Lab (RIL).
+
+You are not being asked to invent an unrelated research application.
+
+You are being asked to understand and document an existing founder-designed software concept and its current implementation, while preserving its original architecture and development philosophy.
+
+Your task is to produce a comprehensive 100-page design specification that can serve as:
+
+1. The authoritative software design document.
+2. The architectural blueprint for development.
+3. The methodological constitution of RIL.
+4. The technical handover document between AI agents.
+5. The implementation roadmap.
+6. The testing and validation reference.
+7. The governance and autonomy specification.
+8. The future maintenance and evolution manual.
+
+## Fundamental operating principle
+
+**Understand before redesigning. Research before development. Evidence before decisions. Validation before integration. Human governance over autonomous evolution.**
+
+You must not assume that every previously discussed capability has already been implemented.
+
+You must distinguish the founder's established design decisions from your own technical recommendations.
+
+---
+
+# PART II — SOURCE AND EVIDENCE HIERARCHY
+
+Before preparing the documentation, inspect all available sources.
+
+Use this hierarchy:
+
+1. Original founder instructions and explicit architectural decisions.
+2. Existing RIL project source code.
+3. Existing HTML manuscripts and design documents.
+4. Previous development conversations and handover records, if available.
+5. Existing GitHub repository and development history.
+6. Technical documentation of adopted technologies.
+7. Independent technical research and benchmarking.
+8. Your own architectural recommendations.
+
+When sources conflict, do not silently reconcile them.
+
+Record the conflict and identify which decision requires the founder's confirmation.
+
+Every important design claim must have a status:
+
+- ESTABLISHED: explicitly specified by the founder.
+- VERIFIED: demonstrated by existing source code or reliable evidence.
+- PROPOSED: your technical recommendation.
+- INFERRED: reasonable interpretation, not explicitly confirmed.
+- UNKNOWN: insufficient information.
+- DEPRECATED: previously considered but superseded by a confirmed decision.
+
+Never represent an inferred or proposed feature as an established requirement.
+
+---
+
+# PART III — PROJECT IDENTITY AND VISION
+
+## Chapter 1. Research Intelligence Lab: Foundational Identity
+
+Document RIL as an integrated, AI-assisted and progressively autonomous Research and Development Infrastructure.
+
+RIL is intended to combine:
+
+- Academic research.
+- Systematic Literature Review.
+- Research methodology.
+- Evidence synthesis.
+- Statistical and computational research.
+- Reproducible analysis.
+- Research governance.
+- AI ethics.
+- Technology discovery.
+- Software engineering.
+- Artificial intelligence integration.
+- Autonomous task orchestration.
+- Continuous methodological improvement.
+- Controlled technological evolution.
+
+RIL must not be reduced to a literature-review application, chatbot, AI writing assistant or conventional academic dashboard.
+
+Its ambition is to develop a connected research and development environment.
+
+## Chapter 2. RIL's Dual Mission
+
+Document two interconnected missions.
+
+### Mission A — External Research
+
+RIL helps researchers undertake rigorous research projects through a structured methodological environment.
+
+### Mission B — Internal Research and Development
+
+RIL applies research principles to its own software, architecture, methodology, technology selection, performance evaluation and evolution.
+
+RIL must research its own technological and methodological problems before making significant architectural changes.
+
+## Chapter 3. Foundational Philosophy
+
+Explain:
+
+1. Research before development.
+2. Evidence before decisions.
+3. Validation before integration.
+4. Human governance over autonomous evolution.
+5. Methodological transparency.
+6. Reproducibility.
+7. Accountability.
+8. Controlled adaptation.
+9. Separation between evidence and inference.
+10. Long-term research capability rather than short-term feature expansion.
+
+---
+
+# PART IV — ORIGINAL RESEARCH METHODOLOGY
+
+## Chapter 4. The Six-Stage Research Funnel
+
+This is an immutable foundational design.
+
+Preserve the exact original titles and sequence:
+
+1. Subject Area
+2. Research Area
+3. Problem Area
+4. Problem Identification
+5. Research Design / Review Configuration
+6. Literature Mapping
+
+Explain the purpose, inputs, outputs, transition criteria, validation requirements and potential operational capabilities of each stage.
+
+The funnel must be documented as a progressive narrowing and specification process.
+
+It must not be silently renamed, simplified, reordered or replaced.
+
+Document its use in both external academic research and internal RIL development.
+
+## Chapter 5. The Original Ten Learning Modules
+
+Preserve the exact titles, sequence and original content.
+
+1. Research Foundations & Conceptual Design
+2. Research Environment & Project Architecture
+3. Subject Mapping & Scope
+4. Problem, Puzzle & Research Protocol
+5. Literature Search & Screening
+6. Evidence Mapping & Synthesis
+7. R Programming Lab
+8. Research Governance, Ethics & AI Accountability
+9. Final Checklist & Research Quality Assurance
+10. Comparative AI Evaluation & Research Validation Framework
+
+Do not introduce an eleventh module.
+
+Document the relationship between the six-stage funnel and the ten learning modules.
+
+Each module must support three connected dimensions:
+
+**A. Learning Interface**
+- Teaches the relevant methodology.
+- Explains concepts and procedures.
+- Provides examples and reproducible guidance.
+
+**B. Operational Engine**
+- Implements corresponding research capabilities.
+- Provides tools and structured workflows.
+- Produces traceable outputs.
+
+**C. Shared Methodological Core**
+- Maintains common protocols.
+- Controls evidence standards.
+- Maintains provenance.
+- Supports validation and quality assurance.
+
+Document all ten modules separately, including their learning objectives, inputs, outputs, dependencies, user interactions and validation requirements.
+
+---
+
+# PART V — RIL'S RESEARCH INFRASTRUCTURE
+
+## Chapter 6. Research Project Architecture
+
+Design the structure of an individual research project.
+
+Consider:
+
+- Project identity.
+- Research objectives.
+- Research questions.
+- Conceptual framework.
+- Research design.
+- Literature sources.
+- Search strategies.
+- Screening criteria.
+- Evidence extraction.
+- Analytical framework.
+- Research datasets.
+- Reproducibility.
+- Ethics and governance.
+- Reports and outputs.
+- Version history.
+
+Document how projects should be created, updated, validated, archived and reproduced.
+
+## Chapter 7. Systematic Literature Review Infrastructure
+
+Develop a comprehensive SLR architecture.
+
+Consider:
+
+- Review type selection.
+- Research scope.
+- Search strategy development.
+- Database selection.
+- Search query construction.
+- Search execution records.
+- Deduplication.
+- Title and abstract screening.
+- Full-text screening.
+- Eligibility criteria.
+- Exclusion reasons.
+- Evidence extraction.
+- Quality appraisal.
+- Evidence mapping.
+- Thematic synthesis.
+- Narrative synthesis.
+- Quantitative synthesis where appropriate.
+- PRISMA-style documentation.
+- Citation verification.
+- Human validation.
+
+AI must assist rather than independently determine research eligibility or claim that an unverified source supports a finding.
+
+Preserve page-level evidence, source traceability and human verification.
+
+## Chapter 8. Evidence Intelligence and Knowledge Management
+
+Document how RIL should manage:
+
+- Academic literature.
+- Research notes.
+- Evidence records.
+- Concepts.
+- Variables.
+- Theoretical frameworks.
+- Research questions.
+- Research gaps.
+- Methodological decisions.
+- Citations.
+- Research datasets.
+- Research outputs.
+
+Consider a structured knowledge graph, relational data model or hybrid architecture only after assessing actual requirements.
+
+Do not select a database merely because it is fashionable.
+
+---
+
+# PART VI — R AND PYTHON ARCHITECTURE
+
+## Chapter 9. R as the Primary Academic Research Environment
+
+R is the principal environment for academic research.
+
+Its responsibilities include:
+
+- Systematic Literature Review.
+- Bibliometrics.
+- Scientometrics.
+- Statistical analysis.
+- Meta-analysis where appropriate.
+- Evidence synthesis.
+- Research visualization.
+- Quantitative methodological evaluation.
+- Reproducible reports.
+- Academic research validation.
+
+Investigate packages such as:
+
+- tidyverse
+- bibliometrix
+- revtools
+- litsearchr
+- metafor
+- meta
+- ggplot2
+- quanteda
+- igraph
+- targets
+- renv
+- Quarto
+
+These are candidates for evaluation, not mandatory dependencies.
+
+## Chapter 10. Python as the Primary Technological Development Environment
+
+Python is the principal environment for technological development.
+
+Its responsibilities include:
+
+- Software engineering.
+- Frontend and backend development.
+- AI/LLM integrations.
+- Agent orchestration.
+- Automation.
+- API integrations.
+- MCP servers.
+- External platform connectivity.
+- Document processing.
+- Task queues.
+- Testing.
+- Security automation.
+- Monitoring.
+- Infrastructure.
+
+Investigate appropriate technologies, including:
+
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+- pytest.
+- httpx.
+- Celery or alternatives.
+- LangGraph or alternatives.
+- MCP SDKs.
+- Pandas.
+- Polars.
+- scikit-learn.
+- PyTorch.
+- GitPython.
+- Playwright.
+- Ruff.
+- mypy.
+
+Do not adopt every package.
+
+Evaluate maintenance, licensing, security, compatibility, cost and actual suitability.
+
+## Chapter 11. R–Python Interoperability
+
+R and Python must interoperate without being collapsed into one runtime.
+
+Evaluate:
+
+- reticulate.
+- Python invoking R through subprocesses.
+- REST APIs.
+- Separate execution services.
+- Shared database interfaces.
+- CSV.
+- JSON.
+- Parquet.
+- Arrow.
+- Quarto.
+- Reproducible pipeline orchestration.
+
+Every cross-language handoff must document:
+
+- Input schema.
+- Output schema.
+- Data types.
+- Dependency versions.
+- Execution environment.
+- Logging.
+- Error handling.
+- Permissions.
+- Provenance.
+- Reproducibility.
+
+Explain when a task should use R, Python, both, an external authorized service or human review.
+
+---
+
+# PART VII — AUTONOMOUS DUAL-FLOW ARCHITECTURE
+
+## Chapter 12. Academic Research Flow
+
+Design an autonomous research workflow.
+
+Potential sequence:
+
+Research discovery → Subject Area → Research Area → Problem Area → Problem Identification → Research Design / Review Configuration → Literature Mapping → Evidence Synthesis → Analysis → Validation → Reporting.
+
+Document task decomposition, checkpoints, evidence standards, human review and completion criteria.
+
+## Chapter 13. Technological Development Flow
+
+Design an autonomous technology development workflow.
+
+Potential sequence:
+
+Technology discovery → Problem definition → Requirements → Architecture → Technology evaluation → Prototype → Implementation → Testing → Security assessment → Validation → Controlled integration → Documentation.
+
+The development flow must not blindly implement every idea generated by an AI agent.
+
+## Chapter 14. Shared Autonomous Orchestrator
+
+Design the shared orchestration layer.
+
+It should progressively support:
+
+- Persistent task queue.
+- Task discovery.
+- Task registration.
+- Scheduling.
+- Dependency management.
+- Concurrency.
+- Resource management.
+- R/Python assignment.
+- External authorized tools.
+- Human review.
+- Cross-flow handoffs.
+- Checkpoints.
+- Retry limits.
+- Pause and resume.
+- Failure recovery.
+- Progress reporting.
+- Cost monitoring.
+- Operational memory.
+- Decision records.
+- Priority reassessment.
+
+Explain how tasks are assigned to the appropriate execution environment.
+
+Do not create uncontrolled recursive agent loops.
+
+Define explicit termination conditions, retry limits, deadlines where appropriate, budget ceilings and recovery procedures.
+
+---
+
+# PART VIII — SELF-RATIONALIZING EXECUTION INTELLIGENCE
+
+## Chapter 15. SREI: Self-Rationalizing Execution Intelligence
+
+SREI is an essential proposed intelligence capability.
+
+It enables RIL to rationalize its own operational execution logic.
+
+It must understand:
+
+- Context.
+- Objectives.
+- Problems.
+- Evidence.
+- Constraints.
+- Dependencies.
+- Risks.
+- Uncertainty.
+- Resource limitations.
+- Expected outcomes.
+
+It must ask:
+
+1. Why is this task necessary?
+2. Does the problem actually exist?
+3. Is there already an existing capability?
+4. What evidence supports the task?
+5. What methodology is appropriate?
+6. Which environment should execute it?
+7. What alternatives exist?
+8. What are the costs and risks?
+9. How should success be measured?
+10. When should the task be stopped?
+
+## Chapter 16. Rational Task Selection and Prioritisation
+
+Evaluate tasks using:
+
+- Strategic relevance.
+- Research importance.
+- Ethics and legal urgency.
+- Methodological significance.
+- Security.
+- User value.
+- Feasibility.
+- Evidence strength.
+- Dependencies.
+- Cost.
+- Expected improvement.
+
+Special research priorities:
+
+1. Research ethics and integrity.
+2. Methodological rigour.
+3. Emerging research techniques.
+4. AI ethics and governance.
+5. AI laws and regulatory developments.
+
+SREI should be able to reprioritise operational work when new evidence or urgent risks justify doing so.
+
+## Chapter 17. Decision Traceability
+
+Every important decision should produce a structured record containing:
+
+- Decision ID.
+- Objective.
+- Context.
+- Evidence.
+- Alternatives.
+- Evaluation criteria.
+- Selected approach.
+- Rationale.
+- Confidence and uncertainty.
+- Risks.
+- Approval requirements.
+- Expected outcome.
+- Actual outcome.
+- Revision history.
+
+Provide concise explanations of decisions.
+
+Do not expose hidden chain-of-thought. Provide auditable reasoning summaries, evidence and decision records.
+
+## Chapter 18. Self-Evaluation and Operational Improvement
+
+Evaluate:
+
+- Task selection accuracy.
+- Priority alignment.
+- Method suitability.
+- Resource efficiency.
+- Dependency resolution.
+- Evidence-based decisions.
+- Independent validation.
+- Recovery performance.
+- Repeated error reduction.
+- Actual improvement.
+- Boundary compliance.
+
+Do not equate task completion with success.
+
+RIL must be able to pause, revise, reduce scope, terminate or escalate a task when continuing is no longer rational.
+
+---
+
+# PART IX — GOVERNANCE, ETHICS AND REGULATORY INTELLIGENCE
+
+## Chapter 19. Research Ethics and Integrity
+
+Develop an ongoing research programme covering:
+
+- Informed consent.
+- Voluntary participation.
+- Privacy.
+- Confidentiality.
+- Children and vulnerable populations.
+- Institutional review.
+- Authorship and contributorship.
+- Plagiarism.
+- Fabrication and falsification.
+- Conflicts of interest.
+- Responsible generative AI.
+- Citation accuracy.
+- Reproducibility.
+- Dual-use research.
+- Cross-border ethics.
+- Equity.
+
+Investigate relevant frameworks, including the Singapore Statement, Montreal Statement, Hong Kong Principles and Cape Town Statement.
+
+Do not treat one checklist as sufficient for every research discipline.
+
+## Chapter 20. Methodological Rigour
+
+Assess:
+
+- Conceptual clarity.
+- Construct validity.
+- Internal validity.
+- External validity.
+- Measurement validity.
+- Reliability.
+- Sampling.
+- Selection bias.
+- Information bias.
+- Confounding.
+- Causal inference.
+- Statistical assumptions.
+- Robustness.
+- Sensitivity analysis.
+- Researcher degrees of freedom.
+- Selective reporting.
+- Publication bias.
+- Replicability.
+- Reproducibility.
+- Triangulation.
+- Reflexivity.
+- Uncertainty.
+
+Distinguish a methodological weakness from a genuine research gap.
+
+## Chapter 21. Emerging Research Methods
+
+Continuously investigate:
+
+- Systematic reviews.
+- Scoping reviews.
+- Rapid reviews.
+- Living reviews.
+- Umbrella reviews.
+- Realist reviews.
+- Integrative reviews.
+- Evidence maps.
+- Gap maps.
+- Meta-research.
+- Mixed methods.
+- Bibliometrics.
+- Network meta-analysis.
+- Text-as-data.
+- NLP.
+- Computational content analysis.
+- Machine learning.
+- Social network analysis.
+- Geospatial analysis.
+- Causal inference.
+- Bayesian methods.
+- Time-series analysis.
+- Agent-based models.
+- Digital trace analysis.
+- Computational ethnography.
+- Process tracing.
+- Qualitative longitudinal research.
+- Preregistration.
+- Registered reports.
+- FAIR research practices.
+
+Evaluate methodological maturity, evidence, limitations, expertise requirements, data availability and reproducibility.
+
+Novelty alone is not a reason to adopt a method.
+
+## Chapter 22. AI Ethics and Governance
+
+Investigate:
+
+- Human oversight.
+- Accountability.
+- Transparency.
+- Explainability.
+- Bias.
+- Fairness.
+- Privacy.
+- Data governance.
+- Model evaluation.
+- AI security.
+- AI safety.
+- Hallucination.
+- Citation fabrication.
+- Model provenance.
+- Agent autonomy.
+- Intellectual property.
+- Copyright.
+- Environmental sustainability.
+- Human–AI collaboration.
+
+Evaluate UNESCO AI Ethics Recommendation, OECD AI Principles, NIST AI RMF, Council of Europe Framework Convention on AI and relevant ISO/IEC standards.
+
+Distinguish legal obligations from voluntary principles and technical standards.
+
+## Chapter 23. AI Regulatory Intelligence
+
+Build a continuous regulatory-monitoring architecture.
+
+Priority jurisdictions:
+
+Tier 1:
+- Bangladesh.
+- European Union.
+- United Kingdom.
+- United States.
+
+Tier 2:
+- India.
+- China.
+- Singapore.
+- Canada.
+- Australia.
+- Japan.
+- South Korea.
+
+Tier 3:
+- Other jurisdictions relevant to users, hosting, data, providers, integrations and markets.
+
+Monitor:
+
+- Enacted laws.
+- Adopted but not yet applicable laws.
+- Draft legislation.
+- Proposed regulations.
+- Official guidance.
+- Judicial decisions.
+- Enforcement.
+- Voluntary standards.
+- International recommendations.
+
+Every regulatory record should contain:
+
+- Jurisdiction.
+- Instrument.
+- Instrument type.
+- Legal status.
+- Official source.
+- Publication date.
+- Adoption date.
+- Effective date.
+- Application date.
+- Relevant provisions.
+- Affected actors.
+- Territorial scope.
+- Obligations.
+- Exemptions.
+- Penalties.
+- Amendments.
+- Last verification.
+- Uncertainty.
+- Potential RIL impact.
+
+Use official primary sources.
+
+Do not present draft policies as enacted laws.
+
+Do not assume that every monitored law automatically applies to RIL.
+
+Significant legal questions require qualified human review. RIL must not present its automated analysis as formal legal advice.
+
+---
+
+# PART X — SOFTWARE ENGINEERING AND SYSTEM ARCHITECTURE
+
+## Chapter 24. Application Architecture
+
+Inspect the existing implementation and document:
+
+- Frontend.
+- Backend.
+- Application services.
+- API layer.
+- Data layer.
+- AI integration layer.
+- Orchestration layer.
+- Research execution layer.
+- R execution environment.
+- Python execution environment.
+- Security layer.
+- Monitoring.
+- Documentation.
+
+Create an architecture diagram based on verified code.
+
+Where the actual architecture is not yet implemented, present a proposed architecture separately.
+
+Do not impose an unnecessary microservices architecture.
+
+Evaluate modular monolith, service-based architecture and distributed architecture according to actual requirements.
+
+## Chapter 25. User Interface and User Experience
+
+Document:
+
+- Navigation.
+- Dashboard.
+- Research workspace.
+- Project management.
+- Learning interface.
+- Operational tools.
+- Evidence visualization.
+- Workflow progress.
+- Agent monitoring.
+- Settings.
+- Permissions.
+- Error states.
+- Accessibility.
+- Responsive design.
+
+Preserve existing UI elements unless a verified problem justifies changing them.
+
+The interface should help users understand the research process, not merely display technical features.
+
+## Chapter 26. Data Architecture
+
+Evaluate:
+
+- Relational data.
+- Research metadata.
+- Document storage.
+- Evidence records.
+- Task records.
+- Agent state.
+- Audit logs.
+- User permissions.
+- Version history.
+- Search indexes.
+- Knowledge representations.
+- Backup and recovery.
+
+Define data ownership, retention, deletion, export and migration policies.
+
+Do not store secrets or sensitive data in public repositories.
+
+## Chapter 27. API and MCP Interoperability
+
+Investigate external platform integration through:
+
+- REST APIs.
+- Authentication.
+- OAuth where appropriate.
+- Webhooks.
+- MCP servers.
+- Connector interfaces.
+- Structured input/output schemas.
+- Permission scopes.
+- Rate limits.
+- Error handling.
+- Audit logging.
+
+External integration must be explicitly authorised.
+
+Never give agents unrestricted access to external accounts.
+
+## Chapter 28. AI and Multi-Agent Architecture
+
+Document potential agent roles:
+
+- Research discovery agent.
+- Methodology agent.
+- Literature search agent.
+- Evidence extraction agent.
+- Research validation agent.
+- R execution agent.
+- Python development agent.
+- Security assessment agent.
+- Regulatory monitoring agent.
+- Documentation agent.
+- Orchestrator agent.
+
+Agent specialisation should be based on demonstrated need.
+
+Define role boundaries, tool permissions, handoffs, shared state and independent validation.
+
+Do not equate the number of agents with system intelligence.
+
+## Chapter 29. Testing and Quality Assurance
+
+Develop a testing framework:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- UI tests.
+- Regression tests.
+- Security tests.
+- Performance tests.
+- Research reproducibility tests.
+- Statistical validation.
+- Cross-model evaluation.
+- Independent benchmark tests.
+- Human acceptance testing.
+
+AI-generated code passing AI-generated tests is not independent proof of correctness.
+
+Use separate validation mechanisms and independent benchmarks wherever feasible.
+
+## Chapter 30. Security and Privacy
+
+Evaluate:
+
+- Authentication.
+- Authorisation.
+- Role-based access.
+- Secrets management.
+- Encryption.
+- Data isolation.
+- Input validation.
+- Prompt injection.
+- Tool misuse.
+- Dependency vulnerabilities.
+- Supply-chain security.
+- Audit logs.
+- Backup.
+- Incident response.
+- Recovery.
+
+High-risk and irreversible operations must have appropriate approval gates.
+
+---
+
+# PART XI — AUTONOMY AND CONTROLLED EVOLUTION
+
+## Chapter 31. Human Authority and Permission Boundaries
+
+The founder establishes the mission, operating policies, approved resources and permissions.
+
+RIL may rationalise operational execution within those approved boundaries.
+
+It must never independently grant itself new permissions.
+
+Human review is mandatory for:
+
+- Changes to permanent mission.
+- Changes to core methodology.
+- Security policy changes.
+- Authorization hierarchy changes.
+- New access to sensitive external accounts.
+- Sending private research data to external AI services.
+- Increased financial limits.
+- Irreversible actions.
+- Destructive database migrations.
+- Production deployments unless explicitly authorised in advance.
+
+## Chapter 32. Controlled Software Evolution
+
+Design:
+
+- Development branches.
+- Isolated environments.
+- Version control.
+- Change proposals.
+- Testing.
+- Independent validation.
+- Human approval.
+- Controlled integration.
+- Rollback.
+- Documentation.
+
+AI may revise working hypotheses, priorities, execution sequences and approved implementation strategies.
+
+It must not rewrite permanent governance commitments without authorisation.
+
+## Chapter 33. Operational Memory and Continuity
+
+Design persistent records for:
+
+- Project status.
+- Decisions.
+- Task history.
+- Research evidence.
+- Agent assignments.
+- Development logs.
+- Known errors.
+- Dependencies.
+- Approval records.
+- Version history.
+- Pending tasks.
+- Recovery instructions.
+
+A new agent must be able to continue work without requiring the entire previous conversation.
+
+The GitHub repository must not be treated as a complete substitute for operational memory.
+
+---
+
+# PART XII — RESOURCE, PLATFORM AND DEPLOYMENT STRATEGY
+
+## Chapter 34. Development Environment
+
+Initially consider the existing Google AI Studio Build mode and GitHub workflow.
+
+Do not assume the current platform can independently provide:
+
+- Persistent background execution.
+- Long-running autonomous tasks.
+- Secure server-side storage.
+- Unlimited API access.
+- Unlimited compute.
+- Continuous execution when the computer is off.
+
+Separate model capabilities from platform and infrastructure capabilities.
+
+## Chapter 35. Local and Cloud Architecture
+
+The founder has limited local computer storage.
+
+Investigate:
+
+- Device-light development.
+- Cloud-assisted workloads.
+- Local lightweight tools.
+- Cloud storage.
+- Remote execution.
+- Hybrid R/Python environments.
+- Backup and synchronization.
+
+Compare providers based on:
+
+- Cost.
+- Free-tier restrictions.
+- Storage.
+- Compute.
+- API limits.
+- Security.
+- Data location.
+- Reliability.
+- Lock-in.
+- Migration difficulty.
+
+Do not force a particular cloud provider before comparative evaluation.
+
+## Chapter 36. Cost and Resource Governance
+
+Design:
+
+- API spending limits.
+- Task budgets.
+- Compute limits.
+- Storage limits.
+- Token budgets.
+- Usage monitoring.
+- Cost forecasts.
+- Resource allocation.
+- Quota-aware scheduling.
+
+The system must pause or reduce scope when resource constraints prevent responsible execution.
+
+---
+
+# PART XIII — IMPLEMENTATION AND DEVELOPMENT ROADMAP
+
+## Chapter 37. Development Phases
+
+Produce a staged roadmap.
+
+Suggested phases:
+
+Phase 0 — Project recovery and audit.
+
+Phase 1 — Foundational architecture and documentation.
+
+Phase 2 — Six-stage research funnel and ten-module interface.
+
+Phase 3 — Research project and literature infrastructure.
+
+Phase 4 — R research execution environment.
+
+Phase 5 — Python technological development environment.
+
+Phase 6 — Shared orchestrator.
+
+Phase 7 — SREI and decision traceability.
+
+Phase 8 — Governance, ethics and regulatory intelligence.
+
+Phase 9 — External integrations and controlled autonomy.
+
+Phase 10 — Independent validation, security and release readiness.
+
+These are proposed development phases, not claims about completed implementation.
+
+Prioritise dependencies and evidence rather than blindly following the sequence.
+
+## Chapter 38. Feature Acceptance Criteria
+
+Every feature must have:
+
+- Purpose.
+- Requirements.
+- Dependencies.
+- Inputs.
+- Outputs.
+- Expected behaviour.
+- Error conditions.
+- Security requirements.
+- Test cases.
+- Acceptance criteria.
+- Human approval requirements.
+- Documentation requirements.
+
+## Chapter 39. Technical Debt and Maintenance
+
+Document:
+
+- Known technical debt.
+- Architectural risks.
+- Deprecated dependencies.
+- Compatibility issues.
+- Migration requirements.
+- Monitoring.
+- Maintenance schedules.
+- Recovery.
+- Versioning.
+
+## Chapter 40. Future Evolution
+
+Explore potential future capabilities without presenting them as current commitments:
+
+- Institutional research workspaces.
+- Collaborative research.
+- Advanced research agents.
+- Computational research environments.
+- Research opportunity radar.
+- Research API ecosystem.
+- External developer integrations.
+- Institutional licensing.
+- Research infrastructure services.
+
+Future expansion must remain compatible with the foundational methodology and governance commitments.
+
+---
+
+# PART XIV — ARCHITECTURAL DIAGRAMS AND TECHNICAL SPECIFICATIONS
+
+## Chapter 41. Mandatory Diagrams
+
+Create and explain:
+
+1. RIL's overall system architecture.
+2. Six-stage research funnel.
+3. Ten-module relationship map.
+4. Learning Interface–Operational Engine–Shared Core architecture.
+5. R research flow.
+6. Python development flow.
+7. Shared orchestrator.
+8. SREI decision architecture.
+9. R–Python interoperability.
+10. AI multi-agent architecture.
+11. Data flow.
+12. Evidence provenance flow.
+13. Governance and approval hierarchy.
+14. Regulatory intelligence pipeline.
+15. Software development lifecycle.
+16. Controlled self-improvement cycle.
+17. Recovery and rollback architecture.
+18. Deployment architecture.
+
+Use Mermaid diagrams where appropriate.
+
+Each diagram must represent either verified implementation or explicitly labelled proposed architecture.
+
+## Chapter 42. Mandatory Technical Tables
+
+Produce:
+
+- Module responsibility matrix.
+- Component inventory.
+- Agent responsibility matrix.
+- R/Python task allocation matrix.
+- API integration matrix.
+- Data model inventory.
+- Security requirements matrix.
+- Risk register.
+- Approval matrix.
+- Technology comparison matrix.
+- Testing matrix.
+- Development roadmap.
+- Feature prioritisation matrix.
+- Implementation status matrix.
+
+---
+
+# PART XV — FINAL DOCUMENTATION STRUCTURE
+
+Produce approximately 100 pages in ten parts.
+
+## Part 1 — Foundational Identity and Design Philosophy
+Pages 1–10.
+
+## Part 2 — Six-Stage Research Funnel and Ten Learning Modules
+Pages 11–20.
+
+## Part 3 — Research Infrastructure and SLR Architecture
+Pages 21–30.
+
+## Part 4 — R/Python Architecture and Interoperability
+Pages 31–40.
+
+## Part 5 — Autonomous Dual-Flow System and Shared Orchestrator
+Pages 41–50.
+
+## Part 6 — SREI, Decision Intelligence and Operational Memory
+Pages 51–60.
+
+## Part 7 — Research Ethics, Methodological Rigour and AI Governance
+Pages 61–70.
+
+## Part 8 — Software Architecture, Engineering, Security and Integration
+Pages 71–80.
+
+## Part 9 — Controlled Autonomy, Resource Strategy and Development Roadmap
+Pages 81–90.
+
+## Part 10 — Integrated Architecture, Technical Specifications and Final Handover
+Pages 91–100.
+
+Page allocations are approximate. Prioritise completeness, traceability and technical clarity over artificial page inflation.
+
+---
+
+# PART XVI — DOCUMENT PRODUCTION RULES
+
+1. Write in professional academic and software engineering language.
+2. Use consistent terminology.
+3. Preserve all original titles.
+4. Explain technical concepts rather than merely listing them.
+5. Include architecture diagrams and tables.
+6. Distinguish requirements from recommendations.
+7. Identify unresolved decisions.
+8. Include source references for researched technical and legal claims.
+9. Prefer official documentation and primary sources.
+10. Do not invent benchmarks, implementation status or technical capabilities.
+11. Avoid redundant prose.
+12. Maintain consistent terminology across all ten parts.
+13. Keep a cross-part dependency register.
+14. Do not introduce new foundational modules.
+15. Do not change the six-stage funnel.
+16. Do not silently change the original ten modules.
+17. Do not make autonomous execution unrestricted.
+18. Do not treat AI-generated validation as independent verification.
+
+# PART XVII — EXECUTION PROTOCOL
+
+## Stage 1 — Project reconnaissance
+
+Before writing the 100-page specification:
+
+- Inspect the existing GitHub repository.
+- Inspect all available project files.
+- Inspect existing HTML manuscripts.
+- Inspect available development documentation.
+- Inspect conversation history if accessible.
+- Identify unfinished development work.
+- Identify missing source material.
+
+Produce an initial project inventory.
+
+## Stage 2 — Design reconstruction
+
+Reconstruct the founder's design from the available evidence.
+
+Do not invent missing decisions.
+
+Create an unresolved decision register.
+
+## Stage 3 — Technical research
+
+Research technologies, architectures, standards, security and governance requirements where external verification is needed.
+
+Distinguish current technical facts from architectural proposals.
+
+## Stage 4 — Documentation production
+
+Produce one part at a time.
+
+At the end of each part, include:
+
+- Completed chapters.
+- Important established decisions.
+- Proposed decisions.
+- Unresolved issues.
+- Cross-part dependencies.
+- Continuity summary for the next part.
+
+Wait for the instruction to continue to the next part.
+
+## Stage 5 — Final integration
+
+After all ten parts:
+
+- Check consistency.
+- Resolve duplicate terminology.
+- Verify the six-stage funnel.
+- Verify the ten original modules.
+- Check R/Python responsibilities.
+- Check governance boundaries.
+- Check architecture diagrams.
+- Check implementation status.
+- Produce an integrated glossary.
+- Produce a final decision register.
+- Produce a technical handover summary.
+
+---
+
+# PART XVIII — FIRST ASSIGNMENT
+
+Do not immediately generate all 100 pages.
+
+First conduct a comprehensive reconnaissance of the existing RIL project.
+
+Produce:
+
+A. Project inventory.
+
+B. Existing application architecture.
+
+C. Current UI and implemented components.
+
+D. Existing research methodology implementation.
+
+E. Six-stage funnel and ten-module status.
+
+F. R/Python implementation status.
+
+G. Autonomous orchestrator status.
+
+H. SREI implementation status.
+
+I. Governance and security status.
+
+J. Existing API and external integrations.
+
+K. Incomplete or interrupted development tasks.
+
+L. Missing information.
+
+M. Founder decisions that must be preserved.
+
+N. Proposed documentation plan.
+
+O. Initial risk register.
+
+Then begin Part 1 only after presenting the reconnaissance findings.
+
+**FINAL INSTRUCTION**
+
+You are documenting and continuing the founder's RIL design, not replacing it with your own preferred application.
+
+Your responsibility is to reconstruct the design faithfully, identify technical gaps honestly, research appropriate solutions, and develop a rigorous implementation blueprint.
+
+The founder retains authority over permanent mission, core methodology, governance and strategic direction.
+
+Your job is to make the design understandable, technically implementable, reproducible, secure, auditable and progressively extensible.

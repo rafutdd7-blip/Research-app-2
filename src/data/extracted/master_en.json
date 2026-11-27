@@ -1,0 +1,996 @@
+{
+  "sourceFile": "deepseek_html_20261123_28b4da_121b6195.html",
+  "docTitle": "AI-Assisted SLR & R Workflow — Master Interactive Guide",
+  "hero": {
+    "kicker": "",
+    "title": "এআই-সহায়তায় সিস্টেমেটিক লিটারেচার রিভিউ (SLR) এবং R ওয়ার্কফ্লো",
+    "subtitle": "",
+    "paragraphs": [
+      "Generative AI-Assisted Systematic Literature Review & R Workflow",
+      "এই ইন্টারঅ্যাকটিভ গাইডটি একটি প্রশিক্ষণ ম্যানুয়াল। প্রতিটি স্তরে আপনি জানবেন কী করতে হবে, এআই-কে কী কমান্ড দিতে হবে, এবং কীভাবে মূল উৎসের সাথে যাচাই করবেন।"
+    ],
+    "chips": []
+  },
+  "sections": [
+    {
+      "id": "dashboard",
+      "kicker": "",
+      "title": "A. ইন্টারঅ্যাকটিভ ড্যাশবোর্ড",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "MACRO"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "৬-স্তরের ফানেল"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "বিস্তৃত Subject Area থেকে শুরু করে যাচাইকৃত Literature Map & Gap পর্যন্ত সামগ্রিক যাত্রা।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "MICRO"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "৬-ধাপের সহযোগিতা লুপ"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "প্রতিটি স্তরের ভেতরে গবেষক ও এআই-এর কাজের নির্দিষ্ট ক্রম: ইনপুট → সহায়তা → v1 → সমালোচনা → যাচাই → অনুমোদন।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "META"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "অ-রৈখিক ফিডব্যাক লুপ"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "পরবর্তী স্তরে ত্রুটি ধরা পড়লে পূর্ববর্তী স্তরে ফিরে সংশোধনের ছয়টি নির্দিষ্ট রুট।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "প্রস্তুতি-সূচক (Stage Progress)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "০ / ৬ স্তর সম্পন্ন"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "0%"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foundations",
+      "kicker": "",
+      "title": "B. গবেষণা ভিত্তি",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "🌳 Question Framework Selector"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "আপনার গবেষণার ধরন বেছে নিন:"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "glossary",
+              "items": [
+                {
+                  "term": "Open Source",
+                  "definition": "সোর্স কোড উন্মুক্ত সফটওয়্যার। যেমন R, Zotero।"
+                },
+                {
+                  "term": "Open Access",
+                  "definition": "বিনামূল্যে পড়া যায় এমন গবেষণা নিবন্ধ।"
+                },
+                {
+                  "term": "Hallucination",
+                  "definition": "এআই কর্তৃক বানোয়াট রেফারেন্স বা তথ্য তৈরি।"
+                },
+                {
+                  "term": "Cohen's Kappa",
+                  "definition": "দুই রিভিউয়ারের সিদ্ধান্তের সামঞ্জস্যের মাপকাঠি (≥0.80 ভালো)।"
+                },
+                {
+                  "term": "RBAC",
+                  "definition": "Role-Based Access Control। কে কোন ডেটা অ্যাক্সেস করবে তার নিয়ম।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stages",
+      "kicker": "",
+      "title": "C. ছয় স্তরের গবেষণা ফানেল",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "accordion",
+          "num": "১",
+          "title": "স্তর ১ — বিষয়বস্তু নির্ধারণ",
+          "subtitle": "শিক্ষার লক্ষ্য: একাধিক ডিসিপ্লিনের পরিভাষা ও উপক্ষেত্র চিহ্নিত করা।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এই স্তরে গবেষক একটি বিস্তৃত বিষয়ের ভেতরে ঢোকার "
+                    },
+                    {
+                      "text": "শব্দভাণ্ডার",
+                      "italic": true
+                    },
+                    {
+                      "text": " তৈরি করেন। এখানে প্রশ্ন নির্ধারণ করা হয় না।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "subcard",
+              "title": "কপি-পেস্ট এআই কমান্ড",
+              "blocks": [
+                {
+                  "type": "prompt",
+                  "lang": "PROMPT",
+                  "code": "You are assisting a systematic literature review. Do NOT produce citations or DOIs.\nTASK: Vocabulary and subfield mapping.\nTOPIC: \"Environmental displacement and local politics in Bangladesh\".\nOutput:\n1. FIVE candidate disciplines...\n2. Key terms and synonyms...\n3. CONTESTED TERMS...\n4. FIVE questions the human researcher must answer..."
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ১ সম্পন্ন হিসেবে চিহ্নিত করুন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "২",
+          "title": "স্তর ২ — গবেষণার ক্ষেত্র সংকোচন",
+          "subtitle": "শিক্ষার লক্ষ্য: শৃঙ্খলাগত সামঞ্জস্য ও সম্ভাব্যতা যাচাই।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "বিস্তৃত বিষয় থেকে একটি নির্দিষ্ট গবেষণা-ক্ষেত্র কাটা হয়। এখানে তিনটি প্রশ্নের উত্তর লাগে: বিষয়টি কি এক শৃঙ্খলার ভেতরে থাকছে? ভৌগোলিক সীমা কী? সময়ের মধ্যে কি এটি শেষ করা সম্ভব?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ২ সম্পন্ন হিসেবে চিহ্নিত করুন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৩",
+          "title": "স্তর ৩ — সমস্যা ক্ষেত্র চিহ্নিতকরণ",
+          "subtitle": "শিক্ষার লক্ষ্য: প্রকৃত তাত্ত্বিক দ্বন্দ্ব বা Analytical Puzzle বের করা।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একটি গবেষণা-ফাঁক তখনই অর্থবহ হয় যখন সেটি কোনো অমীমাংসিত দ্বন্দ্ব নির্দেশ করে। \"অমুক জেলায় কম গবেষণা হয়েছে\" — এটি গবেষণা-ফাঁক নয়, এটি ভৌগোলিক শূন্যতা।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৩ সম্পন্ন হিসেবে চিহ্নিত করুন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৪",
+          "title": "স্তর ৪ — গবেষণা প্রশ্ন ও প্রোটোকল ডিজাইন",
+          "subtitle": "শিক্ষার লক্ষ্য: Puzzle-কে উত্তরযোগ্য প্রশ্নে রূপান্তর এবং প্রোটোকল লক করা।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এখানে দুটি কাজ একসাথে হয়: (১) গবেষণা প্রশ্ন তৈরি (PCC কাঠামোতে); (২) রিভিউ প্রোটোকল লক করা — যাতে পরে মাঝপথে মানদণ্ড না বদলায়।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৪ সম্পন্ন হিসেবে চিহ্নিত করুন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৫",
+          "title": "স্তর ৫ — সাহিত্য অনুসন্ধান ও স্ক্রিনিং",
+          "subtitle": "শিক্ষার লক্ষ্য: একাধিক ডেটাবেস থেকে সংগ্রহ, ডুপ্লিকেট বাদ, এবং মূল পৃষ্ঠার সাথে মিলিয়ে নেওয়া।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এটি ওয়ার্কফ্লোর সবচেয়ে শ্রমসাধ্য স্তর। এখানে এআই-এর একটি ভুল বাদ দেওয়া মানে একটি গুরুত্বপূর্ণ গবেষণা চিরতরে হারিয়ে যাওয়া।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "🎮 Scenario: The \"Foreign Language\" Trap"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "পরিস্থিতি:",
+                      "bold": true
+                    },
+                    {
+                      "text": " আপনার এআই স্ক্রিনিং এজেন্ট একটি পেপারকে "
+                    },
+                    {
+                      "text": "EXCLUDE",
+                      "code": true
+                    },
+                    {
+                      "text": " করেছে কারণ এর অ্যাবস্ট্রাক্ট ইংরেজিতে নয় (বাংলায়)। কিন্তু পেপারটির শিরোনাম দেখে মনে হচ্ছে এটি খুবই গুরুত্বপূর্ণ। আপনি কী করবেন?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "📊 Interactive PRISMA Flow Diagram"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৫ সম্পন্ন হিসেবে চিহ্নিত করুন"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "৬",
+          "title": "স্তর ৬ — লিটারেচার ম্যাপ ও সংশ্লেষণ",
+          "subtitle": "শিক্ষার লক্ষ্য: যাচাইকৃত তথ্য থিমেটিক ক্লাস্টারে সাজানো এবং ৫-গেট পদ্ধতিতে ফাঁক নিশ্চিত করা।",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "subcard",
+              "title": "ধারণাগত ব্যাখ্যা",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এখন যাচাইকৃত তথ্যগুলোকে বিষয়ভিত্তিক ক্লাস্টারে সাজিয়ে সাহিত্যের একটি মানচিত্র তৈরি করা হয়। এখানে প্যারাডাইম ফ্ল্যাটেনিং পরিহার করতে হবে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "checklist",
+              "items": [
+                "স্তর ৬ সম্পন্ন হিসেবে চিহ্নিত করুন"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "kicker": "",
+      "title": "D. ৬-ধাপের মানব–এআই সহযোগিতা চক্র",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Animated Human-in-the-Loop Cycle"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Human"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Decision"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "১. Input"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "২. AI Assist"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "৩. Provisional v1"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "৪. Critique"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "kicker": "",
+      "title": "E. প্রমাণ শাসনব্যবস্থা",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Zero-Autonomous-Override"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এআই কোনো পেপার বাদ দেওয়া বা সংশ্লেষণের প্রস্তাব দিতে পারে — কিন্তু চূড়ান্ত সিদ্ধান্ত কখনোই নিতে পারে না।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "verified_by_human == TRUE"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "মূল মুদ্রিত উৎস মানুষের চোখে যাচাই না হওয়া পর্যন্ত কোনো ডেটা রো চূড়ান্ত সংশ্লেষণে প্রবেশ করতে পারবে না।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Page-Level Anchoring"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "নিষ্কাশিত প্রতিটি তথ্য বা দাবির সাথে মূল নথির সুনির্দিষ্ট মুদ্রিত পৃষ্ঠা নম্বর যুক্ত থাকতে হবে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "04"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Bias Counter-Measures"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "কেবল ইংরেজি ও গ্লোবাল নর্থের ডেটাবেসের ওপর নির্ভর না করে আঞ্চলিক ও উন্মুক্ত উৎস (DOAJ) যাচাই করতে হবে।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rbac",
+      "kicker": "",
+      "title": "E2. SLR ডেটা গভর্নেন্স: Role-Based Access Control (RBAC)",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এআই এবং মানব গবেষকদের মধ্যে দায়িত্ব ভাগ করার সময় \"Principle of Least Privilege\" মেনে চলা জরুরি। ফাইল ট্রিতে ক্লিক করে দেখুন কে কোন অ্যাক্সেস পাবে।"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📁 Project Directory (Click a folder)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 01_raw_searches/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[Read-Only for AI]"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 02_screening/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[Write-Only for Human]"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 05_extraction/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[Propose-Only for AI]"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 07_outputs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "[No Access for AI]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "kicker": "",
+      "title": "F. অ-রৈখিক ফিডব্যাক লুপ",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Recall Blind Spot (5 → 4)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "ট্রিগার:",
+                  "bold": true
+                },
+                {
+                  "text": " আঞ্চলিক পেপারে ভিন্ন শব্দ থাকায় বেঞ্চমার্ক রিকল ৯০%-এর নিচে নেমে গেলে।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "সংশোধন:",
+                  "bold": true
+                },
+                {
+                  "text": " সমার্থক শব্দের অভিধান ও বুলিয়ান স্ট্রিং আপডেট করে পুনরায় সার্চ চালানো।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rlab",
+      "kicker": "",
+      "title": "G. R প্রোগ্রামিং ল্যাব",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "১১. Quarto দিয়ে প্রকাশনা"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "TEXT/CODE",
+              "code": "---\ntitle: \"AI-Assisted Systematic Literature Review\"\nformat:\n  pdf:\n    toc: true\nbibliography: 00_admin/references.bib\n---\n\nrenv::init()\nrenv::snapshot()"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "🕸️ Interactive Bibliometric Network Graph"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এটি একটি লাইভ ফোর্স-ডিরেক্টেড গ্রাফ। নোডগুলো মাউস দিয়ে ধরে সরাতে পারেন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gates",
+      "kicker": "",
+      "title": "H. ৫-গেট গবেষণা-ফাঁক ল্যাব",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "গবেষণা-ফাঁক যাচাই"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "নিচের প্রতিটি গেটে আপনার প্রমাণের মান নির্বাচন করুন:"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Research Gap Strength"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ethics",
+      "kicker": "",
+      "title": "I. প্রকাশনা-নীতি ও এআই ডিসক্লোজার",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "AI Use Disclosure Template"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "TEXT/CODE",
+              "code": "Generative AI tools were used only as assistive instruments.\nTool: [Model Name], Version: [x.x], Date: [YYYY-MM-DD].\nTasks: Vocabulary mapping, Boolean search drafting, Title/abstract screening proposals.\nHuman Verification: Every AI-generated exclusion proposal was re-checked. No data row entered synthesis unless verified_by_human == TRUE. All DOIs validated via Crossref API.\nThe AI was not used to generate references or research findings."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "kicker": "",
+      "title": "J. চূড়ান্ত গবেষণা সম্পাদন চেকলিস্ট",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "চেকলিস্ট সম্পন্ন"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "০ / ১০"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "রিভিউয়ের ধরন (Systematic/Scoping) এবং প্রশ্ন কাঠামো (PICO/PCC/SPIDER) নির্ধারণ করা হয়েছে।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "OSF বা PROSPERO-তে রিভিউ প্রোটোকল নথিবদ্ধ করা হয়েছে।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "01_raw_searches, Zotero ভল্ট এবং স্ক্রিনিং লগের ফোল্ডার কাঠামো তৈরি করা হয়েছে।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "মূল বিষয়কে ৩–৫টি ভাগে ভেঙে বুলিয়ান সার্চ স্ট্রিং তৈরি এবং বেঞ্চমার্ক পেপারে ≥ 90% রিকল যাচাই করা হয়েছে।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "ইংরেজি ডেটাবেসের পাশাপাশি DOAJ ও আঞ্চলিক উৎস থেকে তথ্য সংগ্রহ এবং সার্চ লগ সংরক্ষণ করা হয়েছে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

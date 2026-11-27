@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>এআই-সহায়তায় SLR ও R ওয়ার্কফ্লো — সম্পূর্ণ ইন্টারেক্টিভ গাইড</title>
+<meta name="description" content="Generative AI-Assisted Systematic Literature Review & R Workflow — A Comprehensive Interactive Guide">
+
+<!-- ============ FONTS ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. DESIGN TOKENS & THEMES
+   ========================================================= */
+:root{
+  --ivory:#faf6ee;
+  --paper:#fffdf8;
+  --navy:#0f2438;
+  --navy-2:#1b3a5c;
+  --navy-3:#2c4f73;
+  --teal:#2e7d76;
+  --teal-soft:#e4f0ee;
+  --amber:#c68a2e;
+  --amber-soft:#fbf1de;
+  --ink:#1f2933;
+  --muted:#5f6b76;
+  --line:#e5ddcd;
+  --line-2:#efe8da;
+  --danger:#a33b2c;
+  --danger-soft:#f8e9e6;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(15,36,56,.05), 0 10px 26px rgba(15,36,56,.06);
+  --shadow-hover:0 15px 35px -5px rgba(15,36,56,.15);
+  --font-bn:'Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-en:'Lora',Georgia,'Times New Roman',serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  --sidebar-w:280px;
+  --bg-glow: radial-gradient(circle at 15% 50%, rgba(46,125,118,.06), transparent 30%), radial-gradient(circle at 85% 30%, rgba(198,138,46,.06), transparent 30%);
+}
+
+[data-theme="dark"] {
+  --ivory: #0a121e;
+  --paper: #1b263b;
+  --navy: #e0e1dd;
+  --navy-2: #8ecae6;
+  --navy-3: #bde0fe;
+  --teal: #48cae4;
+  --teal-soft: rgba(72, 202, 228, 0.15);
+  --amber: #ffb703;
+  --amber-soft: rgba(255, 183, 3, 0.15);
+  --ink: #c9d6df;
+  --muted: #8d99ae;
+  --line: #2b3a4a;
+  --line-2: #1f2d3d;
+  --danger: #e63946;
+  --danger-soft: rgba(230, 57, 70, 0.15);
+  --shadow: 0 4px 24px -8px rgba(0,0,0,.5);
+  --shadow-hover: 0 15px 35px -5px rgba(0,0,0,.7);
+  --bg-glow: radial-gradient(circle at 15% 50%, rgba(72,202,228,.03), transparent 30%), radial-gradient(circle at 85% 30%, rgba(255,183,3,.03), transparent 30%);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  margin:0;
+  background-color:var(--ivory);
+  background-image:var(--bg-glow);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--font-bn);
+  font-size:16.5px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  transition: background .4s ease, color .4s ease;
+}
+h1,h2,h3,h4,h5{margin:0 0 .5em;line-height:1.4;color:var(--navy);font-weight:600}
+p{margin:0 0 1em}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+ul,ol{margin:0 0 1em;padding-left:1.35em}
+li{margin-bottom:.4em}
+strong{font-weight:600;color:var(--navy)}
+hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+code:not(pre code){
+  font-family:var(--mono);
+  font-size:.86em;
+  background:var(--teal-soft);
+  color:var(--teal);
+  padding:.12em .42em;
+  border-radius:5px;
+  white-space:nowrap;
+}
+::selection{background:#d9e8e6;color:var(--navy)}
+
+/* =========================================================
+   3. TOP PROGRESS BAR + MOBILE BAR
+   ========================================================= */
+#progressbar{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--teal),var(--amber));
+  z-index:200;transition:width .1s linear;
+}
+#mobilebar{
+  display:none;
+  position:fixed;top:0;left:0;right:0;height:58px;
+  background:var(--navy);
+  color:#fff;
+  align-items:center;
+  gap:12px;
+  padding:0 14px;
+  z-index:120;
+  box-shadow:0 2px 12px rgba(15,36,56,.25);
+}
+#mobilebar .mb-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.menu-btn{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  color:#fff;border-radius:9px;width:40px;height:40px;flex:0 0 auto;
+  font-size:18px;cursor:pointer;display:grid;place-items:center;
+}
+#sbOverlay{display:none;position:fixed;inset:0;background:rgba(15,36,56,.5);z-index:140;backdrop-filter:blur(2px);}
+
+/* =========================================================
+   4. SIDEBAR NAVIGATION
+   ========================================================= */
+#sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+  background:var(--navy);color:#dfe7ee;
+  overflow-y:auto;z-index:150;padding:22px 14px 60px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
+}
+[data-theme="dark"] #sidebar{background:#060d17;border-right:1px solid var(--line);}
+#sidebar::-webkit-scrollbar{width:8px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:8px}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:0 6px 16px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);}
+.sb-mark{width:36px;height:36px;flex:0 0 auto;border-radius:9px;background:var(--teal);display:grid;place-items:center;font-family:var(--font-en);font-weight:600;color:#fff;font-size:15px;}
+.sb-brand-txt{font-size:13px;line-height:1.35;font-weight:600;color:#fff}
+.sb-brand-txt span{display:block;font-size:11px;font-weight:400;color:#9fb3c4;letter-spacing:.4px;text-transform:uppercase}
+.sb-label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#7f97ab;margin:18px 8px 7px;font-weight:600;}
+.sb-link{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;color:#cfdce6;font-size:13.6px;line-height:1.5;cursor:pointer;transition:background .15s,color .15s;border-left:2px solid transparent;}
+.sb-link:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.sb-link.active{background:rgba(46,125,118,.28);color:#fff;border-left-color:var(--amber);font-weight:600}
+.sb-link .n{width:20px;height:20px;flex:0 0 auto;border-radius:5px;background:rgba(255,255,255,.10);display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#9fc4c0;}
+.sb-link.sub{padding-left:16px;font-size:12.8px}
+.sb-link.done .n{background:var(--teal);color:#fff}
+
+/* =========================================================
+   5. MAIN LAYOUT
+   ========================================================= */
+main{margin-left:var(--sidebar-w);min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 30px 110px}
+@media(max-width:1024px){
+  main{margin-left:0;padding-top:58px}
+  .wrap{padding:24px 16px 90px}
+  #mobilebar{display:flex}
+  #sidebar{transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.3)}
+  #sidebar.open{transform:translateX(0)}
+  #sbOverlay.open{display:block}
+  body{font-size:16px}
+}
+
+/* =========================================================
+   6. HERO
+   ========================================================= */
+.hero{
+  background:linear-gradient(135deg, #0f2438 0%, #1b3a5c 100%);
+  color:#eaf1f6;border-radius:20px;padding:40px 36px 34px;
+  position:relative;overflow:hidden;margin-bottom:30px;
+  box-shadow:0 18px 40px -18px rgba(15,36,56,.5);
+}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle, rgba(46,125,118,.2) 0%, transparent 60%);animation:rotateGlow 20s linear infinite;pointer-events:none;}
+@keyframes rotateGlow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.hero .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:12px;position:relative;z-index:1;}
+.hero h1{font-size:clamp(23px,3.4vw,34px);color:#fff;line-height:1.35;margin-bottom:10px;font-weight:700;position:relative;z-index:1;}
+.hero .en{font-family:var(--font-en);font-style:italic;font-size:15px;color:#a9c1d2;margin-bottom:16px;position:relative;z-index:1;}
+.hero p{color:#c9d8e4;max-width:64ch;font-size:15.4px;position:relative;z-index:1;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px;position:relative;z-index:1;}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#dce8f0;border-radius:100px;padding:5px 13px;font-size:12.6px;font-weight:500;}
+.chip b{color:var(--amber);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1;}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:10px 18px;font-family:var(--font-bn);font-size:14.4px;font-weight:600;cursor:pointer;transition:transform .12s,background .15s,box-shadow .15s;text-decoration:none;}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 4px 15px rgba(46,125,118,.3);}
+.btn-primary:hover{background:#256b65;color:#fff;box-shadow:0 8px 25px rgba(46,125,118,.5);}
+.btn-ghost{background:rgba(255,255,255,.1);color:#dbe7ef;border-color:rgba(255,255,255,.28);backdrop-filter:blur(10px);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.btn-soft{background:var(--teal-soft);color:var(--teal);border-color:rgba(46,125,118,.2);}
+.btn-soft:hover{background:#d6e9e6}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:8px}
+#themeToggle{position:absolute;top:20px;right:20px;z-index:10;}
+
+/* =========================================================
+   7. SECTIONS & TYPOGRAPHY
+   ========================================================= */
+section{margin-bottom:52px;scroll-margin-top:74px}
+.sec-head{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-kicker{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:6px;}
+.sec-head h2{font-size:clamp(20px,2.5vw,27px);margin:0 0 6px;line-height:1.35}
+.sec-head .lede{color:var(--muted);font-size:15px;margin:0;max-width:70ch}
+h3{font-size:18.5px;margin-top:1.6em}
+h4{font-size:15.6px;margin-top:1.4em;color:var(--navy-2)}
+h5{font-size:14px;margin-top:1.2em;color:var(--navy-3);letter-spacing:.01em}
+
+/* =========================================================
+   8. CARDS & GRIDS
+   ========================================================= */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);transition:transform 0.3s,box-shadow 0.3s;}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.card + .card{margin-top:16px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 17px;}
+.mini h4{margin:0 0 6px;font-size:14.6px}
+.mini p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
+.mini .tag{display:inline-block;font-size:10.6px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:7px;}
+
+/* =========================================================
+   9. BADGES / PILLS
+   ========================================================= */
+.pill{display:inline-block;border-radius:100px;padding:2px 10px;font-size:11.6px;font-weight:600;line-height:1.7;white-space:nowrap;}
+.pill-teal{background:var(--teal-soft);color:var(--teal)}
+.pill-amber{background:var(--amber-soft);color:#8a5d13}
+.pill-navy{background:#e6ecf2;color:var(--navy-2)}
+.pill-red{background:var(--danger-soft);color:var(--danger)}
+.pill-addon{background:#f3ecfa;color:#5b3d8a;border:1px dashed #cbb7e6}
+
+/* =========================================================
+   10. TABLES
+   ========================================================= */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);margin-bottom:16px}
+table.tbl{width:100%;border-collapse:collapse;font-size:14.2px;min-width:560px}
+table.tbl th{background:rgba(46,125,118,.05);color:var(--navy);text-align:left;font-weight:600;font-size:13px;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+table.tbl td{padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.7}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl tbody tr:nth-child(even){background:rgba(0,0,0,0.02)}
+[data-theme="dark"] table.tbl tbody tr:nth-child(even){background:rgba(255,255,255,0.02)}
+
+/* =========================================================
+   11. CODE & PROMPT BLOCKS
+   ========================================================= */
+.codebox{position:relative;margin:14px 0 18px}
+.copy-btn{position:absolute;top:9px;right:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#cfe0ec;border-radius:7px;font-family:var(--font-bn);font-size:11.6px;font-weight:600;padding:4px 10px;cursor:pointer;transition:background .15s;z-index:2;}
+.copy-btn:hover{background:rgba(255,255,255,.26);color:#fff}
+.copy-btn.copied{background:var(--teal);border-color:var(--teal);color:#fff}
+pre.code{margin:0;background:#0d2033;color:#d7e3ec;border-radius:12px;padding:18px 18px 16px;font-family:var(--mono);font-size:13.2px;line-height:1.72;overflow-x:auto;border:1px solid #14314b;tab-size:2;}
+pre.code .cmt{color:#7fa3bd}
+pre.code .kw{color:#8fd6cf}
+pre.code .str{color:#e6c07b}
+pre.code .fn{color:#9cc9ef}
+
+.promptbox{position:relative;margin:14px 0 18px}
+.promptbox .copy-btn{background:var(--paper);border:1px solid #cfe0dd;color:var(--teal);}
+.promptbox .copy-btn:hover{background:var(--teal-soft)}
+pre.prompt{margin:0;background:var(--teal-soft);border:1px solid #cfe4e1;border-left:4px solid var(--teal);border-radius:10px;padding:18px 18px 16px;font-family:var(--mono);font-size:13px;line-height:1.75;color:var(--navy);white-space:pre-wrap;word-break:break-word;}
+[data-theme="dark"] pre.prompt{background:var(--paper);color:var(--ink);border-color:var(--line);}
+
+/* =========================================================
+   12. ACCORDION
+   ========================================================= */
+.acc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;}
+.acc-head{width:100%;display:flex;align-items:center;gap:14px;background:transparent;border:0;cursor:pointer;padding:18px 20px;text-align:left;font-family:var(--font-bn);transition:background .15s;}
+.acc-head:hover{background:rgba(46,125,118,.05)}
+.acc-head .num{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--font-en);font-weight:600;font-size:16px;}
+.acc-head .htxt{flex:1 1 auto;min-width:0}
+.acc-head .htxt b{display:block;font-size:16.4px;color:var(--navy);font-weight:600;line-height:1.4}
+.acc-head .htxt span{display:block;font-size:12.8px;color:var(--muted);line-height:1.5;margin-top:2px}
+.acc-head .arrow{flex:0 0 auto;width:24px;height:24px;color:var(--teal);transition:transform .2s ease;display:grid;place-items:center;font-size:13px;}
+.acc.open .acc-head .arrow{transform:rotate(180deg)}
+.acc.open .acc-head{background:rgba(46,125,118,.08);border-bottom:1px solid var(--line)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1);}
+.acc.open .acc-body{grid-template-rows:1fr}
+.acc-body > div{overflow:hidden;padding:0 22px;}
+.acc.open .acc-body > div{padding:22px 22px 26px;}
+.acc-tools{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+
+.sub{border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:15px 17px;margin-bottom:12px;background:var(--ivory);}
+.sub:last-child{margin-bottom:0}
+.sub h5{margin:0 0 8px;font-size:13.4px;letter-spacing:.02em;color:var(--navy-2);font-weight:700;display:flex;align-items:center;gap:8px;}
+.sub h5::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--teal);display:inline-block;flex:0 0 auto;}
+.sub p:last-child,.sub ul:last-child,.sub ol:last-child{margin-bottom:0}
+.sub ul,.sub ol{font-size:14.6px}
+
+/* =========================================================
+   13. TAB / PILL NAV
+   ========================================================= */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 15px;cursor:pointer;font-family:var(--font-bn);font-size:13.6px;font-weight:600;color:var(--muted);transition:.15s;}
+.tab:hover{color:var(--navy);border-color:#cfe0dd}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* =========================================================
+   14. CHECKLISTS & PROGRESS
+   ========================================================= */
+.progress-block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:20px;}
+.bar{height:10px;border-radius:100px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.bar > i{display:block;height:100%;width:0%;border-radius:100px;background:linear-gradient(90deg,var(--teal),#63b3ab);transition:width .3s ease}
+.bar-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);gap:10px;flex-wrap:wrap}
+.bar-meta b{color:var(--navy)}
+
+.chk{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px 17px;margin-bottom:10px;transition:.15s;cursor:pointer;}
+.chk:hover{border-color:#cfe0dd}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk .box{flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:2px solid #c7bdab;background:var(--paper);margin-top:2px;display:grid;place-items:center;transition:.15s;}
+.chk .box::after{content:"✓";font-size:13px;color:#fff;opacity:0;font-weight:700}
+.chk input:checked + .box{background:var(--teal);border-color:var(--teal)}
+.chk input:checked + .box::after{opacity:1}
+.chk .ctxt{flex:1 1 auto;min-width:0}
+.chk .ctxt b{display:block;font-size:14.8px;font-weight:600;color:var(--navy);line-height:1.55;margin-bottom:3px}
+.chk .ctxt span{display:block;font-size:13.2px;color:var(--muted);line-height:1.6}
+.chk input:checked ~ .ctxt b{color:var(--teal);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* =========================================================
+   15. GLOSSARY
+   ========================================================= */
+.search-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search-row input{flex:1 1 260px;min-width:0;font-family:var(--font-bn);font-size:14.6px;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);}
+.search-row input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.gloss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.gloss-grid{grid-template-columns:1fr}}
+.gloss-item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;transition:.15s;}
+.gloss-item:hover{border-color:#cfe0dd}
+.gloss-item b{display:block;font-size:14.4px;color:var(--navy);margin-bottom:3px}
+.gloss-item span{display:block;font-size:13.6px;color:var(--muted);line-height:1.7}
+
+/* =========================================================
+   16. MISC
+   ========================================================= */
+.callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:14.6px;}
+.callout.teal{border-left-color:var(--teal);background:var(--teal-soft)}
+.callout.red{border-left-color:var(--danger);background:var(--danger-soft)}
+.callout b{display:block;margin-bottom:3px;color:var(--navy)}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+.tree{font-family:var(--mono);font-size:13px;line-height:1.85;background:#0d2033;color:#c9dbe8;border-radius:12px;padding:18px;overflow-x:auto;white-space:pre;border:1px solid #14314b;}
+.tree .d{color:#8fd6cf}
+.tree .c{color:#7fa3bd}
+
+#toTop{position:fixed;right:20px;bottom:20px;z-index:130;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;border:1px solid #24455f;cursor:pointer;font-size:17px;display:grid;place-items:center;box-shadow:0 8px 22px rgba(15,36,56,.3);opacity:0;visibility:hidden;transition:.2s;}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--teal)}
+
+footer{border-top:1px solid var(--line);padding-top:22px;margin-top:40px;font-size:13.4px;color:var(--muted);}
+.hint{font-size:13px;color:var(--muted);margin-top:-6px;margin-bottom:14px}
+
+/* =========================================================
+   17. SPECIAL INTERACTIVE ELEMENTS
+   ========================================================= */
+.step-btn{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 10px;cursor:pointer;font-family:var(--font-bn);text-align:center;transition:.15s;}
+.step-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
+.step-btn.active{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 2px rgba(46,125,118,.14)}
+.step-btn .sn{display:block;font-family:var(--font-en);font-size:19px;font-weight:600;color:var(--teal);line-height:1.2;}
+.step-btn .st{display:block;font-size:12.2px;font-weight:600;color:var(--navy);line-height:1.35;margin-top:3px;}
+
+.stage-node{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;background:var(--paper);padding:10px 16px;border-radius:50px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s;font-weight:bold;color:var(--navy);}
+.stage-node:hover{transform:scale(1.1) translateY(-5px);box-shadow:0 10px 20px -5px rgba(46,125,118,.3);border-color:var(--teal);}
+.stage-node .dot{width:16px;height:16px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 4px var(--teal-soft);transition:.3s;}
+.stage-node:hover .dot{background:var(--amber);}
+
+.route-btn{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 13px;cursor:pointer;font-family:var(--font-bn);text-align:left;transition:.15s;}
+.route-btn:hover{border-color:var(--amber);background:var(--amber-soft)}
+.route-btn.active{border-color:var(--amber);background:var(--amber-soft);box-shadow:0 0 0 2px rgba(198,138,46,.14)}
+.route-btn .rn{font-family:var(--mono);font-size:14px;font-weight:700;color:#8a5d13;display:block;}
+.route-btn .rt{font-size:12.6px;color:var(--navy);font-weight:600;line-height:1.4;display:block;margin-top:2px;}
+
+/* =========================================================
+   18. PRINT STYLES
+   ========================================================= */
+@media print {
+  #sidebar, #mobilebar, .hero::before, .btn, .copy-btn, #toTop, .search-row, .acc-tools, .theme-toggle { display: none !important; }
+  main { margin-left: 0 !important; padding-top: 0 !important; }
+  .wrap { max-width: 100% !important; padding: 0 !important; }
+  .card, .acc { box-shadow: none !important; border: 1px solid #000 !important; break-inside: avoid; background: #fff !important; }
+  .acc-body { display: block !important; grid-template-rows: 1fr !important; }
+  .acc-body > div { overflow: visible !important; padding-bottom: 20px !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Reading progress -->
+<div id="progressbar" role="presentation"></div>
+
+<!-- Mobile bar -->
+<div id="mobilebar">
+  <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+  <div class="mb-title">এআই-সহায়তায় SLR ও R ওয়ার্কফ্লো</div>
+</div>
+
+<div id="sbOverlay"></div>
+
+<!-- =========================================================
+     SIDEBAR
+     ========================================================= -->
+<nav id="sidebar" aria-label="প্রধান নেভিগেশন">
+  <div class="sb-brand">
+    <div class="sb-mark">SLR</div>
+    <div class="sb-brand-txt">এআই-সহায়তায় SLR ও R<span>Master Guide</span></div>
+  </div>
+
+  <div class="sb-label">শুরু করুন</div>
+  <a class="sb-link" href="#dashboard"><span class="n">A</span> ড্যাশবোর্ড</a>
+  <a class="sb-link" href="#foundations"><span class="n">B</span> গবেষণা ভিত্তি</a>
+  <a class="sb-link" href="#phase-zero"><span class="n">B2</span> Phase 0: পরিবেশ</a>
+  <a class="sb-link" href="#phase-one"><span class="n">B3</span> Phase 1: প্রজেক্ট</a>
+
+  <div class="sb-label">ছয় স্তরের ফানেল</div>
+  <a class="sb-link" href="#stages"><span class="n">C</span> স্তর ওভারভিউ</a>
+  <a class="sb-link sub" href="#stage-1" data-stage="1"><span class="n">১</span> বিষয়বস্তু নির্ধারণ</a>
+  <a class="sb-link sub" href="#stage-2" data-stage="2"><span class="n">২</span> গবেষণার ক্ষেত্র</a>
+  <a class="sb-link sub" href="#stage-3" data-stage="3"><span class="n">৩</span> সমস্যা ক্ষেত্র</a>
+  <a class="sb-link sub" href="#stage-4" data-stage="4"><span class="n">৪</span> প্রশ্ন ও প্রোটোকল</a>
+  <a class="sb-link sub" href="#stage-5" data-stage="5"><span class="n">৫</span> অনুসন্ধান ও স্ক্রিনিং</a>
+  <a class="sb-link sub" href="#stage-6" data-stage="6"><span class="n">৬</span> ম্যাপ ও সংশ্লেষণ</a>
+
+  <div class="sb-label">সিস্টেম</div>
+  <a class="sb-link" href="#loop"><span class="n">D</span> ৬-ধাপ সহযোগিতা লুপ</a>
+  <a class="sb-link" href="#governance"><span class="n">E</span> প্রমাণ শাসনব্যবস্থা</a>
+  <a class="sb-link" href="#rbac"><span class="n">E2</span> RBAC ডেটা গভর্নেন্স</a>
+  <a class="sb-link" href="#feedback"><span class="n">F</span> ফিডব্যাক লুপ</a>
+
+  <div class="sb-label">প্রয়োগ</div>
+  <a class="sb-link" href="#rlab"><span class="n">G</span> R প্রোগ্রামিং ল্যাব</a>
+  <a class="sb-link" href="#gates"><span class="n">H</span> ৫-গেট গবেষণা-ফাঁক</a>
+  <a class="sb-link" href="#ethics"><span class="n">I</span> নীতি ও ডিসক্লোজার</a>
+  <a class="sb-link" href="#checklist"><span class="n">J</span> চূড়ান্ত চেকলিস্ট</a>
+</nav>
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
+<main>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <button id="themeToggle" class="btn btn-ghost btn-sm">🌙 Dark Mode</button>
+    <div class="kicker">Interactive Academic Training Platform</div>
+    <h1>এআই-সহায়তায় সিস্টেমেটিক লিটারেচার রিভিউ (SLR) এবং R প্রোগ্রামিং ওয়ার্কফ্লো</h1>
+    <div class="en">Generative AI-Assisted Systematic Literature Review &amp; R Workflow</div>
+    <p>এই ইন্টারঅ্যাকটিভ গাইডটি একটি প্রশিক্ষণ ম্যানুয়াল। প্রতিটি স্তরে আপনি জানবেন কী করতে হবে, কেন করতে হবে, এআই-কে ঠিক কী কমান্ড দিতে হবে, এবং কীভাবে মূল উৎসের সাথে যাচাই করবেন।</p>
+    <div class="hero-chips">
+      <span class="chip"><b>Phase 0–1</b> এনভায়রনমেন্ট</span>
+      <span class="chip"><b>৬</b> স্তরের ফানেল</span>
+      <span class="chip"><b>৭</b> শাসননীতি</span>
+      <span class="chip"><b>৫</b> গেট যাচাই</span>
+      <span class="chip"><b>১১</b> R মডিউল</span>
+      <span class="chip"><b>PRISMA</b> ইন্টিগ্রেটেড</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#dashboard">শেখা শুরু করুন →</a>
+      <a class="btn btn-ghost" href="#checklist">চূড়ান্ত চেকলিস্ট</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECTION A: DASHBOARD
+       ========================================================= -->
+  <section id="dashboard">
+    <div class="sec-head">
+      <div class="sec-kicker">Section A</div>
+      <h2>ইন্টারেক্টিভ ড্যাশবোর্ড</h2>
+      <p class="lede">সম্পূর্ণ ওয়ার্কফ্লোর মানচিত্র, তিনটি নেস্টেড আর্কিটেকচার, গবেষক বনাম এআই-এর দায়িত্ববিভাজন এবং আপনার অগ্রগতির ট্র্যাকিং।</p>
+    </div>
+
+    <div class="progress-block">
+      <div class="bar-meta"><span><b>স্তর অগ্রগতি</b> — ৬টি স্তরের মধ্যে সম্পন্ন</span><span id="stageCount">০ / ৬</span></div>
+      <div class="bar"><i id="stageBar"></i></div>
+    </div>
+
+    <div style="position:relative; padding:30px 0; margin-bottom:30px;">
+      <div style="position:absolute; top:50%; left:5%; right:5%; height:2px; background:linear-gradient(90deg,var(--teal),var(--amber)); z-index:0;"></div>
+      <div style="display:flex; justify-content:space-between; position:relative; z-index:1;">
+        <div class="stage-node" onclick="location.href='#stage-1'"><div class="dot"></div><span>১</span></div>
+        <div class="stage-node" onclick="location.href='#stage-2'"><div class="dot"></div><span>২</span></div>
+        <div class="stage-node" onclick="location.href='#stage-3'"><div class="dot"></div><span>৩</span></div>
+        <div class="stage-node" onclick="location.href='#stage-4'"><div class="dot"></div><span>৪</span></div>
+        <div class="stage-node" onclick="location.href='#stage-5'"><div class="dot"></div><span>৫</span></div>
+        <div class="stage-node" onclick="location.href='#stage-6'"><div class="dot"></div><span>৬</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION B: FOUNDATIONS & GLOSSARY
+       ========================================================= -->
+  <section id="foundations">
+    <div class="sec-head">
+      <div class="sec-kicker">Section B</div>
+      <h2>গবেষণা ভিত্তি (Research Foundations)</h2>
+      <p class="lede">মূল পরিভাষা, ডেটাবেস, রিভিউয়ের ধরন এবং প্রশ্ন কাঠামোর সহজ ব্যাখ্যা।</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h4>🌳 Question Framework Selector</h4>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin:15px 0;">
+        <button class="btn btn-soft" onclick="showFramework('pico')">চিকিৎসা / হস্তক্ষেপ</button>
+        <button class="btn btn-soft" onclick="showFramework('pcc')">স্কোপিং / সামাজিক বিজ্ঞান</button>
+        <button class="btn btn-soft" onclick="showFramework('spider')">গুণগত / মিশ্র-পদ্ধতি</button>
+        <button class="btn btn-soft" onclick="showFramework('peo')">ঝুঁকি / পর্যবেক্ষণমূলক</button>
+      </div>
+      <div id="framework-result" style="padding:15px; background:var(--teal-soft); border-radius:8px; display:none; border-left:4px solid var(--teal);">
+        <h5 id="fw-title" style="margin-top:0; color:var(--teal);"></h5>
+        <p id="fw-desc" style="font-size:14px; margin-bottom:0;"></p>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input type="search" id="glossSearch" placeholder="পরিভাষা খুঁজুন… (যেমন: API, Hallucination, renv)">
+    </div>
+    <div class="gloss-grid" id="glossGrid">
+      <div class="gloss-item"><b>API (Application Programming Interface)</b><span>দুই সিস্টেমের মধ্যে তথ্য আদান-প্রদানের মাধ্যম। সহজভাবে: আপনি রেস্টুরেন্টে ওয়েটারকে অর্ডার দিলেন। আপনি = R কোড, ওয়েটার = API, রান্নাঘর = OpenAlex।</span></div>
+      <div class="gloss-item"><b>renv</b><span>R প্যাকেজের "রেসিপি বুক"। কাল ২.০ ভার্সন আসলে কোড ভাঙতে পারে, তাই renv আজকের ভার্সনটি লক করে রাখে।</span></div>
+      <div class="gloss-item"><b>Git / GitHub</b><span>Git = কোডের টাইম মেশিন (প্রতিটি পরিবর্তন মনে রাখে)। GitHub = ক্লাউড স্টোরেজ যেখানে ব্যাকআপ রাখা যায়।</span></div>
+      <div class="gloss-item"><b>NotebookLM</b><span>Google-এর এআই, যা শুধু আপনার আপলোড করা PDF-এর ভেতর থেকে উত্তর দেয়। Hallucination-এর ঝুঁকি নেই।</span></div>
+      <div class="gloss-item"><b>Hallucination</b><span>এআই যখন জানে না, তখন বানিয়ে বিশ্বাসযোগ্য উত্তর দেয় (যেমন ভুয়া DOI)।</span></div>
+      <div class="gloss-item"><b>Zotero</b><span>বিশ্বের সেরা ফ্রি রেফারেন্স ম্যানেজার। পেপার জমা ও সাইট করার জন্য।</span></div>
+      <div class="gloss-item"><b>Better BibTeX</b><span>Zotero প্লাগইন — রেফারেন্সকে R-এর জন্য .bib ফরম্যাটে সিঙ্ক করে।</span></div>
+      <div class="gloss-item"><b>ZotMoov</b><span>Zotero প্লাগইন — PDF ফাইলগুলো কম্পিউটারে সুন্দরভাবে সাজিয়ে রাখে।</span></div>
+      <div class="gloss-item"><b>OpenAlex</b><span>৩০ কোটির বেশি পেপারের ফ্রি ডেটাবেস; নতুনদের জন্য সেরা।</span></div>
+      <div class="gloss-item"><b>DOI</b><span>Digital Object Identifier — পেপারের স্থায়ী আধার কার্ড নম্বর।</span></div>
+      <div class="gloss-item"><b>Cohen's Kappa</b><span>দুই রিভিউয়ারের সিদ্ধান্তের মিল (≥0.80 হলে ভালো)।</span></div>
+      <div class="gloss-item"><b>PRISMA</b><span>সিস্টেমেটিক রিভিউ রিপোর্ট করার আন্তর্জাতিক মানদণ্ড (২৭টি চেকপয়েন্ট)।</span></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION B2: PHASE ZERO
+       ========================================================= -->
+  <section id="phase-zero">
+    <div class="sec-head">
+      <div class="sec-kicker">Section B2 · Phase Zero</div>
+      <h2>Research Environment Engineering — টুল স্ট্যাক নির্বাচন</h2>
+      <p class="lede">একটি বাড়ি বানানোর আগে যেমন ইট, রড, সিমেন্ট ঠিক করতে হয়, তেমনি SLR শুরু করার আগে "ডিজিটাল ওয়ার্কস্পেস" তৈরি করতে হয়।</p>
+    </div>
+
+    <div class="callout teal">
+      <b>নতুনদের জন্য ৪টি মূল নিয়ম</b>
+      <ol style="margin-bottom:0">
+        <li><strong>আগে লাইব্রেরি চেক করুন:</strong> টাকা খরচের আগে বিশ্ববিদ্যালয়ের Scopus/WoS লাইসেন্স যাচাই করুন।</li>
+        <li><strong>দুটি এআই ব্যবহার করুন:</strong> একটি সার্চিং এআই (ChatGPT) + একটি পিডিএফ-রিডিং এআই (NotebookLM)।</li>
+        <li><strong>ফ্রি ওপেন-সোর্স:</strong> মূল ডেটা OpenAlex/Crossref দিয়ে নিন।</li>
+        <li><strong>জোটের ওপর ভরসা:</strong> Zotero + R + Quarto।</li>
+      </ol>
+    </div>
+
+    <div class="acc open">
+      <button class="acc-head" aria-expanded="true">
+        <span class="num">A</span>
+        <span class="htxt"><b>৬ ক্যাটাগরির টুলস — সহজ ব্যাখ্যা (2026)</b><span>কোন টুল কী কাজে লাগে এবং কেন দরকার</span></span>
+        <span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub">
+          <h5>A — AI Research Platforms (এআই গবেষণা প্ল্যাটফর্ম)</h5>
+          <p><strong>এগুলো কী?</strong> এগুলো রোবট, যারা লাখ লাখ ওয়েবসাইট ঘুরে তথ্য খুঁজে আনে বা আপনার PDF পড়ে সারসংক্ষেপ দেয়।</p>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Tool</th><th>কী কাজ করে</th><th>দাম (2026)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ChatGPT Deep Research</strong></td><td>৫-৩০ মিনিট ধরে ইন্টারনেট ঘুরে বিস্তারিত রিপোর্ট তৈরি করে।</td><td>ফ্রি / $8-$20</td></tr>
+              <tr><td><strong>Claude Research</strong></td><td>লম্বা PDF পড়তে ও মতামত বিশ্লেষণে দক্ষ।</td><td>পেইড ($20+)</td></tr>
+              <tr><td><strong>Gemini Deep Research</strong></td><td>Google-এর এআই, এডিটেবল সার্চ প্ল্যান তৈরি করে।</td><td>ফ্রি / $4.99+</td></tr>
+              <tr><td><strong>NotebookLM</strong></td><td><strong>সবচেয়ে নিরাপদ:</strong> শুধু আপনার আপলোড করা PDF পড়বে।</td><td>ফ্রি / $4.99</td></tr>
+              <tr><td><strong>Perplexity Research</strong></td><td>২-৫ মিনিটে রেফারেন্স-সহ রেজাল্ট।</td><td>ফ্রি / $20</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="sub">
+          <h5>B — Academic Discovery Databases (ডেটাবেস)</h5>
+          <p><strong>এগুলো কী?</strong> বিশাল ডিজিটাল লাইব্রেরি, যেখানে পৃথিবীর সব পেপার জমা থাকে।</p>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Database</th><th>কী কাজ করে</th><th>খরচ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>OpenAlex</strong></td><td>৩০ কোটির বেশি পেপারের ফ্রি ডেটাবেস।</td><td>ফ্রি (API Key)</td></tr>
+              <tr><td><strong>Crossref</strong></td><td>DOI (আধার কার্ড) যাচাইয়ের সরকারি অফিস।</td><td>ফ্রি</td></tr>
+              <tr><td><strong>Semantic Scholar</strong></td><td>কে কে রেফারেন্স করেছে তার গ্রাফ।</td><td>ফ্রি</td></tr>
+              <tr><td><strong>Scopus / WoS</strong></td><td>বিশ্বের সবচেয়ে মানসম্মত, তবে বিশ্ববিদ্যালয় সাবস্ক্রিপশন লাগে।</td><td>ইনস্টিটিউশন-নির্ভর</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="sub">
+          <h5>C — Reference Management (রেফারেন্স ম্যানেজার)</h5>
+          <p><strong>এগুলো কী?</strong> ২০০টি পেপার গুছিয়ে রাখা, PDF পড়া এবং রেফারেন্স লেখার সফটওয়্যার।</p>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Tool</th><th>কী কাজ করে</th><th>খরচ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Zotero</strong></td><td>বিশ্বের সেরা ফ্রি রেফারেন্স ম্যানেজার।</td><td>ফ্রি</td></tr>
+              <tr><td><strong>Better BibTeX</strong></td><td>R-এর সাথে রেফারেন্স সিঙ্ক।</td><td>ফ্রি</td></tr>
+              <tr><td><strong>ZotMoov</strong></td><td>PDF ফাইল গুছিয়ে রাখে।</td><td>ফ্রি</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="sub">
+          <h5>D — Screening Tools (স্ক্রিনিং টুলস)</h5>
+          <p><strong>এগুলো কী?</strong> ১০০০ পেপারের মধ্যে কোনটা রাখবেন আর কোনটা বাদ দেবেন, তা ঠিক করার টুল।</p>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Tool</th><th>কী কাজ করে</th><th>খরচ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Rayyan</strong></td><td>দুই রিভিউয়ার একসাথে Blind mode-এ স্ক্রিনিং করতে পারে।</td><td>ফ্রি (৩ রিভিউ)</td></tr>
+              <tr><td><strong>ASReview LAB</strong></td><td>এআই গুরুত্বপূর্ণ পেপার আগে দেখায় (Active Learning)।</td><td>ফ্রি</td></tr>
+              <tr><td><strong>Covidence</strong></td><td>মেডিকেল রিসার্চের স্ট্যান্ডার্ড (ব্যয়বহুল)।</td><td>$339/বছর</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="sub">
+          <h5>E — Programming & F — Automation</h5>
+          <ul>
+            <li><strong>R & RStudio:</strong> ডেটা অ্যানালাইসিস ও চার্টের ফ্রি সফটওয়্যার।</li>
+            <li><strong>Positron:</strong> R ও Python-এর নতুন আধুনিক IDE।</li>
+            <li><strong>Git & GitHub:</strong> কোডের ফ্রি ব্যাকআপ।</li>
+            <li><strong>Quarto:</strong> পেপারকে সুন্দর PDF/Word-এ রূপান্তর।</li>
+            <li><strong>n8n:</strong> ওয়ার্কফ্লো অটোমেশন (ফ্রি/€20)।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">B</span>
+        <span class="htxt"><b>তিনটি ডিপ্লয়মেন্ট টিয়ার</b><span>Beginner → Intermediate → Advanced</span></span>
+        <span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th style="width:16%">Dimension</th><th style="width:28%">Beginner</th><th style="width:28%">Intermediate</th><th style="width:28%">Advanced</th></tr></thead>
+          <tbody>
+            <tr><td><strong>লক্ষ্য</strong></td><td>কোডিং নেই, $0</td><td>কিছু R জানেন, $0-20</td><td>প্রোগ্রামার, API</td></tr>
+            <tr><td><strong>ডেটা খোঁজা</strong></td><td>ম্যানুয়াল সার্চ</td><td>R দিয়ে অটোমেটিক</td><td>একাধিক API</td></tr>
+            <tr><td><strong>পেপার রাখা</strong></td><td>Zotero</td><td>Zotero + BBT</td><td>Zotero + Local API</td></tr>
+            <tr><td><strong>স্ক্রিনিং</strong></td><td>Rayyan ফ্রি</td><td>R + Rayyan</td><td>ASReview + AI</td></tr>
+            <tr><td><strong>এআই</strong></td><td>Gemini Free + NotebookLM</td><td>Claude Pro + NotebookLM</td><td>Python API + MCP</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <b>সতর্কতা (নতুনদের জন্য)</b>
+      <ul style="margin-bottom:0">
+        <li><strong>OpenAlex mailto= আর কাজ করে না</strong> — ফেব্রুয়ারি ২০২৬ থেকে API Key বাধ্যতামূলক।</li>
+        <li>Covidence ($339) কেনার আগে Rayyan Free বা ASReview যাচাই করুন।</li>
+        <li>অপ্রকাশিত ডেটা পাবলিক web LLM-এ পেস্ট করা <strong>নিষিদ্ধ</strong>।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION B3: PHASE ONE
+       ========================================================= -->
+  <section id="phase-one">
+    <div class="sec-head">
+      <div class="sec-kicker">Section B3 · Phase One</div>
+      <h2>Build the Research Project Environment — নিজের ডিজিটাল ল্যাব</h2>
+      <p class="lede">এখন আপনার কম্পিউটারে একটি ফোল্ডার স্ট্রাকচার তৈরি করবো, যেখানে কাঁচা ডেটা, PDF, কোড এবং লেখা আলাদা থাকবে।</p>
+    </div>
+
+    <div class="acc open">
+      <button class="acc-head" aria-expanded="true">
+        <span class="num">১</span>
+        <span class="htxt"><b>ইনস্টলেশন ক্রম ও ৮-ফোল্ডার টেমপ্লেট</b><span>ফোল্ডার কীভাবে সাজাবেন এবং কেন</span></span>
+        <span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub"><h5>ইনস্টলেশনের সঠিক ক্রম</h5>
+          <ol>
+            <li><strong>R (৪.৩+):</strong> ইঞ্জিন। <code>cran.r-project.org</code>।</li>
+            <li><strong>RStudio Desktop বা Positron:</strong> কোড লেখার সুন্দর ইন্টারফেস।</li>
+            <li><strong>Git:</strong> কোডের ব্যাকআপ। <code>git-scm.com</code>।</li>
+            <li><strong>Zotero:</strong> পেপার জমা রাখার সফটওয়্যার।</li>
+          </ol>
+        </div>
+        <div class="sub"><h5>৮-ফোল্ডার প্রজেক্ট ট্রি</h5>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>ফোল্ডার</th><th>কী থাকবে?</th><th>কেন?</th></tr></thead>
+            <tbody>
+              <tr><td><code>00_admin/</code></td><td>প্রোটোকল, ডায়েরি, লগ।</td><td>কী কাজ করেছেন তা মনে রাখতে।</td></tr>
+              <tr><td><code>01_raw_searches/</code></td><td>ডেটাবেস থেকে নামানো মূল ফাইল।</td><td>পবিত্র — এডিট করবেন না।</td></tr>
+              <tr><td><code>02_screening/</code></td><td>কোনটা রাখলেন/বাদ দিলেন।</td><td>সিদ্ধান্তের প্রমাণ।</td></tr>
+              <tr><td><code>03_zotero_pdfs/</code></td><td>আসল PDF।</td><td>Git-এ আপলোড করবেন না।</td></tr>
+              <tr><td><code>04_ai_outputs/</code></td><td>এআই-কে প্রশ্ন ও উত্তর।</td><td>পরে যাচাইয়ের জন্য।</td></tr>
+              <tr><td><code>05_extraction/</code></td><td>পেপার থেকে বের করা ডেটা।</td><td>বিশ্লেষণের মূল ডেটা।</td></tr>
+              <tr><td><code>06_r_scripts/</code></td><td>আপনার R কোড।</td><td>পুনরুৎপাদনযোগ্যতার জন্য।</td></tr>
+              <tr><td><code>07_outputs/</code></td><td>চার্ট, টেবিল, চূড়ান্ত PDF।</td><td>প্রকাশনার জন্য।</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="sub warn"><h5>zotero.sqlite কখনো Dropbox-এ রাখবেন না</h5><p>Zotero চালু থাকা অবস্থায় ক্লাউড সিঙ্ক হলে ডেটাবেস নষ্ট হতে পারে।</p></div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">২</span>
+        <span class="htxt"><b>R Bootstrap Code (renv)</b><span>টাইপো সংশোধিত</span></span>
+        <span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="callout red"><b>সংশোধন:</b> <code>"02 screening"</code> নয় <code>"02_screening"</code>; <code>synthesis</code> নয় <code>synthesisr</code>; <code>flang</code> নেই।</div>
+        <div class="codebox"><button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">dirs &lt;- c("00_admin","01_raw_searches/api_rds","01_raw_searches/db_exports",
+"02_screening","03_zotero_pdfs","04_ai_outputs/agent_logs",
+"05_extraction","06_r_scripts","07_outputs/figures","07_outputs/tables")
+invisible(lapply(dirs, dir.create, recursive=TRUE, showWarnings=FALSE))
+
+if (!requireNamespace("renv", quietly=TRUE)) install.packages("renv")
+renv::init(bare=TRUE)
+
+core_pkgs &lt;- c("tidyverse","janitor","httr2","jsonlite","stringi","pdftools",
+"openalexR","synthesisr","revtools","bibliometrix",
+"igraph","tidygraph","ggraph","quanteda","tidytext",
+"targets","quarto","irr","remotes")
+install.packages(core_pkgs)
+
+remotes::install_github("elizagrames/litsearchr", ref="main")
+renv::snapshot()</pre></div>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">৩</span>
+        <span class="htxt"><b>Git ও .Renviron সেটআপ</b><span>API Key লুকানো</span></span>
+        <span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="codebox"><button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">git init
+cat &lt;&lt; 'EOF' &gt; .gitignore
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.env
+03_zotero_pdfs/
+*.pdf
+renv/library/
+renv/staging/
+EOF
+touch .Renviron
+# .Renviron: OPENALEX_API_KEY=..., CROSSREF_MAILTO=..., S2_API_KEY=...
+git add .gitignore 00_admin/ 06_r_scripts/ renv.lock
+git commit -m "Initialize reproducible SLR project template"</pre></div>
+        <div class="sub verify"><h5>যাচাই</h5><p>R চালু করে <code>Sys.getenv("OPENALEX_API_KEY")</code> দিন। <code>git status</code>-এ <code>.Renviron</code> ignored দেখাবে।</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION C: SIX STAGES (Concise but complete)
+       ========================================================= -->
+  <section id="stages">
+    <div class="sec-head">
+      <div class="sec-kicker">Section C</div>
+      <h2>ছয় স্তরের গবেষণা ফানেল</h2>
+      <p class="lede">বিস্তৃত Subject Area থেকে যাচাইকৃত Literature Map পর্যন্ত যাত্রা।</p>
+    </div>
+
+    <div class="acc open" id="stage-1">
+      <button class="acc-head" aria-expanded="true">
+        <span class="num">১</span><span class="htxt"><b>স্তর ১ — বিষয়বস্তু নির্ধারণ</b><span>পরিভাষা ও উপক্ষেত্র চিহ্নিত করা।</span></span><span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>এখানে প্রশ্ন ঠিক করা হয় না, বরং ডিসিপ্লিন ও পরিভাষার শব্দভাণ্ডার তৈরি করা হয়।</p></div>
+        <div class="sub"><h5>এআই কমান্ড</h5><div class="codebox"><button class="copy-btn" data-copy>কপি</button><pre class="prompt">Do NOT produce citations. Map disciplines and vocabulary for: "Environmental displacement in Bangladesh".</pre></div></div>
+        <label class="chk"><input type="checkbox" class="stage-done" data-stage="1"><span class="box"></span><span class="ctxt"><b>স্তর ১ সম্পন্ন</b></span></label>
+      </div>
+    </div>
+
+    <div class="acc" id="stage-2">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">২</span><span class="htxt"><b>স্তর ২ — গবেষণার ক্ষেত্র</b><span>শৃঙ্খলাগত সামঞ্জস্য ও সম্ভাব্যতা।</span></span><span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>সীমা নির্ধারণ: কোন ভৌগোলিক ও প্রাতিষ্ঠানিক সীমার ভেতরে থাকবেন।</p></div>
+        <label class="chk"><input type="checkbox" class="stage-done" data-stage="2"><span class="box"></span><span class="ctxt"><b>স্তর ২ সম্পন্ন</b></span></label>
+      </div>
+    </div>
+
+    <div class="acc" id="stage-3">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">৩</span><span class="htxt"><b>স্তর ৩ — সমস্যা ক্ষেত্র</b><span>Analytical Puzzle।</span></span><span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>"কম গবেষণা হয়েছে" নয়, বরং তাত্ত্বিক দ্বন্দ্ব খোঁজা।</p></div>
+        <label class="chk"><input type="checkbox" class="stage-done" data-stage="3"><span class="box"></span><span class="ctxt"><b>স্তর ৩ সম্পন্ন</b></span></label>
+      </div>
+    </div>
+
+    <div class="acc" id="stage-4">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">৪</span><span class="htxt"><b>স্তর ৪ — প্রশ্ন ও প্রোটোকল</b><span>PCC, Boolean String।</span></span><span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>প্রশ্নকে PCC-তে ভেঙে, সার্চ স্ট্রিং তৈরি করে লক করা।</p></div>
+        <div class="codebox"><button class="copy-btn" data-copy>কপি</button><pre class="code">Block P: ("climate migrant*" OR "environmental displace*")
+Block C: ("adaptation aid" OR patronage OR "land tenure")
+Block X: (Bangladesh OR "Union Parishad") AND (2010:2026)
+FULL: P AND C AND X</pre></div>
+        <label class="chk"><input type="checkbox" class="stage-done" data-stage="4"><span class="box"></span><span class="ctxt"><b>স্তর ৪ সম্পন্ন</b></span></label>
+      </div>
+    </div>
+
+    <div class="acc" id="stage-5">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">৫</span><span class="htxt"><b>স্তর ৫ — অনুসন্ধান ও স্ক্রিনিং</b><span>Kappa, PRISMA Flow।</span></span><span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>এআই-এর প্রতিটি EXCLUDE প্রস্তাব ১০০% মানুষের যাচাই করতে হবে।</p></div>
+        <div class="card" style="margin-top:20px; border-left:4px solid var(--amber);">
+          <h4>🎮 Scenario: The "Foreign Language" Trap</h4>
+          <p>এআই একটি বাংলা পেপার <code>EXCLUDE</code> করেছে কারণ অ্যাবস্ট্রাক্ট ইংরেজিতে নয়। আপনি কী করবেন?</p>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+            <button class="btn btn-soft" onclick="cyoaChoice('A')">A) এআই-এর সিদ্ধান্ত মেনে নেব।</button>
+            <button class="btn btn-soft" onclick="cyoaChoice('B')">B) জোর করে ইনক্লুড করব।</button>
+            <button class="btn btn-soft" onclick="cyoaChoice('C')">C) <code>UNCERTAIN</code> চিহ্নিত করে ম্যানুয়ালি চেক করব।</button>
+          </div>
+          <div id="cyoa-result" style="margin-top:15px; padding:15px; border-radius:8px; display:none;"></div>
+        </div>
+        <label class="chk"><input type="checkbox" class="stage-done" data-stage="5"><span class="box"></span><span class="ctxt"><b>স্তর ৫ সম্পন্ন</b></span></label>
+      </div>
+    </div>
+
+    <div class="acc" id="stage-6">
+      <button class="acc-head" aria-expanded="false">
+        <span class="num">৬</span><span class="htxt"><b>স্তর ৬ — ম্যাপ ও সংশ্লেষণ</b><span>Thematic Clusters, 5-Gate।</span></span><span class="arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="sub"><h5>ধারণাগত ব্যাখ্যা</h5><p>বৈপরীত্য অপরিবর্তিত রাখা (Paradigm Flattening পরিহার)।</p></div>
+        <label class="chk"><input type="checkbox" class="stage-done" data-stage="6"><span class="box"></span><span class="ctxt"><b>স্তর ৬ সম্পন্ন</b></span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION D: HUMAN-AI LOOP
+       ========================================================= -->
+  <section id="loop">
+    <div class="sec-head">
+      <div class="sec-kicker">Section D</div>
+      <h2>৬-ধাপের মানব–এআই সহযোগিতা চক্র</h2>
+      <p class="lede">প্রতিটি স্তরের ভেতরে এই ছয়টি ধাপ বারবার ঘুরতে থাকে।</p>
+    </div>
+
+    <div class="card" style="text-align:center; background:#0d2033; overflow:hidden;">
+      <h4 style="color:#fff; margin-bottom:20px;">Animated Human-in-the-Loop Cycle</h4>
+      <div style="position:relative; width:280px; height:280px; margin:0 auto;">
+        <svg width="280" height="280" viewBox="0 0 280 280" style="position:absolute; top:0; left:0; animation:spin 20s linear infinite;">
+          <circle cx="140" cy="140" r="110" fill="none" stroke="#2e7d76" stroke-width="2" stroke-dasharray="10 10" opacity="0.5"></circle>
+        </svg>
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:80px; height:80px; background:var(--amber); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; animation:pulse 2s infinite; text-align:center; font-size:12px;">
+          Human<br>Decision
+        </div>
+        <div style="position:absolute; top:15px; left:50%; transform:translateX(-50%); background:#1b3a5c; color:#fff; padding:5px 12px; border-radius:20px; font-size:11px; border:1px solid var(--teal);">১. Input</div>
+        <div style="position:absolute; top:50%; right:15px; transform:translateY(-50%); background:#1b3a5c; color:#fff; padding:5px 12px; border-radius:20px; font-size:11px; border:1px solid var(--teal);">২. AI Assist</div>
+        <div style="position:absolute; bottom:15px; left:50%; transform:translateX(-50%); background:#1b3a5c; color:#fff; padding:5px 12px; border-radius:20px; font-size:11px; border:1px solid var(--teal);">৩. Provisional v1</div>
+        <div style="position:absolute; top:50%; left:15px; transform:translateY(-50%); background:#1b3a5c; color:#fff; padding:5px 12px; border-radius:20px; font-size:11px; border:1px solid var(--teal);">৪. Critique</div>
+      </div>
+    </div>
+    <style>@keyframes spin{100%{transform:rotate(360deg)}}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,138,46,.7)}70%{box-shadow:0 0 0 20px rgba(198,138,46,0)}100%{box-shadow:0 0 0 0 rgba(198,138,46,0)}}</style>
+  </section>
+
+  <!-- =========================================================
+       SECTION E: GOVERNANCE
+       ========================================================= -->
+  <section id="governance">
+    <div class="sec-head">
+      <div class="sec-kicker">Section E</div>
+      <h2>প্রমাণ শাসনব্যবস্থা</h2>
+      <p class="lede">সাতটি অলঙ্ঘনীয় নীতি।</p>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid var(--teal);"><div style="font-size:12px; color:var(--amber); font-weight:700;">01</div><h4>Zero-Autonomous-Override</h4><p style="font-size:14px; color:var(--muted);">এআই সিদ্ধান্ত নিতে পারে না, শুধু প্রস্তাব দিতে পারে।</p></div>
+      <div class="card" style="border-left:4px solid var(--amber);"><div style="font-size:12px; color:var(--amber); font-weight:700;">02</div><h4>verified_by_human == TRUE</h4><p style="font-size:14px; color:var(--muted);">মানুষের যাচাই ছাড়া কোনো ডেটা সংশ্লেষণে ঢুকবে না।</p></div>
+      <div class="card" style="border-left:4px solid var(--navy);"><div style="font-size:12px; color:var(--amber); font-weight:700;">03</div><h4>Page-Level Anchoring</h4><p style="font-size:14px; color:var(--muted);">প্রতিটি দাবির পাশে মুদ্রিত পৃষ্ঠা নম্বর থাকবে।</p></div>
+      <div class="card" style="border-left:4px solid var(--danger);"><div style="font-size:12px; color:var(--amber); font-weight:700;">04</div><h4>Bias Counter-Measures</h4><p style="font-size:14px; color:var(--muted);">শুধু ইংরেজি ডেটাবেস নয়, DOAJ-ও যাচাই।</p></div>
+      <div class="card" style="border-left:4px solid var(--teal);"><div style="font-size:12px; color:var(--amber); font-weight:700;">05</div><h4>Locked EC Codes</h4><p style="font-size:14px; color:var(--muted);">EC1–EC6 স্ক্রিনিংয়ের আগেই লক।</p></div>
+      <div class="card" style="border-left:4px solid var(--amber);"><div style="font-size:12px; color:var(--amber); font-weight:700;">06</div><h4>5-Gate Gap Validation</h4><p style="font-size:14px; color:var(--muted);">পাঁচটি পরীক্ষা ছাড়া কোনো ফাঁক নয়।</p></div>
+      <div class="card" style="border-left:4px solid var(--danger); grid-column:1/-1;"><div style="font-size:12px; color:var(--amber); font-weight:700;">07</div><h4>AI Methodology Disclosure</h4><p style="font-size:14px; color:var(--muted);">কোন ধাপে কোন এআই (নাম, ভার্সন, তারিখ) কীভাবে যাচাই হয়েছে তা পাণ্ডুলিপিতে উল্লেখ।</p></div>
+    </div>
+    <div class="callout" style="margin-top:24px">
+      <b>2026 Institutional AI Policy Snapshot</b>
+      <p>৩০টি U.S. R1 বিশ্ববিদ্যালয়ের ২০২৫ নীতিমালায় দেখা গেছে <strong>৯৩% (২৮/৩০)</strong> guided AI ব্যবহার অনুমোদন করে, তবে সম্পূর্ণ দায়ভার <em>individual researcher</em>-এর।</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION E2: RBAC
+       ========================================================= -->
+  <section id="rbac">
+    <div class="sec-head">
+      <div class="sec-kicker">Section E2</div>
+      <h2>SLR ডেটা গভর্নেন্স: Role-Based Access Control</h2>
+    </div>
+    <div class="card" style="background:#0d2033; color:#c9dbe8; font-family:var(--mono); font-size:14px; padding:20px; border-radius:12px;">
+      <div style="margin-bottom:15px; color:#7fa3bd;">📁 Project Directory (Click a folder)</div>
+      <div style="cursor:pointer; padding:6px;" onclick="showRBAC('raw')">📂 01_raw_searches/ <span style="color:#e6c07b;">[Read-Only]</span></div>
+      <div style="cursor:pointer; padding:6px;" onclick="showRBAC('screen')">📂 02_screening/ <span style="color:#8fd6cf;">[Write-Only Human]</span></div>
+      <div style="cursor:pointer; padding:6px;" onclick="showRBAC('extract')">📂 05_extraction/ <span style="color:#e6c07b;">[Propose-Only AI]</span></div>
+      <div style="cursor:pointer; padding:6px;" onclick="showRBAC('output')">📂 07_outputs/ <span style="color:#a33b2c;">[No Access AI]</span></div>
+      <div id="rbac-detail" style="margin-top:15px; padding:15px; background:rgba(255,255,255,0.05); border-left:4px solid var(--amber); font-family:var(--font-bn); display:none; color:#fff; border-radius:0 8px 8px 0;">
+        <p id="rbac-text" style="margin:0; font-size:14px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION F: FEEDBACK LOOPS
+       ========================================================= -->
+  <section id="feedback">
+    <div class="sec-head">
+      <div class="sec-kicker">Section F</div>
+      <h2>অ-রৈখিক ফিডব্যাক লুপ</h2>
+    </div>
+    <div class="grid g2" style="margin-bottom:16px;">
+      <button class="route-btn active" data-route="r1"><span class="rn">5 → 4</span><span class="rt">Recall Blind Spot</span></button>
+      <button class="route-btn" data-route="r2"><span class="rn">6 → 3</span><span class="rt">Gap Fails Validation</span></button>
+      <button class="route-btn" data-route="r3"><span class="rn">4 → 2</span><span class="rt">Scope Overreach</span></button>
+      <button class="route-btn" data-route="r4"><span class="rn">5 → 5</span><span class="rt">Screening Disagreement</span></button>
+      <button class="route-btn" data-route="r5"><span class="rn">6 → 5</span><span class="rt">Page-Anchor Failure</span></button>
+      <button class="route-btn" data-route="r6"><span class="rn">3 → 1</span><span class="rt">Frame Collapse</span></button>
+    </div>
+    <div class="detail-panel" id="routeDetail" aria-live="polite" style="background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:var(--radius-sm); padding:20px 22px; min-height:150px;"></div>
+  </section>
+
+  <!-- =========================================================
+       SECTION G: R LAB
+       ========================================================= -->
+  <section id="rlab">
+    <div class="sec-head">
+      <div class="sec-kicker">Section G</div>
+      <h2>R প্রোগ্রামিং ল্যাব</h2>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <h4>🕸️ Interactive Bibliometric Network Graph</h4>
+      <p style="font-size:14px; margin-bottom:15px;">লাইভ ফোর্স-ডিরেক্টেড গ্রাফ। নোডগুলো মাউস দিয়ে ধরে সরাতে পারেন।</p>
+      <canvas id="networkCanvas" width="800" height="300" style="width:100%; height:auto; background:#0d2033; border-radius:8px; cursor:grab; border:1px solid #14314b;"></canvas>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION H: 5-GATE LAB
+       ========================================================= -->
+  <section id="gates">
+    <div class="sec-head">
+      <div class="sec-kicker">Section H</div>
+      <h2>৫-গেট গবেষণা-ফাঁক ল্যাব</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h4>গবেষণা-ফাঁক যাচাই</h4>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+          <select class="gate-sel" style="padding:10px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink);"><option value="">Gate 1: Search-Artifact</option><option value="pass">হ্যাঁ, যাচাই করেছি</option><option value="fail">না, শুধু ইংরেজি ডেটাবেস</option></select>
+          <select class="gate-sel" style="padding:10px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink);"><option value="">Gate 2: Triviality</option><option value="pass">হ্যাঁ, নতুন তত্ত্ব</option><option value="fail">না, পুনরাবৃত্তি</option></select>
+          <select class="gate-sel" style="padding:10px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink);"><option value="">Gate 3: Anomaly Anchor</option><option value="pass">হ্যাঁ, দ্বন্দ্ব আছে</option><option value="fail">না, দ্বন্দ্ব নেই</option></select>
+          <select class="gate-sel" style="padding:10px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink);"><option value="">Gate 4: Scope-Condition</option><option value="pass">হ্যাঁ, শর্ত স্পষ্ট</option><option value="fail">না, শর্ত নেই</option></select>
+          <select class="gate-sel" style="padding:10px; border-radius:6px; border:1px solid var(--line); background:var(--paper); color:var(--ink);"><option value="">Gate 5: Feasibility</option><option value="pass">হ্যাঁ, বাস্তবসম্মত</option><option value="fail">না, সময়ে সম্ভব নয়</option></select>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:15px;" onclick="evalGates()">মূল্যায়ন করুন</button>
+        <div id="gate-result" style="margin-top:15px; display:none; font-weight:bold;"></div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <h4>Research Gap Strength</h4>
+        <canvas id="radarChart" width="300" height="300" style="width:100%; max-width:300px; margin:0 auto; display:block;"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION I: ETHICS
+       ========================================================= -->
+  <section id="ethics">
+    <div class="sec-head">
+      <div class="sec-kicker">Section I</div>
+      <h2>প্রকাশনা-নীতি ও এআই ডিসক্লোজার</h2>
+    </div>
+    <div class="card">
+      <h4>AI Use Disclosure Template</h4>
+      <div class="codebox">
+        <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">Generative AI tools were used only as assistive instruments.
+Tool: [Model Name], Version: [x.x], Date: [YYYY-MM-DD].
+Tasks: Vocabulary mapping, Boolean search drafting, Title/abstract screening proposals.
+Human Verification: Every AI-generated exclusion proposal was re-checked. No data row entered synthesis unless verified_by_human == TRUE. All DOIs validated via Crossref API.
+The AI was not used to generate references or research findings.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION J: CHECKLIST
+       ========================================================= -->
+  <section id="checklist">
+    <div class="sec-head">
+      <div class="sec-kicker">Section J</div>
+      <h2>চূড়ান্ত গবেষণা সম্পাদন চেকলিস্ট</h2>
+    </div>
+    <div class="progress-block">
+      <div class="bar-meta"><span><b>চেকলিস্ট সম্পন্ন</b></span><span id="chkCount">০ / ১০</span></div>
+      <div class="bar"><i id="chkBar"></i></div>
+    </div>
+    <div id="chkList">
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="1"><span class="box"></span><span class="ctxt"><b>রিভিউয়ের ধরন ও প্রশ্ন কাঠামো নির্ধারণ</b><span>Systematic/Scoping এবং PICO/PCC/SPIDER।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="2"><span class="box"></span><span class="ctxt"><b>রিভিউ প্রোটোকল নথিভুক্ত</b><span>OSF বা PROSPERO।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="3"><span class="box"></span><span class="ctxt"><b>ফোল্ডার কাঠামো ও renv</b><span>01_raw_searches, Zotero ভল্ট।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="4"><span class="box"></span><span class="ctxt"><b>বুলিয়ান স্ট্রিং ও ≥ 90% রিকল</b><span>বেঞ্চমার্ক পেপারে।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="5"><span class="box"></span><span class="ctxt"><b>DOAJ ও আঞ্চলিক উৎস যুক্ত</b><span>ইংরেজি ডেটাবেসের পাশাপাশি।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="6"><span class="box"></span><span class="ctxt"><b>ডুপ্লিকেট বাদ ও ফাজি ম্যাচ হাতে যাচাই</b><span>synthesisr, revtools।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="7"><span class="box"></span><span class="ctxt"><b>পাইলট Kappa ও AI EXCLUDE নিরীক্ষা</b><span>Kappa ≥ 0.80।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="8"><span class="box"></span><span class="ctxt"><b>মান যাচাই (RoB 2, JBI, CASP)</b><span>গবেষণার নকশা অনুযায়ী।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="9"><span class="box"></span><span class="ctxt"><b>পৃষ্ঠা ও DOI যাচাই</b><span>verified_by_human == TRUE।</span></span></label>
+      <label class="chk"><input type="checkbox" class="chk-item" data-chk="10"><span class="box"></span><span class="ctxt"><b>সংশ্লেষণ, ৫-গেট ও ডিসক্লোজার</b><span>চূড়ান্ত পাণ্ডুলিপি প্রস্তুত।</span></span></label>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>সূত্র:</strong> “এআই-সহায়তায় সিস্টেমেটিক লিটারেচার রিভিউ (SLR) এবং R প্রোগ্রামিং ওয়ার্কফ্লো” — মূল নথি। <span class="pill pill-addon">সংযোজন</span> চিহ্নিত অংশ ইন্টারঅ্যাকটিভ গাইডের শিক্ষাগত সংযোজন।</p>
+  </footer>
+</div>
+</main>
+
+<button id="toTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="উপরে">↑</button>
+
+<script>
+/* ==================== STORE & THEME ==================== */
+const Store = {
+  get:(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const themeBtn = document.getElementById('themeToggle');
+if (Store.get('theme') === 'dark') { document.body.setAttribute('data-theme','dark'); themeBtn.textContent = '☀️ Light Mode'; }
+themeBtn.addEventListener('click', () => {
+  if (document.body.getAttribute('data-theme') === 'dark') {
+    document.body.removeAttribute('data-theme'); themeBtn.textContent = '🌙 Dark Mode'; Store.set('theme','light');
+  } else { document.body.setAttribute('data-theme','dark'); themeBtn.textContent = '☀️ Light Mode'; Store.set('theme','dark'); }
+});
+
+/* ==================== NAV & SCROLL ==================== */
+document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+document.querySelectorAll('.sb-link').forEach(l => l.addEventListener('click', () => {
+  if (window.innerWidth <= 1024) document.getElementById('sidebar').classList.remove('open');
+}));
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const s = h.scrollTop || document.body.scrollTop;
+  document.getElementById('progressbar').style.width = (s/(h.scrollHeight-h.clientHeight))*100 + '%';
+  document.getElementById('toTop').style.opacity = s > 400 ? '1' : '0';
+});
+
+/* ==================== ACCORDIONS ==================== */
+document.querySelectorAll('.acc-head').forEach(h => h.addEventListener('click', () => h.closest('.acc').classList.toggle('open')));
+
+/* ==================== COPY BUTTONS ==================== */
+document.addEventListener('click', e => {
+  if (e.target.matches('[data-copy]')) {
+    const pre = e.target.closest('.codebox, .promptbox').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      const orig = e.target.textContent;
+      e.target.textContent = '✓ কপি হয়েছে';
+      setTimeout(() => e.target.textContent = orig, 1800);
+    });
+  }
+});
+
+/* ==================== TABS ==================== */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  const g = t.closest('section');
+  g.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  g.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('active');
+}));
+
+/* ==================== GLOSSARY SEARCH ==================== */
+const gs = document.getElementById('glossSearch');
+if (gs) gs.addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.gloss-item').forEach(i => i.style.display = i.textContent.toLowerCase().includes(q) ? '' : 'none');
+});
+
+/* ==================== QUESTION FRAMEWORK ==================== */
+function showFramework(type) {
+  const res = document.getElementById('framework-result');
+  const title = document.getElementById('fw-title');
+  const desc = document.getElementById('fw-desc');
+  res.style.display = 'block';
+  if (type === 'pico') { title.textContent = 'PICO'; desc.textContent = 'চিকিৎসা বা নির্দিষ্ট হস্তক্ষেপের কার্যকারিতা পরিমাপের জন্য।'; }
+  else if (type === 'pcc') { title.textContent = 'PCC'; desc.textContent = 'বিষয়ের পরিধি বা সামাজিক প্রেক্ষাপট বোঝার জন্য (যেমন এই গাইডের বাংলাদেশের উদাহরণ)।'; }
+  else if (type === 'spider') { title.textContent = 'SPIDER'; desc.textContent = 'মানুষের অভিজ্ঞতা বা গুণগত ডেটা নিয়ে কাজ করার জন্য।'; }
+  else if (type === 'peo') { title.textContent = 'PEO'; desc.textContent = 'ঝুঁকি, পরিবেশগত প্রভাব বা এক্সপোজারের সাথে ফলাফলের সম্পর্ক দেখার জন্য।'; }
+}
+
+/* ==================== STAGE PROGRESS ==================== */
+const stageChks = document.querySelectorAll('.stage-done');
+function updateProgress(){
+  let done = 0;
+  stageChks.forEach(c => { if (c.checked) done++; });
+  document.getElementById('stageBar').style.width = (done/6*100) + '%';
+  document.getElementById('stageCount').textContent = done + ' / ৬';
+}
+stageChks.forEach(c => {
+  c.checked = Store.get('stage_'+c.dataset.stage, false);
+  c.addEventListener('change', () => { Store.set('stage_'+c.dataset.stage, c.checked); updateProgress(); });
+});
+updateProgress();
+
+/* ==================== CYOA ==================== */
+function cyoaChoice(choice) {
+  const res = document.getElementById('cyoa-result');
+  res.style.display = 'block';
+  if (choice === 'A') { res.style.background = 'var(--danger-soft)'; res.style.color = 'var(--danger)'; res.innerHTML = '<b>❌ ভুল!</b> এটি Zero-Autonomous-Override নীতি লঙ্ঘন করে।'; }
+  else if (choice === 'B') { res.style.background = 'var(--amber-soft)'; res.style.color = 'var(--amber)'; res.innerHTML = '<b>⚠️ ঝুঁকিপূর্ণ!</b> যাচাই ছাড়া জোর করে ইনক্লুড করা ঠিক নয়।'; }
+  else if (choice === 'C') { res.style.background = 'var(--teal-soft)'; res.style.color = 'var(--teal)'; res.innerHTML = '<b>✅ সঠিক!</b> এআই-এর সিদ্ধান্ত চ্যালেঞ্জ করা এবং ম্যানুয়ালি যাচাই করাই Human-in-the-Loop।'; }
+}
+
+/* ==================== FEEDBACK ROUTES ==================== */
+const routes = {
+  r1:{title:'5 → 4 — Recall Blind Spot', trigger:'রিকল ৯০%-এর নিচে।', problem:'গুরুত্বপূর্ণ পেপার ধরতে পারছে না।', action:'সমার্থক শব্দ ও স্ট্রিং আপডেট।', reentry:'Stage 4।'},
+  r2:{title:'6 → 3 — Gap Fails Validation', trigger:'ফাঁক কেবল ভৌগোলিক স্বল্পতা প্রমাণিত।', problem:'আসল তাত্ত্বিক দ্বন্দ্ব নয়।', action:'Mechanism Break-এর ভিত্তিতে পুনর্গঠন।', reentry:'Stage 3।'},
+  r3:{title:'4 → 2 — Scope Overreach', trigger:'দুই অসামঞ্জস্যপূর্ণ ধারা মিশে গেলে।', problem:'প্রশ্নের কেন্দ্র হারিয়ে যায়।', action:'সীমা আরও সংকীর্ণ করা।', reentry:'Stage 2।'},
+  r4:{title:'5 → 5 — Screening Disagreement', trigger:'Kappa < 0.80।', problem:'EC কোডের সংজ্ঞা অস্পষ্ট।', action:'সংজ্ঞা স্পষ্ট করে পাইলট পুনরায়।', reentry:'Stage 5।'},
+  r5:{title:'6 → 5 — Page-Anchor Failure', trigger:'পৃষ্ঠা মেলেনি।', problem:'দাবি মূল উৎসে নেই।', action:'verified_by_human = FALSE।', reentry:'Stage 5।'},
+  r6:{title:'3 → 1 — Frame Collapse', trigger:'গুরুত্বপূর্ণ ডিসিপ্লিন বাদ পড়লে।', problem:'শব্দভাণ্ডার অসম্পূর্ণ।', action:'Vocabulary map পুনর্নির্মাণ।', reentry:'Stage 1।'}
+};
+const routeDetail = document.getElementById('routeDetail');
+function renderRoute(k){
+  const r = routes[k];
+  routeDetail.innerHTML = `<h4>${r.title}</h4><div class="who">ফিডব্যাক রুট</div>
+    <dl><dt>ট্রিগার</dt><dd>${r.trigger}</dd><dt>সমস্যা</dt><dd>${r.problem}</dd>
+    <dt>সংশোধন</dt><dd>${r.action}</dd><dt>পুনঃপ্রবেশ</dt><dd>${r.reentry}</dd></dl>`;
+}
+document.querySelectorAll('.route-btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.route-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); renderRoute(b.dataset.route);
+}));
+renderRoute('r1');
+
+/* ==================== RBAC ==================== */
+function showRBAC(f){
+  const box = document.getElementById('rbac-detail');
+  const txt = document.getElementById('rbac-text');
+  box.style.display = 'block';
+  const m = {
+    raw:'<b>01_raw_searches/</b>: এআই ও মানুষের জন্য Read-Only। কাঁচা ডেটা কখনো এডিট হয় না।',
+    screen:'<b>02_screening/</b>: মানুষের জন্য Write-Only। এআই শুধু প্রস্তাব পাঠায়।',
+    extract:'<b>05_extraction/</b>: এআই-এর জন্য Propose-Only। মানুষের verified_by_human == TRUE ছাড়া সেভ হয় না।',
+    output:'<b>07_outputs/</b>: এআই-এর No Access। Zero-Autonomous-Override নীতি।'
+  };
+  txt.innerHTML = m[f];
+}
+
+/* ==================== 5-GATE RADAR ==================== */
+function evalGates(){
+  const sels = document.querySelectorAll('.gate-sel');
+  let pass = 0;
+  sels.forEach(s => { if (s.value === 'pass') pass++; });
+  const r = document.getElementById('gate-result');
+  r.style.display = 'block';
+  if (pass === 5) { r.style.color = 'var(--teal)'; r.innerHTML = '✅ পাস! ফাঁকটি শক্তিশালী।'; drawRadar([95,90,95,90,95]); }
+  else if (pass >= 3) { r.style.color = 'var(--amber)'; r.innerHTML = '◐ আংশিক — আরও প্রমাণ প্রয়োজন।'; drawRadar([70,60,70,65,70]); }
+  else { r.style.color = 'var(--danger)'; r.innerHTML = '❌ ব্যর্থ! ফাঁকটি অপ্রমাণিত।'; drawRadar([30,20,30,25,30]); }
+}
+function drawRadar(scores){
+  const c = document.getElementById('radarChart');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const cx=150, cy=150, R=100, n=5;
+  const labels=['Search','Trivial','Anomaly','Scope','Feasible'];
+  ctx.clearRect(0,0,300,300);
+  ctx.strokeStyle = 'rgba(46,125,118,0.2)';
+  for (let i=1; i<=5; i++){
+    ctx.beginPath();
+    for (let j=0; j<n; j++){
+      const a = (Math.PI*2*j)/n - Math.PI/2;
+      const r = (R/5)*i;
+      const x = cx + r*Math.cos(a), y = cy + r*Math.sin(a);
+      j===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+  for (let j=0; j<n; j++){
+    const a = (Math.PI*2*j)/n - Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a), cy+R*Math.sin(a)); ctx.stroke();
+    ctx.fillStyle='var(--navy)'; ctx.font='10px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(labels[j], cx+(R+18)*Math.cos(a), cy+(R+18)*Math.sin(a));
+  }
+  ctx.beginPath(); ctx.fillStyle='rgba(46,125,118,0.35)'; ctx.strokeStyle='var(--teal)'; ctx.lineWidth=2;
+  for (let j=0; j<n; j++){
+    const a = (Math.PI*2*j)/n - Math.PI/2;
+    const r = (scores[j]/100)*R;
+    const x = cx + r*Math.cos(a), y = cy + r*Math.sin(a);
+    j===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+}
+drawRadar([50,50,50,50,50]);
+
+/* ==================== NETWORK GRAPH ==================== */
+(function(){
+  const canvas = document.getElementById('networkCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const nodes = [
+    {id:1, x:200, y:150, label:'Paper A', color:'#2e7d76', vx:0, vy:0},
+    {id:2, x:400, y:100, label:'Paper B', color:'#c68a2e', vx:0, vy:0},
+    {id:3, x:600, y:200, label:'Paper C', color:'#2e7d76', vx:0, vy:0},
+    {id:4, x:300, y:250, label:'Paper D', color:'#5b3d8a', vx:0, vy:0},
+    {id:5, x:500, y:250, label:'Paper E', color:'#2e7d76', vx:0, vy:0}
+  ];
+  const edges = [{s:1,t:2},{s:2,t:3},{s:1,t:4},{s:3,t:5},{s:4,t:5}];
+  let dragged = null;
+  canvas.addEventListener('mousedown', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX-rect.left)*(canvas.width/rect.width);
+    const my = (e.clientY-rect.top)*(canvas.height/rect.height);
+    nodes.forEach(n => { if (Math.hypot(n.x-mx, n.y-my)<20) dragged = n; });
+  });
+  canvas.addEventListener('mousemove', e => {
+    if (!dragged) return;
+    const rect = canvas.getBoundingClientRect();
+    dragged.x = (e.clientX-rect.left)*(canvas.width/rect.width);
+    dragged.y = (e.clientY-rect.top)*(canvas.height/rect.height);
+  });
+  canvas.addEventListener('mouseup', () => dragged = null);
+  function loop(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    nodes.forEach(n => {
+      if (n === dragged) return;
+      n.vx *= 0.95; n.vy *= 0.95; n.x += n.vx; n.y += n.vy;
+    });
+    ctx.strokeStyle = 'rgba(127,163,189,0.3)';
+    edges.forEach(e => {
+      const s = nodes.find(n => n.id===e.s), t = nodes.find(n => n.id===e.t);
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+    });
+    nodes.forEach(n => {
+      ctx.beginPath(); ctx.arc(n.x, n.y, 14, 0, Math.PI*2);
+      ctx.fillStyle = n.color; ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(n.label, n.x, n.y-20);
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ==================== CHECKLIST ==================== */
+const chkItems = document.querySelectorAll('.chk-item');
+function updateChk(){
+  let d = 0;
+  chkItems.forEach(c => { if (c.checked) d++; });
+  document.getElementById('chkBar').style.width = (d/chkItems.length*100) + '%';
+  document.getElementById('chkCount').textContent = d + ' / ' + chkItems.length;
+}
+chkItems.forEach(c => {
+  c.checked = Store.get('chk_'+c.dataset.chk, false);
+  c.addEventListener('change', () => { Store.set('chk_'+c.dataset.chk, c.checked); updateChk(); });
+});
+updateChk();
+</script>
+</body>
+</html>

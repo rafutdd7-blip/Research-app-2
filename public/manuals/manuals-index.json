@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-11-25T00:00:00Z",
+  "streams": [
+    { "id": "user-manual", "title": "User Manual (RIL Operations)", "latestApprovedVersion": "2.4.0" },
+    { "id": "methodology-manual", "title": "Research Methodology Manual", "latestApprovedVersion": "2.2.0" },
+    { "id": "local-env-manual", "title": "Local Environment Manual", "latestApprovedVersion": "1.9.0" },
+    { "id": "troubleshooting-manual", "title": "Troubleshooting Manual", "latestApprovedVersion": "1.6.0" },
+    { "id": "methodological-canon", "title": "Methodological Canon", "latestApprovedVersion": "3.1.0" },
+    { "id": "software-api-docs", "title": "Software & API Documentation", "latestApprovedVersion": "2.0.0" }
+  ]
+}

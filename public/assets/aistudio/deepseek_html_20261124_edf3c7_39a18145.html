@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 6 — Literature Mapping — SLR Master Course</title>
+<meta name="description" content="Module 06: Stage 6 — Literature Mapping. Structured extraction, thematic clusters, conceptual relationships, theoretical debates, methodological/contextual mapping, evidence patterns, potential gaps, verification, and handoff to broader Literature Discovery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#FAF6ED; --bg-secondary:#FFFDF8; --bg-tertiary:#F4EFE4;
+  --text-primary:#163B35; --text-secondary:#5F6B76;
+  --accent-primary:#2E7D76; --accent-primary-soft:#DDECE5; --accent-primary-mid:#4A8B82;
+  --forest:#163B35; --forest-mid:#2B5F56;
+  --accent-secondary:#C68A2E; --accent-secondary-soft:#FBF1DE;
+  --border-default:#E5DDCD;
+  --danger:#A33B2C; --danger-soft:#F8E9E6;
+  --success:#3F7A5C; --success-soft:#E6F1E9;
+  --purple:#6B4E8C; --purple-soft:#EFE8F5;
+  --radius-card:14px; --radius-button:10px;
+  --shadow-resting:0 1px 2px rgba(22,59,53,.05),0 8px 20px rgba(22,59,53,.04);
+  --shadow-hover:0 4px 12px rgba(22,59,53,.08),0 16px 32px rgba(22,59,53,.06);
+  --sidebar-w:276px; --content-max:1140px;
+  --font-bn:'Hind Siliguri',sans-serif; --font-en:'Lora',serif;
+  --font-ui:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --hero-gradient:linear-gradient(135deg,#163B35 0%,#2B5F56 100%);
+  --navy-panel:#163B35;
+}
+[data-theme="dark"]{
+  --bg-primary:#0D1714; --bg-secondary:#131E1A; --bg-tertiary:#1A2723;
+  --text-primary:#E2E8E6; --text-secondary:#94A3B8;
+  --accent-primary:#4ECDC4; --accent-primary-soft:rgba(78,205,196,.12); --accent-primary-mid:#6EE7DE;
+  --forest:#E2E8E6; --forest-mid:#4ECDC4;
+  --accent-secondary:#FFB703; --accent-secondary-soft:rgba(255,183,3,.12);
+  --border-default:#2B3A35;
+  --danger:#E63946; --danger-soft:rgba(230,57,70,.12);
+  --success:#52B788; --success-soft:rgba(82,183,136,.12);
+  --purple:#B29BE0; --purple-soft:rgba(178,155,224,.14);
+  --shadow-resting:0 4px 24px -8px rgba(0,0,0,.5);
+  --shadow-hover:0 15px 35px -5px rgba(0,0,0,.7);
+  --hero-gradient:linear-gradient(135deg,#05100D 0%,#163B35 100%);
+  --navy-panel:#05100D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-bn);background:var(--bg-primary);color:var(--text-primary);line-height:1.8;transition:background-color .3s,color .3s;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{color:var(--text-primary);font-weight:600;line-height:1.4;margin-bottom:.5em}
+p{margin-bottom:1em}
+a{color:var(--accent-primary-mid);text-decoration:none;transition:color .2s}
+a:hover{text-decoration:underline}
+.skip-link{position:absolute;top:-100px;left:0;background:var(--accent-primary);color:#fff;padding:10px;z-index:9999}
+.skip-link:focus{top:0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-ui);font-size:14px;font-weight:600;padding:9px 18px;border-radius:var(--radius-button);border:1px solid transparent;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 4px 12px rgba(46,125,118,.25)}
+.btn-primary:hover{background:#256b65;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-outline{background:transparent;color:var(--accent-primary);border-color:var(--border-default)}
+.btn-outline:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary)}
+.btn-sm{padding:6px 14px;font-size:13px;border-radius:8px}
+.btn-xs{padding:3px 10px;font-size:11.5px;border-radius:6px;font-family:var(--font-ui);font-weight:600}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
+.btn-danger:hover{background:var(--danger-soft)}
+
+#progressbar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--accent-primary);z-index:1000;transition:width .1s}
+#mobilebar{display:none;position:fixed;top:0;left:0;right:0;height:58px;background:var(--navy-panel);color:#fff;align-items:center;padding:0 16px;z-index:900}
+#mobilebar .menu-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;width:36px;height:36px;font-size:18px;cursor:pointer}
+#mobilebar .mb-title{font-family:var(--font-ui);font-size:14px;font-weight:600;margin-left:12px}
+#sbOverlay{display:none;position:fixed;inset:0;background:rgba(22,59,53,.6);z-index:850}
+#sbOverlay.open{display:block}
+
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--navy-panel);color:#dfe7ee;overflow-y:auto;z-index:800;padding:24px 16px;transition:transform .3s ease}
+.sb-brand{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px}
+.sb-mark{width:36px;height:36px;background:var(--accent-primary);border-radius:8px;display:grid;place-items:center;font-family:var(--font-en);font-weight:700;color:#fff;font-size:12px}
+.sb-brand-txt{font-family:var(--font-ui);font-size:14px;font-weight:600;color:#fff;line-height:1.3}
+.sb-brand-txt span{display:block;font-size:11px;color:#9fb3c4;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.sb-label{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.1em;color:#7f97ab;margin:20px 8px 8px;text-transform:uppercase}
+.sb-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#cfdce6;font-family:var(--font-ui);font-size:13px;font-weight:500;transition:all .2s;text-decoration:none;margin-bottom:2px}
+.sb-link:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.sb-link.active{background:rgba(46,125,118,.35);color:#fff;border-left:3px solid var(--accent-secondary)}
+.sb-link .n{width:22px;height:22px;display:grid;place-items:center;background:rgba(255,255,255,.1);border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:700;color:#9fc4c0}
+.sb-link.active .n{background:var(--accent-primary);color:#fff}
+.sb-link.sub{padding-left:22px;font-size:12.5px}
+.sb-link.sub .n{background:transparent;font-size:10px;color:#7f97ab}
+
+main{margin-left:var(--sidebar-w);min-height:100vh}
+.wrap{max-width:var(--content-max);margin:0 auto;padding:40px 32px 100px}
+section{margin-bottom:56px;scroll-margin-top:80px}
+.sec-head{margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border-default)}
+.sec-kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-primary-mid);margin-bottom:6px;display:block}
+.sec-head h2{font-size:24px;margin:0 0 6px}
+.sec-head .lede{color:var(--text-secondary);font-size:15px;margin:0;max-width:70ch}
+.card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:22px;box-shadow:var(--shadow-resting);transition:box-shadow .3s}
+.card:hover{box-shadow:var(--shadow-hover)}
+
+.hero{background:var(--hero-gradient);border-radius:20px;padding:48px 40px;color:#eaf1f6;position:relative;overflow:hidden;box-shadow:0 20px 40px -10px rgba(22,59,53,.4);margin-bottom:56px}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(46,125,118,.2) 0%,transparent 60%);pointer-events:none}
+.hero .kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-secondary);margin-bottom:12px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,3.5vw,34px);color:#fff;margin-bottom:8px;line-height:1.35;position:relative;z-index:1}
+.hero .en{font-family:var(--font-en);font-style:italic;font-size:16px;color:#a9c1d2;margin-bottom:20px;position:relative;z-index:1}
+.hero p{color:#c9d8e4;font-size:15.5px;max-width:70ch;margin-bottom:16px;position:relative;z-index:1}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 20px;position:relative;z-index:1}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.chip{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#dce8f0}
+
+.callout{padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;margin:16px 0;line-height:1.7}
+.callout-info{background:var(--accent-primary-soft);border-left:4px solid var(--accent-primary)}
+.callout-info b{color:var(--accent-primary)}
+.callout-warn{background:var(--danger-soft);border-left:4px solid var(--danger)}
+.callout-warn b{color:var(--danger)}
+.callout-success{background:var(--success-soft);border-left:4px solid var(--success)}
+.callout-success b{color:var(--success)}
+.callout-amber{background:var(--accent-secondary-soft);border-left:4px solid var(--accent-secondary)}
+.callout-amber b{color:var(--accent-secondary)}
+.callout-purple{background:var(--purple-soft);border-left:4px solid var(--purple)}
+.callout-purple b{color:var(--purple)}
+
+.status-pill{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.st-ai{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.st-researcher{background:var(--accent-primary-soft);color:var(--accent-primary)}
+.st-source{background:var(--success-soft);color:var(--success)}
+.st-validated{background:var(--success);color:#fff}
+.st-rejected{background:var(--bg-tertiary);color:var(--text-secondary)}
+.st-unverified{background:var(--danger-soft);color:var(--danger)}
+.st-configured{background:var(--accent-primary);color:#fff}
+.st-provisional{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.st-awaiting{background:var(--danger-soft);color:var(--danger)}
+.st-approved{background:var(--success);color:#fff}
+.st-na{background:var(--bg-tertiary);color:var(--text-secondary);text-decoration:line-through}
+.st-sim{background:var(--purple-soft);color:var(--purple)}
+
+/* Transformation table */
+.transform-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:16px 0}
+.transform-table th{background:var(--bg-tertiary);padding:10px 12px;text-align:left;font-family:var(--font-ui);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:1px solid var(--border-default)}
+.transform-table td{padding:10px 12px;border-bottom:1px solid var(--border-default);vertical-align:top}
+.transform-table tr:last-child td{border-bottom:none}
+
+/* Concept boundaries */
+.concept-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:16px 18px}
+.concept-card .cc-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-secondary);display:block;margin-bottom:4px}
+.concept-card b{display:block;font-size:14px;margin-bottom:6px}
+.concept-card p{font-size:12.5px;color:var(--text-secondary);margin:0;line-height:1.6}
+
+/* Readiness checklist */
+.readiness-list{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.readiness-item{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--bg-tertiary);border:1px solid transparent;border-radius:8px;cursor:pointer;transition:all .15s}
+.readiness-item:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary-mid)}
+.readiness-item.checked{background:var(--success-soft);border-color:var(--success)}
+.readiness-item input{width:17px;height:17px;margin-top:3px;accent-color:var(--accent-primary);cursor:pointer;flex:0 0 auto}
+.readiness-item span{font-size:13px;flex:1}
+.readiness-item.checked span{color:var(--success);text-decoration:line-through}
+.readiness-summary{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--bg-tertiary);border-radius:10px;margin-top:14px}
+.readiness-summary .rs-num{font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--accent-primary)}
+.readiness-summary .rs-label{flex:1}
+.readiness-summary .rs-label b{display:block;font-size:14px}
+.readiness-summary .rs-label span{font-size:12px;color:var(--text-secondary)}
+.readiness-summary.ready{background:var(--success-soft)}
+.readiness-summary.ready .rs-num{color:var(--success)}
+
+/* Corpus status legend */
+.legend-grid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+
+/* Extraction lab */
+.extraction-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center;justify-content:space-between}
+.src-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.src-card .sc-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--bg-tertiary);cursor:pointer}
+.src-card .sc-head b{font-family:var(--font-mono);font-size:12.5px;color:var(--accent-primary)}
+.src-card .sc-head .sc-title{flex:1;font-size:13px;color:var(--text-secondary)}
+.src-card .sc-head .sc-actions{display:flex;gap:4px}
+.src-card .sc-head .sc-actions button{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:4px;width:24px;height:24px;font-size:14px;cursor:pointer;line-height:1}
+.src-card .sc-head .sc-actions button:hover{background:var(--danger-soft)}
+.src-card .sc-body{display:none;padding:16px}
+.src-card.open .sc-body{display:block}
+.src-card .sc-body .field-row{display:grid;grid-template-columns:160px 1fr;gap:10px;padding:6px 0;align-items:start}
+.src-card .sc-body .field-row label{font-family:var(--font-ui);font-size:11.5px;font-weight:600;color:var(--accent-primary);padding-top:6px}
+.src-card .sc-body .field-row input,.src-card .sc-body .field-row textarea,.src-card .sc-body .field-row select{width:100%;padding:6px 10px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-tertiary);color:var(--text-primary);font-family:var(--font-bn);font-size:12.5px}
+.src-card .sc-body .field-row textarea{min-height:44px;resize:vertical}
+@media(max-width:640px){.src-card .sc-body .field-row{grid-template-columns:1fr}}
+
+/* Cluster builder */
+.cluster-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+@media(max-width:900px){.cluster-grid{grid-template-columns:1fr}}
+.cluster-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:0;overflow:hidden}
+.cluster-card .cl-head{padding:12px 14px;background:var(--bg-tertiary);display:flex;align-items:center;gap:10px;cursor:pointer}
+.cluster-card .cl-head b{font-family:var(--font-mono);font-size:11.5px;color:var(--accent-primary)}
+.cluster-card .cl-head .cl-name{flex:1;font-size:13.5px;font-weight:600}
+.cluster-card .cl-head .cl-toggle{color:var(--text-secondary);font-size:14px}
+.cluster-card .cl-body{display:none;padding:14px 16px}
+.cluster-card.open .cl-body{display:block}
+.cluster-card .cl-body .field-row{margin-bottom:10px}
+.cluster-card .cl-body .field-row label{display:block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:3px}
+.cluster-card .cl-body .field-row textarea,.cluster-card .cl-body .field-row input,.cluster-card .cl-body .field-row select{width:100%;padding:6px 10px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-tertiary);color:var(--text-primary);font-family:var(--font-bn);font-size:12.5px}
+.cluster-card .cl-body .field-row textarea{min-height:50px;resize:vertical}
+.cluster-card .cl-sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cluster-card .cl-sources label{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid var(--border-default);border-radius:5px;font-size:11.5px;background:var(--bg-tertiary);cursor:pointer}
+.cluster-card .cl-sources input{accent-color:var(--accent-primary);width:13px;height:13px;cursor:pointer}
+
+/* Concept map */
+.map-svg-wrap{position:relative;background:var(--bg-tertiary);border-radius:10px;padding:20px;overflow-x:auto}
+.map-svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.map-svg .map-node-group{cursor:pointer}
+.map-svg .map-node-group:hover .map-node-rect{filter:brightness(1.05);stroke-width:3}
+.map-svg .map-node-group.selected .map-node-rect{stroke-width:3;stroke:var(--accent-secondary)}
+.map-svg .map-node-rect{fill:var(--bg-secondary);stroke:var(--accent-primary-mid);stroke-width:2;transition:all .15s}
+.map-svg .map-node-title{font-family:var(--font-ui);font-size:12px;font-weight:700;fill:var(--text-primary);text-anchor:middle}
+.map-svg .map-node-sub{font-family:var(--font-ui);font-size:9.5px;fill:var(--text-secondary);text-anchor:middle}
+.map-svg .map-edge{stroke:var(--accent-primary-mid);stroke-width:1.5;fill:none}
+.map-svg .map-edge.dashed{stroke-dasharray:5 3;stroke:var(--text-secondary)}
+.map-svg .map-edge.dotted{stroke-dasharray:2 3;stroke:var(--accent-secondary)}
+.map-svg .map-edge-label{font-family:var(--font-ui);font-size:9px;fill:var(--text-secondary);text-anchor:middle;background:var(--bg-tertiary)}
+.map-svg .map-edge-label.unverified{fill:var(--danger);font-weight:700}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;font-family:var(--font-ui);color:var(--text-secondary);margin-top:10px;justify-content:center}
+.map-legend span{display:inline-flex;align-items:center;gap:4px}
+.map-legend .ml-line{display:inline-block;width:24px;height:2px;background:var(--accent-primary-mid)}
+.map-legend .ml-line.dashed{background:transparent;border-top:2px dashed var(--text-secondary)}
+.map-legend .ml-line.dotted{background:transparent;border-top:2px dotted var(--accent-secondary)}
+
+.map-detail{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:16px 18px;margin-top:14px;min-height:100px}
+.map-detail.empty{color:var(--text-secondary);font-size:13px;font-style:italic;display:grid;place-items:center}
+.map-detail h4{font-size:14px;margin-bottom:8px}
+.map-detail .md-row{display:flex;gap:10px;margin-bottom:6px;font-size:12.5px}
+.map-detail .md-key{font-family:var(--font-ui);font-weight:700;color:var(--accent-primary);min-width:110px;text-transform:uppercase;font-size:10.5px;letter-spacing:.03em;padding-top:2px}
+.map-detail .md-val{flex:1;color:var(--text-primary)}
+
+/* Relationship list */
+.rel-row{background:var(--bg-tertiary);border-radius:8px;padding:10px 14px;margin-bottom:6px;display:flex;align-items:center;gap:10px;font-size:12.5px;flex-wrap:wrap}
+.rel-row .rr-from,.rel-row .rr-to{font-family:var(--font-ui);font-weight:700;color:var(--accent-primary)}
+.rel-row .rr-type{background:var(--bg-secondary);padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-size:11px;color:var(--accent-secondary);border:1px solid var(--border-default)}
+.rel-row .rr-status{margin-left:auto}
+
+/* Method/context matrix */
+.mx-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0}
+.mx-table th{background:var(--bg-tertiary);padding:8px 12px;text-align:left;font-family:var(--font-ui);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:1px solid var(--border-default)}
+.mx-table td{padding:8px 12px;border-bottom:1px solid var(--border-default);text-align:center;font-family:var(--font-mono)}
+.mx-table td:first-child{text-align:left;font-family:var(--font-bn)}
+.mx-table .empty-cell{color:var(--text-secondary);font-style:italic}
+
+/* Gap types */
+.gap-types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:800px){.gap-types{grid-template-columns:1fr}}
+.gap-type-card{background:var(--bg-secondary);border:2px solid var(--border-default);border-radius:12px;padding:16px;cursor:pointer;transition:all .15s}
+.gap-type-card:hover{border-color:var(--accent-primary-mid)}
+.gap-type-card.selected{border-color:var(--accent-primary);background:var(--accent-primary-soft)}
+.gap-type-card .gt-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-secondary);display:block;margin-bottom:6px}
+.gap-type-card b{display:block;font-size:14px;margin-bottom:6px}
+.gap-type-card p{font-size:12px;color:var(--text-secondary);margin:0;line-height:1.6}
+
+/* Gap statement test */
+.statement-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:800px){.statement-compare{grid-template-columns:1fr}}
+.stmt{background:var(--bg-secondary);border-radius:10px;padding:14px 16px}
+.stmt.bad{border:2px solid var(--danger);background:var(--danger-soft)}
+.stmt.good{border:2px solid var(--accent-secondary);background:var(--accent-secondary-soft)}
+.stmt .stmt-label{font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.stmt.bad .stmt-label{color:var(--danger)}
+.stmt.good .stmt-label{color:var(--accent-secondary)}
+.stmt blockquote{font-family:var(--font-en);font-style:italic;font-size:13px;line-height:1.6;margin:0;padding-left:10px;border-left:3px solid currentColor}
+
+/* Map explorer */
+.map-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.map-tab{font-family:var(--font-ui);font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--border-default);background:transparent;color:var(--text-secondary);cursor:pointer}
+.map-tab:hover{border-color:var(--accent-primary-mid)}
+.map-tab.active{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.map-panel{display:none}
+.map-panel.active{display:block;animation:fadeIn .2s ease}
+.map-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.map-filter{font-family:var(--font-ui);font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid var(--border-default);background:transparent;color:var(--text-secondary);cursor:pointer}
+.map-filter.active{background:var(--accent-primary-soft);color:var(--accent-primary);border-color:var(--accent-primary)}
+.map-node-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:700px){.map-node-grid{grid-template-columns:1fr}}
+.map-node-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;padding:12px 14px;cursor:pointer;transition:all .15s}
+.map-node-card:hover{border-color:var(--accent-primary-mid);box-shadow:var(--shadow-resting)}
+.map-node-card.selected{border-color:var(--accent-primary);background:var(--accent-primary-soft)}
+.map-node-card.hidden{display:none}
+.map-node-card b{display:block;font-size:13px;margin-bottom:4px}
+.map-node-card small{display:block;font-size:11.5px;color:var(--text-secondary);line-height:1.5}
+.map-node-card .mn-status{margin-top:8px}
+
+/* R code */
+.codebox{position:relative;margin:14px 0}
+.codebox .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);color:#cfe0ec;border-radius:6px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;padding:4px 10px;cursor:pointer;z-index:2}
+.codebox .copy-btn:hover{background:rgba(255,255,255,.26);color:#fff}
+.codebox .copy-btn.copied{background:var(--accent-primary-mid);border-color:var(--accent-primary-mid);color:#fff}
+pre.code{margin:0;background:#0d1a2b;color:#d7e3ec;border-radius:10px;padding:18px;font-family:var(--font-mono);font-size:12.5px;line-height:1.7;overflow-x:auto;border:1px solid #14314b;white-space:pre}
+pre.code .cmt{color:#7fa3bd}
+
+/* Prompt lab */
+.prompt-lab{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:20px;margin:16px 0}
+.prompt-lab .pl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.prompt-lab .pl-title{font-family:var(--font-ui);font-size:14px;font-weight:700}
+.prompt-lab .pl-badge{font-family:var(--font-ui);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--accent-secondary-soft);color:var(--accent-secondary);text-transform:uppercase;letter-spacing:.05em}
+.prompt-box{position:relative}
+.prompt-box .copy-btn{position:absolute;top:10px;right:10px;background:var(--bg-secondary);border:1px solid var(--accent-primary-mid);color:var(--accent-primary);border-radius:6px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;padding:4px 10px;cursor:pointer;z-index:2}
+.prompt-box .copy-btn:hover{background:var(--accent-primary-soft)}
+.prompt-box .copy-btn.copied{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+pre.prompt{margin:0;background:var(--accent-primary-soft);border:1px solid var(--accent-primary-mid);border-left:4px solid var(--accent-primary);border-radius:8px;padding:16px 18px;font-family:var(--font-mono);font-size:12px;line-height:1.7;color:var(--text-primary);white-space:pre-wrap;word-break:break-word;max-height:460px;overflow:auto}
+[data-theme="dark"] pre.prompt{background:var(--bg-tertiary)}
+
+/* Verification */
+.ver-radio-group{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.ver-radio{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--bg-tertiary);border:1px solid transparent;border-radius:8px;cursor:pointer;transition:all .15s}
+.ver-radio:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary-mid)}
+.ver-radio.checked{background:var(--accent-primary-soft);border-color:var(--accent-primary)}
+.ver-radio input{margin-top:3px;accent-color:var(--accent-primary);width:16px;height:16px;cursor:pointer;flex:0 0 auto}
+.ver-radio span{font-size:13px}
+
+.audit-list{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.audit-item{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:6px;cursor:pointer;font-size:12.5px;transition:all .15s}
+.audit-item:hover{border-color:var(--accent-primary-mid)}
+.audit-item.checked{background:var(--success-soft);border-color:var(--success)}
+.audit-item input{width:15px;height:15px;margin-top:3px;accent-color:var(--accent-primary);cursor:pointer;flex:0 0 auto}
+.audit-item.checked span{color:var(--success)}
+
+/* Deliverables */
+.deliv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+@media(max-width:800px){.deliv-grid{grid-template-columns:1fr}}
+.deliv-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;padding:14px 16px}
+.deliv-card .dv-key{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-secondary);display:block;margin-bottom:4px}
+.deliv-card b{display:block;font-size:13.5px;margin-bottom:4px}
+.deliv-card p{font-size:12px;color:var(--text-secondary);margin:0;line-height:1.5}
+
+/* Two workflow comparison */
+.wf-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:800px){.wf-compare{grid-template-columns:1fr}}
+.wf-panel{background:var(--bg-secondary);border:2px solid var(--border-default);border-radius:12px;padding:18px}
+.wf-panel.funnel{border-color:var(--accent-primary)}
+.wf-panel.broader{border-color:var(--accent-secondary)}
+.wf-panel .wf-label{font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.wf-panel.funnel .wf-label{color:var(--accent-primary)}
+.wf-panel.broader .wf-label{color:var(--accent-secondary)}
+.wf-panel h4{font-size:14px;margin-bottom:10px}
+.wf-panel ol{font-size:12.5px;padding-left:22px;line-height:1.9;margin:0}
+.wf-panel ol li{margin-bottom:4px}
+.wf-panel ol li.current{background:var(--accent-primary-soft);padding:2px 6px;border-radius:4px;font-weight:600;color:var(--accent-primary)}
+.wf-panel.broader ol li.current{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+
+/* Handoff */
+.handoff{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--forest-mid) 100%);color:#fff;border-radius:var(--radius-card);padding:32px;margin:40px 0}
+.handoff h3{color:#fff;font-size:20px;margin-bottom:8px}
+.handoff p{color:rgba(255,255,255,.9);font-size:14px;max-width:70ch}
+.handoff .ho-output{background:rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:13.5px}
+.handoff .ho-output b{color:#fff}
+.handoff a{color:#fff}
+
+footer{border-top:1px solid var(--border-default);padding-top:24px;margin-top:40px;font-size:13px;color:var(--text-secondary)}
+#toTop{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--accent-primary);color:#fff;border:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transition:all .2s;z-index:700;box-shadow:var(--shadow-hover);font-size:18px}
+#toTop.show{opacity:1;visibility:visible}
+.theme-toggle{background:transparent;border:1px solid var(--border-default);color:var(--text-primary);border-radius:6px;padding:6px 10px;font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:24px;width:100%;justify-content:center;transition:all .2s}
+.theme-toggle:hover{background:rgba(255,255,255,.1)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1024px){
+  #sidebar{transform:translateX(-100%);width:280px}
+  #sidebar.open{transform:translateX(0)}
+  #mobilebar{display:flex}
+  main{margin-left:0;padding-top:58px}
+  .wrap{padding:24px 20px 80px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .g2,.g3{grid-template-columns:1fr}
+  .hero{padding:32px 20px}
+  .hero h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progressbar"></div>
+
+<div id="mobilebar">
+  <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+  <div class="mb-title">Stage 6 — Literature Mapping</div>
+</div>
+<div id="sbOverlay"></div>
+
+<nav id="sidebar" aria-label="Primary">
+  <div class="sb-brand">
+    <div class="sb-mark">SLR</div>
+    <div class="sb-brand-txt">Master Course<span>Module 06 · Stage 6</span></div>
+  </div>
+  <div class="sb-label">LEARNING MODULES</div>
+  <a class="sb-link" href="index.html"><span class="n">⌂</span> Dashboard</a>
+  <a class="sb-link" href="01-foundations.html"><span class="n">01</span> Foundations</a>
+  <a class="sb-link" href="02-environment.html"><span class="n">02</span> Environment</a>
+  <a class="sb-link" href="03-stages-1-2.html"><span class="n">03</span> Stages 1–2</a>
+  <a class="sb-link" href="04-stages-3-4.html"><span class="n">04</span> Stages 3–4</a>
+  <a class="sb-link" href="05-stage-5-design-configuration.html"><span class="n">05</span> Stage 5</a>
+  <a class="sb-link active" href="06-stage-6-literature-mapping.html"><span class="n">06</span> Stage 6</a>
+  <a class="sb-link" href="07-r-lab.html"><span class="n">07</span> R Lab</a>
+  <a class="sb-link" href="08-governance-ethics.html"><span class="n">08</span> Governance</a>
+  <a class="sb-link" href="09-checklist.html"><span class="n">09</span> Checklist</a>
+
+  <div class="sb-label">এই মডিউলে</div>
+  <a class="sb-link sub" href="#s1"><span class="n">01</span> Introduction</a>
+  <a class="sb-link sub" href="#s2"><span class="n">02</span> Concept & Boundaries</a>
+  <a class="sb-link sub" href="#s3"><span class="n">03</span> Stage 5 Input</a>
+  <a class="sb-link sub" href="#s4"><span class="n">04</span> Extraction Lab</a>
+  <a class="sb-link sub" href="#s5"><span class="n">05</span> Thematic Clusters</a>
+  <a class="sb-link sub" href="#s6"><span class="n">06</span> Conceptual Relationships</a>
+  <a class="sb-link sub" href="#s7"><span class="n">07</span> Debates</a>
+  <a class="sb-link sub" href="#s8"><span class="n">08</span> Method & Context</a>
+  <a class="sb-link sub" href="#s9"><span class="n">09</span> Evidence & Gaps</a>
+  <a class="sb-link sub" href="#s10"><span class="n">10</span> Map Builder</a>
+  <a class="sb-link sub" href="#s11"><span class="n">11</span> R Lab & Verification</a>
+  <a class="sb-link sub" href="#s12"><span class="n">12</span> Example & Handoff</a>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="kicker">Module 06 · Stage 6</div>
+  <h1>Stage 6 — Literature Mapping</h1>
+  <div class="en">From collected sources to a structured, source-linked map.</div>
+  <p>Stage 5-এ আপনি একটি approved Review Configuration তৈরি করেছেন। Stage 6-এ সেই configuration ব্যবহার করে <strong>আবিষ্কৃত ও screened literature</strong>-কে একটি structured, source-linked Literature Map-এ রূপান্তর করবেন।</p>
+  <p style="color:#fff;font-weight:500"><strong>মনে রাখবেন:</strong> Literature Mapping ≠ Final Synthesis ≠ Research Gap Confirmation। এগুলো তিনটি আলাদা analytical operation।</p>
+  <div class="hero-actions">
+    <a href="#s2" class="btn btn-primary">Begin with the boundaries →</a>
+    <a href="#s10" class="btn btn-ghost">Jump to Map Builder</a>
+  </div>
+  <div class="hero-chips">
+    <span class="chip">Source-grounded extraction</span>
+    <span class="chip">Multi-label clusters</span>
+    <span class="chip">Candidate ≠ validated</span>
+    <span class="chip">3 gap types</span>
+    <span class="chip">Two workflow structures</span>
+  </div>
+</header>
+
+<!-- SECTION 01: INTRODUCTION -->
+<section id="s1">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 01</div>
+    <h2>Introduction — From Literature Collection to Literature Map</h2>
+    <p class="lede">একগুচ্ছ আলাদা source থেকে structured, analytical map-এ রূপান্তর।</p>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h4 style="font-size:15px;margin-bottom:10px">Transformation</h4>
+    <div style="overflow-x:auto">
+      <table class="transform-table">
+        <thead><tr><th>Literature Collection</th><th>Literature Mapping</th></tr></thead>
+        <tbody>
+          <tr><td>অনেকগুলো individual sources</td><td>সংগঠিত literature clusters</td></tr>
+          <tr><td>বিচ্ছিন্ন summaries</td><td>Cross-source patterns</td></tr>
+          <tr><td>Individual concepts</td><td>Conceptual relationships</td></tr>
+          <tr><td>আলাদা theoretical arguments</td><td>Theoretical debates</td></tr>
+          <tr><td>পৃথক research methods</td><td>Methodological patterns</td></tr>
+          <tr><td>Individual contexts</td><td>Comparative contextual coverage</td></tr>
+          <tr><td>Unresolved questions</td><td>Potential evidence / research gaps</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Illustrative scenario (not a required corpus size):</b>
+    <p style="margin:8px 0 0;font-size:13.5px">ধরা যাক একজন researcher ৮০টি relevant source সংগ্রহ করেছেন। তিনি প্রতিটি source-এর আলাদা summary তৈরি করলেন — কিন্তু এখনো তিনি জানেন না:</p>
+    <ul style="margin:8px 0 0;padding-left:22px;font-size:13px">
+      <li>কোন sources একই বিষয় আলোচনা করছে?</li>
+      <li>কোন theoretical perspectives একে অপরের সাথে দ্বিমত করছে?</li>
+      <li>কোন context বেশি গবেষিত?</li>
+      <li>কোন method বেশি ব্যবহৃত?</li>
+      <li>কোন relationship নিয়ে পর্যাপ্ত আলোচনা আছে?</li>
+    </ul>
+    <p style="margin:8px 0 0;font-size:13px">এই তথ্যগুলো সংগঠিত করার প্রক্রিয়াই Literature Mapping। <em>৮০ সংখ্যাটি কেবল illustrative — কোনো minimum নয়।</em></p>
+  </div>
+</section>
+
+<!-- SECTION 02: CONCEPT & BOUNDARIES -->
+<section id="s2">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 02</div>
+    <h2>Literature Mapping: Concept and Boundaries</h2>
+    <p class="lede">চারটি পৃথক analytical operation — এগুলো গুলিয়ে ফেলা সবচেয়ে বড় ভুল।</p>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="concept-card">
+      <span class="cc-num">01</span>
+      <b>Literature Discovery</b>
+      <p>প্রাসঙ্গিক literature খুঁজে বের করা এবং সম্ভাব্য source সংগ্রহ করা।</p>
+    </div>
+    <div class="concept-card">
+      <span class="cc-num">02</span>
+      <b>Literature Screening</b>
+      <p>নির্ধারিত eligibility criteria অনুযায়ী records ও full texts-এর relevance পরীক্ষা।</p>
+    </div>
+    <div class="concept-card">
+      <span class="cc-num">03</span>
+      <b>Literature Mapping</b>
+      <p>Screened literature-কে concepts, themes, debates, methods, contexts ও evidence patterns অনুযায়ী সংগঠিত করা।</p>
+    </div>
+    <div class="concept-card">
+      <span class="cc-num">04</span>
+      <b>Literature Synthesis</b>
+      <p>উপযুক্ত analytical approach অনুযায়ী evidence ও arguments একত্রে ব্যাখ্যা করা এবং review question-এর উত্তর তৈরি করা।</p>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ এগুলো rigid, একবারে-শেষ-হয়ে-যাওয়া ধাপ নয়।</b> বাস্তব systematic review-তে কিছু কাজ iterative বা overlapping হতে পারে। কিন্তু এরা <em>পৃথক analytical operations</em> — conceptualভাবে গুলিয়ে ফেলা যাবে না।
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Preliminary Map vs Validated Synthesis — এই পেজের সবচেয়ে গুরুত্বপূর্ণ safeguard</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:50%">Preliminary Literature Map</th><th>Validated Synthesis</th></tr></thead>
+      <tbody>
+        <tr><td>Candidate themes</td><td>Verified thematic structure</td></tr>
+        <tr><td>AI-suggested relationships</td><td>Source-supported relationships</td></tr>
+        <tr><td>Initial source grouping</td><td>Inspected and justified classification</td></tr>
+        <tr><td>Possible debate</td><td>Actual competing arguments checked in sources</td></tr>
+        <tr><td>Candidate gap</td><td>Literature coverage পরীক্ষা করে justified gap claim</td></tr>
+        <tr><td>Provisional interpretation</td><td>Evidence-based synthesis with limitations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-danger callout-warn" style="margin-top:14px">
+    <b>⚠️</b> একটি polished diagram কখনোই evidence verification-এর বিকল্প নয়।
+  </div>
+</section>
+
+<!-- SECTION 03: STAGE 5 INPUT & CORPUS -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 03</div>
+    <h2>Stage 5 Input & Literature Corpus</h2>
+    <p class="lede">Stage 6 শুরু হবে Stage 5-এর approved output থেকে।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">Stage 6 Readiness Check</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">নিচের control-গুলো <em>আপনার বর্তমান project status</em>-এর জন্য — default status কোনো completed research কাজ বোঝায় না।</p>
+
+  <div class="card">
+    <div class="readiness-list" id="readinessList">
+      <label class="readiness-item"><input type="checkbox" data-ready="question"><span>Approved research question available</span></label>
+      <label class="readiness-item"><input type="checkbox" data-ready="config"><span>Review configuration documented</span></label>
+      <label class="readiness-item"><input type="checkbox" data-ready="ec"><span>Eligibility criteria documented</span></label>
+      <label class="readiness-item"><input type="checkbox" data-ready="log"><span>Search log available</span></label>
+      <label class="readiness-item"><input type="checkbox" data-ready="records"><span>Screened records available</span></label>
+      <label class="readiness-item"><input type="checkbox" data-ready="ft"><span>Full-text inspection status recorded</span></label>
+      <label class="readiness-item"><input type="checkbox" data-ready="extraction"><span>Extraction fields prepared</span></label>
+    </div>
+    <div class="readiness-summary" id="readinessSummary">
+      <span class="rs-num" id="rsNum">0/7</span>
+      <div class="rs-label"><b id="rsTitle">Preparation incomplete</b><span id="rsDesc">7টি preparation item এখনো check করা হয়নি।</span></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">Corpus Status — প্রতিটি source record-এর status</h3>
+  <div class="card">
+    <div class="legend-grid">
+      <span class="status-pill st-researcher">Retrieved</span>
+      <span class="status-pill st-researcher">Deduplicated</span>
+      <span class="status-pill st-ai">Title/Abstract Screened</span>
+      <span class="status-pill st-ai">Full Text Requested</span>
+      <span class="status-pill st-source">Full Text Inspected</span>
+      <span class="status-pill st-validated">Included</span>
+      <span class="status-pill st-rejected">Excluded</span>
+      <span class="status-pill st-awaiting">Awaiting Decision</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:10px 0 0"><em>Title বা abstract পাওয়া মানেই full text inspected নয়। Extraction-এ এই পার্থক্য স্পষ্ট রাখুন।</em></p>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">Corpus Metadata Fields</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:26%">Field</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Source ID</td><td>Unique identifier</td></tr>
+        <tr><td>Author(s)</td><td>Bibliographic identity</td></tr>
+        <tr><td>Year</td><td>Publication year</td></tr>
+        <tr><td>Title</td><td>Full title</td></tr>
+        <tr><td>Source type</td><td>Article, book, chapter, report ইত্যাদি</td></tr>
+        <tr><td>DOI / URL</td><td>Persistent identifier বা source link</td></tr>
+        <tr><td>Journal / Publisher</td><td>Publication venue</td></tr>
+        <tr><td>Context</td><td>Country, region বা setting</td></tr>
+        <tr><td>Method</td><td>Source-এ ব্যবহৃত method</td></tr>
+        <tr><td>Full-text status</td><td>Inspected / unavailable / pending</td></tr>
+        <tr><td>Eligibility</td><td>Include / exclude / uncertain</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 04: EXTRACTION LAB -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 04</div>
+    <h2>Literature Extraction Laboratory</h2>
+    <p class="lede">Source-grounded extraction — AI summary নয়।</p>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ AI summary নয়, source-grounded extraction।</b> যদি AI PDF থেকে কোনো finding extract করে, researcher-কে সংশ্লিষ্ট passage বা page reference পরীক্ষা করতে হবে। Extraction এবং Mapping দুটো <em>আলাদা operation</em>।
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Structured Extraction Template</h3>
+  <div class="card">
+    <div class="extraction-toolbar">
+      <div style="font-family:var(--font-ui);font-size:12px;color:var(--text-secondary)">
+        <span id="srcCount">0</span> source record(s) ·
+        <span class="status-pill st-sim">SIMULATED placeholders — replace with real records</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="addSourceBtn" type="button">+ Add source record</button>
+    </div>
+    <div id="srcList"></div>
+    <p style="font-size:12px;color:var(--text-secondary);margin:12px 0 0"><em>প্রতিটি field-এ "Not stated / Not available in supplied material" একটি বৈধ মান।</em></p>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">Extraction Workflow</h3>
+  <div class="wf-steps" style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px">1</span><div style="font-size:13px"><b>Bibliographic identity যাচাই</b></div></div>
+    <div style="display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px">2</span><div style="font-size:13px"><b>Full text বা নির্ভরযোগ্য source content সংগ্রহ</b></div></div>
+    <div style="display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px">3</span><div style="font-size:13px"><b>Research purpose, concepts, methods ও context extract</b></div></div>
+    <div style="display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px">4</span><div style="font-size:13px"><b>Author's claims ও AI interpretation আলাদা রাখা</b></div></div>
+    <div style="display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px">5</span><div style="font-size:13px"><b>Relevant page / passage record করা</b></div></div>
+    <div style="display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px">6</span><div style="font-size:13px"><b>Researcher extracted fields পরীক্ষা করবেন</b></div></div>
+    <div style="display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px">7</span><div style="font-size:13px"><b>Approved extraction table-এ অন্তর্ভুক্ত করা</b></div></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">AI Prompt — Source-Grounded Literature Extraction</h3>
+  <div class="prompt-lab">
+    <div class="pl-header">
+      <div class="pl-title">Prompt · Source-Grounded Extraction</div>
+      <div class="pl-badge">Copy-Paste Ready</div>
+    </div>
+    <div class="prompt-box">
+      <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">You are assisting with Stage 6 — Literature Mapping.
+
+I will provide an actual scholarly source, its full text, or relevant inspected excerpts.
+
+Extract information only from the material provided.
+
+For each source, identify:
+
+1. Bibliographic information available in the source.
+2. Research purpose.
+3. Research question or central inquiry, if identifiable.
+4. Core concepts and their definitions.
+5. Theoretical or conceptual framework.
+6. Research design and methodology.
+7. Data and evidence used.
+8. Geographic and institutional context.
+9. Main arguments or findings.
+10. Limitations acknowledged by the author.
+11. Relevance to the approved review question.
+12. Potential thematic cluster.
+13. Potential relationship to other concepts or debates.
+14. Exact page or section location supporting each important extraction.
+
+RULES:
+
+- Do not invent missing bibliographic details.
+- Do not infer a method that the source does not identify.
+- Do not convert an author's interpretation into an established empirical fact.
+- Distinguish direct source statements from your analytical classification.
+- Mark unavailable information as "Not stated / Not available in supplied material."
+- Identify uncertainty and ambiguity.
+- Do not invent page numbers, quotations, findings, or limitations.
+- If only an abstract is supplied, state that the extraction is abstract-based and incomplete.
+
+Return a structured extraction table.
+
+End with a list of fields requiring human verification.
+
+Do not declare a literature gap from a single source.</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: CLUSTERS -->
+<section id="s5">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 05</div>
+    <h2>Thematic Cluster Identification</h2>
+    <p class="lede">একটি source একাধিক cluster-এ থাকতে পারে — mutually exclusive classification নয়।</p>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Thematic cluster কী?</b> এমন একটি group of sources, যেগুলো একটি shared analytical concern, topic, process বা phenomenon নিয়ে আলোচনা করে। Cluster-এর <em>inclusion criteria ও analytical meaning</em> researcher-কে নির্ধারণ করতে হবে — AI শুধু প্রস্তাব করতে পারে।
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Candidate Thematic Clusters (Bangladesh example)</h3>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">নিচের cluster-গুলো <em>illustrative groupings</em> — এরা Bangladesh-এর বাস্তব literature-এ সমানভাবে বিদ্যমান বা পরস্পরের সঙ্গে empirically connected — এমন দাবি নয়।</p>
+
+  <div class="cluster-grid" id="clusterGrid"></div>
+
+  <div class="callout callout-warn" style="margin-top:14px">
+    <b>⚠️ Multi-label classification:</b> একটি study একই সঙ্গে Environmental displacement, Adaptation governance এবং Local political institutions — তিনটি cluster-এর জন্য relevant হতে পারে। তাই classification model-এ <strong>multi-label assignment</strong> রাখা হয়েছে। জোর করে mutually exclusive cluster বানাবেন না।
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">Cluster Classification Matrix — প্রতিটি cluster-এর জন্য</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:22%">Field</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Cluster ID</td><td>CL-01, CL-02 ইত্যাদি</td></tr>
+        <tr><td>Cluster name</td><td>Analytical label</td></tr>
+        <tr><td>Definition</td><td>কোন ধরনের source অন্তর্ভুক্ত হবে</td></tr>
+        <tr><td>Inclusion logic</td><td>কেন source এই cluster-এ যাবে</td></tr>
+        <tr><td>Exclusion logic</td><td>কোন source এই cluster-এ যাবে না</td></tr>
+        <tr><td>Source IDs</td><td>সংশ্লিষ্ট source records</td></tr>
+        <tr><td>Supporting passages</td><td>Source-এ relevant evidence location</td></tr>
+        <tr><td>Confidence</td><td>Preliminary / reviewed / validated</td></tr>
+        <tr><td>Overlap</td><td>অন্য cluster-এর সঙ্গে সম্পর্ক</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">AI Prompt — Candidate Cluster Identification</h3>
+  <div class="prompt-lab">
+    <div class="pl-header">
+      <div class="pl-title">Prompt · Candidate Cluster Identification</div>
+      <div class="pl-badge">Copy-Paste Ready</div>
+    </div>
+    <div class="prompt-box">
+      <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">You are assisting with Stage 6 — Thematic Cluster Identification.
+
+Use ONLY the supplied, inspected extraction records.
+
+Propose candidate thematic clusters that could organise the inspected sources.
+
+For each proposed cluster, provide:
+
+1. Proposed cluster name.
+2. Working definition (what kind of sources belong here).
+3. Inclusion logic (why a source would be assigned).
+4. Exclusion logic (what does NOT belong).
+5. Candidate source IDs from the supplied extraction records.
+6. Any overlapping clusters.
+7. Confidence status: Preliminary / Reviewed / Validated.
+8. Explicit note that source assignment remains PROVISIONAL until a human inspects the source.
+
+RULES:
+
+- Do not invent sources or source IDs.
+- Do not force mutually exclusive classification; a source may belong to multiple clusters.
+- Do not present candidate clusters as established themes.
+- Do not invent supporting passages.
+- Mark every cluster as PROVISIONAL.
+- Do not claim empirical importance from cluster size.
+
+Return a structured cluster table.</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06: CONCEPTUAL RELATIONSHIPS -->
+<section id="s6">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 06</div>
+    <h2>Conceptual Relationship Mapping</h2>
+    <p class="lede">Concepts-এর মধ্যে সম্পর্ক কী? এবং সেটি কার দাবি — author-এর, নাকি analyst-এর?</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">Relationship Types</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:22%">Relationship</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><b>Defines</b></td><td>একটি concept অন্যটিকে সংজ্ঞায়িত বা operationalise করে</td></tr>
+        <tr><td><b>Influences</b></td><td>একটি factor অন্যটির ওপর প্রভাব ফেলে — source support প্রয়োজন</td></tr>
+        <tr><td><b>Mediates</b></td><td>একটি process relationship ব্যাখ্যা বা মধ্যস্থতা করে</td></tr>
+        <tr><td><b>Conditions</b></td><td>একটি context বা condition relationship-এর ধরন পরিবর্তন করে</td></tr>
+        <tr><td><b>Contradicts</b></td><td>দুটি source বা theory ভিন্ন দাবি করে</td></tr>
+        <tr><td><b>Overlaps</b></td><td>দুটি concept-এর scope আংশিকভাবে overlap করে</td></tr>
+        <tr><td><b>Contextualises</b></td><td>একটি concept-কে নির্দিষ্ট context-এ স্থাপন করে</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Diagram-এ arrow আঁকা মানেই causal relationship প্রতিষ্ঠিত নয়।</b> Arrow-এর meaning স্পষ্টভাবে label করতে হবে, এবং প্রতিটি relationship-এর supporting source উল্লেখ করতে হবে।
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Interactive Concept Map — Click any node</h3>
+  <div class="map-svg-wrap">
+    <svg class="map-svg" viewBox="0 0 720 440" role="img" aria-label="Candidate conceptual map — illustrative, not empirically validated">
+      <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+          <polygon points="0 0, 10 4, 0 8" fill="#4A8B82"/>
+        </marker>
+        <marker id="arrowhead-dash" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+          <polygon points="0 0, 10 4, 0 8" fill="#94A3B8"/>
+        </marker>
+      </defs>
+
+      <!-- Edges first (behind nodes) -->
+      <!-- EnvDispl -> LocalPolRel -->
+      <line class="map-edge dashed" x1="360" y1="100" x2="180" y2="220" marker-end="url(#arrowhead-dash)"/>
+      <text class="map-edge-label unverified" x="260" y="140">contextualises (unverified)</text>
+
+      <!-- EnvDispl -> AdaptGov -->
+      <line class="map-edge dashed" x1="360" y1="100" x2="540" y2="220" marker-end="url(#arrowhead-dash)"/>
+      <text class="map-edge-label unverified" x="460" y="140">contextualises (unverified)</text>
+
+      <!-- LocalPolRel -> AccessRes -->
+      <line class="map-edge" x1="180" y1="280" x2="300" y2="360" marker-end="url(#arrowhead)"/>
+      <text class="map-edge-label unverified" x="180" y="330">influences (unverified)</text>
+
+      <!-- AdaptGov -> AccessRes -->
+      <line class="map-edge" x1="540" y1="280" x2="420" y2="360" marker-end="url(#arrowhead)"/>
+      <text class="map-edge-label unverified" x="540" y="330">mediates (unverified)</text>
+
+      <!-- LocalPolRel <-> AdaptGov -->
+      <line class="map-edge dotted" x1="270" y1="250" x2="450" y2="250" marker-end="url(#arrowhead)"/>
+      <text class="map-edge-label unverified" x="360" y="245">overlaps (unverified)</text>
+
+      <!-- Nodes -->
+      <g class="map-node-group" data-node="env-displacement" tabindex="0" role="button">
+        <rect class="map-node-rect" x="260" y="50" width="200" height="60" rx="10"/>
+        <text class="map-node-title" x="360" y="78">Environmental Displacement</text>
+        <text class="map-node-sub" x="360" y="94">Candidate phenomenon</text>
+      </g>
+      <g class="map-node-group" data-node="local-politics" tabindex="0" role="button">
+        <rect class="map-node-rect" x="80" y="220" width="200" height="60" rx="10"/>
+        <text class="map-node-title" x="180" y="248">Local Political Relationships</text>
+        <text class="map-node-sub" x="180" y="264">Candidate mechanism</text>
+      </g>
+      <g class="map-node-group" data-node="adaptation-governance" tabindex="0" role="button">
+        <rect class="map-node-rect" x="440" y="220" width="200" height="60" rx="10"/>
+        <text class="map-node-title" x="540" y="248">Adaptation Governance</text>
+        <text class="map-node-sub" x="540" y="264">Institutional context</text>
+      </g>
+      <g class="map-node-group" data-node="access-resources" tabindex="0" role="button">
+        <rect class="map-node-rect" x="260" y="360" width="200" height="60" rx="10"/>
+        <text class="map-node-title" x="360" y="388">Access to Adaptation Resources</text>
+        <text class="map-node-sub" x="360" y="404">Candidate outcome</text>
+      </g>
+    </svg>
+    <div class="map-legend">
+      <span><span class="ml-line"></span> Direct influence / mediation</span>
+      <span><span class="ml-line dashed"></span> Contextualising</span>
+      <span><span class="ml-line dotted"></span> Overlap</span>
+      <span style="color:var(--danger);font-weight:600">All edges UNVERIFIED</span>
+    </div>
+  </div>
+
+  <div class="map-detail empty" id="mapDetail">Click a node above to see its details.</div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">Relationship Evidence Record</h3>
+  <div class="card">
+    <div id="relList"></div>
+    <div style="margin-top:10px;padding:10px 14px;background:var(--bg-tertiary);border-radius:6px;font-size:12px;color:var(--text-secondary)">
+      প্রতিটি relationship-এর সঙ্গে থাকতে হবে: <b>from concept, to concept, relationship type, source IDs, supporting passage, author's claim vs analyst inference, alternative explanation, evidence status</b>।
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 10px">AI Prompt — Conceptual Relationship Mapping</h3>
+  <div class="prompt-lab">
+    <div class="pl-header">
+      <div class="pl-title">Prompt · Conceptual Relationship Mapping</div>
+      <div class="pl-badge">Copy-Paste Ready</div>
+    </div>
+    <div class="prompt-box">
+      <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">Use only the supplied, inspected literature extraction records.
+
+Identify relationships among the concepts appearing in the sources.
+
+For each proposed relationship, provide:
+
+1. Source concept.
+2. Target concept.
+3. Relationship type:
+   - Defines
+   - Influences
+   - Mediates
+   - Conditions
+   - Contradicts
+   - Overlaps
+   - Contextualises
+4. Source ID(s).
+5. Supporting passage or page reference.
+6. Whether the relationship is explicitly stated by the author or inferred by the analyst.
+7. Alternative interpretation.
+8. Limitations and uncertainty.
+
+Important restrictions:
+
+- Do not invent causal relationships.
+- Do not treat co-occurrence as causation.
+- Do not infer that two concepts are synonymous merely because they appear together.
+- Distinguish an author's argument from the researcher's interpretation.
+- Mark relationships lacking source support as AI-generated suggestions or unverified assumptions.
+
+Produce:
+A. A concept relationship table.
+B. A text-based conceptual map.
+C. A list of relationships requiring further source inspection.
+
+Do not claim that the resulting map represents scholarly consensus.</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07: DEBATES -->
+<section id="s7">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 07</div>
+    <h2>Theoretical Debates & Competing Explanations</h2>
+    <p class="lede">শুধু দুটি source-এর wording আলাদা হলেই সেটি scholarly debate নয়।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">What Counts as a Debate?</h3>
+  <div class="card">
+    <p style="font-size:13.5px;margin:0 0 8px">একটি debate চিহ্নিত করতে হলে সাধারণত দেখতে হবে:</p>
+    <ul style="font-size:13px;padding-left:22px;line-height:1.9">
+      <li>ভিন্ন theoretical assumptions</li>
+      <li>ভিন্ন conceptual definitions</li>
+      <li>Competing causal explanations</li>
+      <li>ভিন্ন interpretation of evidence</li>
+      <li>Alternative normative positions</li>
+      <li>Methodological disagreement</li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:8px 0 0"><em>শুধু দুটি source-এর wording আলাদা হলেই scholarly debate নয়।</em></p>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Bangladesh Example — Candidate Debate-Generating Questions</h3>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px">এগুলো <em>researcher's inquiry prompts</em> — বাস্তবে কোন scholar কোন position নিয়েছেন, তা source inspection ছাড়া বলা যাবে না।</p>
+
+  <div class="card">
+    <div style="font-size:13px;line-height:1.9">
+      <p><b>Q1.</b> Environmental displacement কি মূলত environmental stress দিয়ে ব্যাখ্যা করা উচিত, নাকি broader socio-economic and political conditions-ও বিশ্লেষণে প্রয়োজন?</p>
+      <p><b>Q2.</b> Adaptation resource allocation কি institutional rules দিয়ে যথেষ্টভাবে ব্যাখ্যা করা যায়, নাকি local political relationships-ও পরীক্ষা করা প্রয়োজন?</p>
+      <p><b>Q3.</b> Vulnerability কি শুধু geographic exposure-এর বিষয়, নাকি social differentiation ও political access-ও গুরুত্বপূর্ণ analytical dimensions?</p>
+      <p style="margin-bottom:0"><b>Q4.</b> Climate mobility ও environmental displacement কি একই analytical category, নাকি তাদের conceptual boundary আলাদা রাখা দরকার?</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Debate Mapping Template</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:26%">Dimension</th><th>কী তুলনা করবে</th></tr></thead>
+      <tbody>
+        <tr><td>Debate ID</td><td>DB-01</td></tr>
+        <tr><td>Core question</td><td>কোন বিষয়ে disagreement?</td></tr>
+        <tr><td>Position A</td><td>প্রথম analytical position</td></tr>
+        <tr><td>Position B</td><td>বিকল্প analytical position</td></tr>
+        <tr><td>Theoretical assumptions</td><td>দুই position-এর underlying assumptions</td></tr>
+        <tr><td>Evidence used</td><td>কোন ধরনের evidence?</td></tr>
+        <tr><td>Methodological difference</td><td>গবেষণার পদ্ধতি কীভাবে আলাদা?</td></tr>
+        <tr><td>Context</td><td>কোন case বা setting?</td></tr>
+        <tr><td>Limitations</td><td>প্রতিটি position-এর সীমাবদ্ধতা</td></tr>
+        <tr><td>Source support</td><td>কোন source কোন position সমর্থন করে?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️</b> Debate matrix-এ কোনো fabricated scholar বা citation যোগ করবেন না। Position A / B-তে যেটা লেখা হবে, তা <em>source inspection-এর পর</em> verified হতে হবে।
+  </div>
+</section>
+
+<!-- SECTION 08: METHOD & CONTEXT -->
+<section id="s8">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 08</div>
+    <h2>Methodological & Contextual Mapping</h2>
+    <p class="lede">Research approach, research design, data collection method, analytical technique — আলাদা fields।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">Methodological Matrix</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:28%">Dimension</th><th>Classification options</th></tr></thead>
+      <tbody>
+        <tr><td>Research approach</td><td>Qualitative / Quantitative / Mixed / Theoretical</td></tr>
+        <tr><td>Research design</td><td>Case study / Comparative / Survey / Historical / ...</td></tr>
+        <tr><td>Data type</td><td>Primary / Secondary / Mixed</td></tr>
+        <tr><td>Evidence type</td><td>Interview / Survey / Document / Dataset / Observation</td></tr>
+        <tr><td>Analytical technique</td><td>Thematic / Statistical / Discourse / Historical / ...</td></tr>
+        <tr><td>Unit of analysis</td><td>Individual / Household / Institution / State / Document</td></tr>
+        <tr><td>Time orientation</td><td>Cross-sectional / Longitudinal / Historical</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ চারটি category আলাদা রাখুন:</b>
+    <ul style="margin:6px 0 0;padding-left:22px;font-size:13px">
+      <li><b>Qualitative</b> = Research approach</li>
+      <li><b>Comparative case study</b> = Research design</li>
+      <li><b>Semi-structured interview</b> = Data collection method</li>
+      <li><b>Thematic analysis</b> = Analytical technique</li>
+    </ul>
+    <p style="margin:6px 0 0;font-size:12.5px">সব source এই তথ্য প্রকাশ করে না। না-থাকলে <code style="font-family:var(--font-mono);font-size:11.5px">Not reported</code> লিখুন।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Contextual Mapping</h3>
+  <div class="card">
+    <ul style="font-size:13px;padding-left:22px;line-height:1.9;columns:2;column-gap:24px">
+      <li>Country</li>
+      <li>Region</li>
+      <li>Urban / rural setting</li>
+      <li>Coastal / riverine / inland</li>
+      <li>Institutional context</li>
+      <li>Population / community</li>
+      <li>Historical period</li>
+      <li>Policy environment</li>
+    </ul>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Context–Method Matrix</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">নিচের matrix আপনার extraction data থেকে compute করা হবে। ড্যাশের অর্থ <b>data অনুপস্থিত</b> — zero study নয়।</p>
+
+  <div class="card">
+    <div style="overflow-x:auto">
+      <table class="mx-table" id="methodContextMatrix">
+        <thead>
+          <tr><th>Context</th><th>Qualitative</th><th>Quantitative</th><th>Mixed</th><th>Not reported</th></tr>
+        </thead>
+        <tbody id="mcBody">
+          <tr><td>Global</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+          <tr><td>South Asia</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+          <tr><td>Bangladesh</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+          <tr><td>Other contexts</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-outline btn-sm" id="recalcMatrix" type="button" style="margin-top:10px">Recalculate from extraction data</button>
+    <p style="font-size:11.5px;color:var(--text-secondary);margin:8px 0 0"><em>Extraction table-এ method ও context fill করলে এই matrix auto-update হবে। Fill না করলে ড্যাশ থাকবে — সেটাই সঠিক।</em></p>
+  </div>
+</section>
+
+<!-- SECTION 09: EVIDENCE & GAPS -->
+<section id="s9">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 09</div>
+    <h2>Evidence Patterns, Limitations & Potential Gaps</h2>
+    <p class="lede">Pattern মানেই established research gap নয়। তিন ধরনের gap আলাদা রাখুন।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">তিন ধরনের Gap</h3>
+  <div class="gap-types">
+    <div class="gap-type-card" data-gap="evidence">
+      <span class="gt-num">Type 1</span>
+      <b>Potential Evidence Gap</b>
+      <p>বর্তমান collected corpus-এ কোনো বিষয়ে তথ্য বা source কম পাওয়া যাচ্ছে। এটি আরও search করার প্রয়োজন নির্দেশ করতে পারে।</p>
+    </div>
+    <div class="gap-type-card" data-gap="research">
+      <span class="gt-num">Type 2</span>
+      <b>Potential Research Gap</b>
+      <p>Scholarly literature-এ কোনো question, relationship, context বা explanation যথেষ্টভাবে addressed হয়নি বলে মনে হচ্ছে। এটি প্রতিষ্ঠা করতে broader discovery ও systematic validation প্রয়োজন।</p>
+    </div>
+    <div class="gap-type-card" data-gap="verified">
+      <span class="gt-num">Type 3</span>
+      <b>Verified Limitation in Reviewed Corpus</b>
+      <p>নির্ধারিত scope ও collected literature-এর মধ্যে নির্দিষ্ট limitation যথেষ্টভাবে documented হয়েছে। এটিও শুধু সেই defined corpus-এর বিষয়ে দাবি।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Gap Statement Quality Test</h3>
+  <div class="statement-compare">
+    <div class="stmt bad">
+      <div class="stmt-label">❌ Overclaimed — unacceptable</div>
+      <blockquote>"No research exists on local political relationships and adaptation resources in Bangladesh."</blockquote>
+    </div>
+    <div class="stmt good">
+      <div class="stmt-label">◐ Careful — still requires actual corpus</div>
+      <blockquote>"The currently collected and screened material appears to provide limited coverage of the relationship between local political processes and access to adaptation resources in the selected Bangladesh-focused literature. Further discovery, terminology checking and citation tracing are required before this can be treated as a research gap."</blockquote>
+    </div>
+  </div>
+  <div class="callout callout-warn">
+    <b>⚠️ দ্বিতীয় statement-টিও কেবল তখনই ব্যবহারযোগ্য, যখন বাস্তব corpus-এ এমন সীমিত coverage দেখা গেছে।</b> কোনো source সংগ্রহ না করলে এটিও কেবল একটি hypothetical wording example।
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Gap Validation Matrix</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:34%">Validation question</th><th>কেন প্রয়োজন</th></tr></thead>
+      <tbody>
+        <tr><td>Search coverage adequate?</td><td>Search সীমিত হলে gap claim দুর্বল</td></tr>
+        <tr><td>Multiple databases used?</td><td>এক database-এ literature বাদ পড়তে পারে</td></tr>
+        <tr><td>Alternative terminology checked?</td><td>একই বিষয় ভিন্ন শব্দে প্রকাশিত হতে পারে</td></tr>
+        <tr><td>Citation chaining performed?</td><td>Relevant older বা connected work বাদ পড়তে পারে</td></tr>
+        <tr><td>Grey literature relevant?</td><td>Scope অনুযায়ী policy ও institutional evidence বাদ পড়তে পারে</td></tr>
+        <tr><td>Geographic scope justified?</td><td>Bangladesh-only search থেকে global absence দাবি করা যায় না</td></tr>
+        <tr><td>Conceptual boundary clear?</td><td>ভুল concept definition false gap তৈরি করতে পারে</td></tr>
+        <tr><td>Competing explanations checked?</td><td>একটি tradition-এর literature বাদ পড়তে পারে</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">AI Prompt — Potential Research Gap Validation</h3>
+  <div class="prompt-lab">
+    <div class="pl-header">
+      <div class="pl-title">Prompt · Gap Validation</div>
+      <div class="pl-badge">Copy-Paste Ready</div>
+    </div>
+    <div class="prompt-box">
+      <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">You are assisting with critical literature mapping.
+
+Use only the supplied search logs, screened records, full-text extraction records, and documented review scope.
+
+Evaluate the candidate gap:
+[INSERT CANDIDATE GAP]
+
+Assess:
+
+1. What exactly is the alleged missing knowledge?
+2. Is the claim about missing sources, missing evidence, missing conceptualisation, missing methods, or an underexamined relationship?
+3. Which sources appear relevant?
+4. What evidence in the reviewed corpus supports the claim?
+5. What evidence challenges or weakens the claim?
+6. Are alternative terms or disciplinary vocabularies missing from the search?
+7. Are relevant geographical or historical contexts excluded?
+8. Is citation chaining required?
+9. Could the apparent gap be caused by an incomplete search?
+10. What further discovery or verification is required?
+
+Classify the result as:
+- Unsupported claim
+- Potential evidence gap
+- Potential research gap requiring validation
+- Gap claim weakened by existing literature
+- Insufficient information
+
+STRICT RULES:
+
+- Never state that no research exists unless the scope and search coverage justify that conclusion.
+- Do not invent publications or references.
+- Do not turn low retrieval counts into proof of a research gap.
+- Do not assume that a topic is novel because it is unfamiliar.
+- Identify the exact scope to which the conclusion applies.
+- Distinguish AI suggestions from source-supported findings.
+
+Return a Gap Validation Memo with evidence, counter-evidence, limitations and next steps.</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: MAP BUILDER -->
+<section id="s10">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 10</div>
+    <h2>Interactive Literature Map Builder</h2>
+    <p class="lede">চারটি layer — theme, concept, debate, evidence। প্রতিটি node inspectable।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">Four-Layer Structure</h3>
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card"><b style="font-size:13.5px">Layer 1 — Thematic Structure</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">কোন কোন thematic cluster-এ literature সংগঠিত?</p></div>
+    <div class="card"><b style="font-size:13.5px">Layer 2 — Conceptual Structure</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">Concepts ও analytical relationships কীভাবে সংযুক্ত?</p></div>
+    <div class="card"><b style="font-size:13.5px">Layer 3 — Intellectual Structure</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">কোন theoretical perspectives, debates ও arguments?</p></div>
+    <div class="card"><b style="font-size:13.5px">Layer 4 — Evidence Structure</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">কোন contexts, methods, data types ও evidence patterns?</p></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Explore the Literature Map</h3>
+  <div class="card">
+    <div class="map-filters">
+      <button class="map-filter active" data-filter="all">All</button>
+      <button class="map-filter" data-filter="verified">Verified</button>
+      <button class="map-filter" data-filter="provisional">Provisional</button>
+      <button class="map-filter" data-filter="awaiting">Awaiting verification</button>
+    </div>
+
+    <div class="map-tabs" id="mapTabs">
+      <button class="map-tab active" data-tab="themes">Themes</button>
+      <button class="map-tab" data-tab="concepts">Concepts</button>
+      <button class="map-tab" data-tab="debates">Debates</button>
+      <button class="map-tab" data-tab="evidence">Evidence</button>
+    </div>
+
+    <div class="map-panel active" id="panel-themes">
+      <div class="map-node-grid" id="themeNodes"></div>
+    </div>
+    <div class="map-panel" id="panel-concepts">
+      <div class="map-node-grid" id="conceptNodes"></div>
+    </div>
+    <div class="map-panel" id="panel-debates">
+      <div class="map-node-grid" id="debateNodes"></div>
+    </div>
+    <div class="map-panel" id="panel-evidence">
+      <div style="overflow-x:auto">
+        <table class="mx-table">
+          <thead><tr><th>Context</th><th>Qualitative</th><th>Quantitative</th><th>Mixed</th><th>Not reported</th></tr></thead>
+          <tbody id="mapEvidenceBody">
+            <tr><td>Global</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+            <tr><td>South Asia</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+            <tr><td>Bangladesh</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+            <tr><td>Other contexts</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td><td class="empty-cell">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="map-detail empty" id="explorerDetail">Click a card above to inspect its details.</div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:14px">
+    <b>⚠️ Node size / edge thickness:</b> এই map-এ কোনো arbitrary size বা thickness ব্যবহার করা হচ্ছে না। কোনো node বা edge-এর visual weight frequency বা importance দেখাতে হলে তা <em>বাস্তব extracted data থেকে calculate</em> করতে হবে। শুধু visual appeal-এর জন্য size দেওয়া যাবে না।
+  </div>
+</section>
+
+<!-- SECTION 11: R LAB & VERIFICATION -->
+<section id="s11">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 11</div>
+    <h2>R Lab, Verification & Output Package</h2>
+    <p class="lede">R structured data organise করতে পারে — meaning নির্ধারণ করতে পারে না। Frequency ≠ importance।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">11.1 R Literature Mapping Laboratory</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">R মূলত structured data organise, inspect, compare এবং visualise করতে সাহায্য করবে। Source-এর meaning নির্ধারণ করা R-এর কাজ নয়।</p>
+
+  <h3 style="font-size:13.5px;margin:18px 0 8px;color:var(--accent-primary)">Exercise 1 — Load & Inspect</h3>
+  <div class="codebox">
+    <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"><span class="cmt"># Install once if required:</span>
+<span class="cmt"># install.packages(c("readr", "dplyr", "janitor", "ggplot2"))</span>
+
+library(readr)
+library(dplyr)
+library(janitor)
+library(ggplot2)
+
+<span class="cmt"># Import the researcher-approved extraction file</span>
+literature &lt;- read_csv(
+  "05_extraction/literature_extraction.csv"
+) |&gt;
+  clean_names()
+
+<span class="cmt"># Inspect the dataset</span>
+glimpse(literature)
+
+<span class="cmt"># Check missing values</span>
+literature |&gt;
+  summarise(
+    across(
+      everything(),
+      ~ sum(is.na(.x))
+    )
+  )</pre>
+  </div>
+
+  <h3 style="font-size:13.5px;margin:18px 0 8px;color:var(--accent-primary)">Exercise 2 — Thematic Cluster Frequency</h3>
+  <div class="codebox">
+    <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"><span class="cmt"># Count source assignments by thematic cluster.</span>
+<span class="cmt"># Assumes a source-cluster assignment table</span>
+<span class="cmt"># where each row is one assignment.</span>
+
+cluster_summary &lt;- literature |&gt;
+  filter(!is.na(cluster)) |&gt;
+  count(cluster, name = "source_assignments") |&gt;
+  arrange(desc(source_assignments))
+
+print(cluster_summary)
+
+ggplot(
+  cluster_summary,
+  aes(
+    x = reorder(cluster, source_assignments),
+    y = source_assignments
+  )
+) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "Literature Cluster Distribution",
+    x = "Cluster",
+    y = "Source assignments"
+  )</pre>
+  </div>
+
+  <div class="callout callout-amber">
+    <b>⚠️ এক source একাধিক cluster-এ থাকতে পারে।</b> তাই এই frequency-কে <em>unique source count</em> বলা যাবে না, যদি না data আগে সেভাবে deduplicate করা হয়।
+  </div>
+
+  <h3 style="font-size:13.5px;margin:18px 0 8px;color:var(--accent-primary)">Exercise 3 — Methodological Distribution</h3>
+  <div class="codebox">
+    <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">method_summary &lt;- literature |&gt;
+  filter(!is.na(method)) |&gt;
+  count(method, name = "records") |&gt;
+  arrange(desc(records))
+
+print(method_summary)
+
+ggplot(
+  method_summary,
+  aes(
+    x = reorder(method, records),
+    y = records
+  )
+) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "Methodological Distribution",
+    x = "Research approach",
+    y = "Records"
+  )</pre>
+  </div>
+
+  <h3 style="font-size:13.5px;margin:18px 0 8px;color:var(--accent-primary)">Exercise 4 — Contextual Distribution</h3>
+  <div class="codebox">
+    <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">context_summary &lt;- literature |&gt;
+  filter(!is.na(context)) |&gt;
+  count(context, name = "records") |&gt;
+  arrange(desc(records))
+
+print(context_summary)</pre>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ R Interpretation Warning — Frequency is a property of the collected corpus, not automatically a measure of scholarly importance.</b>
+    <p style="margin:6px 0 0;font-size:13px">R-এর output থেকে বলা যাবে: এই collected dataset-এ কোন cluster-এ বেশি source assignment আছে, কোন method বেশি recorded হয়েছে, কোন context বেশি represented, কোথায় metadata অনুপস্থিত।</p>
+    <p style="margin:6px 0 0;font-size:13px">কিন্তু শুধু frequency থেকে বলা যাবে না: কোন theory সবচেয়ে শক্তিশালী, কোন explanation সত্য, কোন topic objectively important, কোন research gap নিশ্চিতভাবে বিদ্যমান।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:28px 0 10px">11.2 Verification & Synthesis Readiness</h3>
+
+  <h3 style="font-size:13.5px;margin:14px 0 8px">Evidence Status System</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:34%">Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="status-pill st-ai">AI-generated suggestion</span></td><td>AI প্রস্তাব করেছে; এখনো যাচাই হয়নি</td></tr>
+        <tr><td><span class="status-pill st-researcher">Researcher-proposed idea</span></td><td>Researcher প্রস্তাব করেছেন; source verification প্রয়োজন হতে পারে</td></tr>
+        <tr><td><span class="status-pill st-source">Source-supported information</span></td><td>Identifiable source inspect করে claim সমর্থিত পাওয়া গেছে</td></tr>
+        <tr><td><span class="status-pill st-unverified">Unverified assumption</span></td><td>Plausible, কিন্তু যথেষ্ট evidence নেই</td></tr>
+        <tr><td><span class="status-pill st-approved">Researcher-approved decision</span></td><td>Researcher স্পষ্টভাবে গ্রহণ করেছেন</td></tr>
+        <tr><td><span class="status-pill st-provisional">Potential evidence gap</span></td><td>Collected material-এ coverage সীমিত বলে মনে হচ্ছে</td></tr>
+        <tr><td><span class="status-pill st-provisional">Potential research gap</span></td><td>Candidate scholarly gap; আরও discovery ও validation প্রয়োজন</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:var(--text-secondary)"><em>Color ছাড়াও text label দেওয়া হয়েছে। শুধু সবুজ/হলুদ/লাল রঙের উপর নির্ভর করা যাবে না।</em></p>
+
+  <h3 style="font-size:13.5px;margin:18px 0 8px">Verification Pathway</h3>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;gap:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 24px">1.</b> Claim বা relationship শনাক্ত</div>
+    <div style="display:flex;gap:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 24px">2.</b> Original scholarly / authoritative source খুঁজে বের করা</div>
+    <div style="display:flex;gap:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 24px">3.</b> Bibliographic identity ও source type পরীক্ষা</div>
+    <div style="display:flex;gap:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 24px">4.</b> Relevant passage, data, method ও context inspect</div>
+    <div style="display:flex;gap:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 24px">5.</b> AI-এর representation-এর সঙ্গে source-এর বক্তব্য তুলনা</div>
+    <div style="display:flex;gap:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 24px">6.</b> Limitation, disagreement ও uncertainty record</div>
+    <div style="display:flex;gap:10px;padding:8px 12px;background:var(--bg-secondary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 24px">7.</b> Researcher Accept / Revise / Reject / Further Check সিদ্ধান্ত</div>
+  </div>
+
+  <h3 style="font-size:13.5px;margin:18px 0 8px">Verification Decision Exercise</h3>
+  <div class="card">
+    <div style="padding:12px 14px;background:var(--bg-tertiary);border-radius:6px;margin-bottom:12px">
+      <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);margin-bottom:4px">Candidate claim</div>
+      <p style="font-size:13px;margin:0">"Local political relationships influence access to adaptation resources."</p>
+      <span class="status-pill st-sim" style="margin-top:6px">Illustrative claim — no supporting source supplied</span>
+    </div>
+    <div class="ver-radio-group" id="verRadioGroup">
+      <label class="ver-radio"><input type="radio" name="ver-decision" value="accept"><span>Accept — source support inspected</span></label>
+      <label class="ver-radio"><input type="radio" name="ver-decision" value="revise"><span>Revise — source supports a narrower claim</span></label>
+      <label class="ver-radio"><input type="radio" name="ver-decision" value="reject"><span>Reject — source does not support the claim</span></label>
+      <label class="ver-radio"><input type="radio" name="ver-decision" value="further"><span>Further evidence required</span></label>
+    </div>
+    <div style="margin-top:10px;padding:10px 14px;background:var(--bg-tertiary);border-radius:6px;font-size:12.5px">
+      <b>Current selected status:</b> <span id="verStatus" style="color:var(--accent-secondary);font-weight:600">Awaiting verification</span>
+      <p style="margin:6px 0 0;font-size:11.5px;color:var(--text-secondary)"><em>এই control একটি training simulation; এটি কোনো বাস্তব source যাচাই করছে না।</em></p>
+    </div>
+  </div>
+
+  <h3 style="font-size:13.5px;margin:18px 0 8px">Literature Map Quality Audit</h3>
+  <div class="audit-list" id="auditList">
+    <label class="audit-item"><input type="checkbox" data-audit="0"><span>প্রতিটি source-এর bibliographic identity যাচাই হয়েছে</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="1"><span>Extraction-এর গুরুত্বপূর্ণ তথ্য source passage-এর সঙ্গে মেলে</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="2"><span>Theme definition ও classification logic documented</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="3"><span>Multi-label classification-এর প্রয়োজন বিবেচনা করা হয়েছে</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="4"><span>Conceptual relationships-এর supporting source আছে</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="5"><span>Theoretical debates-এর উভয় position inspect করা হয়েছে</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="6"><span>Method ও research design পৃথকভাবে coded হয়েছে</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="7"><span>Contextual classification-এর scope পরিষ্কার</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="8"><span>Missing metadata-কে zero evidence হিসেবে দেখানো হয়নি</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="9"><span>Potential gap ও confirmed finding আলাদা রাখা হয়েছে</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="10"><span>Contradictory evidence ও limitations নথিভুক্ত</span></label>
+    <label class="audit-item"><input type="checkbox" data-audit="11"><span>Researcher final interpretation অনুমোদন করেছেন</span></label>
+  </div>
+
+  <h3 style="font-size:15px;margin:28px 0 10px">11.3 Stage 6-এর Required 10-Element Workflow</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th style="width:30%">Element</th><th>Stage 6-এ কী হবে</th></tr></thead>
+      <tbody>
+        <tr><td>1. Stage Purpose</td><td>Discovered ও screened literature map করা</td></tr>
+        <tr><td>2. Researcher Input</td><td>Stage 5 configuration, screened records ও extraction data</td></tr>
+        <tr><td>3. AI Tasks</td><td>Classification suggestions, pattern comparison, concept organisation</td></tr>
+        <tr><td>4. AI Output</td><td>Provisional clusters, relationships, debate map ও evidence patterns</td></tr>
+        <tr><td>5. Human Evaluation</td><td>Source relevance, category, interpretation ও limitations পরীক্ষা</td></tr>
+        <tr><td>6. Refinement Loop</td><td>ভুল classification সংশোধন ও নতুন evidence অনুযায়ী map update</td></tr>
+        <tr><td>7. Verification</td><td>Source identity, passage, method, context ও claim পরীক্ষা</td></tr>
+        <tr><td>8. Approved Stage Output</td><td>Source-linked Literature Map</td></tr>
+        <tr><td>9. Handoff</td><td>Broader workflow-এর Literature Discovery-তে map ও unresolved questions</td></tr>
+        <tr><td>10. Exit Criteria</td><td>Map documented, limitations explicit, researcher-approved</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:28px 0 10px">11.4 Deliverables Package</h3>
+  <div class="deliv-grid">
+    <div class="deliv-card"><span class="dv-key">OUTPUT A</span><b>Literature Extraction Database</b><p>Source-level structured extraction records।</p></div>
+    <div class="deliv-card"><span class="dv-key">OUTPUT B</span><b>Thematic Cluster Map</b><p>Cluster definitions, inclusion logic ও source assignments।</p></div>
+    <div class="deliv-card"><span class="dv-key">OUTPUT C</span><b>Conceptual Relationship Map</b><p>Concepts, relationships, evidence references ও uncertainty।</p></div>
+    <div class="deliv-card"><span class="dv-key">OUTPUT D</span><b>Theoretical Debate Matrix</b><p>Competing positions, assumptions, evidence ও limitations।</p></div>
+    <div class="deliv-card"><span class="dv-key">OUTPUT E</span><b>Methodological & Contextual Map</b><p>Approaches, methods, data types, contexts।</p></div>
+    <div class="deliv-card"><span class="dv-key">OUTPUT F</span><b>Evidence & Potential Gap Register</b><p>Corpus patterns, missing evidence, limitations ও candidate gaps।</p></div>
+    <div class="deliv-card" style="grid-column:1/-1"><span class="dv-key">OUTPUT G</span><b>Verification & Decision Log</b><p>Source checks, researcher decisions, revisions ও unresolved items।</p></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:28px 0 10px">11.5 Suggested Folder Structure</h3>
+  <div class="codebox">
+    <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code">slr_project/
+│
+├── 00_admin/
+│   ├── literature_mapping_protocol.md
+│   ├── mapping_decision_log.md
+│   └── gap_validation_register.csv
+│
+├── 05_extraction/
+│   ├── literature_extraction.csv
+│   ├── thematic_clusters.csv
+│   ├── concept_relationships.csv
+│   ├── theoretical_debates.csv
+│   ├── methodological_mapping.csv
+│   ├── contextual_mapping.csv
+│   └── source_verification.csv
+│
+└── 07_outputs/
+    ├── literature_map.png
+    ├── conceptual_map.png
+    ├── thematic_distribution.png
+    ├── methodology_distribution.png
+    ├── literature_mapping_report.md
+    └── potential_gap_memo.md</pre>
+  </div>
+  <p style="font-size:11.5px;color:var(--text-secondary)">এই files-এর নাম illustrative। বাস্তব project-এর output অনুযায়ী পরিবর্তন করা যাবে।</p>
+</section>
+
+<!-- SECTION 12: EXAMPLE & HANDOFF -->
+<section id="s12">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 12</div>
+    <h2>Bangladesh Worked Example & Handoff</h2>
+    <p class="lede">ছয়-ধাপের funnel সম্পূর্ণ। কিন্তু broader workflow এখনো শেষ নয়।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 10px">Six-Stage Funnel — Complete Progression</h3>
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:12px;padding:8px 12px;background:var(--bg-tertiary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 60px">Stage 1</b><span>Environmental Displacement and Local Politics in Bangladesh</span></div>
+      <div style="display:flex;gap:12px;padding:8px 12px;background:var(--bg-tertiary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 60px">Stage 2</b><span>Local Politics and Governance in the Context of Environmental Displacement in Bangladesh</span></div>
+      <div style="display:flex;gap:12px;padding:8px 12px;background:var(--bg-tertiary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 60px">Stage 3</b><span>Candidate issue: local political processes and access to adaptation resources</span></div>
+      <div style="display:flex;gap:12px;padding:8px 12px;background:var(--bg-tertiary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 60px">Stage 4</b><span>"Under what conditions, if any, do local political relationships shape access to adaptation resources among communities affected by environmental displacement in Bangladesh?"</span></div>
+      <div style="display:flex;gap:12px;padding:8px 12px;background:var(--bg-tertiary);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 60px">Stage 5</b><span>Review objective, approach, conceptual facets, scope, eligibility, literature layers ও search configuration নির্ধারণ</span></div>
+      <div style="display:flex;gap:12px;padding:8px 12px;background:var(--accent-primary-soft);border-radius:6px;font-size:12.5px"><b style="color:var(--accent-primary);flex:0 0 60px">Stage 6</b><span>আবিষ্কৃত ও screened sources থেকে thematic, conceptual, theoretical, methodological ও contextual map তৈরি</span></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Example of a Source-Linked Mapping Record</h3>
+  <div style="overflow-x:auto">
+    <table class="transform-table">
+      <thead><tr><th>Source ID</th><th>Cluster</th><th>Concept</th><th>Method</th><th>Context</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>SRC-001</td><td>To be assigned</td><td>To be extracted</td><td>Not verified</td><td>Not verified</td><td><span class="status-pill st-sim">SIMULATED</span></td></tr>
+        <tr><td>SRC-002</td><td>To be assigned</td><td>To be extracted</td><td>Not verified</td><td>Not verified</td><td><span class="status-pill st-sim">SIMULATED</span></td></tr>
+        <tr><td>SRC-003</td><td>To be assigned</td><td>To be extracted</td><td>Not verified</td><td>Not verified</td><td><span class="status-pill st-sim">SIMULATED</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Two Different Workflow Structures — গুলিয়ে ফেলা যাবে না</h3>
+  <div class="callout callout-warn">
+    <b>⚠️ Critical architecture point:</b> ছয়-ধাপের funnel-এর Stage 6 শেষ হওয়ার পর broader research workflow-এর <strong>Stage 3 — Literature Discovery</strong>-তে transition হবে। দুটি stage numbering সম্পূর্ণ আলাদা।
+  </div>
+
+  <div class="wf-compare">
+    <div class="wf-panel funnel">
+      <div class="wf-label">Six-Stage Research Funnel</div>
+      <h4>Stage 6 — Literature Mapping</h4>
+      <ol>
+        <li>Subject Area</li>
+        <li>Research Area</li>
+        <li>Problem Area</li>
+        <li>Problem Identification</li>
+        <li>Research Design / Review Configuration</li>
+        <li class="current">Literature Mapping ← আপনি এখানে</li>
+      </ol>
+    </div>
+    <div class="wf-panel broader">
+      <div class="wf-label">Broader Research Workflow</div>
+      <h4>Stage 3 — Literature Discovery</h4>
+      <ol>
+        <li>Broad Preparation</li>
+        <li>Search Strategy</li>
+        <li class="current">Literature Discovery ← পরবর্তী গন্তব্য</li>
+        <li>Screening</li>
+        <li>Synthesis</li>
+      </ol>
+      <p style="font-size:11.5px;color:var(--text-secondary);margin:8px 0 0"><em>Numbering illustrative; structural distinction গুরুত্বপূর্ণ।</em></p>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 অর্থাৎ:</b> Page 7-এ funnel শেষ হয়েছে, কিন্তু পুরো systematic literature review বা broader research workflow শেষ হয়নি। পরবর্তী কাজ হবে Stage 3 — Literature Discovery-এর operational phase।
+  </div>
+
+  <div class="handoff">
+    <h3>Handoff → Broader Research Workflow Stage 3 — Literature Discovery</h3>
+    <p>Stage 6 থেকে যা transfer হবে:</p>
+    <div class="ho-output">
+      <ul style="padding-left:20px;margin:0;font-size:13px">
+        <li>Approved Literature Map</li>
+        <li>Source Extraction Database</li>
+        <li>Thematic Clusters</li>
+        <li>Conceptual Relationships</li>
+        <li>Debate Matrix</li>
+        <li>Methodological and Contextual Map</li>
+        <li>Potential Gap Register</li>
+        <li>Unresolved Discovery Questions</li>
+        <li>Verification Log</li>
+      </ul>
+    </div>
+    <p style="margin-top:14px"><strong>⚠️ মনে রাখবেন:</strong> Broader Workflow-এর Stage 3 — Literature Discovery এবং Six-Stage Funnel-এর Stage 3 — Problem Area সম্পূর্ণ আলাদা। এদের সংখ্যা এক হলেও architecture আলাদা।</p>
+  </div>
+
+  <!-- Final 3 tips -->
+  <h3 style="font-size:15px;margin:24px 0 12px">তিনটি গুরুত্বপূর্ণ পরামর্শ</h3>
+  <div class="callout callout-amber">
+    <b>১. Literature Map-কে শুধু সুন্দর network diagram বানিও না।</b>
+    <p style="margin:6px 0 0;font-size:13px">প্রতিটি node-এর পেছনে source IDs, relevant passages ও classification rationale থাকতে হবে। অন্যথায় diagram দেখতে academic হলেও সেটি reproducible research output হবে না।</p>
+  </div>
+  <div class="callout callout-amber">
+    <b>২. Extraction এবং Mapping আলাদা রাখো।</b>
+    <p style="margin:6px 0 0;font-size:13px">Extraction হলো source-level information collection; Mapping হলো cross-source organisation and analysis। এ দুটোকে এক prompt-এ গুলিয়ে ফেললে source-level accuracy ও cross-source interpretation দুটোই দুর্বল হতে পারে।</p>
+  </div>
+  <div class="callout callout-amber">
+    <b>৩. Gap identification-কে শেষের দিকে রাখো।</b>
+    <p style="margin:6px 0 0;font-size:13px">আগে source coverage, themes, debates, methods ও contexts বোঝো। তারপর potential gap register তৈরি করো। Research gap আগে ধরে নিয়ে literature-কে সেই gap প্রমাণের জন্য সাজানো যাবে না।</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Methodological references:</strong> Grant &amp; Booth (2009) typology of reviews · Arksey &amp; O'Malley (2005) scoping framework · Braun &amp; Clarke (2006) thematic analysis · Popay et al. (2006) narrative synthesis · PRISMA 2020 · JBI Manual for Evidence Synthesis · Sandelowski &amp; Barroso (2007) qualitative metasynthesis · Dixon-Woods et al. (2005) integrative methods</p>
+  <p style="margin-top:12px">© 2026 SLR Master Course · Module 06 of 09 · Stage 6 — Literature Mapping</p>
+</footer>
+
+</div>
+</main>
+
+<button id="toTop" aria-label="উপরে">↑</button>
+
+<script>
+(function(){
+'use strict';
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const STORAGE = {
+  readiness:'m6_readiness', sources:'m6_sources', clusters:'m6_clusters',
+  relationships:'m6_relationships', verDecision:'m6_ver', audit:'m6_audit',
+  mapFilter:'m6_mapFilter', mapTab:'m6_mapTab', theme:'m6_theme'
+};
+
+function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function readJSON(k, fallback){ try { const v = JSON.parse(localStorage.getItem(k)||'null'); return v==null?fallback:v; } catch(e){ return fallback; } }
+function writeJSON(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+/* ===== THEME ===== */
+const themeBtn = $('#themeToggle');
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.setAttribute('data-theme','dark');
+  themeBtn.textContent = '☀️ Light Mode';
+}
+themeBtn.addEventListener('click', () => {
+  if (document.body.getAttribute('data-theme') === 'dark') {
+    document.body.removeAttribute('data-theme');
+    themeBtn.textContent = '🌙 Dark Mode';
+    localStorage.setItem('theme','light');
+  } else {
+    document.body.setAttribute('data-theme','dark');
+    themeBtn.textContent = '☀️ Light Mode';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+/* ===== MOBILE SIDEBAR ===== */
+const menuBtn = $('#menuBtn'), sidebar = $('#sidebar'), overlay = $('#sbOverlay');
+function toggleSb(){ sidebar.classList.toggle('open'); overlay.classList.toggle('open'); }
+menuBtn.addEventListener('click', toggleSb);
+overlay.addEventListener('click', toggleSb);
+$$('.sb-link').forEach(l => l.addEventListener('click', () => {
+  if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) toggleSb();
+}));
+
+/* ===== PROGRESS + TOP ===== */
+const progressBar = $('#progressbar'), toTop = $('#toTop');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const s = h.scrollTop || document.body.scrollTop;
+  const max = h.scrollHeight - h.clientHeight;
+  progressBar.style.width = (max > 0 ? (s/max)*100 : 0) + '%';
+  if (s > 400) toTop.classList.add('show'); else toTop.classList.remove('show');
+}, {passive:true});
+toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ===== COPY BUTTONS ===== */
+document.addEventListener('click', (e) => {
+  if (e.target.matches('[data-copy]')) {
+    const wrap = e.target.closest('.prompt-box, .codebox');
+    const pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      const orig = e.target.textContent;
+      e.target.textContent = '✓ কপি হয়েছে';
+      e.target.classList.add('copied');
+      setTimeout(() => { e.target.textContent = orig; e.target.classList.remove('copied'); }, 1600);
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = pre.innerText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch(err){}
+      document.body.removeChild(ta);
+    });
+  }
+});
+
+/* ===== READINESS CHECKLIST ===== */
+const readinessState = readJSON(STORAGE.readiness, {});
+$$('#readinessList .readiness-item input').forEach((cb) => {
+  const key = cb.dataset.ready;
+  if (readinessState[key]) {
+    cb.checked = true;
+    cb.closest('.readiness-item').classList.add('checked');
+  }
+  cb.addEventListener('change', () => {
+    readinessState[key] = cb.checked;
+    writeJSON(STORAGE.readiness, readinessState);
+    cb.closest('.readiness-item').classList.toggle('checked', cb.checked);
+    updateReadinessSummary();
+  });
+});
+function updateReadinessSummary(){
+  const all = $$('#readinessList input');
+  const done = all.filter(i => i.checked).length;
+  $('#rsNum').textContent = done + '/' + all.length;
+  const summary = $('#readinessSummary');
+  if (done === all.length) {
+    summary.classList.add('ready');
+    $('#rsTitle').textContent = 'Preparation complete';
+    $('#rsDesc').textContent = 'সব preparation item check করা হয়েছে। Stage 6 শুরু করার জন্য প্রস্তুত।';
+  } else {
+    summary.classList.remove('ready');
+    $('#rsTitle').textContent = done === 0 ? 'Preparation incomplete' : 'Preparation in progress';
+    $('#rsDesc').textContent = (all.length - done) + 'টি preparation item এখনো check করা হয়নি।';
+  }
+}
+updateReadinessSummary();
+
+/* ===== EXTRACTION ===== */
+let sources = readJSON(STORAGE.sources, null);
+if (!sources || !Array.isArray(sources) || sources.length === 0) {
+  sources = [
+    {id:'SRC-001', author:'', year:'', title:'', research_purpose:'', research_question:'', concepts:'', theory:'', method:'Not reported', design:'Not reported', data:'', context:'', argument:'', limitations:'', relevance:'', page:'', inspection:'Abstract only'},
+    {id:'SRC-002', author:'', year:'', title:'', research_purpose:'', research_question:'', concepts:'', theory:'', method:'Not reported', design:'Not reported', data:'', context:'', argument:'', limitations:'', relevance:'', page:'', inspection:'Abstract only'},
+    {id:'SRC-003', author:'', year:'', title:'', research_purpose:'', research_question:'', concepts:'', theory:'', method:'Not reported', design:'Not reported', data:'', context:'', argument:'', limitations:'', relevance:'', page:'', inspection:'Abstract only'}
+  ];
+  writeJSON(STORAGE.sources, sources);
+}
+
+function renderSources(){
+  const list = $('#srcList');
+  list.innerHTML = '';
+  sources.forEach((src, idx) => {
+    const card = document.createElement('div');
+    card.className = 'src-card';
+    card.dataset.idx = idx;
+    const titleStr = src.title || '(untitled)';
+    card.innerHTML = `
+      <div class="sc-head">
+        <b>${escapeHtml(src.id)}</b>
+        <span class="sc-title">${escapeHtml(titleStr)}</span>
+        <span class="status-pill st-sim">SIMULATED</span>
+        <div class="sc-actions"><button type="button" data-remove="${idx}" aria-label="Remove source">×</button></div>
+      </div>
+      <div class="sc-body">
+        <div class="field-row"><label>Author(s)</label><input type="text" data-field="author" data-idx="${idx}" value="${escapeHtml(src.author)}" placeholder="Not stated / Not available in supplied material"></div>
+        <div class="field-row"><label>Year</label><input type="text" data-field="year" data-idx="${idx}" value="${escapeHtml(src.year)}" placeholder="Not stated"></div>
+        <div class="field-row"><label>Title</label><input type="text" data-field="title" data-idx="${idx}" value="${escapeHtml(src.title)}" placeholder="Not stated"></div>
+        <div class="field-row"><label>Research purpose</label><textarea data-field="research_purpose" data-idx="${idx}">${escapeHtml(src.research_purpose)}</textarea></div>
+        <div class="field-row"><label>Research question</label><textarea data-field="research_question" data-idx="${idx}">${escapeHtml(src.research_question)}</textarea></div>
+        <div class="field-row"><label>Core concepts</label><input type="text" data-field="concepts" data-idx="${idx}" value="${escapeHtml(src.concepts)}"></div>
+        <div class="field-row"><label>Theoretical framework</label><input type="text" data-field="theory" data-idx="${idx}" value="${escapeHtml(src.theory)}"></div>
+        <div class="field-row"><label>Methodology</label><select data-field="method" data-idx="${idx}">
+          <option value="Not reported" ${src.method==='Not reported'?'selected':''}>Not reported</option>
+          <option value="Qualitative" ${src.method==='Qualitative'?'selected':''}>Qualitative</option>
+          <option value="Quantitative" ${src.method==='Quantitative'?'selected':''}>Quantitative</option>
+          <option value="Mixed" ${src.method==='Mixed'?'selected':''}>Mixed</option>
+          <option value="Theoretical" ${src.method==='Theoretical'?'selected':''}>Theoretical</option>
+        </select></div>
+        <div class="field-row"><label>Research design</label><select data-field="design" data-idx="${idx}">
+          <option value="Not reported" ${src.design==='Not reported'?'selected':''}>Not reported</option>
+          <option value="Case study" ${src.design==='Case study'?'selected':''}>Case study</option>
+          <option value="Comparative" ${src.design==='Comparative'?'selected':''}>Comparative</option>
+          <option value="Survey" ${src.design==='Survey'?'selected':''}>Survey</option>
+          <option value="Historical" ${src.design==='Historical'?'selected':''}>Historical</option>
+        </select></div>
+        <div class="field-row"><label>Data / Evidence</label><input type="text" data-field="data" data-idx="${idx}" value="${escapeHtml(src.data)}"></div>
+        <div class="field-row"><label>Geographic context</label><input type="text" data-field="context" data-idx="${idx}" value="${escapeHtml(src.context)}" placeholder="e.g., Bangladesh / Global / South Asia"></div>
+        <div class="field-row"><label>Main argument</label><textarea data-field="argument" data-idx="${idx}">${escapeHtml(src.argument)}</textarea></div>
+        <div class="field-row"><label>Author limitations</label><textarea data-field="limitations" data-idx="${idx}">${escapeHtml(src.limitations)}</textarea></div>
+        <div class="field-row"><label>Relevance</label><input type="text" data-field="relevance" data-idx="${idx}" value="${escapeHtml(src.relevance)}"></div>
+        <div class="field-row"><label>Page / passage</label><input type="text" data-field="page" data-idx="${idx}" value="${escapeHtml(src.page)}"></div>
+        <div class="field-row"><label>Inspection status</label><select data-field="inspection" data-idx="${idx}">
+          <option value="Abstract only" ${src.inspection==='Abstract only'?'selected':''}>Abstract only</option>
+          <option value="Full-text inspected" ${src.inspection==='Full-text inspected'?'selected':''}>Full-text inspected</option>
+          <option value="Not available" ${src.inspection==='Not available'?'selected':''}>Not available</option>
+        </select></div>
+      </div>
+    `;
+    // toggle open
+    card.querySelector('.sc-head').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      card.classList.toggle('open');
+    });
+    list.appendChild(card);
+  });
+  $('#srcCount').textContent = sources.length;
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.matches('[data-remove]')) {
+    const idx = parseInt(e.target.dataset.remove);
+    sources.splice(idx,1);
+    writeJSON(STORAGE.sources, sources);
+    renderSources();
+    renderClusterSources();
+    recalcMatrix();
+  }
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.matches('[data-field]')) {
+    const idx = parseInt(t.dataset.idx);
+    if (!isNaN(idx) && sources[idx]) {
+      sources[idx][t.dataset.field] = t.value;
+      writeJSON(STORAGE.sources, sources);
+      if (t.dataset.field === 'title') {
+        const titleEl = t.closest('.src-card').querySelector('.sc-title');
+        titleEl.textContent = t.value || '(untitled)';
+      }
+    }
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('select[data-field]')) {
+    const idx = parseInt(t.dataset.idx);
+    if (!isNaN(idx) && sources[idx]) {
+      sources[idx][t.dataset.field] = t.value;
+      writeJSON(STORAGE.sources, sources);
+      if (t.dataset.field === 'method' || t.dataset.field === 'context') recalcMatrix();
+    }
+  }
+});
+
+$('#addSourceBtn').addEventListener('click', () => {
+  const num = sources.length + 1;
+  const id = 'SRC-' + String(num).padStart(3,'0');
+  sources.push({id, author:'', year:'', title:'', research_purpose:'', research_question:'', concepts:'', theory:'', method:'Not reported', design:'Not reported', data:'', context:'', argument:'', limitations:'', relevance:'', page:'', inspection:'Abstract only'});
+  writeJSON(STORAGE.sources, sources);
+  renderSources();
+  renderClusterSources();
+  // Open the new one
+  const last = $('#srcList').lastElementChild;
+  if (last) last.classList.add('open');
+  recalcMatrix();
+});
+
+renderSources();
+
+/* ===== CLUSTERS ===== */
+const CLUSTER_DEFAULTS = [
+  {id:'CL-01', name:'Environmental Displacement and Climate Mobility', def:'Displacement, mobility, migration, planned relocation, climate-related movement।', inc:'Environmental displacement বা climate mobility-কে কেন্দ্র করে লেখা source।', exc:'শুধু environmental pollution বা adaptation finance-কে নিয়ে, displacement reference ছাড়া লেখা source।', sources:[], confidence:'Preliminary', overlap:''},
+  {id:'CL-02', name:'Adaptation Governance and Resource Allocation', def:'Adaptation institutions, resource distribution, governance arrangements, policy implementation।', inc:'Adaptation governance বা resource allocation-কে analytical focus বানানো source।', exc:'শুধু climate impact assessment, governance focus ছাড়া।', sources:[], confidence:'Preliminary', overlap:''},
+  {id:'CL-03', name:'Local Politics and Patronage', def:'Local political relationships, patronage, political participation, institutional access।', inc:'Local politics বা patronage-কে mechanism হিসেবে বিশ্লেষণ করে।', exc:'শুধু national-level politics, local reference ছাড়া।', sources:[], confidence:'Preliminary', overlap:''},
+  {id:'CL-04', name:'Inequality, Land and Environmental Justice', def:'Land tenure, social differentiation, environmental justice, unequal vulnerability।', inc:'Land tenure বা environmental justice-কে কেন্দ্র করে।', exc:'শুধু economic inequality, environmental linkage ছাড়া।', sources:[], confidence:'Preliminary', overlap:''},
+  {id:'CL-05', name:'Bangladesh-Specific Governance and Evidence', def:'Bangladesh-focused policy, institutional and empirical studies।', inc:'Bangladesh-specific empirical বা policy source।', exc:'Non-Bangladesh source (তবে CL-01 থেকে CL-04-এ থাকতে পারে)।', sources:[], confidence:'Preliminary', overlap:''}
+];
+let clusters = readJSON(STORAGE.clusters, null);
+if (!clusters || !Array.isArray(clusters) || clusters.length === 0) {
+  clusters = CLUSTER_DEFAULTS.map(c => ({...c}));
+  writeJSON(STORAGE.clusters, clusters);
+}
+
+function renderClusters(){
+  const grid = $('#clusterGrid');
+  grid.innerHTML = '';
+  clusters.forEach((cl, idx) => {
+    const card = document.createElement('div');
+    card.className = 'cluster-card';
+    card.dataset.idx = idx;
+    card.innerHTML = `
+      <div class="cl-head">
+        <b>${escapeHtml(cl.id)}</b>
+        <span class="cl-name">${escapeHtml(cl.name)}</span>
+        <span class="status-pill ${cl.confidence==='Validated'?'st-validated':(cl.confidence==='Reviewed'?'st-source':'st-provisional')}">${escapeHtml(cl.confidence)}</span>
+        <span class="cl-toggle">▾</span>
+      </div>
+      <div class="cl-body">
+        <div class="field-row"><label>Name</label><input type="text" data-cl-field="name" data-cl-idx="${idx}" value="${escapeHtml(cl.name)}"></div>
+        <div class="field-row"><label>Definition</label><textarea data-cl-field="def" data-cl-idx="${idx}">${escapeHtml(cl.def)}</textarea></div>
+        <div class="field-row"><label>Inclusion logic</label><textarea data-cl-field="inc" data-cl-idx="${idx}">${escapeHtml(cl.inc)}</textarea></div>
+        <div class="field-row"><label>Exclusion logic</label><textarea data-cl-field="exc" data-cl-idx="${idx}">${escapeHtml(cl.exc)}</textarea></div>
+        <div class="field-row"><label>Assigned source IDs (multi-label)</label>
+          <div class="cl-sources" data-cl-sources="${idx}"></div>
+        </div>
+        <div class="field-row"><label>Confidence</label>
+          <select data-cl-field="confidence" data-cl-idx="${idx}">
+            <option value="Preliminary" ${cl.confidence==='Preliminary'?'selected':''}>Preliminary</option>
+            <option value="Reviewed" ${cl.confidence==='Reviewed'?'selected':''}>Reviewed</option>
+            <option value="Validated" ${cl.confidence==='Validated'?'selected':''}>Validated</option>
+          </select>
+        </div>
+        <div class="field-row"><label>Overlapping clusters</label><input type="text" data-cl-field="overlap" data-cl-idx="${idx}" value="${escapeHtml(cl.overlap||'')}" placeholder="e.g., CL-02, CL-04"></div>
+      </div>
+    `;
+    card.querySelector('.cl-head').addEventListener('click', (e) => {
+      card.classList.toggle('open');
+      const t = card.querySelector('.cl-toggle');
+      t.textContent = card.classList.contains('open') ? '▴' : '▾';
+    });
+    grid.appendChild(card);
+  });
+  renderClusterSources();
+}
+
+function renderClusterSources(){
+  clusters.forEach((cl, idx) => {
+    const container = document.querySelector(`[data-cl-sources="${idx}"]`);
+    if (!container) return;
+    if (sources.length === 0) {
+      container.innerHTML = '<span style="font-size:11.5px;color:var(--text-secondary);font-style:italic">No source records yet — add sources in Section 04.</span>';
+      return;
+    }
+    container.innerHTML = sources.map(s => {
+      const checked = (cl.sources||[]).includes(s.id) ? 'checked' : '';
+      return `<label><input type="checkbox" data-cl-src="${idx}" data-src-id="${s.id}" ${checked}> ${escapeHtml(s.id)}</label>`;
+    }).join('');
+  });
+}
+
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.matches('[data-cl-field]')) {
+    const idx = parseInt(t.dataset.clIdx);
+    if (!isNaN(idx) && clusters[idx]) {
+      clusters[idx][t.dataset.clField] = t.value;
+      writeJSON(STORAGE.clusters, clusters);
+      if (t.dataset.clField === 'name') {
+        t.closest('.cluster-card').querySelector('.cl-name').textContent = t.value || '(unnamed)';
+      }
+    }
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('select[data-cl-field]')) {
+    const idx = parseInt(t.dataset.clIdx);
+    if (!isNaN(idx) && clusters[idx]) {
+      clusters[idx][t.dataset.clField] = t.value;
+      writeJSON(STORAGE.clusters, clusters);
+      renderClusters();
+    }
+  }
+  if (t.matches('[data-cl-src]')) {
+    const idx = parseInt(t.dataset.clSrc);
+    const srcId = t.dataset.srcId;
+    if (!clusters[idx].sources) clusters[idx].sources = [];
+    if (t.checked) {
+      if (!clusters[idx].sources.includes(srcId)) clusters[idx].sources.push(srcId);
+    } else {
+      clusters[idx].sources = clusters[idx].sources.filter(s => s !== srcId);
+    }
+    writeJSON(STORAGE.clusters, clusters);
+    renderExplorer();
+  }
+});
+
+renderClusters();
+
+/* ===== CONCEPT RELATIONSHIPS ===== */
+const NODE_INFO = {
+  'env-displacement': {
+    name:'Environmental Displacement',
+    subtitle:'Candidate phenomenon',
+    sources:'Awaiting source assignment',
+    status:'Candidate — unverified',
+    relationships:'Contextualises Local Political Relationships · Contextualises Adaptation Governance'
+  },
+  'local-politics': {
+    name:'Local Political Relationships',
+    subtitle:'Candidate mechanism',
+    sources:'Awaiting source assignment',
+    status:'Candidate — unverified',
+    relationships:'Influences Access to Adaptation Resources · Overlaps Adaptation Governance'
+  },
+  'adaptation-governance': {
+    name:'Adaptation Governance',
+    subtitle:'Institutional context',
+    sources:'Awaiting source assignment',
+    status:'Candidate — unverified',
+    relationships:'Mediates Access to Adaptation Resources · Overlaps Local Political Relationships'
+  },
+  'access-resources': {
+    name:'Access to Adaptation Resources',
+    subtitle:'Candidate analytical outcome',
+    sources:'Awaiting source assignment',
+    status:'Candidate — unverified',
+    relationships:'Influenced by Local Political Relationships · Mediated by Adaptation Governance'
+  }
+};
+
+function showNodeDetail(nodeKey){
+  const info = NODE_INFO[nodeKey];
+  if (!info) return;
+  const detail = $('#mapDetail');
+  detail.classList.remove('empty');
+  detail.innerHTML = `
+    <h4>${escapeHtml(info.name)}</h4>
+    <div class="md-row"><div class="md-key">Subtitle</div><div class="md-val">${escapeHtml(info.subtitle)}</div></div>
+    <div class="md-row"><div class="md-key">Source IDs</div><div class="md-val">${escapeHtml(info.sources)}</div></div>
+    <div class="md-row"><div class="md-key">Status</div><div class="md-val"><span class="status-pill st-provisional">${escapeHtml(info.status)}</span></div></div>
+    <div class="md-row"><div class="md-key">Relationships</div><div class="md-val">${escapeHtml(info.relationships)}</div></div>
+    <div class="md-row"><div class="md-key">Note</div><div class="md-val" style="font-size:12px;color:var(--text-secondary)">Source inspection & empirical evidence ছাড়া কোনো causal claim করা যাবে না। এই map illustrative conceptual structure — empirically validated model নয়।</div></div>
+  `;
+  $$('.map-svg .map-node-group').forEach(g => g.classList.remove('selected'));
+  const g = document.querySelector(`.map-svg .map-node-group[data-node="${nodeKey}"]`);
+  if (g) g.classList.add('selected');
+}
+
+$$('.map-svg .map-node-group').forEach(g => {
+  g.addEventListener('click', () => showNodeDetail(g.dataset.node));
+  g.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNodeDetail(g.dataset.node); }
+  });
+});
+
+const relationships = readJSON(STORAGE.relationships, []);
+function renderRelationships(){
+  const list = $('#relList');
+  if (!relationships.length) {
+    list.innerHTML = '<div style="font-size:12.5px;color:var(--text-secondary);font-style:italic;padding:10px 0">No relationships added yet. Add relationships via the AI prompt or the list below. Each must have supporting source IDs before it can be promoted from UNVERIFIED.</div>';
+    return;
+  }
+  list.innerHTML = relationships.map((r, i) => `
+    <div class="rel-row">
+      <span class="rr-from">${escapeHtml(r.from)}</span>
+      <span style="color:var(--text-secondary)">→</span>
+      <span class="rr-to">${escapeHtml(r.to)}</span>
+      <span class="rr-type">${escapeHtml(r.type)}</span>
+      <span class="rr-status"><span class="status-pill ${r.status==='verified'?'st-validated':'st-provisional'}">${escapeHtml(r.status||'UNVERIFIED')}</span></span>
+    </div>
+  `).join('');
+}
+renderRelationships();
+
+/* ===== METHOD/CONTEXT MATRIX ===== */
+function recalcMatrix(){
+  const contexts = ['Global','South Asia','Bangladesh','Other contexts'];
+  const ctxMap = {
+    'Global': ['Global','Global comparative','Cross-national'],
+    'South Asia': ['South Asia','South Asian','Regional'],
+    'Bangladesh': ['Bangladesh','Coastal Bangladesh','Riverine','Dhaka','Rural Bangladesh'],
+    'Other contexts': ['Philippines','Indonesia','India','Nepal','Africa','Other','Not reported context']
+  };
+  const methods = ['Qualitative','Quantitative','Mixed','Not reported'];
+  const counts = {};
+  contexts.forEach(c => { counts[c] = {Qualitative:0,Quantitative:0,Mixed:0,'Not reported':0}; });
+  sources.forEach(s => {
+    const ctxRaw = (s.context||'').trim();
+    const mRaw = (s.method||'Not reported').trim();
+    let ctxKey = 'Other contexts';
+    if (ctxRaw) {
+      for (const c of contexts) {
+        if (c === 'Other contexts') continue;
+        if (ctxMap[c].some(v => ctxRaw.toLowerCase().includes(v.toLowerCase()))) { ctxKey = c; break; }
+      }
+    } else { ctxKey = 'Other contexts'; }
+    const mKey = ['Qualitative','Quantitative','Mixed'].includes(mRaw) ? mRaw : 'Not reported';
+    counts[ctxKey][mKey]++;
+  });
+  const total = sources.length;
+  const html = contexts.map(c => {
+    const row = counts[c];
+    const cells = methods.map(m => {
+      const v = row[m];
+      if (total === 0 || v === 0) {
+        return `<td class="${v===0?'empty-cell':''}">${v===0?'—':v}</td>`;
+      }
+      return `<td>${v}</td>`;
+    }).join('');
+    return `<tr><td>${c}</td>${cells}</tr>`;
+  }).join('');
+  const body = $('#mcBody');
+  if (body) body.innerHTML = html;
+  const evBody = $('#mapEvidenceBody');
+  if (evBody) evBody.innerHTML = html;
+}
+recalcMatrix();
+$('#recalcMatrix').addEventListener('click', recalcMatrix);
+
+/* ===== EXPLORER (Section 10) ===== */
+function getThemeNodes(){
+  return clusters.map((c,i) => ({
+    id:c.id,
+    name:c.name,
+    sub:c.def || 'No definition set',
+    status:c.confidence === 'Validated' ? 'verified' : (c.confidence === 'Reviewed' ? 'provisional' : 'awaiting'),
+    statusLabel:c.confidence || 'Preliminary',
+    detail:`<b>${escapeHtml(c.id)}</b> — ${escapeHtml(c.name)}<br><br><b>Definition:</b> ${escapeHtml(c.def||'—')}<br><b>Inclusion:</b> ${escapeHtml(c.inc||'—')}<br><b>Exclusion:</b> ${escapeHtml(c.exc||'—')}<br><b>Source IDs:</b> ${escapeHtml((c.sources||[]).join(', ')||'— awaiting assignment')}<br><b>Overlaps:</b> ${escapeHtml(c.overlap||'—')}`
+  }));
+}
+function getConceptNodes(){
+  return [
+    {id:'env-displ', name:'Environmental Displacement', sub:'Candidate phenomenon', status:'awaiting', statusLabel:'Candidate — unverified', detail:NODE_INFO['env-displacement'].name + ' — source assignment pending.'},
+    {id:'local-pol', name:'Local Political Relationships', sub:'Candidate mechanism', status:'awaiting', statusLabel:'Candidate — unverified', detail:NODE_INFO['local-politics'].name + ' — source assignment pending.'},
+    {id:'adap-gov', name:'Adaptation Governance', sub:'Institutional context', status:'awaiting', statusLabel:'Candidate — unverified', detail:NODE_INFO['adaptation-governance'].name + ' — source assignment pending.'},
+    {id:'access-res', name:'Access to Adaptation Resources', sub:'Candidate outcome', status:'awaiting', statusLabel:'Candidate — unverified', detail:NODE_INFO['access-resources'].name + ' — source assignment pending.'}
+  ];
+}
+function getDebateNodes(){
+  return [
+    {id:'DB-01', name:'Env stress vs socio-political explanation', sub:'Candidate debate question — Q1 in Section 07', status:'awaiting', statusLabel:'Prompt only', detail:'Candidate inquiry: Should environmental displacement be explained primarily by environmental stress, or do broader socio-economic and political conditions also need analysis?'},
+    {id:'DB-02', name:'Institutional rules vs local politics', sub:'Candidate debate question — Q2', status:'awaiting', statusLabel:'Prompt only', detail:'Candidate inquiry: Is adaptation resource allocation explained sufficiently by institutional rules, or must local political relationships also be examined?'},
+    {id:'DB-03', name:'Geographic exposure vs social differentiation', sub:'Candidate debate question — Q3', status:'awaiting', statusLabel:'Prompt only', detail:'Candidate inquiry: Is vulnerability just geographic exposure, or are social differentiation and political access important analytical dimensions?'},
+    {id:'DB-04', name:'Climate mobility vs environmental displacement', sub:'Candidate debate question — Q4', status:'awaiting', statusLabel:'Prompt only', detail:'Candidate inquiry: Are climate mobility and environmental displacement the same analytical category, or should their conceptual boundaries be kept distinct?'}
+  ];
+}
+
+function renderMapTab(tab){
+  const filter = $('#mapFilterActive') ? $('#mapFilterActive').value : 'all';
+  const filterVal = document.querySelector('.map-filter.active')?.dataset.filter || 'all';
+  const panels = {themes:'themeNodes', concepts:'conceptNodes', debates:'debateNodes'};
+  const data = {themes:getThemeNodes(), concepts:getConceptNodes(), debates:getDebateNodes()};
+  if (panels[tab]) {
+    const container = document.getElementById(panels[tab]);
+    if (!container) return;
+    const items = data[tab];
+    container.innerHTML = items.map(n => {
+      const show = filterVal === 'all' || n.status === filterVal;
+      return `<div class="map-node-card ${show?'':'hidden'}" data-node-id="${n.id}" data-status="${n.status}" data-detail="${escapeHtml(n.detail)}">
+        <b>${escapeHtml(n.name)}</b>
+        <small>${escapeHtml(n.sub)}</small>
+        <div class="mn-status"><span class="status-pill ${n.status==='verified'?'st-validated':(n.status==='provisional'?'st-source':'st-awaiting')}">${escapeHtml(n.statusLabel)}</span></div>
+      </div>`;
+    }).join('');
+  }
+}
+function renderExplorer(){
+  const activeTab = document.querySelector('.map-tab.active')?.dataset.tab || 'themes';
+  renderMapTab(activeTab);
+}
+renderExplorer();
+
+$$('.map-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.map-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    $$('.map-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    renderMapTab(tab.dataset.tab);
+  });
+});
+
+$$('.map-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.map-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderExplorer();
+  });
+});
+
+document.addEventListener('click', (e) => {
+  const card = e.target.closest('.map-node-card');
+  if (!card) return;
+  $$('.map-node-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  const detail = $('#explorerDetail');
+  detail.classList.remove('empty');
+  detail.innerHTML = `<h4>Node inspection</h4><p style="font-size:13px">${card.dataset.detail}</p><p style="font-size:11.5px;color:var(--text-secondary);margin-top:8px"><em>এই তথ্য candidate; source inspection ছাড়া verified নয়।</em></p>`;
+});
+
+/* ===== VERIFICATION ===== */
+const verState = readJSON(STORAGE.verDecision, {});
+$$('input[name="ver-decision"]').forEach(r => {
+  if (verState.value === r.value) {
+    r.checked = true;
+    r.closest('.ver-radio').classList.add('checked');
+  }
+  r.addEventListener('change', () => {
+    $$('.ver-radio').forEach(x => x.classList.remove('checked'));
+    r.closest('.ver-radio').classList.add('checked');
+    verState.value = r.value;
+    writeJSON(STORAGE.verDecision, verState);
+    const labels = {accept:'Accepted — source support inspected', revise:'Revise — narrower claim supported', reject:'Rejected — claim not supported', further:'Further evidence required'};
+    $('#verStatus').textContent = labels[r.value] || 'Awaiting verification';
+  });
+});
+if (verState.value) {
+  const labels = {accept:'Accepted — source support inspected', revise:'Revise — narrower claim supported', reject:'Rejected — claim not supported', further:'Further evidence required'};
+  $('#verStatus').textContent = labels[verState.value] || 'Awaiting verification';
+}
+
+/* ===== AUDIT ===== */
+const auditState = readJSON(STORAGE.audit, {});
+$$('#auditList input').forEach(cb => {
+  const key = cb.dataset.audit;
+  if (auditState[key]) {
+    cb.checked = true;
+    cb.closest('.audit-item').classList.add('checked');
+  }
+  cb.addEventListener('change', () => {
+    auditState[key] = cb.checked;
+    writeJSON(STORAGE.audit, auditState);
+    cb.closest('.audit-item').classList.toggle('checked', cb.checked);
+  });
+});
+
+/* ===== SECTION REVEAL ===== */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sections = document.querySelectorAll('section');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.06});
+  sections.forEach(s => {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(10px)';
+    s.style.transition = 'opacity .4s ease, transform .4s ease';
+    obs.observe(s);
+  });
+}
+})();
+</script>
+</body>
+</html>

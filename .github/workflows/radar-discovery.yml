@@ -1,0 +1,24 @@
+name: RIL Public Research Intelligence Radar
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  public-radar-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Query Public OpenAlex & Quarto Releases (Zero Private Data)
+        run: |
+          node -e '
+          (async () => {
+            const oa = await fetch("https://api.openalex.org/works?search=systematic+review+PRISMA&sort=publication_date:desc&per-page=3").then(r => r.json());
+            const gh = await fetch("https://api.github.com/repos/quarto-dev/quarto-cli/releases?per_page=2").then(r => r.json());
+            console.log(JSON.stringify({ checkedAt: new Date().toISOString(), openalexCount: (oa.results || []).length, quartoLatest: gh[0]?.tag_name || "unknown" }, null, 2));
+          })();
+          '

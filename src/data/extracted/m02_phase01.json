@@ -1,0 +1,3262 @@
+{
+  "sourceFile": "deepseek_html_20261123_243ae8_4891d5b8.html",
+  "docTitle": "Research Environment — SLR Master Course",
+  "hero": {
+    "kicker": "Module 02 · Phase 0 & Phase 1",
+    "title": "গবেষণা পরিবেশ তৈরি: টুল থেকে পুনরুৎপাদনযোগ্য ওয়ার্কস্পেস",
+    "subtitle": "Research Environment Engineering & Project Setup",
+    "paragraphs": [
+      "এই মডিউলে আপনার গবেষণার জন্য একটি কার্যকর, নিরাপদ এবং পুনরুৎপাদনযোগ্য digital environment তৈরি করা হবে। একটি বাড়ি বানানোর আগে যেমন ইট, রড, সিমেন্ট এবং মিস্ত্রি ঠিক করতে হয়, তেমনি একটি Systematic Literature Review শুরু করার আগে প্রয়োজনীয় software, databases, folder structure এবং নিরাপত্তা ব্যবস্থা প্রস্তুত করতে হয়।",
+      "মূল নীতি: আগে প্রয়োজন নির্ধারণ, তারপর tool নির্বাচন, তারপর installation। Tool-এর তালিকা দেখে গবেষণার methodology নির্ধারণ করা যাবে না।"
+    ],
+    "chips": [
+      "6 Categories",
+      "3 Deployment Tiers",
+      "8-Folder Structure",
+      "R + renv",
+      "Zotero + Git",
+      "15-Item Readiness Audit"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01 · Phase Zero",
+      "title": "Six Categories of Research Tools",
+      "lede": "প্রতিটি category-তে tool-এর functional role অনুযায়ী নির্বাচন করুন — নাম দেখে নয়।",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "cat-ai",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "A · Generative AI Research Platforms — Functional Categories"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "শুধু নাম নয় — কাজের ধরন অনুযায়ী ভাগ করুন।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A1"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "General-Purpose Research Assistant"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Topic exploration, research planning, comparison ও drafting — বিস্তৃত কিন্তু hallucination-প্রবণ।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A2"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Web Research Assistant"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Web-based source discovery ও preliminary scoping — যেমন Perplexity Research।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A3"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Source-Grounded Document Assistant"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Uploaded PDF-এর ভেতরে সীমাবদ্ধ — যেমন NotebookLM। hallucination-মুক্ত নয়, তবে ঝুঁকি কম।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A4"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Coding Assistant"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "R script drafting, debugging ও explanation — যেমন GitHub Copilot, Claude।"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "A5"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "API-Based AI"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Programmatic, repeatable tasks — Python/R থেকে call করা যায়।"
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "teal",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "একটি general-purpose research assistant (A1) + একটি source-grounded document reader (A3) দিয়ে শুরু করুন। API-based AI (A5) পরে যোগ করা যাবে।"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "red",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "কোনো source-grounded AI system-ই স্বয়ংক্রিয়ভাবে hallucination-মুক্ত নয়। AI-generated source summary-কে original PDF যাচাইয়ের"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "হিসেবে দেখবেন না।"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-db",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "B · Academic Discovery Databases"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "সব academic search service একই ধরনের database নয়।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Platform",
+                    "প্রধান ভূমিকা",
+                    "Access"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "OpenAlex"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Scholarly works, authors, citations, topics"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free web; basic API without key; key needed for scale & cursor pagination"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Crossref"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "DOI registration ও bibliographic metadata"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free REST API; no key needed — "
+                        },
+                        {
+                          "text": "mailto",
+                          "code": true
+                        },
+                        {
+                          "text": " for polite pool"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Semantic Scholar"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Citation graph traversal"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free Academic Graph API"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Google Scholar"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Broad discovery"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free web (manual search)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Scopus"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Subscription multidisciplinary index"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Institutional"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Web of Science"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Curated citation indexes"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Institutional"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "JSTOR / HeinOnline / ProQuest"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Disciplinary ও historical archives"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Institutional (mostly)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "DOAJ / CORE"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Open-access discovery"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "red",
+                  "blocks": [
+                    {
+                      "type": "list",
+                      "ordered": false,
+                      "items": [
+                        [
+                          {
+                            "text": "Crossref",
+                            "bold": true
+                          },
+                          {
+                            "text": " একটি DOI metadata infrastructure — এটি Scopus-এর সমতুল্য literature index নয়।"
+                          }
+                        ],
+                        [
+                          {
+                            "text": "OpenAlex",
+                            "bold": true
+                          },
+                          {
+                            "text": " একটি গুরুত্বপূর্ণ open scholarly index — তবে পৃথিবীর সব academic literature-এর সম্পূর্ণ coverage নয়।"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "API Access at a Glance"
+                    }
+                  ]
+                },
+                {
+                  "type": "accordion",
+                  "num": "",
+                  "title": "OpenAlex API — Basic vs Key-based Access ▾",
+                  "subtitle": "",
+                  "defaultOpen": false,
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "Basic queries করা যায় API key ছাড়াই। Free API key নিলে higher daily budget পাওয়া যায় এবং cursor pagination-এর জন্য key প্রয়োজন হয়। এই নির্দেশনা বর্তমান OpenAlex API documentation অনুযায়ী।"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "accordion",
+                  "num": "",
+                  "title": "Crossref REST API — No Key Required ▾",
+                  "subtitle": "",
+                  "defaultOpen": false,
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "Crossref-এর public REST API-তে সাধারণ metadata request-এর জন্য API key লাগে না। পরিচয় ও responsible API usage-এর জন্য"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "বা"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "parameter দিলে আপনি \"polite pool\"-এ পড়বেন — দ্রুত response পাবেন।"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-ref",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "C · Reference Management"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "প্ল্যাটফর্ম"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Zotero"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free reference vault + PDF annotator"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Desktop + Browser Connector"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Better BibTeX"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Deterministic citekey + .bib export"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Zotero plugin"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "ZotMoov / Attanger"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "PDF relocate ও rename"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Zotero plugin"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Mendeley / EndNote"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Commercial alternatives"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Standalone apps"
+                        }
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "teal",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "একই reference একাধিক collection-এ রাখা যায় — duplicate file তৈরি না করেই। তাই collection-কে computer-এর folder-এর মতো"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "হিসেবে বোঝানো যাবে না। Tags দিয়ে অতিরিক্ত সংগঠন করা যায়।"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-screen",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "D · Screening & Review Management"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "প্রধান ব্যবহার",
+                    "নির্বাচন বিবেচনা"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Rayyan"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Collaborative title/abstract screening"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Beginner ও collaborative workflow"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "ASReview LAB"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Active-learning assisted screening"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "বড় record pool"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Covidence"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Integrated review management"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Institutional / team requirements"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "R-based (revtools, synthesisr)"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Import, dedup, data management"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Reproducibility প্রয়োজন হলে"
+                        }
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "red",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "AI কোনো paper-কে"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "বলেছে বলে স্বয়ংক্রিয়ভাবে বাদ দেওয়া যাবে না। Uncertain record-এর জন্য"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "বা manual review route রাখুন।"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "পricing ও free-tier quota সময়ের সাথে পরিবর্তিত হয় — প্রতিটি tool-এর official pricing page সবসময় যাচাই করুন।",
+                      "italic": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-prog",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "E · Computational Research Tools"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "Official Download"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "R"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Statistical computing, bibliometrics, visualisation"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "cran.r-project.org",
+                          "href": "https://cran.r-project.org/"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "RStudio Desktop"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "R IDE"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "posit.co/downloads",
+                          "href": "https://posit.co/downloads/"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Positron"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Next-gen R/Python IDE"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "positron.posit.co",
+                          "href": "https://positron.posit.co/download.html"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Quarto"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Reproducible publishing"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "quarto.org/docs/download",
+                          "href": "https://quarto.org/docs/download/"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Git"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Version control"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "git-scm.com/install",
+                          "href": "https://git-scm.com/install/"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "GitHub"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Remote repository"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "github.com",
+                          "href": "https://github.com/"
+                        }
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "teal",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "দুটিই R-এর সাথে কাজ করে। নতুনরা সাধারণত RStudio Desktop দিয়ে শুরু করেন; যারা Python-ও ব্যবহার করেন তারা Positron বিবেচনা করতে পারেন।"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "red",
+                  "blocks": [
+                    {
+                      "type": "list",
+                      "ordered": false,
+                      "items": [
+                        [
+                          {
+                            "text": "R package ",
+                            "bold": true
+                          },
+                          {
+                            "text": "quarto",
+                            "bold": true,
+                            "code": true
+                          },
+                          {
+                            "text": " — R থেকে Quarto command call করার প্যাকেজ।"
+                          }
+                        ],
+                        [
+                          {
+                            "text": "Quarto CLI/application",
+                            "bold": true
+                          },
+                          {
+                            "text": " — actual document rendering engine।"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "দুটিই ইনস্টল করতে হবে।"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-auto",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "F · Automation & Integration (Optional)"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "ব্যবহার",
+                    "কখন দরকার"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "n8n"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "API ও workflow automation"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Advanced"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Make / Zapier"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "No-code automation"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Optional"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Python scripts"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "AI/API orchestration"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Advanced"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "MCP integrations"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Tool/data access between apps"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Optional; security review required"
+                        }
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "type": "callout",
+                  "variant": "teal",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "runs": [
+                        {
+                          "text": "SLR করতে গেলেই multi-agent architecture বা n8n আবশ্যক নয়। Beginners এই category সম্পূর্ণ skip করতে পারেন।"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Institutional Access Audit",
+      "lede": "কোনো শিক্ষার্থীর institutional access আছে বলে ধরে নেওয়া যাবে না — যাচাই করুন।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রতিটি service-এ আপনার access আছে কি না চিহ্নিত করুন। আপনার selection এই ব্রাউজারে সংরক্ষিত থাকবে।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "0 services verified as available · 0 unavailable · 0 not checked"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Subscription available:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Institutional login ও export format যাচাই করুন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Unavailable:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Open discovery alternatives (OpenAlex, DOAJ, CORE) বেছে নিন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Unknown:",
+                    "bold": true
+                  },
+                  {
+                    "text": " University library থেকে confirmation নিন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "No access at all:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Review-এর purpose অনুযায়ী alternative source strategy তৈরি করুন।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03",
+      "title": "Tool Selection & Deployment Tiers",
+      "lede": "আপনার বাজেট ও কোডিং-সামর্থ্য অনুযায়ী configuration বেছে নিন।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Tier 01"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Beginner — Manual-First"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নতুন researcher; programming experience নেই বা সীমিত।"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Discovery:",
+                "bold": true
+              },
+              {
+                "text": " Google Scholar, OpenAlex web, DOAJ"
+              }
+            ],
+            [
+              {
+                "text": "Reference:",
+                "bold": true
+              },
+              {
+                "text": " Zotero"
+              }
+            ],
+            [
+              {
+                "text": "AI:",
+                "bold": true
+              },
+              {
+                "text": " General AI + source-grounded reader"
+              }
+            ],
+            [
+              {
+                "text": "Screening:",
+                "bold": true
+              },
+              {
+                "text": " Rayyan অথবা structured spreadsheet"
+              }
+            ],
+            [
+              {
+                "text": "Analysis:",
+                "bold": true
+              },
+              {
+                "text": " Spreadsheet, পরে R"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Tier 02"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Intermediate — Reproducible R"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "R শিখতে আগ্রহী; reproducible data handling প্রয়োজন।"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Discovery:",
+                "bold": true
+              },
+              {
+                "text": " OpenAlex, Crossref, Semantic Scholar (API)"
+              }
+            ],
+            [
+              {
+                "text": "Reference:",
+                "bold": true
+              },
+              {
+                "text": " Zotero + Better BibTeX (optional)"
+              }
+            ],
+            [
+              {
+                "text": "Screening:",
+                "bold": true
+              },
+              {
+                "text": " Rayyan / ASReview"
+              }
+            ],
+            [
+              {
+                "text": "Analysis:",
+                "bold": true
+              },
+              {
+                "text": " RStudio + renv + Quarto"
+              }
+            ],
+            [
+              {
+                "text": "Version control:",
+                "bold": true
+              },
+              {
+                "text": " Git + GitHub"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Tier 03"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Advanced — API-Driven"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "অভিজ্ঞ researcher বা technical research team।"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Discovery:",
+                "bold": true
+              },
+              {
+                "text": " Multiple scholarly APIs"
+              }
+            ],
+            [
+              {
+                "text": "Reference:",
+                "bold": true
+              },
+              {
+                "text": " Zotero + controlled integration"
+              }
+            ],
+            [
+              {
+                "text": "Screening:",
+                "bold": true
+              },
+              {
+                "text": " ASReview + human adjudication"
+              }
+            ],
+            [
+              {
+                "text": "Computation:",
+                "bold": true
+              },
+              {
+                "text": " R + Python (where needed)"
+              }
+            ],
+            [
+              {
+                "text": "Automation:",
+                "bold": true
+              },
+              {
+                "text": " targets, optional n8n"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Tier মানে গবেষণার quality ranking নয়। Manual-first workflow-ও rigorous হতে পারে। Advanced automation থাকলেই একটি systematic review বেশি valid হয়ে যায় না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04",
+      "title": "Configuration Choice Sheet",
+      "lede": "Phase Zero-র চূড়ান্ত deliverable — শুধু tool list নয়, প্রতিটি সিদ্ধান্তের কারণও।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Research Project Name"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Selected Tier"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Research Discipline"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Review Purpose"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Verified Institutional Access"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI Tools Selected"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Discovery Sources"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Reference Manager"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Screening Approach"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Computing Environment"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Backup & Security"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* এই sheet সংরক্ষণ করুন "
+                },
+                {
+                  "text": "00_admin/configuration_choice_sheet.md",
+                  "code": true
+                },
+                {
+                  "text": " হিসেবে। পরবর্তী মডিউলে এটি input হিসেবে ব্যবহার হবে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05 · Phase One",
+      "title": "Software Installation Sequence",
+      "lede": "সঠিক ক্রমে ইনস্টল করুন — এবং version check করুন।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Installation Order"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "R",
+                    "bold": true
+                  },
+                  {
+                    "text": " — "
+                  },
+                  {
+                    "text": "CRAN",
+                    "href": "https://cran.r-project.org/"
+                  }
+                ],
+                [
+                  {
+                    "text": "R IDE",
+                    "bold": true
+                  },
+                  {
+                    "text": " — RStudio Desktop ("
+                  },
+                  {
+                    "text": "posit.co",
+                    "href": "https://posit.co/downloads/"
+                  },
+                  {
+                    "text": ") অথবা Positron ("
+                  },
+                  {
+                    "text": "positron.posit.co",
+                    "href": "https://positron.posit.co/download.html"
+                  },
+                  {
+                    "text": ") — যেকোনো একটি"
+                  }
+                ],
+                [
+                  {
+                    "text": "Git",
+                    "bold": true
+                  },
+                  {
+                    "text": " — "
+                  },
+                  {
+                    "text": "git-scm.com/install",
+                    "href": "https://git-scm.com/install/"
+                  }
+                ],
+                [
+                  {
+                    "text": "Quarto CLI",
+                    "bold": true
+                  },
+                  {
+                    "text": " — "
+                  },
+                  {
+                    "text": "quarto.org/docs/download",
+                    "href": "https://quarto.org/docs/download/"
+                  }
+                ],
+                [
+                  {
+                    "text": "Zotero Desktop + Browser Connector",
+                    "bold": true
+                  },
+                  {
+                    "text": " — "
+                  },
+                  {
+                    "text": "zotero.org/download",
+                    "href": "https://www.zotero.org/download/"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Version Verification (Terminal)"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "git --version\nquarto --version"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Version Verification (R Console)"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# R version check\nR.version.string\nR.version$platform"
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "R, RStudio, Git, Quarto — সব সময় নতুন version আসছে। তাই এই গাইডে স্থায়ী version number লেখা হয়নি। আপনার installed version-টা console-এ check করুন এবং"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "-এ লিখে রাখুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Installation Checklist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06",
+      "title": "Eight-Folder Project Architecture",
+      "lede": "Standardized structure — প্রতিটি folder-এর নির্দিষ্ট দায়িত্ব।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📁 SLR_RESEARCH_PROJECT/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 00_admin/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Protocol & logs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "🔒 01_raw_searches/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Read-only exports"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 02_screening/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Screening logs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 03_zotero_pdfs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Linked PDFs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 04_ai_outputs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Prompt logs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 05_extraction/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "CSV tables"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 06_r_scripts/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "R code"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 07_outputs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Final paper"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "🔐 .Renviron"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "API secrets"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📄 renv.lock"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Package manifest"
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Folder Responsibilities"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Folder",
+                    "মূল কাজ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "00_admin/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Protocol, decision log, search log"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "01_raw_searches/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Original exports — "
+                        },
+                        {
+                          "text": "অপরিবর্তিত",
+                          "italic": true
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "02_screening/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Dedup ও selection records"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "03_zotero_pdfs/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "PDF archive — "
+                        },
+                        {
+                          "text": "Git-এ নয়",
+                          "italic": true
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "04_ai_outputs/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Prompts, AI results, logs"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "05_extraction/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Structured evidence tables"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "06_r_scripts/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Reusable R scripts"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "07_outputs/",
+                          "code": true
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Tables, figures, reports"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Folder Creation Script (R Console)"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "dirs <- c(\n  \"00_admin\",\n  \"01_raw_searches/api_rds\",\n  \"01_raw_searches/db_exports\",\n  \"02_screening\",\n  \"03_zotero_pdfs\",\n  \"04_ai_outputs/prompt_templates\",\n  \"04_ai_outputs/agent_logs\",\n  \"05_extraction\",\n  \"06_r_scripts\",\n  \"07_outputs/figures\",\n  \"07_outputs/tables\",\n  \"07_outputs/reports\"\n)\n\nfor (folder in dirs) {\n  dir.create(folder, recursive = TRUE, showWarnings = FALSE)\n}\n\nmessage(\"Project directory structure created.\")"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07",
+      "title": "Zotero Library Configuration",
+      "lede": "Parent collection, subcollections, tags ও file-sync safety।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Parent Collection + Subcollections"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Zotero-তে একটি parent collection তৈরি করুন (আপনার project-এর নামে)। তার ভেতরে subcollections থাকবে:"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📁 SLR_Research_Project/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 00_Staging_FullText/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 01_Foundational/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 02_Conceptual/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 03_Theoretical/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 04_Empirical/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 05_Methodological/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 06_Critical/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 99_Excluded_Archive/"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "red",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এই layer-গুলো"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "— সব project-এর জন্য একই layer ব্যবহার করবেন না। পরবর্তী topic decomposition-এর পর আপনার research question অনুযায়ী প্রকৃত layer নির্বাচন করবেন।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Metadata Verification Checklist"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রতিটি reference-এ নিচের তথ্য যাচাই করুন:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Title"
+                  }
+                ],
+                [
+                  {
+                    "text": "Author(s)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Publication year"
+                  }
+                ],
+                [
+                  {
+                    "text": "Journal / Publisher"
+                  }
+                ],
+                [
+                  {
+                    "text": "DOI"
+                  }
+                ],
+                [
+                  {
+                    "text": "Volume / Issue / Pages"
+                  }
+                ],
+                [
+                  {
+                    "text": "Item type"
+                  }
+                ],
+                [
+                  {
+                    "text": "Attachment availability"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "⚠️ Data Syncing vs File Syncing — দুটি আলাদা জিনিস"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cols": 2,
+              "items": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Data Syncing"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Metadata, notes, collections ও library information। Zotero-র নিজস্ব sync server-এ যায়।"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "File Syncing"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "PDF ও অন্যান্য attachments। Zotero-র নিজস্ব storage অথবা WebDAV-এ যায়।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "red",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "ফাইল (Zotero-র active data directory) Dropbox/Google Drive/OneDrive-এর মতো cloud-synced folder-এ রাখবেন না — database corruption হবে। Zotero বন্ধ করে external drive-এ backup নিন।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08",
+      "title": "R Environment & Package Management",
+      "lede": "renv দিয়ে পুনরুৎপাদনযোগ্য R environment তৈরি করুন।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 1 — Create R Project"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "RStudio বা Positron খুলুন।"
+              }
+            ],
+            [
+              {
+                "text": "File → New Project → Existing Directory।"
+              }
+            ],
+            [
+              {
+                "text": "SLR_RESEARCH_PROJECT/",
+                "code": true
+              },
+              {
+                "text": " folder নির্বাচন করুন।"
+              }
+            ],
+            [
+              {
+                "text": "Project file তৈরি হবে।"
+              }
+            ],
+            [
+              {
+                "text": "Project খুলে "
+              },
+              {
+                "text": "getwd()",
+                "code": true
+              },
+              {
+                "text": " দিয়ে working directory পরীক্ষা করুন।"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 2 — Initialize renv"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# renv নেই — ইনস্টল করুন\nif (!requireNamespace(\"renv\", quietly = TRUE)) {\n  install.packages(\"renv\")\n}\n\n# renv initialize করুন (bare mode)\nrenv::init(bare = TRUE)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 3 — Install a Small Core Package Set"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "সব package একবারে install করানোর দরকার নেই।"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "core_packages <- c(\"tidyverse\", \"httr2\", \"jsonlite\", \"janitor\", \"readr\")\n\nmissing_packages <- setdiff(\n  core_packages,\n  rownames(installed.packages())\n)\n\nif (length(missing_packages) > 0) {\n  install.packages(missing_packages)\n}\n\n# পরিবর্তন lock করুন\nrenv::snapshot()"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 4 — Restore on Another Computer"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# renv.lock-এ থাকা exact versions ফিরিয়ে আনুন\nrenv::restore()"
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Git-এ commit করুন (এটি ছোট text ফাইল)।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "folder Git-এ"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "— এটি বিশাল ও platform-specific।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Stage-Based Package Expansion"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Research requirement",
+            "Potential R packages"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Data cleaning"
+                }
+              ],
+              [
+                {
+                  "text": "dplyr, tidyr, janitor"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "API retrieval"
+                }
+              ],
+              [
+                {
+                  "text": "httr2, jsonlite, openalexR"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Bibliographic import"
+                }
+              ],
+              [
+                {
+                  "text": "synthesisr, revtools"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Bibliometric analysis"
+                }
+              ],
+              [
+                {
+                  "text": "bibliometrix"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Text analysis"
+                }
+              ],
+              [
+                {
+                  "text": "quanteda, tidytext"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Network visualisation"
+                }
+              ],
+              [
+                {
+                  "text": "igraph, ggraph"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Pipeline management"
+                }
+              ],
+              [
+                {
+                  "text": "targets"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Agreement analysis"
+                }
+              ],
+              [
+                {
+                  "text": "irr"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "PDF processing"
+                }
+              ],
+              [
+                {
+                  "text": "pdftools"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি package ব্যবহারের আগে current documentation ও compatibility যাচাই করুন।",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "Git, API Credentials & Data Security",
+      "lede": "Version control, .gitignore, .Renviron ও API safety।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 1 — Git Init"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "git init"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 2 — Create .gitignore"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# RStudio\n.Rproj.user/\n.Rhistory\n.RData\n.Ruserdata\n\n# Credentials\n.Renviron\n.env\n\n# Zotero PDFs\n03_zotero_pdfs/\n\n# R dependencies\nrenv/library/\nrenv/staging/"
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "-এ API credentials থাকে; PDF-এ copyrighted material;"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "-র ভার্সন control দরকার নেই (renv.lock-ই যথেষ্ট)।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 3 — Create .Renviron"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# .Renviron ফাইলে নিচের লাইনগুলো যোগ করুন:\n# (এটি কখনো Git-এ commit করবেন না)\n\nOPENALEX_API_KEY=your_key_here\nCROSSREF_MAILTO=your_email@example.com"
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "OPENALEX_API_KEY",
+                    "bold": true
+                  },
+                  {
+                    "text": " — scale-based retrieval ও cursor pagination-এর জন্য। Basic queries key ছাড়াই চলে, কিন্তু বড় কাজে key লাগবে।"
+                  }
+                ],
+                [
+                  {
+                    "text": "CROSSREF_MAILTO",
+                    "bold": true
+                  },
+                  {
+                    "text": " — এটি API key "
+                  },
+                  {
+                    "text": "নয়",
+                    "italic": true
+                  },
+                  {
+                    "text": "; polite pool identification।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Semantic Scholar বা institutional API key শুধু প্রয়োজন ও access পেলে যোগ করবেন।"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 4 — Verify Credentials Load"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "Sys.getenv(\"OPENALEX_API_KEY\")\nSys.getenv(\"CROSSREF_MAILTO\")"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "API Safety Check"
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "HTTP 200 — Success ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Request সফল। Response-এ ডেটা আছে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "HTTP 401 / 403 — Authentication Problem ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Invalid key বা access restriction।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "-এ key ঠিক আছে কি না যাচাই করুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "HTTP 429 — Rate Limit ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Retry-After header ও documented backoff policy অনুসরণ করুন। Request pace কমান।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "HTTP 5xx — Server Error ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Server-side সমস্যা। Response log করে পরে retry করুন। একই request বারবার পাঠাবেন না।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Public GitHub repository-তে commit করবেন না।"
+                  }
+                ],
+                [
+                  {
+                    "text": "HTML file বা screenshot-এ প্রকাশ করবেন না।"
+                  }
+                ],
+                [
+                  {
+                    "text": "AI-কে access token হিসেবে পাঠাবেন না।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Backup & Data Management",
+      "lede": "তিনটি data domain — প্রতিটির নির্দিষ্ট backup strategy।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Domain 01"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Raw Bibliographic Data"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Original database exports ও API responses। "
+                    },
+                    {
+                      "text": "অপরিবর্তিত রাখুন।",
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Domain 02"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Zotero Reference Vault"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Verified metadata, notes, PDFs। "
+                    },
+                    {
+                      "text": "Zotero official sync ব্যবহার করুন।",
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Domain 03"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Analytical Evidence Database"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Extraction tables, R scripts। "
+                    },
+                    {
+                      "text": "Git-এ commit করুন।",
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Data",
+            "Backup Priority",
+            "Recommended Protection"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Raw search records"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Original export + separate backup"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Zotero metadata"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Zotero official data sync"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Zotero local directory"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Backup after closing Zotero"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Research PDFs"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Zotero file sync or secure backup"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "AI prompts & outputs"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Dated files + Git"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Extraction tables"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Git + independent backup"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "R scripts & lockfile"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Git repository"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Final reports"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Cloud / external backup"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Zotero-র active database ফাইল ("
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": ") general cloud-folder sync-এর উপর ছাড়বেন না। Zotero বন্ধ করে external drive বা encrypted cloud backup-এ কপি নিন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "Environment Readiness Audit",
+      "lede": "15-Item self-reported completion tracker।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Readiness Progress"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 / 15"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এটি software বা API-এর স্বয়ংক্রিয় technical test নয়। আপনি নিজে যাচাই করে টিক দিচ্ছেন — দায়িত্ব আপনার।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troubleshoot",
+      "kicker": "Troubleshooting",
+      "title": "Common Errors",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "RStudio cannot find R ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "R আগে install করা হয়নি বা configuration সমস্যা। প্রথমে R install করুন, তারপর RStudio। RStudio-তে Tools → Global Options → General → R Version check করুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "Package installation fails ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Version, OS বা repository issue। Exact error message ও session info ("
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": ") সংরক্ষণ করুন। Package documentation-এ troubleshoot করুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "renv::restore() fails ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Package source বা dependency সমস্যা। Lockfile content ও repository configuration যাচাই করুন। কোনো package CRAN-এ না থাকলে GitHub source দরকার হতে পারে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "API 401 / 403 ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Invalid key বা access restriction।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "-এ key ঠিক আছে কি না, API subscription active কি না যাচাই করুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "API 429 — Rate Limit ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Request pace কমান। Retry-After header দেখুন। Bulk retrieval-এর জন্য caching ও backoff policy যোগ করুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "Zotero sync conflict ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Concurrent updates বা sync configuration। Sync status check করুন। Zotero বন্ধ করে data directory ব্যাকআপ নিন। কোনো active .sqlite ফাইল cloud folder-এ রাখবেন না।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "Git includes credentials ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": ".gitignore অসম্পূর্ণ বা secret আগে commit হয়ে গেছে।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "দিয়ে history check করুন। Repository-এ secret থাকলে key রিভোক করুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "num": "",
+          "title": "Missing AI logs ▾",
+          "subtitle": "",
+          "defaultOpen": false,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "শুধু browser chat-এ output রেখে দেওয়া। Dated UTF-8 files হিসেবে"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "-এ সঙ্গে সঙ্গে save করুন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

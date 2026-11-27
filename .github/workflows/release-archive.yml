@@ -1,0 +1,27 @@
+name: RIL Release & Zenodo Archive Prep
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  prepare-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm test && npm run build
+      - name: Compute release-manifest SHA-256 & Archive Checksums
+        run: sha256sum public/release-manifest.json CITATION.cff > release-SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ril-release-bundle
+          path: |
+            dist/
+            release-SHA256SUMS.txt
+            CITATION.cff

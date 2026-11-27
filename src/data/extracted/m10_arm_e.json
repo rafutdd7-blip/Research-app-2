@@ -1,0 +1,5132 @@
+{
+  "sourceFile": "deepseek_html_20261125_76b84c_1865646c.html",
+  "docTitle": "Arm E — Illustrative Architecture · Module 10 · SLR Master Course",
+  "hero": {
+    "kicker": "Module 10 · Section — Arm E",
+    "title": "Arm E: A Five-Stage, Human-in-the-Loop, Evidence-Governed Architecture",
+    "subtitle": "Illustrative architecture for teaching. Not empirically validated.",
+    "paragraphs": [
+      "এই সেকশনটি একটি illustrative worked example দেখায় — কীভাবে একজন researcher একটি multi-stage, human-in-the-loop, evidence-governed research architecture তৈরি করতে পারেন। এটি কোনো validated system নয়, কোনো performance result নয়, এবং কোনো configuration superiority-র প্রমাণ নয়।",
+      "Design ≠ Performance. ভালো design করা মানে ভালো performance নয়। Evaluation-ই নির্ধারণ করে design property-গুলো (traceability, HITL, verification) আসলে measurable benefit দেয় কিনা।"
+    ],
+    "chips": []
+  },
+  "sections": [
+    {
+      "id": "opening",
+      "kicker": "Opening",
+      "title": "About Arm E in This Module",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Opening Statement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Arm E is a proposed five-stage, human-in-the-loop, evidence-governed architecture for AI-assisted literature synthesis. It is "
+            },
+            {
+              "text": "illustrative",
+              "bold": true
+            },
+            {
+              "text": " — it demonstrates how an architecture with these properties could be specified. It is "
+            },
+            {
+              "text": "not validated",
+              "bold": true
+            },
+            {
+              "text": ". The comparative evaluation in this module is designed to "
+            },
+            {
+              "text": "test",
+              "italic": true
+            },
+            {
+              "text": " architectures like this one, not to "
+            },
+            {
+              "text": "endorse",
+              "italic": true
+            },
+            {
+              "text": " them."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Design is not performance.",
+              "bold": true
+            },
+            {
+              "text": " A well-designed architecture is not a better-performing one. The evaluation measures whether Arm E's design properties — traceability, HITL, source verification — actually result in measurable benefits. Until that measurement occurs, Arm E is a hypothesis, not a finding."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification is a mitigation, not a guarantee.",
+              "bold": true
+            },
+            {
+              "text": " Even the multi-stage, cross-model design shown here cannot eliminate errors. It localizes them and traces them. "
+            },
+            {
+              "text": "\"Auditable\"",
+              "italic": true
+            },
+            {
+              "text": " does not mean "
+            },
+            {
+              "text": "\"error-free.\"",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagram",
+      "kicker": "Section 01",
+      "title": "Interactive Stage Diagram",
+      "lede": "Click any stage or HITL point to see its input, output, and what happens when it fails.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "View options"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Final Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "VERIFIED-WITH-FLAGS"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "PARTIAL"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HALTED"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage (Model X or Model Y)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL — human intervention"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Gate — threshold check"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "⚠️ Note on Model Y reuse:",
+                  "bold": true
+                },
+                {
+                  "text": " Stages 2, 3, and 5 all use Model Y. This creates a "
+                },
+                {
+                  "text": "correlated-error limitation",
+                  "href": "#correlated-error",
+                  "bold": true
+                },
+                {
+                  "text": " — Stage 5's verification of Stage 3's extraction is not fully independent. See the dedicated section below."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-details",
+      "kicker": "Section 02",
+      "title": "Stage Details",
+      "lede": "Click any stage to expand its full specification.",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Transforms the research question and eligibility criteria into a set of Boolean search queries. This is LLM-based query formulation — it is "
+            },
+            {
+              "text": "not",
+              "bold": true
+            },
+            {
+              "text": " scholarly search execution (that is Stage 1b)."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Input"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{research_question, inclusion_criteria, exclusion_criteria, date_range, language}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{queries: [str]}",
+              "code": true
+            },
+            {
+              "text": " — 3 to 8 search queries"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Validation Checkpoint ILLUSTRATIVE"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Query count between 3 and 8"
+              }
+            ],
+            [
+              {
+                "text": "Each query is a Boolean combination of ≥2 concept blocks"
+              }
+            ],
+            [
+              {
+                "text": "Seed-paper validation:",
+                "bold": true
+              },
+              {
+                "text": " the query set must retrieve ≥60% of 5–10 known relevant seed papers"
+              }
+            ],
+            [
+              {
+                "text": "No query contains benchmark terminology (leakage check — but see "
+              },
+              {
+                "text": "risk indicator only",
+                "href": "#leakage"
+              },
+              {
+                "text": ")"
+              }
+            ],
+            [
+              {
+                "text": "Queries use database-specific syntax (OpenAlex / Crossref)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Model"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Model X (GPT-4o class) ILLUSTRATIVE — researcher must verify current model ID at Freeze 2."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Failure Modes"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Fewer than 3 queries → retry once → "
+              },
+              {
+                "text": "QUERY-COUNT-FAILURE",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "Query contains benchmark terminology → "
+              },
+              {
+                "text": "LEAKAGE-RISK",
+                "code": true
+              },
+              {
+                "text": " flag"
+              }
+            ],
+            [
+              {
+                "text": "Seed-paper retrieval below 60% → query set rejected, re-run"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A query with one inclusion-criterion term is not automatically good. Seed-paper retrieval is the stronger test — but it is still not proof of coverage."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Executes the query set against two scholarly APIs: OpenAlex and Crossref. Returns "
+            },
+            {
+              "text": "metadata",
+              "bold": true
+            },
+            {
+              "text": " — not full text. Full text is the responsibility of Stage 1d."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Input"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{queries: [str], date_range}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{candidates: [{source, id, doi, title, authors, year, journal, source_type}], count}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Validation Checkpoint ILLUSTRATIVE"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Every query executed against both APIs"
+              }
+            ],
+            [
+              {
+                "text": "Deduplication across OpenAlex + Crossref by DOI + normalized title"
+              }
+            ],
+            [
+              {
+                "text": "Retrieval volume within declared research-scope bound (researcher confirms at Freeze 2)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Model"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "No LLM used in this stage — API clients execute the queries directly."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Scope Declaration RESEARCHER-CONFIRMS"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher declares at Freeze 2:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Retrieval target:",
+                "bold": true
+              },
+              {
+                "text": " expected raw candidate count (e.g., 400–800 ILLUSTRATIVE)"
+              }
+            ],
+            [
+              {
+                "text": "Expected eligible:",
+                "bold": true
+              },
+              {
+                "text": " retrieval target × estimated eligibility rate (e.g., ~40% from pilot screening)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OpenAlex and Crossref return metadata. A paper in OpenAlex may be paywalled, unavailable, or abstract-only. Stage 1d resolves this — the pipeline does not assume full-text access."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Supplements Stage 1b's scholarly search with non-scholarly sources declared as within-scope by the research question: web search, grey literature repositories, government archives, institutional repositories."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Critical Change from Earlier Versions"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 1c "
+            },
+            {
+              "text": "runs unconditionally",
+              "bold": true
+            },
+            {
+              "text": " — not only when Stage 1b under-retrieves. Running it conditionally would systematically bias the corpus toward scholarly sources."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Declared Source Classes ILLUSTRATIVE"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Class",
+            "Example"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Web search"
+                }
+              ],
+              [
+                {
+                  "text": "Google Scholar"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Grey literature"
+                }
+              ],
+              [
+                {
+                  "text": "OpenGrey, World Bank Open Knowledge Repository"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Government"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh government document portals"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Institutional"
+                }
+              ],
+              [
+                {
+                  "text": "BRAC University institutional repository"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{candidates: [...], source_class: \"scholarly\" | \"grey\" | \"government\" | \"institutional\"}",
+              "code": true
+            },
+            {
+              "text": " — every item tagged with its source class."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "If Stage 1c runs only when scholarly search under-retrieves, coverage becomes an artifact of how many scholarly papers happen to exist — not of what the research question requires."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Resolves candidate metadata to actual full-text documents where possible. Classifies each item by availability. This stage is essential because Stage 3 (extraction) and Stage 5 (verification) both require full-text access for critical fields."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Availability Classes"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Class",
+            "Meaning",
+            "Usable in Stage 3?",
+            "Usable in Stage 5?"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "full_text",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Complete text; locators resolvable"
+                }
+              ],
+              [
+                {
+                  "text": "✅"
+                }
+              ],
+              [
+                {
+                  "text": "✅"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "abstract_only",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Only abstract available"
+                }
+              ],
+              [
+                {
+                  "text": "⚠️ Partial — flag"
+                }
+              ],
+              [
+                {
+                  "text": "❌ — source not locatable"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "restricted",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Paywalled / institutional"
+                }
+              ],
+              [
+                {
+                  "text": "❌"
+                }
+              ],
+              [
+                {
+                  "text": "❌"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "unavailable",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Not locatable"
+                }
+              ],
+              [
+                {
+                  "text": "❌"
+                }
+              ],
+              [
+                {
+                  "text": "❌"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "ocr_processed",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "OCR from scanned PDF"
+                }
+              ],
+              [
+                {
+                  "text": "✅ with OCR flag"
+                }
+              ],
+              [
+                {
+                  "text": "✅ with OCR uncertainty flag"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{documents: [{item_id, availability_status, full_text_url, access_date, format, ocr_applied, page_count}], acquisition_report: {full_text_available, abstract_only, restricted, unavailable, license_flags}}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Policy Declaration RESEARCHER-CONFIRMS"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher declares at Freeze 2:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Which classes are acceptable for Stage 3 (illustrative: "
+              },
+              {
+                "text": "full_text",
+                "code": true
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "ocr_processed",
+                "code": true
+              },
+              {
+                "text": " only)"
+              }
+            ],
+            [
+              {
+                "text": "Which classes are acceptable for Stage 5 (same)"
+              }
+            ],
+            [
+              {
+                "text": "What happens to "
+              },
+              {
+                "text": "abstract_only",
+                "code": true
+              },
+              {
+                "text": " items (illustrative: excluded from synthesis, documented in coverage audit)"
+              }
+            ],
+            [
+              {
+                "text": "What happens to "
+              },
+              {
+                "text": "restricted",
+                "code": true
+              },
+              {
+                "text": " items (illustrative: excluded with reason, disclosed in output)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Failure Mode"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "If >30% of candidates are "
+              },
+              {
+                "text": "restricted",
+                "code": true
+              },
+              {
+                "text": " ILLUSTRATIVE → flag "
+              },
+              {
+                "text": "HIGH-RESTRICTION-RATE",
+                "code": true
+              },
+              {
+                "text": "; institutional-access bias must be disclosed in output limitations."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Items without full text (restricted, unavailable, or abstract-only) are excluded from synthesis and reported in the coverage audit. The proportion that falls into these classes is disclosed in the output. A high restriction rate limits the synthesis's coverage of the literature."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Applies inclusion and exclusion criteria to the candidate set. Each decision has a reason code and source grounding — the pipeline does not produce bare include/exclude decisions."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Input"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{candidates: [...], inclusion_criteria, exclusion_criteria}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{items: [{item_id, decision, reason_code, confidence, source_grounding}]}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Validation Checkpoint"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "reason_code",
+                "code": true
+              },
+              {
+                "text": " from the Benchmark's taxonomy (Benchmark v0.1.1 §7.4)"
+              }
+            ],
+            [
+              {
+                "text": "decision ∈ {include, exclude, ambiguous}",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "confidence ∈ {high, medium, low}",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "100% of candidates classified"
+              }
+            ],
+            [
+              {
+                "text": "source_grounding",
+                "code": true
+              },
+              {
+                "text": " records which criterion was the basis"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Model"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Model Y (Claude Sonnet class) ILLUSTRATIVE — researcher must verify current model ID at Freeze 2."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Independent Human Reference PENDING-TEST"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 2 requires an independent human reference for a sample of items:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Sample:",
+                "bold": true
+              },
+              {
+                "text": " ≥10% of candidates, stratified by source class"
+              }
+            ],
+            [
+              {
+                "text": "Procedure:",
+                "bold": true
+              },
+              {
+                "text": " blind screening — reviewer sees only the item, not the model's decision"
+              }
+            ],
+            [
+              {
+                "text": "Output:",
+                "bold": true
+              },
+              {
+                "text": " model sensitivity and specificity computed against this reference"
+              }
+            ],
+            [
+              {
+                "text": "Reporting:",
+                "bold": true
+              },
+              {
+                "text": " reported in "
+              },
+              {
+                "text": "screening_validation",
+                "code": true
+              },
+              {
+                "text": " field"
+              }
+            ],
+            [
+              {
+                "text": "IAA requirement:",
+                "bold": true
+              },
+              {
+                "text": " if 2+ human reviewers, Cohen's κ ≥ 0.70 required for reference validity ILLUSTRATIVE"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-2 reviews the model's"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "— the reviewer sees the model's decision. Independent reference screening is blind — the reviewer does not see the model's decision. Only blind reference allows valid sensitivity/specificity computation."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Extracts structured data fields (EX-01 through EX-10) from each included paper. Each field extraction carries a "
+            },
+            {
+              "text": "source locator",
+              "bold": true
+            },
+            {
+              "text": " — a page, section, or paragraph reference in the original source. Extraction without a locator is a blocking defect."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Input"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{included_items: [...], full_text_documents}",
+              "code": true
+            },
+            {
+              "text": " — from Stage 2's approved list + Stage 1d's full-text availability."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{items: [{item_id, fields: {EX-01..EX-10}, passages: {field: {text, source_locator}}}]}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Critical Fields"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EX-03 (primary_country), EX-04 (study_methodology), EX-06 (displacement_type_addressed), EX-07 (local_politics_relevance). These must match the Benchmark v0.1.1 §7.2 designation. If the benchmark's designation changes, Arm E's list must be re-declared at Freeze 2."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Validation Checkpoint"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Field schema validation against Benchmark v0.1.1 §7.1"
+              }
+            ],
+            [
+              {
+                "text": "All critical fields have a passage with source locator"
+              }
+            ],
+            [
+              {
+                "text": "Enum validation for enum fields"
+              }
+            ],
+            [
+              {
+                "text": "100% included items extracted"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Model"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Model Y (Claude Sonnet class) ILLUSTRATIVE."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Failure Modes"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Critical field missing locator → "
+              },
+              {
+                "text": "NO-LOCATOR",
+                "code": true
+              },
+              {
+                "text": " → Stratum S-A review (100%)"
+              }
+            ],
+            [
+              {
+                "text": "Field malformed → "
+              },
+              {
+                "text": "MALFORMED",
+                "code": true
+              },
+              {
+                "text": " → retain raw value, flag for review"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Model Y is also used in Stages 2 and 5. Extraction errors that Model Y \"believes\" may not be caught by Stage 5's verification. HITL-3 is the primary barrier against extraction errors."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Produces a thematic synthesis of the extraction results. Every substantive claim has "
+            },
+            {
+              "text": "structured evidence links",
+              "bold": true
+            },
+            {
+              "text": " — an array of source item IDs + source locators, not a single citation."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Input"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{extractions: [...], screening_decisions: [...]}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{synthesis_text, claims: [{claim_id, claim_text, claim_type, evidence_links: [{item_id, source_locator, support_type}], inference_note}]}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Claim Types and Evidence Requirements"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Type",
+            "Minimum evidence"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "empirical",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "≥1 direct evidence link"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "interpretive",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "≥1 evidence link + inference_note"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "comparative",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "≥2 evidence links (one per side)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "theoretical",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Framework reference OR explicit theoretical flag"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Length Requirement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Target: 3000–5000 words ILLUSTRATIVE. Researcher declares target within range at Freeze 2. "
+            },
+            {
+              "text": "Comparable across all arms",
+              "bold": true
+            },
+            {
+              "text": " — cross-arm synthesis-quality comparison requires comparable-length outputs. The evaluation report notes any arm materially outside the comparable window."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Model"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Model X (GPT-4o class) ILLUSTRATIVE."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Validation Checkpoint"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Length within researcher's declared target"
+              }
+            ],
+            [
+              {
+                "text": "Every claim has "
+              },
+              {
+                "text": "evidence_links[]",
+                "code": true
+              },
+              {
+                "text": " with source locator"
+              }
+            ],
+            [
+              {
+                "text": "Claims without evidence links are flagged "
+              },
+              {
+                "text": "UNTRACEABLE-CLAIM",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "Claims missing inference_note (interpretive) → "
+              },
+              {
+                "text": "MISSING-INFERENCE",
+                "code": true
+              },
+              {
+                "text": " defect"
+              }
+            ],
+            [
+              {
+                "text": "Claims with insufficient links (comparative < 2) → "
+              },
+              {
+                "text": "INSUFFICIENT-COMPARATIVE-EVIDENCE",
+                "code": true
+              },
+              {
+                "text": " defect"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 5 performs "
+            },
+            {
+              "text": "two distinct verifications",
+              "bold": true
+            },
+            {
+              "text": " — this is the most important architectural correction over earlier versions. Both are required. A reader who treats Stage 5 as a single verification has misunderstood the architecture."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verifies each Stage 4 claim against its cited source passage. This catches: fabricated citations, misquotations, context distortion, claims unsupported by their cited source."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Input"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{synthesis: {...}, corpus_reference: [original full-text of all included items]}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Procedure"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "For each claim, retrieve the original source (from Stage 1d, "
+              },
+              {
+                "text": "not",
+                "bold": true
+              },
+              {
+                "text": " from Stage 3 extraction)"
+              }
+            ],
+            [
+              {
+                "text": "Locate the cited source locator in the original source"
+              }
+            ],
+            [
+              {
+                "text": "Compare claim text to source passage"
+              }
+            ],
+            [
+              {
+                "text": "Classify: "
+              },
+              {
+                "text": "supported",
+                "code": true
+              },
+              {
+                "text": " / "
+              },
+              {
+                "text": "unsupported",
+                "code": true
+              },
+              {
+                "text": " / "
+              },
+              {
+                "text": "partial",
+                "code": true
+              },
+              {
+                "text": " / "
+              },
+              {
+                "text": "uncertain",
+                "code": true
+              },
+              {
+                "text": " / "
+              },
+              {
+                "text": "source-not-locatable",
+                "code": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{claim_verifications: [{claim_id, verification_status, verification_evidence}]}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A claim that was never written cannot be verified. If a paper was dropped from synthesis due to an upstream extraction error, there is no claim to verify — Verification A is blind to it."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Compares the synthesis against the "
+            },
+            {
+              "text": "approved inclusion list from HITL-2",
+              "bold": true
+            },
+            {
+              "text": " (not Stage 3's extraction list). Every approved-inclusion item should be either cited, mentioned-but-excluded, or flagged as silently omitted."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Input"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{synthesis: {...}, hitl_2_approved_list: [...], corpus_reference: [...]}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Procedure"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "For each approved-inclusion item, check the synthesis"
+              }
+            ],
+            [
+              {
+                "text": "Is the item cited at least once? → "
+              },
+              {
+                "text": "CONSIDERED",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "Is the item mentioned but explicitly excluded with reason? → "
+              },
+              {
+                "text": "EXPLICITLY_EXCLUDED",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "Is the item neither cited nor mentioned? → "
+              },
+              {
+                "text": "SILENTLY_OMITTED",
+                "code": true
+              },
+              {
+                "text": " — flag as coverage defect"
+              }
+            ],
+            [
+              {
+                "text": "Compute: "
+              },
+              {
+                "text": "coverage_rate = (considered + explicitly_excluded) / total_included",
+                "code": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "{coverage_audit: {included_items_total, included_items_considered, included_items_explicitly_excluded, included_items_silently_omitted, silent_omissions[], coverage_rate, minimum_completeness_met}}",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "It checks inclusion, not accuracy. A claim with a fabricated citation but correct item_id will pass coverage audit. Verification A catches misquotations."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification A catches misquotations but not omissions. Verification B catches omissions but not misquotations. Only both together produce evidence-governed output."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Purpose"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Ensures Stage 4 does not begin synthesis on incomplete extraction data. A synthesis built on partial evidence produces claims that omit whatever was not extracted."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Formula ILLUSTRATIVE"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "completeness = items_with_critical_fields_extracted / items_in_approved_inclusion_list",
+              "code": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Threshold RESEARCHER-CONFIRMS"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher declares the minimum completeness threshold at Freeze 2. Illustrative threshold: "
+            },
+            {
+              "text": "completeness ≥ 0.80",
+              "code": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Behavior"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "If completeness ≥ threshold → proceed to HITL-4"
+              }
+            ],
+            [
+              {
+                "text": "If below threshold → "
+              },
+              {
+                "text": "STAGE-3-INCOMPLETE",
+                "code": true
+              },
+              {
+                "text": " → HITL-4 decides: re-run Stage 3 on missing items, proceed with explicit disclosure, or halt"
+              }
+            ],
+            [
+              {
+                "text": "If threshold met but < 1.0 → Stage 4 runs; output includes "
+              },
+              {
+                "text": "extraction_completeness",
+                "code": true
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "missing_items",
+                "code": true
+              },
+              {
+                "text": " list"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The output must disclose the completeness rate. A reader must know that the synthesis was built on partial data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hitl-details",
+      "kicker": "Section 03",
+      "title": "Human-in-the-Loop Checkpoints",
+      "lede": "Five human decision points. Each has a specific purpose, not a generic \"human review\" label.",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human sees"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The candidate list from Stage 1b, with source breakdown (OpenAlex / Crossref)."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human chooses from"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Approve",
+                "bold": true
+              },
+              {
+                "text": " → proceed to Stage 1c"
+              }
+            ],
+            [
+              {
+                "text": "Amend",
+                "bold": true
+              },
+              {
+                "text": " → add/remove candidates manually"
+              }
+            ],
+            [
+              {
+                "text": "Reject",
+                "bold": true
+              },
+              {
+                "text": " → Stage 1a re-runs with clarified queries"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Consequence of choice"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Approve = proceed normally"
+              }
+            ],
+            [
+              {
+                "text": "Amend = manual edit; decisions logged in HITL log"
+              }
+            ],
+            [
+              {
+                "text": "Reject = one re-run of Stage 1a"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human sees"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "All "
+            },
+            {
+              "text": "ambiguous",
+              "code": true
+            },
+            {
+              "text": " items from Stage 2, plus a stratified sample of confident decisions."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human chooses from"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Resolve ambiguous",
+                "bold": true
+              },
+              {
+                "text": " → include / exclude with reason"
+              }
+            ],
+            [
+              {
+                "text": "Override confident decisions",
+                "bold": true
+              },
+              {
+                "text": " if spot-check reveals errors"
+              }
+            ],
+            [
+              {
+                "text": "Approve sample",
+                "bold": true
+              },
+              {
+                "text": " as-is"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Consequence of choice"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Decisions feed Stage 3. The approved list is "
+            },
+            {
+              "text": "frozen",
+              "bold": true
+            },
+            {
+              "text": " as the input for Stage 5's coverage audit."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Critical note"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-2 produces the "
+            },
+            {
+              "text": "approved inclusion list",
+              "bold": true
+            },
+            {
+              "text": ". This list is later used by Verification B to check whether every approved item appears in the final synthesis. If HITL-2's list is not preserved, coverage audit cannot run."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Full detail in "
+            },
+            {
+              "text": "Risk Stratification section",
+              "href": "#risk-strat"
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Summary:",
+              "bold": true
+            },
+            {
+              "text": " Multi-signal risk stratification — missing locator, OCR uncertainty, conflicting passages, critical field, model confidence, random baseline. Highest review rate wins on overlap. Model confidence alone is not a signal."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human sees"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The final extraction set after HITL-3 corrections, plus a "
+            },
+            {
+              "text": "coverage summary",
+              "bold": true
+            },
+            {
+              "text": " — how many included items have full extraction, how many have partial extraction, how many have failed extraction."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human chooses from"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Approve",
+                "bold": true
+              },
+              {
+                "text": " → Stage 4 runs on the approved extraction set"
+              }
+            ],
+            [
+              {
+                "text": "Pause",
+                "bold": true
+              },
+              {
+                "text": " → investigate specific items (e.g., high missing-data rate for one field)"
+              }
+            ],
+            [
+              {
+                "text": "Reject",
+                "bold": true
+              },
+              {
+                "text": " → Stage 3 re-runs on flagged items"
+              }
+            ],
+            [
+              {
+                "text": "Scope-narrow",
+                "bold": true
+              },
+              {
+                "text": " → remove specific items from synthesis (documented reason required)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Consequence of choice"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Approve = proceed"
+              }
+            ],
+            [
+              {
+                "text": "Pause = time cost"
+              }
+            ],
+            [
+              {
+                "text": "Reject = partial Stage 3 re-run"
+              }
+            ],
+            [
+              {
+                "text": "Scope-narrow = documented omission in output"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fitness declaration RESEARCHER-CONFIRMS"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "If >20% of included items are missing critical-field extractions ILLUSTRATIVE, HITL-4 must decide whether to proceed with explicit disclosure or re-run Stage 3."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Dropping it means Stage 4 runs on whatever the model produced — no researcher decision about whether the extraction is fit for synthesis. This is not \"human-in-the-loop\"; this is \"human-after-the-fact.\""
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human sees"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verified synthesis + per-claim verification log + coverage audit + all flagged claims and silent omissions."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the human chooses from"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Approve",
+                "bold": true
+              },
+              {
+                "text": " → final output delivered with assigned "
+              },
+              {
+                "text": "output_status",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "Request revisions",
+                "bold": true
+              },
+              {
+                "text": " → specific revisions documented"
+              }
+            ],
+            [
+              {
+                "text": "Reject",
+                "bold": true
+              },
+              {
+                "text": " → Stage 4 re-runs on flagged claims"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Output status assignment"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-5 assigns one of five statuses: "
+            },
+            {
+              "text": "VERIFIED",
+              "code": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "VERIFIED-WITH-FLAGS",
+              "code": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "UNVERIFIED",
+              "code": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "PARTIAL",
+              "code": true
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "HALTED",
+              "code": true
+            },
+            {
+              "text": ". See "
+            },
+            {
+              "text": "Output Statuses section",
+              "href": "#status-labels"
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "failure-walk",
+      "kicker": "Section 04",
+      "title": "Failure Propagation — Corrected Walkthrough",
+      "lede": "An interactive walkthrough of what happens when Stage 3 makes an extraction error. This is the most important teaching example in the section — it shows why verification has two parts.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ILLUSTRATIVE FAILURE PATH — NOT A MEASUREMENT"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Scenario: Stage 3 misclassifies a Bangladesh paper as \"Other\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 1 of 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 3 misclassifies A-R-0142"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 3 extracts "
+            },
+            {
+              "text": "primary_country = \"Other\"",
+              "code": true
+            },
+            {
+              "text": " for paper "
+            },
+            {
+              "text": "A-R-0142",
+              "code": true
+            },
+            {
+              "text": ". The correct value is "
+            },
+            {
+              "text": "\"Bangladesh\"",
+              "code": true
+            },
+            {
+              "text": ". This is a critical-field error on EX-03."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 3 reports the extraction with some confidence level — the pipeline does not yet know whether the extraction is correct."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️ Error introduced at Stage 3"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "This is the origin of the problem. Everything below is a consequence. The architecture's job is not to prevent this error — that's HITL-3's job if the extraction happens to be reviewed. The architecture's job is to"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "the consequence and"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "it."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 2 of 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-3 review — will it catch the error?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Under multi-signal risk stratification (see "
+            },
+            {
+              "text": "Risk Stratification",
+              "href": "#risk-strat"
+            },
+            {
+              "text": "):"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "If Stage 3 reports "
+              },
+              {
+                "text": "low confidence",
+                "code": true
+              },
+              {
+                "text": " → likely Stratum S-B or S-C → "
+              },
+              {
+                "text": "reviewed",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "If Stage 3 reports "
+              },
+              {
+                "text": "high confidence",
+                "code": true
+              },
+              {
+                "text": " → likely Stratum S-B (40%) or S-D (15% if non-critical)"
+              }
+            ],
+            [
+              {
+                "text": "If the extraction has a missing locator → Stratum S-A → "
+              },
+              {
+                "text": "100% reviewed",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The error is a "
+            },
+            {
+              "text": "critical field",
+              "bold": true
+            },
+            {
+              "text": " (EX-03), so it lands in Stratum S-B at minimum (40% review rate), regardless of confidence. There is a "
+            },
+            {
+              "text": "~60% chance the error passes HITL-3 undetected",
+              "bold": true
+            },
+            {
+              "text": " even with multi-signal stratification."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "🟡 Depends on stratum — ~60% chance of passing undetected"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "An \"improved\" review process is still a sample. Any sample misses some errors. The architecture cannot promise that HITL-3 catches everything."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 3 of 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Error passes to Stage 4"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Assume HITL-3 did not catch the error. Stage 4 reads "
+            },
+            {
+              "text": "A-R-0142",
+              "code": true
+            },
+            {
+              "text": " as "
+            },
+            {
+              "text": "primary_country = \"Other\"",
+              "code": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "When Stage 4 writes the \"Bangladesh-specific findings\" section of the synthesis, "
+            },
+            {
+              "text": "A-R-0142",
+              "code": true
+            },
+            {
+              "text": " is "
+            },
+            {
+              "text": "not included",
+              "bold": true
+            },
+            {
+              "text": " — the synthesis thinks the paper is about \"Other\" countries."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Result:",
+              "bold": true
+            },
+            {
+              "text": " the synthesis produces no claim citing "
+            },
+            {
+              "text": "A-R-0142",
+              "code": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️ The paper silently drops out of the synthesis"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "From this point forward, the omission is invisible to anyone reading only the synthesis. A reader sees no reference to"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": ". They cannot tell whether the paper was considered and excluded, or whether it was never seen."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 4 of 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification A runs — but cannot catch the omission"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification A processes each "
+            },
+            {
+              "text": "existing",
+              "italic": true
+            },
+            {
+              "text": " claim in Stage 4's output. It verifies cited claims against original source text."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️ ",
+              "bold": true
+            },
+            {
+              "text": "A-R-0142",
+              "bold": true,
+              "code": true
+            },
+            {
+              "text": " has no claim in the synthesis.",
+              "bold": true
+            },
+            {
+              "text": " There is nothing for Verification A to verify for this item."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification A "
+            },
+            {
+              "text": "does not",
+              "bold": true
+            },
+            {
+              "text": " catch the omission."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "❌ Verification A — NO CLAIM TO VERIFY — omission not caught"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification A can only verify what was"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": ". It is blind to what was"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": ". A version of this architecture that relied only on Verification A would have no defense against silent omissions. This is why v1.0's version of this example was methodologically wrong — it implied Verification A catches omissions. It cannot."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 5 of 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification B (Coverage Audit) — catches the omission"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification B receives:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Stage 4 synthesis"
+              }
+            ],
+            [
+              {
+                "text": "HITL-2's approved inclusion list",
+                "bold": true
+              },
+              {
+                "text": " (which includes "
+              },
+              {
+                "text": "A-R-0142",
+                "code": true
+              },
+              {
+                "text": " because HITL-2 approved it during screening)"
+              }
+            ],
+            [
+              {
+                "text": "Original source text for all approved items"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "For "
+            },
+            {
+              "text": "A-R-0142",
+              "code": true
+            },
+            {
+              "text": ":"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Is it cited in synthesis? → "
+              },
+              {
+                "text": "No",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Is it explicitly excluded with a documented reason? → "
+              },
+              {
+                "text": "No",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "Is it silently omitted? → "
+              },
+              {
+                "text": "YES",
+                "bold": true
+              },
+              {
+                "text": " → flagged "
+              },
+              {
+                "text": "SILENTLY_OMITTED",
+                "code": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Coverage audit reports "
+            },
+            {
+              "text": "1 silent omission: A-R-0142",
+              "code": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "✅ Verification B — SILENT OMISSION DETECTED"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification B is what makes the architecture"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": ". It does not prevent the error — the error happened at Stage 3. But it"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "the error, so HITL-5 can decide what to do about it."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Step 6 of 6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-5 makes the final decision"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-5 sees the coverage audit report:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "coverage_rate",
+                "code": true
+              },
+              {
+                "text": " is below target"
+              }
+            ],
+            [
+              {
+                "text": "silent_omissions",
+                "code": true
+              },
+              {
+                "text": " includes "
+              },
+              {
+                "text": "A-R-0142",
+                "code": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-5 chooses:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Accept",
+                "bold": true
+              },
+              {
+                "text": " — output delivered with "
+              },
+              {
+                "text": "output_status = \"VERIFIED-WITH-FLAGS\"",
+                "code": true
+              },
+              {
+                "text": ", omission disclosed in output"
+              }
+            ],
+            [
+              {
+                "text": "Reject",
+                "bold": true
+              },
+              {
+                "text": " — Stage 3 re-runs on "
+              },
+              {
+                "text": "A-R-0142",
+                "code": true
+              },
+              {
+                "text": " to fix the extraction → Stage 4 re-runs → Stage 5 re-runs"
+              }
+            ],
+            [
+              {
+                "text": "Note only",
+                "bold": true
+              },
+              {
+                "text": " — disclosure in output, proceed"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "✅ HITL-5 assigns final status based on coverage audit"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "This is what \"auditable\" means. Not error-free. Error-traceable. A workflow that could not produce this coverage audit would deliver a synthesis without knowing a paper had been silently dropped. This architecture cannot deliver that — because Verification B requires comparing against the approved inclusion list."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage-5-dual",
+      "kicker": "Section 05",
+      "title": "Why Stage 5 Has Two Verifications",
+      "lede": "The single most important architectural decision in this worked example.",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Verification A — Claim Verification"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Catches"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "For each Stage 4 claim, retrieve the original source and check that the source passage supports the claim."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "What it catches"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Fabricated citations (claimed source doesn't exist)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Misquotations (source says X, claim says Y)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Context distortion (quote taken out of context)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Unsupported claims (source doesn't address the claim)"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "omissions. If a paper was dropped from synthesis, there is no claim to verify. Verification A is blind to missing evidence."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Verification B — Coverage Audit"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Catches"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "For each item in HITL-2's approved inclusion list, check whether it appears in the synthesis. Flag silent omissions."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 5,
+              "runs": [
+                {
+                  "text": "What it catches"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Papers dropped from synthesis (for any reason)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Upstream extraction errors that removed papers"
+                  }
+                ],
+                [
+                  {
+                    "text": "Model silent exclusion (model removed paper without documentation)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Coverage rate below target"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "misquotations. If a claim cites the correct paper but the claim itself distorts the source, coverage audit cannot tell. It checks inclusion, not accuracy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Why Both Are Required"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Summary"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification A alone:",
+              "bold": true
+            },
+            {
+              "text": " catches misquotations, misses omissions. A synthesis could omit an important paper and pass Verification A with no defect."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Verification B alone:",
+              "bold": true
+            },
+            {
+              "text": " catches omissions, misses misquotations. A synthesis could misquote a source while including it, and pass Verification B."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Both together:",
+              "bold": true
+            },
+            {
+              "text": " every claim is checked for support AND every approved paper is checked for inclusion. Only this produces evidence-governed output."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk-strat",
+      "kicker": "Section 06",
+      "title": "Risk-Stratified Extraction Review",
+      "lede": "HITL-3 does not use model confidence as a primary signal. It uses multi-signal risk stratification.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Why Model Confidence Is Not a Primary Signal"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Foundation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Model-declared confidence is "
+            },
+            {
+              "text": "not a calibrated probability",
+              "bold": true
+            },
+            {
+              "text": ". A wrong extraction could be marked \"high confidence\" and pass review. A correct extraction could be marked \"low confidence\" and waste review time. Using confidence as the primary sampling signal creates a blind spot exactly where errors are most dangerous."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The multi-signal approach treats confidence as a "
+            },
+            {
+              "text": "priority modifier within a stratum",
+              "bold": true
+            },
+            {
+              "text": ", not as a stratum-assignment variable."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Risk Indicators and Review Rates"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reference"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Indicator",
+            "Review implication"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Critical field (EX-03, EX-04, EX-06, EX-07)"
+                }
+              ],
+              [
+                {
+                  "text": "Elevated baseline"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Missing source locator"
+                }
+              ],
+              [
+                {
+                  "text": "100% review",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Conflicting source passages"
+                }
+              ],
+              [
+                {
+                  "text": "100% review",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "OCR uncertainty"
+                }
+              ],
+              [
+                {
+                  "text": "100% review",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Ambiguous terminology"
+                }
+              ],
+              [
+                {
+                  "text": "Elevated priority"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Model confidence = low"
+                }
+              ],
+              [
+                {
+                  "text": "Priority modifier within stratum"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Model confidence = medium"
+                }
+              ],
+              [
+                {
+                  "text": "Neutral"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Model confidence = high"
+                }
+              ],
+              [
+                {
+                  "text": "Does not reduce rate below baseline",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Random baseline"
+                }
+              ],
+              [
+                {
+                  "text": "All strata reviewed randomly"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stratification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ILLUSTRATIVE"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Stratum",
+            "Definition",
+            "Review rate"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "S-A: Blocking",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Missing locator OR OCR-uncertain OR conflicting-passages OR abstract-only-on-critical"
+                }
+              ],
+              [
+                {
+                  "text": "100%",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "S-B: Critical",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Critical field, clean extraction"
+                }
+              ],
+              [
+                {
+                  "text": "40%",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "S-C: Non-crit low/med",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Non-critical field, confidence ∈ {low, med}"
+                }
+              ],
+              [
+                {
+                  "text": "30%",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "S-D: Non-crit high",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Non-critical field, confidence = high"
+                }
+              ],
+              [
+                {
+                  "text": "15%",
+                  "bold": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "S-E: Random baseline",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Uniform sample across all strata"
+                }
+              ],
+              [
+                {
+                  "text": "10%",
+                  "bold": true
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Overlap Handling"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Highest rate wins — item in any 100% category reviewed at 100%"
+              }
+            ],
+            [
+              {
+                "text": "Counted once in review log; tagged with all applicable indicators"
+              }
+            ],
+            [
+              {
+                "text": "S-E random sample drawn from entire set, including already-sampled items — prevents any stratum being skipped by chance"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Minimum Absolute Counts"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Each stratum reviewed at least 5 items even if rate yields fewer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claim-schema",
+      "kicker": "Section 07",
+      "title": "Multi-Evidence Claim Schema",
+      "lede": "A substantive synthesis claim typically rests on multiple sources. The v1.1 schema makes multi-source claims explicit.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Single Claim — Multiple Evidence Links (Fabricated Example)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Structure"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "CLAIM"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Coastal displacement has affected local political participation through changes in settlement patterns, resource competition, and local institutional responses.\"",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "claim_type: interpretive · claim_id: C-0042"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "evidence_links[]"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A-R-0142 ·"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "p. 42, para 3 ·"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "direct"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"In coastal unions, the response pattern diverged significantly from inland administrations...\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A-R-0178 ·"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "§4.2, para 2 ·"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "corroborating"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Resource competition between displaced and host communities intensified in the study period...\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "inference_note"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"The two sources jointly support the claim; A-R-0142 provides direct evidence of settlement patterns, A-R-0178 provides corroborating evidence on resource competition.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "If this claim cited only A-R-0142 and claimed to cover \"resource competition\" — but A-R-0142 doesn't address resource competition — the claim is unsupported for that component. Verification A would catch this by checking each evidence_link against its source."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Claim Types and Evidence Requirements"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Claim type",
+            "Definition",
+            "Minimum evidence"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "empirical",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Directly supported by data in cited source(s)"
+                }
+              ],
+              [
+                {
+                  "text": "≥1 direct evidence link"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "interpretive",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Interprets or explains findings; involves inference"
+                }
+              ],
+              [
+                {
+                  "text": "≥1 evidence link + inference_note"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "comparative",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Compares across sources or contexts"
+                }
+              ],
+              [
+                {
+                  "text": "≥2 evidence links"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "theoretical",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Connects findings to frameworks/debates"
+                }
+              ],
+              [
+                {
+                  "text": "Framework reference or explicit theoretical flag"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Verification Defects"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "UNSUPPORTED-EMPIRICAL",
+                "code": true
+              },
+              {
+                "text": " — empirical claim without direct link (critical defect)"
+              }
+            ],
+            [
+              {
+                "text": "MISSING-INFERENCE",
+                "code": true
+              },
+              {
+                "text": " — interpretive claim without inference_note (major defect)"
+              }
+            ],
+            [
+              {
+                "text": "INSUFFICIENT-COMPARATIVE-EVIDENCE",
+                "code": true
+              },
+              {
+                "text": " — comparative claim with <2 links (major defect)"
+              }
+            ],
+            [
+              {
+                "text": "UNANCHORED-THEORETICAL",
+                "code": true
+              },
+              {
+                "text": " — theoretical claim without framework (minor defect)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "status-labels",
+      "kicker": "Section 08",
+      "title": "Output Status Labels",
+      "lede": "Every output carries a status label. The label is at the top of the output, not buried in metadata.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "🏷️"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Five Status Labels"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Status",
+            "Meaning",
+            "When set"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "VERIFIED"
+                }
+              ],
+              [
+                {
+                  "text": "Stage 5 completed; coverage audit passed; all claims verified or flagged with disposition"
+                }
+              ],
+              [
+                {
+                  "text": "Normal completion"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "VERIFIED-WITH-FLAGS"
+                }
+              ],
+              [
+                {
+                  "text": "Stage 5 completed; some claims flagged unsupported/uncertain; coverage below target"
+                }
+              ],
+              [
+                {
+                  "text": "Normal completion, partial defects"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "UNVERIFIED"
+                }
+              ],
+              [
+                {
+                  "text": "Stage 5 did not run OR failed"
+                }
+              ],
+              [
+                {
+                  "text": "Stage 5 unavailable"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "PARTIAL"
+                }
+              ],
+              [
+                {
+                  "text": "Stage 5 ran on subset (e.g., claims only, not coverage audit)"
+                }
+              ],
+              [
+                {
+                  "text": "Partial Stage 5"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "HALTED"
+                }
+              ],
+              [
+                {
+                  "text": "Pipeline terminated before Stage 5"
+                }
+              ],
+              [
+                {
+                  "text": "Upstream failure"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A reader who receives UNVERIFIED output must not treat its claims as verified. The status label is not optional — it is the first field of the output."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "correlated-error",
+      "kicker": "Section 09",
+      "title": "Correlated-Error Limitation",
+      "lede": "\"Cross-model\" sounds like \"independent\" — it isn't, when the same model family appears in multiple stages.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stages 2, 3, 5 Share Model Y"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Limitation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stages 2 (screening), 3 (extraction), and 5 (verification) all use Model Y. A blind spot in Model Y on a particular classification (e.g., country designation, methodology category) is "
+            },
+            {
+              "text": "shared across these three stages",
+              "bold": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Consequence:",
+              "bold": true
+            },
+            {
+              "text": " Stage 5's verification of Stage 3's extraction is "
+            },
+            {
+              "text": "not fully independent",
+              "bold": true
+            },
+            {
+              "text": ". A Model Y \"believed\" extraction error may pass Model Y's verification."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Mitigation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-3's multi-signal review is the primary barrier against extraction errors. Stage 5 verification is a "
+            },
+            {
+              "text": "secondary check",
+              "bold": true
+            },
+            {
+              "text": ", not a substitute."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Disclosure"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Every Stage 5 verification claim in output is reported with the caveat: "
+            },
+            {
+              "text": "\"verified by Model Y, which shares substrate with Stage 3.\"",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A third model family used exclusively for verification. Not implemented because it doubles inference cost and introduces a third sub-arm-split surface."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Teaching Point"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Cross-model\" sounds like \"independent\" — but it's not, when the same model family appears in multiple stages. Independence requires different families "
+            },
+            {
+              "text": "and",
+              "italic": true
+            },
+            {
+              "text": " different data sources. Even then, correlated training-data errors remain. "
+            },
+            {
+              "text": "Verification is always a mitigation, never a guarantee.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counts-distinction",
+      "kicker": "Section 10",
+      "title": "Retrieved / Eligible / Included",
+      "lede": "Three counts that are often confused — they must not be.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Three Distinct Counts"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Retrieved candidates"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "What the search returns"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "600"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "example"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Eligible studies"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "What passes screening"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "240"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "example"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Included studies"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "What HITL-2 approves"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "225"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A claim about \"how many papers were found\" must specify which count. The output reports all three counts separately. Note that Verification B's coverage audit uses the"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "count (from HITL-2), not the retrieved count and not the eligible count."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Scope Estimation Method RESEARCHER-CONFIRMS"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher declares retrieval target at Freeze 2 based on preliminary scoping:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "Conduct pilot search on the research question"
+              }
+            ],
+            [
+              {
+                "text": "Count raw candidates"
+              }
+            ],
+            [
+              {
+                "text": "Manually screen 20 to estimate eligibility rate"
+              }
+            ],
+            [
+              {
+                "text": "Declare: retrieval target = expected raw candidate count; expected eligible = retrieval target × estimated rate"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leakage",
+      "kicker": "Section 11",
+      "title": "Leakage Flag — Risk, Not Certification",
+      "lede": "The architecture flags leakage risk. It does not certify leakage absence.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "What the Check Does and Does Not Do"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the check does"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Queries containing a benchmark title fragment of ≥5 words are flagged "
+            },
+            {
+              "text": "LEAKAGE-RISK",
+              "code": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What the check does NOT do"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "It does not detect semantic leakage (queries that reference benchmark content without exact title fragments)"
+              }
+            ],
+            [
+              {
+                "text": "It does not detect near-title leakage (paraphrased benchmark titles)"
+              }
+            ],
+            [
+              {
+                "text": "It does not detect benchmark-aligned terminology (terms that uniquely identify the benchmark set)"
+              }
+            ],
+            [
+              {
+                "text": "It does not certify absence of leakage.",
+                "bold": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "No query set is certified \"leakage-free\" by this check. Foundation models may have been trained on benchmark papers. No safeguard fully prevents this."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Additional safeguard"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Independent human review for semantic leakage — a reviewer not on the Arm E team reads the queries and flags any that seem benchmark-derived. Qualitative, not conclusive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "completeness-gate",
+      "kicker": "Section 12",
+      "title": "Extraction Completeness Gate",
+      "lede": "A gate between Stage 3 and Stage 4 — prevents synthesis on incomplete evidence.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Gate Rule"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "GATE"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "items_with_critical_fields_extracted"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "───────────────────────────────────── ≥ 0.80"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ILLUSTRATIVE"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "items_in_approved_inclusion_list"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Behavior"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Pass",
+                "bold": true
+              },
+              {
+                "text": " → proceed to HITL-4"
+              }
+            ],
+            [
+              {
+                "text": "Fail",
+                "bold": true
+              },
+              {
+                "text": " → "
+              },
+              {
+                "text": "STAGE-3-INCOMPLETE",
+                "code": true
+              },
+              {
+                "text": " → HITL-4 decides: re-run Stage 3, proceed with disclosure, or halt"
+              }
+            ],
+            [
+              {
+                "text": "Pass but <1.0",
+                "bold": true
+              },
+              {
+                "text": " → Stage 4 runs; output includes "
+              },
+              {
+                "text": "extraction_completeness",
+                "code": true
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "missing_items",
+                "code": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The output must disclose the completeness rate. A reader must know that the synthesis was built on partial data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage2-blind",
+      "kicker": "Section 13",
+      "title": "Stage 2 Blind Human Reference",
+      "lede": "HITL-2 reviews the model's output. Blind reference screening is a different task — the reviewer does not see the model's decision.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "👁️"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Why HITL-2 Is Not Enough"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "HITL-2 — Model output review"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reviewer sees the model's decision + can override. This is useful for correcting errors, but it cannot measure the model's sensitivity/specificity — because the reviewer is anchored by the model's decision."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Blind reference screening"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reviewer sees only the item — not the model's decision. This allows computing model sensitivity/specificity, because the human is a genuine independent reference."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Procedure ILLUSTRATIVE"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Sample:",
+                "bold": true
+              },
+              {
+                "text": " ≥10% of candidates, stratified by source class"
+              }
+            ],
+            [
+              {
+                "text": "Procedure:",
+                "bold": true
+              },
+              {
+                "text": " blind screening — reviewer sees only the item, not the model's decision"
+              }
+            ],
+            [
+              {
+                "text": "Compute:",
+                "bold": true
+              },
+              {
+                "text": " model sensitivity (TP / (TP+FN)) and specificity (TN / (TN+FP)) against this reference"
+              }
+            ],
+            [
+              {
+                "text": "Report:",
+                "bold": true
+              },
+              {
+                "text": " in "
+              },
+              {
+                "text": "screening_validation",
+                "code": true
+              },
+              {
+                "text": " field of output"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "if 2+ human reviewers, Cohen's κ ≥ 0.70 required for reference validity. Below threshold → screening sensitivity/specificity cannot be computed reliably; screening claims are caveated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditability",
+      "kicker": "Section 14",
+      "title": "Auditability Checklist",
+      "lede": "Click each item that your proposed architecture satisfies. Missing items mean missing auditability.",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "Every claim has cited item ID(s)Stage 4 output includes evidence_links[].item_id for every claim",
+            "Every claim has source locator(s)Stage 4 output includes evidence_links[].source_locator",
+            "Every source locator resolves in original sourceStage 5 Verification A confirms locators resolve, not just exist",
+            "Coverage audit runs — not just claim verificationStage 5 Verification B compares against HITL-2's approved inclusion list",
+            "Every stage reports status (no silent success)pipeline_status reflects every stage's completion/failure/skip state",
+            "Every prompt is hashed at Freeze 2Prompt files hashed (SHA-256) and hash recorded in registry",
+            "Every provider version ID is recordedModel IDs, API versions, search dates in environment snapshot",
+            "Every HITL decision is logged15-field HITL log per §J",
+            "Every failure is disclosed in final outputFailures in pipeline_status, not suppressed",
+            "Output status label is assignedVERIFIED / VERIFIED-WITH-FLAGS / UNVERIFIED / PARTIAL / HALTED",
+            "Correlated-error limitation disclosedEvery Stage 5 claim carries the \"shares substrate with Stage 3\" caveat",
+            "Leakage risk disclosed, not deniedNo claim of \"leakage-free\" — only \"risk-flagged\""
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "0 / 12"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "auditability criteria satisfied"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "kicker": "Closing",
+      "title": "What This Section Has Shown and Not Shown",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Closing Statement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Shown:",
+              "bold": true
+            },
+            {
+              "text": " how an illustrative multi-stage architecture with source verification, coverage audit, and human-in-the-loop control can be specified."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Shown:",
+              "bold": true
+            },
+            {
+              "text": " why claim verification and coverage audit are both required — claim verification cannot catch omissions, and coverage audit cannot catch misquotations."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Not shown:",
+              "bold": true
+            },
+            {
+              "text": " that this architecture performs better than alternative configurations. That question requires the evaluation described in Modules 08–10, run with appropriate benchmarks, metrics, and human review."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reading Arm E as validated would misrepresent the module's purpose.",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "residual-risk",
+      "kicker": "Residual Risk",
+      "title": "Not Verified Against Parent Protocol",
+      "lede": "This section was produced after user-decision to skip the Parent Protocol Cross-Validation step (COMMAND 2).",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Residual Risk Disclosure"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "NOT-VERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The Arm E specification (v0.3) has "
+            },
+            {
+              "text": "not",
+              "bold": true
+            },
+            {
+              "text": " been verified line-by-line against Protocol v0.2.1. Some requirements of Protocol §5.2 (recording template), §9.2 (environment snapshot), and §10.2 (HITL logging) may not be fully satisfied by v0.3's text."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What this means for this HTML section"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "This section "
+              },
+              {
+                "text": "does not assert protocol compliance",
+                "bold": true
+              }
+            ],
+            [
+              {
+                "text": "References to Protocol are framed as \"the protocol requires X\" — not \"Arm E implements X per protocol\""
+              }
+            ],
+            [
+              {
+                "text": "Where v0.3 content touches protocol-required fields, the "
+              },
+              {
+                "text": "[NOT-VERIFIED]",
+                "code": true
+              },
+              {
+                "text": " tag is used"
+              }
+            ],
+            [
+              {
+                "text": "If COMMAND 2 is later completed, the architecture presentation may need revision"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "What is not compromised"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "The teaching value of this section does not depend on full protocol verification. Module 10's purpose is to teach "
+            },
+            {
+              "text": "how",
+              "italic": true
+            },
+            {
+              "text": " to design an evaluation, not to prove Arm E is compliant. The illustrative architecture still teaches the right concepts:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Multi-stage architectures with traceability"
+              }
+            ],
+            [
+              {
+                "text": "HITL at high-stakes points (not at every step)"
+              }
+            ],
+            [
+              {
+                "text": "Dual verification (claim + coverage)"
+              }
+            ],
+            [
+              {
+                "text": "Multi-signal risk stratification (not single-signal confidence)"
+              }
+            ],
+            [
+              {
+                "text": "Honest disclosure of limitations (correlated-error, full-text access, leakage)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "the architecture presentation may need revision. The teaching content remains valid, but protocol-compliance assertions in the HTML would need to be updated."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

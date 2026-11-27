@@ -1,0 +1,28 @@
+{
+  "appVersion": "2.1.0",
+  "schemaVersion": 2,
+  "channel": "stable",
+  "publishedAt": "2026-11-25",
+  "minCompatibleAppVersion": "2.0.0",
+  "majorUpgrade": false,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "releaseNotes": [
+    "Self-Directed Evolution Console & 12-Subsystem Adaptive Queue",
+    "Universal Interoperability Engine (OpenAlex, Crossref, DOAJ, PubMed, Zotero Local, RO-Crate 1.3)",
+    "16+ Store Local-First IndexedDB & Staged SHA-256 PWA Updates"
+  ],
+  "manuals": [
+    { "id": "user-manual", "version": "2.4.0", "publishedAt": "2026-11-25", "sha256": "manual-user-2.4.0" },
+    { "id": "methodology-manual", "version": "2.2.0", "publishedAt": "2026-11-25", "sha256": "manual-method-2.2.0" },
+    { "id": "local-env-manual", "version": "1.9.0", "publishedAt": "2026-11-25", "sha256": "manual-env-1.9.0" },
+    { "id": "troubleshooting-manual", "version": "1.6.0", "publishedAt": "2026-11-25", "sha256": "manual-trouble-1.6.0" },
+    { "id": "methodological-canon", "version": "3.1.0", "publishedAt": "2026-11-25", "sha256": "manual-canon-3.1.0" },
+    { "id": "software-api-docs", "version": "2.0.0", "publishedAt": "2026-11-25", "sha256": "manual-api-2.0.0" }
+  ],
+  "compatibilityMatrix": {
+    "rMin": "4.3.0",
+    "quartoMin": "1.4.0",
+    "gitMin": "2.40.0",
+    "zoteroApi": "v3 Local (127.0.0.1:23119)"
+  }
+}

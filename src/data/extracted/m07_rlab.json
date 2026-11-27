@@ -1,0 +1,3417 @@
+{
+  "sourceFile": "deepseek_html_20261124_43a691_79bbb943.html",
+  "docTitle": "Module 07 — R Research Laboratory · SLR Master Course",
+  "hero": {
+    "kicker": "Module 07 · Hands-On R Laboratory",
+    "title": "R Research Laboratory: From Literature Data to Reproducible Analysis",
+    "subtitle": "Raw bibliographic data → clean → deduplicate → analyse → visualise → report → archive.",
+    "paragraphs": [
+      "এই পেজ R programmer তৈরি করার জন্য নয়। এখানে দেখানো হবে কীভাবে একজন researcher raw bibliographic data, screening records এবং extraction data ব্যবহার করে একটি reproducible R project তৈরি, পরিচালনা, বিশ্লেষণ ও report করতে পারেন।",
+      "মনে রাখবেন: এই HTML পেজ R code execute করতে পারে না। সব code block editable, copyable এবং locally RStudio/Positron-এ চালানোর জন্য প্রস্তুত। যেখানে \"SIMULATED PREVIEW\" দেখবেন — সেটি কেবল teaching data-র উপর ভিত্তি করে তৈরি structure preview, বাস্তব R execution বা fabricated ফলাফল নয়।"
+    ],
+    "chips": [
+      "CSV / JSON / RIS / BibTeX",
+      "Deduplication with review",
+      "OpenAlex / Crossref / S2",
+      "bibliometrix + tidytext",
+      "renv + Git + Quarto"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01",
+      "title": "Understanding R's Role in Research",
+      "lede": "R কী করতে পারে এবং কী করতে পারে না — এই সীমাটা স্পষ্ট থাকা জরুরি।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "✓ R can help with"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "Bibliographic data import ও transformation"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Duplicate "
+                      },
+                      {
+                        "text": "candidate",
+                        "italic": true
+                      },
+                      {
+                        "text": " detection"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Structured data validation"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Descriptive statistics"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Bibliometric indicators"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Text processing ও computational analysis"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Tables, graphs, reproducible reports"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "✕ R cannot independently decide"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "কোনো article-এর theoretical significance"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "কোনো source-এর argument সঠিক কি না"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "কোনো study inclusion criteria পূরণ করেছে কি না"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "কোনো concept-এর প্রকৃত অর্থ"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "কোনো research gap প্রতিষ্ঠিত হয়েছে কি না"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Who does what — division of responsibilities"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Actor",
+            "প্রধান দায়িত্ব"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Researcher",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Research decision, interpretation, approval"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "AI",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Coding assistance, debugging suggestions, preliminary organisation"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "R",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Deterministic data processing, computation ও visualisation"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Original source",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Claims ও bibliographic information যাচাইয়ের ভিত্তি"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Computational processing আর substantive interpretation দুটো আলাদা জিনিস। Researcher-ই চূড়ান্ত ব্যাখ্যা করবেন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "R Project Anatomy",
+      "lede": "Page 3-এ তৈরি করা folder structure-কে এখন বাস্তব R workflow-এ ব্যবহার করব।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "slr_project/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "00_admin/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "protocol.md"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "research protocol"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "search_log.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "search history"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "decision_log.md"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "all decisions"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "01_raw_searches/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "never overwrite"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "openalex_export.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "crossref_export.json"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "database_export.ris"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "02_screening/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "processed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "screening_master.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "duplicate_review.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "03_zotero_pdfs/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": ".gitignore protected"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "PDFs (do not commit)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "04_ai_outputs/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "prompts/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "dated_outputs/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "05_extraction/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "processed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "literature_extraction.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "concept_coding.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "06_r_scripts/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "one per stage"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "01_import.R"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "02_clean.R"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "03_deduplicate.R"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "04_bibliometrics.R"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "05_text_analysis.R"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "06_visualisation.R"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "07_outputs/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "figures/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "tables/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "reports/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "renv.lock"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "package snapshot"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": ".gitignore"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "01_raw_searches/",
+                    "code": true
+                  },
+                  {
+                    "text": " — raw exports; never modify"
+                  }
+                ],
+                [
+                  {
+                    "text": "02_screening/",
+                    "code": true
+                  },
+                  {
+                    "text": ", "
+                  },
+                  {
+                    "text": "05_extraction/",
+                    "code": true
+                  },
+                  {
+                    "text": " — processed outputs"
+                  }
+                ],
+                [
+                  {
+                    "text": "06_r_scripts/",
+                    "code": true
+                  },
+                  {
+                    "text": " — reproducible pipeline (one script per stage)"
+                  }
+                ],
+                [
+                  {
+                    "text": "07_outputs/",
+                    "code": true
+                  },
+                  {
+                    "text": " — figures, tables, reports"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Debugging, reproducibility এবং audit কঠিন হয়ে যায়। Stage অনুযায়ী আলাদা script রাখুন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03",
+      "title": "R Fundamentals for Researchers",
+      "lede": "Bibliometric package দিয়ে শুরু করার আগে basic data structure বোঝা জরুরি।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "3.1 Objects and Variables"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# Create research variables\nresearch_area <- \"Environmental Displacement\"\ncountry <- \"Bangladesh\"\nreview_year <- 2026\n\n# Inspect values\nresearch_area\ncountry\nreview_year"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "3.2 Vectors"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# A vector of candidate concepts\nconcepts <- c(\n  \"Environmental displacement\",\n  \"Climate mobility\",\n  \"Adaptation governance\",\n  \"Local politics\"\n)\n\n# Inspect the vector\nconcepts\n\n# Count elements\nlength(concepts)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "3.3 Data Frames"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# SIMULATED teaching data — not real publications\nsources <- data.frame(\n  source_id = c(\"SRC-001\", \"SRC-002\", \"SRC-003\"),\n  year      = c(2020, 2022, 2024),\n  method    = c(\"Qualitative\", \"Quantitative\", \"Mixed\"),\n  stringsAsFactors = FALSE\n)\n\n# Inspect\nprint(sources)\nstr(sources)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "3.4 Functions and Packages"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "count_sources <- function(data) {\n  nrow(data)\n}\n\ncount_sources(sources)"
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Variable কী?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Vector কী?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Data frame কী?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Function কী?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Package কী?"
+                  }
+                ],
+                [
+                  {
+                    "text": "Working directory ও project directory-এর পার্থক্য কী?"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04",
+      "title": "Importing Research Data",
+      "lede": "প্রতিটি format একই function দিয়ে import হয় না।",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Format",
+            "সাধারণ ব্যবহার",
+            "R package"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "CSV",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "OpenAlex exports, screening sheets, extraction tables"
+                }
+              ],
+              [
+                {
+                  "text": "readr",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "RIS",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Reference manager ও database exports"
+                }
+              ],
+              [
+                {
+                  "text": "bibliometrix",
+                  "code": true
+                },
+                {
+                  "text": ", "
+                },
+                {
+                  "text": "revtools",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "BibTeX",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Bibliographic records"
+                }
+              ],
+              [
+                {
+                  "text": "bibliometrix",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "JSON",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "API responses"
+                }
+              ],
+              [
+                {
+                  "text": "jsonlite",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "XLSX",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "Researcher-maintained coding sheets"
+                }
+              ],
+              [
+                {
+                  "text": "readxl",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "RDS",
+                  "code": true
+                }
+              ],
+              [
+                {
+                  "text": "R-এর সংরক্ষিত data object"
+                }
+              ],
+              [
+                {
+                  "text": "base — "
+                },
+                {
+                  "text": "readRDS()",
+                  "code": true
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "4.1 CSV Import"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(readr)\n\nraw_data <- read_csv(\n  \"01_raw_searches/openalex_export.csv\"\n)\n\nglimpse(raw_data)\nhead(raw_data)\nnames(raw_data)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "4.2 JSON Import"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(jsonlite)\n\napi_data <- fromJSON(\n  \"01_raw_searches/crossref_export.json\",\n  flatten = TRUE\n)\n\nstr(api_data)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "4.3 Excel Import"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# install.packages(\"readxl\")\nlibrary(readxl)\n\nscreening_data <- read_excel(\n  \"02_screening/screening_master.xlsx\",\n  sheet = 1\n)\n\nhead(screening_data)"
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "দিয়ে import করুন। কিন্তু"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "parameter source অনুযায়ী সঠিকভাবে দিতে হবে (OpenAlex CSV-কে \"wos\" ধরে import করা যাবে না)। Section 08-এ উদাহরণ আছে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Raw file অপরিবর্তিত রাখুন "
+                  },
+                  {
+                    "text": "01_raw_searches/",
+                    "code": true
+                  },
+                  {
+                    "text": "-এ"
+                  }
+                ],
+                [
+                  {
+                    "text": "Cleaning output আলাদা file-এ save করুন"
+                  }
+                ],
+                [
+                  {
+                    "text": "প্রতিটি transformation-এর record রাখুন "
+                  },
+                  {
+                    "text": "00_admin/decision_log.md",
+                    "code": true
+                  },
+                  {
+                    "text": "-এ"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05",
+      "title": "Data Cleaning & Validation",
+      "lede": "Cleaning মানে শুধু formatting ঠিক করা নয় — metadata consistency যাচাই করাও।",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "01Column names standardisejanitor::clean_names()",
+            "02Text fields-এর whitespace পরিষ্কারstringr::str_squish()",
+            "03Year ও DOI format পরীক্ষা",
+            "04Missing values শনাক্ত",
+            "05Author ও journal names-এর variation inspect",
+            "06Invalid বা suspicious records flag",
+            "07Cleaning log তৈরি"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "5.1 Basic Cleaning Pipeline"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(dplyr)\nlibrary(stringr)\nlibrary(janitor)\n\ncleaned_data <- raw_data |>\n  clean_names() |>\n  mutate(\n    title = str_squish(title),\n    doi   = str_trim(doi),\n    year  = as.integer(year)\n  )\n\n# Check missing data\nmissing_report <- cleaned_data |>\n  summarise(\n    across(\n      everything(),\n      ~ sum(is.na(.x))\n    )\n  )\n\nprint(missing_report)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "5.2 Validation Rules"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Validation"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Title"
+                }
+              ],
+              [
+                {
+                  "text": "Empty title আছে কি?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Year"
+                }
+              ],
+              [
+                {
+                  "text": "Plausible publication year? (1800 < year ≤ current + 1)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "DOI"
+                }
+              ],
+              [
+                {
+                  "text": "Format consistent? ("
+                },
+                {
+                  "text": "https://doi.org/",
+                  "code": true
+                },
+                {
+                  "text": " strip)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Author"
+                }
+              ],
+              [
+                {
+                  "text": "Missing বা malformed author fields?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Source ID"
+                }
+              ],
+              [
+                {
+                  "text": "Unique identifier আছে কি?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "URL"
+                }
+              ],
+              [
+                {
+                  "text": "Link field-এ valid URL?"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "DOI string syntactically সঠিক থাকলেই সেটি বাস্তবে ওই article-এর — এটি প্রমাণিত হয় না। DOI registration record বা publisher metadata-এর সঙ্গে মিলিয়ে দেখতে হবে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "5.3 Cleaning Log Template"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Date",
+            "Operation",
+            "Input records",
+            "Output records",
+            "Notes"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "YYYY-MM-DD"
+                }
+              ],
+              [
+                {
+                  "text": "Trim whitespace"
+                }
+              ],
+              [
+                {
+                  "text": "—"
+                }
+              ],
+              [
+                {
+                  "text": "—"
+                }
+              ],
+              [
+                {
+                  "text": "Pending"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "YYYY-MM-DD"
+                }
+              ],
+              [
+                {
+                  "text": "Standardise DOI"
+                }
+              ],
+              [
+                {
+                  "text": "—"
+                }
+              ],
+              [
+                {
+                  "text": "—"
+                }
+              ],
+              [
+                {
+                  "text": "Pending"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "YYYY-MM-DD"
+                }
+              ],
+              [
+                {
+                  "text": "Missing value audit"
+                }
+              ],
+              [
+                {
+                  "text": "—"
+                }
+              ],
+              [
+                {
+                  "text": "—"
+                }
+              ],
+              [
+                {
+                  "text": "Pending"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোনো fabricated count দেখানো হবে না। আপনার actual data দিয়ে পূরণ করুন।",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06",
+      "title": "Deduplication Laboratory",
+      "lede": "একই title দেখলেই duplicate নয় — candidate শনাক্ত করুন, তারপর human review করুন।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Duplicate candidate শনাক্ত করা এবং duplicate নিশ্চিত করা — দুটো আলাদা কাজ। Automatically delete করা যাবে না। একই DOI-র দুই record-এ একটির abstract, অন্যটির author metadata বেশি সম্পূর্ণ থাকতে পারে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "6.1 Deduplication Priority"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Priority",
+            "Method",
+            "Confidence"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "1"
+                }
+              ],
+              [
+                {
+                  "text": "Exact DOI match"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "2"
+                }
+              ],
+              [
+                {
+                  "text": "Normalised title match"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "3"
+                }
+              ],
+              [
+                {
+                  "text": "Title + author + year"
+                }
+              ],
+              [
+                {
+                  "text": "Medium"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "4"
+                }
+              ],
+              [
+                {
+                  "text": "Fuzzy title matching (stringdist)"
+                }
+              ],
+              [
+                {
+                  "text": "Candidate only"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "5"
+                }
+              ],
+              [
+                {
+                  "text": "Manual inspection"
+                }
+              ],
+              [
+                {
+                  "text": "Researcher"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "6.2 Exact DOI Deduplication — Candidate Detection Only"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(dplyr)\nlibrary(stringr)\n\ndedup_input <- cleaned_data |>\n  mutate(\n    doi_clean = str_to_lower(\n      str_remove(\n        str_trim(doi),\n        \"^https?://(dx\\\\.)?doi\\\\.org/\"\n      )\n    )\n  )\n\n# Records WITH a DOI\nwith_doi <- dedup_input |>\n  filter(!is.na(doi_clean), doi_clean != \"\")\n\n# Records WITHOUT a DOI — must be reviewed separately\nwithout_doi <- dedup_input |>\n  filter(is.na(doi_clean) | doi_clean == \"\")\n\n# Count duplicates per DOI, but DO NOT remove yet\ndoi_groups <- with_doi |>\n  group_by(doi_clean) |>\n  mutate(duplicate_count = n()) |>\n  ungroup()\n\nduplicate_candidates <- doi_groups |>\n  filter(duplicate_count > 1)\n\nprint(duplicate_candidates)\n\n# Save candidates for manual review\nwrite.csv(\n  duplicate_candidates,\n  \"02_screening/duplicate_review.csv\",\n  row.names = FALSE\n)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "6.3 Title Similarity — Candidate Pair Detection"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# install.packages(\"stringdist\")\nlibrary(stringdist)\n\ntitles <- c(\n  \"Environmental displacement and local politics\",\n  \"Environmental displacement & local politics\",\n  \"Climate adaptation governance in Bangladesh\"\n)\n\n# Compare first two titles using Jaro-Winkler distance\nstringdist(titles[1], titles[2], method = \"jw\")"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "6.4 Interactive Duplicate Decision Register"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের five candidate pair-এর প্রতিটির জন্য সিদ্ধান্ত নিন। কোনো decision server-এ persist হয় না — শুধু browser-এ।"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Total: 5 pairs · Confirmed duplicate: 0 · Not duplicate: 0 · Manual review: 0 · Pending: 5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Original records সংরক্ষণ করতে হবে"
+                  }
+                ],
+                [
+                  {
+                    "text": "Candidate ও confirmed duplicate আলাদা রাখতে হবে"
+                  }
+                ],
+                [
+                  {
+                    "text": "Merged record-এর provenance রাখতে হবে"
+                  }
+                ],
+                [
+                  {
+                    "text": "DOI না থাকলেই record বাদ দেওয়া যাবে না"
+                  }
+                ],
+                [
+                  {
+                    "text": "Title similarity → automatic deletion নয়"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07",
+      "title": "API-Based Literature Discovery",
+      "lede": "Open bibliographic API থেকে metadata সংগ্রহ — তবে API ≠ comprehensive database search।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "OpenAlex"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Works, authors, institutions, concepts, sources।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Crossref"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Registered scholarly metadata ও DOI records।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Semantic Scholar"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Paper metadata ও citation-related discovery।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Coverage, metadata completeness, access conditions, rate limits ও returned fields আলাদা।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "7.0 API Access Policy — current status"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Access policies (verify at official docs — may change)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OpenAlex"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Basic queries typically work without an API key; higher rate limits and advanced access may require a key. Polite pool via"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "parameter. Check"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Crossref"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Public REST API generally usable without a paid key; adding"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "parameter is recommended for polite identification. Check"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Semantic Scholar"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Free tier available; API key optional but recommended for higher limits. Check"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️ এই তথ্য পড়ার সময়ে যা আছে তা reflect করে — production workflow-এ সবসময় official documentation যাচাই করুন। HTML-এ access policy hard-code করবেন না।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "7.1 OpenAlex API Request"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(httr2)\nlibrary(jsonlite)\n\nsearch_term <- \"environmental displacement Bangladesh\"\n\nrequest <- request(\n  \"https://api.openalex.org/works\"\n) |>\n  req_url_query(\n    search   = search_term,\n    per_page = 10\n  )\n\nresponse <- req_perform(request)\n\n# Check HTTP response\nresp_status(response)\n\n# Parse JSON\nresult <- resp_body_json(\n  response,\n  simplifyVector = FALSE\n)\n\nlength(result$results)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "7.2 Extract Metadata from Results"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(rlang)  # %||% operator\n\nworks <- result$results\n\nopenalex_records <- lapply(\n  works,\n  function(x) {\n    data.frame(\n      openalex_id      = x$id              %||% NA_character_,\n      title            = x$title           %||% NA_character_,\n      publication_year = x$publication_year %||% NA_integer_,\n      doi              = x$doi             %||% NA_character_,\n      stringsAsFactors = FALSE\n    )\n  }\n)\n\nopenalex_df <- do.call(rbind, openalex_records)\nprint(openalex_df)"
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "API result = complete scholarly universe — এটি বলা যাবে না"
+                  }
+                ],
+                [
+                  {
+                    "text": "API search result ≠ final inclusion decision"
+                  }
+                ],
+                [
+                  {
+                    "text": "Query, date, endpoint, parameters ও pagination log করুন"
+                  }
+                ],
+                [
+                  {
+                    "text": "Raw API response সংরক্ষণ করুন"
+                  }
+                ],
+                [
+                  {
+                    "text": "Current rate limits ও API terms official docs-এ check করুন"
+                  }
+                ],
+                [
+                  {
+                    "text": "API key বা personal credentials public code-এ রাখবেন না"
+                  }
+                ],
+                [
+                  {
+                    "text": "এই HTML page কোনো real API call করছে না — সব code locally R-এ চালাতে হবে"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08",
+      "title": "Bibliometric Analysis",
+      "lede": "Publication frequency, citation count ও scholarly quality — তিনটি আলাদা বিষয়।",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Analytical question",
+            "Possible R output"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "কোন বছরে কত publication?"
+                }
+              ],
+              [
+                {
+                  "text": "Annual publication trend"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "কোন journal-এ কত source?"
+                }
+              ],
+              [
+                {
+                  "text": "Source distribution"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "কোন author বারবার এসেছে?"
+                }
+              ],
+              [
+                {
+                  "text": "Author productivity"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "কোন keyword বেশি দেখা যাচ্ছে?"
+                }
+              ],
+              [
+                {
+                  "text": "Keyword frequency"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "কোন references cited হয়েছে?"
+                }
+              ],
+              [
+                {
+                  "text": "Citation-related analysis"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "কোন concepts একসঙ্গে এসেছে?"
+                }
+              ],
+              [
+                {
+                  "text": "Keyword co-occurrence"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Citation count measures attention, not truth।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "8.1 Annual Publication Trend"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(dplyr)\nlibrary(ggplot2)\n\nannual_trend <- literature |>\n  filter(!is.na(year)) |>\n  count(year, name = \"publications\") |>\n  arrange(year)\n\nggplot(\n  annual_trend,\n  aes(x = year, y = publications)\n) +\n  geom_line() +\n  geom_point() +\n  labs(\n    title = \"Annual Publication Distribution\",\n    x     = \"Publication year\",\n    y     = \"Number of records\"\n  ) +\n  theme_minimal()"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "8.2 bibliometrix Workflow"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "bibliometrix supported sources থেকে import করে descriptive analysis, science mapping, thematic evolution দেয়।"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# install.packages(\"bibliometrix\")\nlibrary(bibliometrix)\n\n# Example: import a BibTeX file from a supported database\nM <- convert2df(\n  file     = \"01_raw_searches/export.bib\",\n  dbsource = \"wos\",\n  format   = \"bibtex\"\n)\n\ndim(M)\nnames(M)\n\nresults <- biblioAnalysis(M, sep = \";\")\nsummary(results, k = 10, pause = FALSE)"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "Computational Text Analysis",
+      "lede": "Word frequency অর্থ প্রমাণ করে না। Co-occurrence causation নয়।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "9.1 Tokenization"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# install.packages(c(\"tidytext\", \"dplyr\", \"stringr\"))\nlibrary(tidytext)\nlibrary(dplyr)\nlibrary(stringr)\n\n# Assumes literature has title and abstract columns\ntext_data <- literature |>\n  mutate(\n    combined_text = str_to_lower(paste(title, abstract))\n  )\n\ntokens <- text_data |>\n  unnest_tokens(\n    output = word,\n    input  = combined_text\n  )\n\nhead(tokens)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "9.2 Stop Words & Word Frequency"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "data(\"stop_words\")\n\nclean_tokens <- tokens |>\n  anti_join(stop_words, by = \"word\")\n\nword_frequency <- clean_tokens |>\n  count(word, sort = TRUE)\n\nhead(word_frequency, 20)"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "9.3 Top Terms Plot"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "library(ggplot2)\n\ntop_words <- word_frequency |>\n  slice_max(order_by = n, n = 15)\n\nggplot(\n  top_words,\n  aes(x = reorder(word, n), y = n)\n) +\n  geom_col() +\n  coord_flip() +\n  labs(\n    title = \"Most Frequent Terms\",\n    x     = \"Term\",\n    y     = \"Frequency\"\n  )"
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Word frequency অর্থ বা theoretical importance প্রমাণ করে না"
+                  }
+                ],
+                [
+                  {
+                    "text": "একই শব্দ বিভিন্ন context-এ ভিন্ন অর্থ বহন করতে পারে"
+                  }
+                ],
+                [
+                  {
+                    "text": "Stop-word removal গুরুত্বপূর্ণ disciplinary terms মুছে ফেলতে পারে"
+                  }
+                ],
+                [
+                  {
+                    "text": "Abstract-based analysis full-text analysis নয়"
+                  }
+                ],
+                [
+                  {
+                    "text": "Co-occurrence causal relationship নয়"
+                  }
+                ],
+                [
+                  {
+                    "text": "Topic modelling-এর topic labels researcher-কে interpret করতে হবে"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Reproducible Research with R",
+      "lede": "ছয় মাস পরেও project খুলে যেন একই analysis পুনরুৎপাদন করতে পারেন।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "10.1 The Reproducibility Stack"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "renv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Project-specific package versions ও snapshot"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Git"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Code ও project changes-এর ইতিহাস"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Quarto"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Code, explanation, figures ও report একসঙ্গে"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "10.2 renv — Package Environment"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# Initialise the project environment\nrenv::init()\n\n# Install packages required by this project\ninstall.packages(c(\n  \"readr\", \"dplyr\", \"janitor\",\n  \"ggplot2\", \"httr2\", \"jsonlite\"\n))\n\n# Save package versions\nrenv::snapshot()"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "10.3 Git — Version Control"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# Initialise once per project\ngit init\ngit status\n\n# Save first change set\ngit add 06_r_scripts/\ngit commit -m \"Add initial literature data scripts\"\n\n# Later changes\ngit status\ngit diff\ngit add 06_r_scripts/\ngit commit -m \"Update data cleaning workflow\""
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Private API credentials ("
+                  },
+                  {
+                    "text": ".env",
+                    "code": true
+                  },
+                  {
+                    "text": ", "
+                  },
+                  {
+                    "text": "*.key",
+                    "code": true
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                [
+                  {
+                    "text": "Confidential research data"
+                  }
+                ],
+                [
+                  {
+                    "text": "Copyright-restricted PDFs"
+                  }
+                ],
+                [
+                  {
+                    "text": "Zotero database files ("
+                  },
+                  {
+                    "text": "*.sqlite",
+                    "code": true
+                  },
+                  {
+                    "text": ")"
+                  }
+                ],
+                [
+                  {
+                    "text": "Large temporary files"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "10.4 Quarto — Reproducible Report"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "---\ntitle: \"Literature Data Analysis\"\nauthor: \"Researcher\"\nformat: html\n---\n\n# 1. Research Objective\n\nDescribe the analytical objective.\n\n# 2. Data\n\nDescribe imported records and provenance.\n\n# 3. Data Cleaning\n\nExplain transformations and decisions.\n\n# 4. Analysis\n\n# R code chunk goes here — e.g. read the extraction CSV\n# library(readr)\n# data <- read_csv(\"05_extraction/literature_extraction.csv\")\n\n# 5. Results\n\nTables and figures generated from actual data.\n\n# 6. Limitations\n\nDocument missing information and limitations."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "Integrated R Research Project (Capstone)",
+      "lede": "আগের সব শেখা একটি ছোট end-to-end exercise-এ যুক্ত হবে।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Capstone Project"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Environmental Displacement and Local Politics in Bangladesh — Literature Data Analysis",
+                  "bold": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.1 Input Files"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Input",
+            "Location"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Raw bibliographic records"
+                }
+              ],
+              [
+                {
+                  "text": "01_raw_searches/",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Screening master sheet"
+                }
+              ],
+              [
+                {
+                  "text": "02_screening/",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Approved extraction records"
+                }
+              ],
+              [
+                {
+                  "text": "05_extraction/",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Research protocol"
+                }
+              ],
+              [
+                {
+                  "text": "00_admin/",
+                  "code": true
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.2 Capstone Workflow Tracker"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি ধাপ সম্পন্ন করলে tick করুন। কোনো progress server-এ persist হয় না।"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "1ImportRaw bibliographic records read into R",
+            "2InspectMissing values, field names, data types ও record structure পরীক্ষা",
+            "3CleanStandardisation ও documented transformations",
+            "4DeduplicateDuplicate candidates শনাক্ত এবং review decisions record",
+            "5AnalysePublication year, source type, methods, contexts, thematic categories",
+            "6VisualiseData-driven tables, charts ও mapping outputs",
+            "7ReportQuarto-তে reproducible report তৈরি",
+            "8ArchiveScripts, data provenance, package lockfile ও decision log সংরক্ষণ"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 / 8"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "steps complete"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.3 Deliverables Checklist"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Actual data processing-এর পর এই file-গুলো তৈরি হবে। Empty template এখনই দেখানো হলো।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "cleaned_literature.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Standardised records"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "duplicate_candidates.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Flagged pairs"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "data_quality_report.csv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Validation summary"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "annual_publication_trend.png"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Year trend figure"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "method_distribution.png"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Method breakdown"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "context_distribution.png"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Context breakdown"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "keyword_frequency.png"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Top-term chart"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "analysis_report.html"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Quarto output"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "renv.lock"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Package snapshot"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "analysis_log.md"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Decision history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kicker": "Section 12",
+      "title": "R Laboratory Readiness Assessment",
+      "lede": "Self-assessment only — externally certified skill test নয়।",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "01R project খুলতে ও working directory বুঝতে পারি",
+            "02CSV ও JSON data import করতে পারি",
+            "03Data frame ও basic R objects বুঝি",
+            "04Missing values শনাক্ত করতে পারি",
+            "05Data cleaning-এর code লিখতে পারি",
+            "06Duplicate candidate শনাক্ত করতে পারি",
+            "07Raw data অপরিবর্তিত রাখতে পারি",
+            "08Basic API request বুঝি",
+            "09Descriptive statistics তৈরি করতে পারি",
+            "10Basic charts তৈরি করতে পারি",
+            "11Bibliometrix-এর উদ্দেশ্য বুঝি",
+            "12Text preprocessing করতে পারি",
+            "13renv দিয়ে package environment সংরক্ষণ করতে পারি",
+            "14Git দিয়ে code changes track করতে পারি",
+            "15Quarto report তৈরি করতে পারি",
+            "16Analytical limitations ও provenance document করতে পারি"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 / 16"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "skills checked"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Self-assessment only; not an externally certified skill test.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "আপনার progress শুধু এই browser-এ save হয়। Export করে রাখলে পরে অন্য browser-এ Import করা যাবে।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error-clinic",
+      "kicker": "Debugging",
+      "title": "Error Clinic",
+      "lede": "Common R errors ও কীভাবে সমাধান করবেন।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Column name ভুল, অথবা data frame-এ ওই column নেই।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "names(your_data)",
+                "code": true
+              },
+              {
+                "text": " দিয়ে actual column names দেখুন"
+              }
+            ],
+            [
+              {
+                "text": "clean_names()",
+                "code": true
+              },
+              {
+                "text": " এর পর column names কী হয়েছে verify করুন"
+              }
+            ],
+            [
+              {
+                "text": "Code-এ "
+              },
+              {
+                "text": "title",
+                "code": true
+              },
+              {
+                "text": " কে "
+              },
+              {
+                "text": "Title",
+                "code": true
+              },
+              {
+                "text": " বা "
+              },
+              {
+                "text": "article_title",
+                "code": true
+              },
+              {
+                "text": " দিয়ে replace করুন"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "readr",
+              "code": true
+            },
+            {
+              "text": " package load করা হয়নি।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "library(readr)",
+                "code": true
+              },
+              {
+                "text": " যোগ করুন"
+              }
+            ],
+            [
+              {
+                "text": "Install না থাকলে: "
+              },
+              {
+                "text": "install.packages(\"readr\")",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "renv ব্যবহার করলে: "
+              },
+              {
+                "text": "renv::restore()",
+                "code": true
+              },
+              {
+                "text": " চালান"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Working directory ভুল, অথবা relative path-এ typo আছে।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "getwd()",
+                "code": true
+              },
+              {
+                "text": " দিয়ে current directory দেখুন"
+              }
+            ],
+            [
+              {
+                "text": "RStudio-তে project খুলুন ("
+              },
+              {
+                "text": ".Rproj",
+                "code": true
+              },
+              {
+                "text": " file)"
+              }
+            ],
+            [
+              {
+                "text": "list.files()",
+                "code": true
+              },
+              {
+                "text": " দিয়ে folder contents verify করুন"
+              }
+            ],
+            [
+              {
+                "text": "Path-এ Windows backslash নয়, forward slash ব্যবহার করুন"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "%||%",
+              "code": true
+            },
+            {
+              "text": " operator base R-এ সব version-এ নেই; এটি "
+            },
+            {
+              "text": "rlang",
+              "code": true
+            },
+            {
+              "text": " package থেকে আসে।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "library(rlang)",
+                "code": true
+              },
+              {
+                "text": " যোগ করুন"
+              }
+            ],
+            [
+              {
+                "text": "অথবা base R-এ "
+              },
+              {
+                "text": "if (is.null(x)) NA else x",
+                "code": true
+              },
+              {
+                "text": " লিখুন"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "File নেই, path ভুল, বা permission problem।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "file.exists(\"01_raw_searches/openalex_export.csv\")",
+                "code": true
+              },
+              {
+                "text": " দিয়ে পরীক্ষা করুন"
+              }
+            ],
+            [
+              {
+                "text": "File name-এ case sensitivity check করুন"
+              }
+            ],
+            [
+              {
+                "text": "File locked আছে কিনা দেখুন (Excel-এ open?)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "as.integer(year)",
+              "code": true
+            },
+            {
+              "text": " চালানোর সময় কিছু year value number নয় — হয়তো "
+            },
+            {
+              "text": "\"2020 (in press)\"",
+              "code": true
+            },
+            {
+              "text": " এরকম string আছে।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "sum(is.na(raw_data$year))",
+                "code": true
+              },
+              {
+                "text": " দিয়ে দেখুন"
+              }
+            ],
+            [
+              {
+                "text": "unique(raw_data$year[is.na(as.integer(raw_data$year))])",
+                "code": true
+              },
+              {
+                "text": " দিয়ে offending value বের করুন"
+              }
+            ],
+            [
+              {
+                "text": "Manual cleanup করুন অথবা "
+              },
+              {
+                "text": "readr::parse_number()",
+                "code": true
+              },
+              {
+                "text": " ব্যবহার করুন"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোনো function নামকে data frame ভেবে subset করছেন। সাধারণত তখন হয় যখন আপনি "
+            },
+            {
+              "text": "data",
+              "code": true
+            },
+            {
+              "text": " বা "
+            },
+            {
+              "text": "df",
+              "code": true
+            },
+            {
+              "text": "-এর মতো common variable নামের বদলে base R function নাম ব্যবহার করছেন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Variable name check করুন — "
+              },
+              {
+                "text": "data",
+                "code": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "df",
+                "code": true
+              },
+              {
+                "text": ", "
+              },
+              {
+                "text": "c",
+                "code": true
+              },
+              {
+                "text": " এগুলো এড়িয়ে চলুন"
+              }
+            ],
+            [
+              {
+                "text": "class(your_object)",
+                "code": true
+              },
+              {
+                "text": " দিয়ে দেখুন সেটি আসলে কী"
+              }
+            ],
+            [
+              {
+                "text": "data <- read_csv(...)",
+                "code": true
+              },
+              {
+                "text": "-এ "
+              },
+              {
+                "text": "data",
+                "code": true
+              },
+              {
+                "text": " নাম ব্যবহার করলে "
+              },
+              {
+                "text": "data()",
+                "code": true
+              },
+              {
+                "text": " function-এর সাথে conflict হতে পারে"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "library(xyz)",
+              "code": true
+            },
+            {
+              "text": " চালানোর সময় package install করা হয়নি।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Install করুন: "
+              },
+              {
+                "text": "install.packages(\"xyz\")",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "renv project হলে: "
+              },
+              {
+                "text": "renv::restore()",
+                "code": true
+              },
+              {
+                "text": " বা "
+              },
+              {
+                "text": "renv::install(\"xyz\")",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "প্যাকেজ CRAN-এ না থাকলে (যেমন GitHub-only): "
+              },
+              {
+                "text": "remotes::install_github(\"user/repo\")",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "library()",
+                "code": true
+              },
+              {
+                "text": " ও "
+              },
+              {
+                "text": "require()",
+                "code": true
+              },
+              {
+                "text": "-এর পার্থক্য মনে রাখুন — "
+              },
+              {
+                "text": "require()",
+                "code": true
+              },
+              {
+                "text": " ব্যর্থ হলে "
+              },
+              {
+                "text": "FALSE",
+                "code": true
+              },
+              {
+                "text": " return করে"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "GitHub-এ SSH key সঠিকভাবে setup হয়নি, অথবা remote URL ভুল।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "git remote -v",
+                "code": true
+              },
+              {
+                "text": " দিয়ে remote URL check করুন"
+              }
+            ],
+            [
+              {
+                "text": "SSH key আছে কিনা: "
+              },
+              {
+                "text": "ls ~/.ssh/id_*.pub",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "নতুন key তৈরি: "
+              },
+              {
+                "text": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "Public key GitHub-এ যোগ করুন (Settings → SSH and GPG keys)"
+              }
+            ],
+            [
+              {
+                "text": "Test: "
+              },
+              {
+                "text": "ssh -T git@github.com",
+                "code": true
+              }
+            ],
+            [
+              {
+                "text": "HTTPS ব্যবহার করতে চাইলে: "
+              },
+              {
+                "text": "git remote set-url origin https://github.com/user/repo.git",
+                "code": true
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Why"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Quarto R-এর executable path খুঁজে পাচ্ছে না।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 5,
+          "runs": [
+            {
+              "text": "Fix"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "quarto check",
+                "code": true
+              },
+              {
+                "text": " চালিয়ে দেখুন R detected কিনা"
+              }
+            ],
+            [
+              {
+                "text": "R-এর path "
+              },
+              {
+                "text": "PATH",
+                "code": true
+              },
+              {
+                "text": " environment variable-এ আছে কিনা যাচাই করুন"
+              }
+            ],
+            [
+              {
+                "text": "RStudio-এর ভেতরে Quarto ব্যবহার করলে সাধারণত এই সমস্যা হয় না"
+              }
+            ],
+            [
+              {
+                "text": "সরাসরি terminal থেকে চালাতে হলে "
+              },
+              {
+                "text": "export PATH=$PATH:/path/to/R/bin",
+                "code": true
+              },
+              {
+                "text": " (macOS/Linux)"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-protocol",
+      "kicker": "AI-Assisted Coding",
+      "title": "R Coding Assistant — Research Workflow Protocol",
+      "lede": "AI দিয়ে R code লেখার সময় এই protocol ব্যবহার করুন। Copy করে আপনার AI assistant-কে দিন।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "📋 Reusable Protocol — Copy & Paste"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reusable Prompt"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "# R CODING ASSISTANT — RESEARCH WORKFLOW PROTOCOL\n\nYou are assisting with an R-based systematic literature review project.\nYour role is to help write, explain, debug, and document reproducible R code.\n\n## Project Context\n\nStructured folder system:\n- 00_admin/          research protocol, search log, decision log\n- 01_raw_searches/   raw exports — never overwrite\n- 02_screening/      processed screening records\n- 03_zotero_pdfs/    PDFs — .gitignore protected\n- 04_ai_outputs/     prompts + dated AI outputs\n- 05_extraction/     processed extraction records\n- 06_r_scripts/      reproducible pipeline (one script per stage)\n- 07_outputs/        figures, tables, reports\n\n## Coding Rules\n\n1. Use the actual supplied dataset structure.\n2. Inspect column names before writing transformation code.\n3. Do not assume fields exist without checking.\n4. Never overwrite raw source files.\n5. Save processed outputs separately.\n6. Preserve source identifiers and provenance.\n7. Document every transformation.\n8. Use reproducible relative file paths.\n9. Explain package dependencies.\n10. Include error handling where appropriate.\n11. Distinguish exact duplicates from possible duplicates.\n12. Never automatically delete ambiguous bibliographic records.\n13. Do not fabricate data or analytical results.\n14. Explain the methodological implications of each operation.\n\n## Required Response Format\n\nFor every coding task, provide:\nA. Objective\nB. Required input and expected structure\nC. Package requirements\nD. Complete executable R code\nE. Explanation of the code\nF. Expected output structure (not fabricated results)\nG. Validation checks\nH. Common errors and debugging\nI. Provenance and logging requirements\nJ. Limitations\n\n## Debugging Protocol\n\nWhen code fails:\n1. Identify the exact error message.\n2. Determine whether the error concerns syntax, missing packages, data\n   structure, file paths, API access, or permissions.\n3. Request or inspect relevant str(), glimpse(), names() or sessionInfo() output.\n4. Propose the smallest correction.\n5. Explain why the error occurred.\n6. Do not silently change the research design or data structure.\n\n## Research Integrity\n\nR output is not automatically a substantive research finding.\nDo not infer:\n- Causation from correlation or co-occurrence.\n- Research gaps from low retrieval counts.\n- Theoretical importance from keyword frequency.\n- Source quality from citation counts alone.\n- Verified metadata from syntactically valid DOI strings.\n\nAlways distinguish computational output, AI interpretation and\nresearcher-approved conclusions."
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "AI-generated code = \"not yet verified\". Execute locally, validate output, and document decisions before treating any output as research evidence."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "kicker": "",
+      "title": "handoff",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "R Laboratory Completion"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Page 8 Learning Output — আপনি এখন:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Bibliographic data import ও clean করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "Duplicate candidates শনাক্ত ও review করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "Basic API request বুঝতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "Bibliometric ও text analysis-এর ভিত্তি বুঝতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "R দিয়ে reproducible tables ও figures তৈরি করতে পারবেন"
+              }
+            ],
+            [
+              {
+                "text": "renv",
+                "code": true
+              },
+              {
+                "text": ", Git ও Quarto ব্যবহার করে project document করতে পারবেন"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Next: Page 9 — Governance, Ethics & Research Integrity",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "R ও AI ব্যবহার করে তৈরি করা research outputs কীভাবে transparent, accountable, ethically defensible এবং auditable রাখা যায় — সেটিই পরবর্তী পেজের মূল বিষয়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Continue to Page 9 →",
+              "href": "08-governance-ethics.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

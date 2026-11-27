@@ -1,0 +1,3692 @@
+{
+  "sourceFile": "deepseek_html_20261124_edf3c7_39a18145.html",
+  "docTitle": "Stage 6 — Literature Mapping — SLR Master Course",
+  "hero": {
+    "kicker": "Module 06 · Stage 6",
+    "title": "Stage 6 — Literature Mapping",
+    "subtitle": "From collected sources to a structured, source-linked map.",
+    "paragraphs": [
+      "Stage 5-এ আপনি একটি approved Review Configuration তৈরি করেছেন। Stage 6-এ সেই configuration ব্যবহার করে আবিষ্কৃত ও screened literature-কে একটি structured, source-linked Literature Map-এ রূপান্তর করবেন।",
+      "মনে রাখবেন: Literature Mapping ≠ Final Synthesis ≠ Research Gap Confirmation। এগুলো তিনটি আলাদা analytical operation।"
+    ],
+    "chips": [
+      "Source-grounded extraction",
+      "Multi-label clusters",
+      "Candidate ≠ validated",
+      "3 gap types",
+      "Two workflow structures"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01",
+      "title": "Introduction — From Literature Collection to Literature Map",
+      "lede": "একগুচ্ছ আলাদা source থেকে structured, analytical map-এ রূপান্তর।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Transformation"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Literature Collection",
+                "Literature Mapping"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "অনেকগুলো individual sources"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "সংগঠিত literature clusters"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "বিচ্ছিন্ন summaries"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Cross-source patterns"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Individual concepts"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Conceptual relationships"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "আলাদা theoretical arguments"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Theoretical debates"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "পৃথক research methods"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Methodological patterns"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Individual contexts"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Comparative contextual coverage"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Unresolved questions"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Potential evidence / research gaps"
+                    }
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "ধরা যাক একজন researcher ৮০টি relevant source সংগ্রহ করেছেন। তিনি প্রতিটি source-এর আলাদা summary তৈরি করলেন — কিন্তু এখনো তিনি জানেন না:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "কোন sources একই বিষয় আলোচনা করছে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন theoretical perspectives একে অপরের সাথে দ্বিমত করছে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন context বেশি গবেষিত?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন method বেশি ব্যবহৃত?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন relationship নিয়ে পর্যাপ্ত আলোচনা আছে?"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এই তথ্যগুলো সংগঠিত করার প্রক্রিয়াই Literature Mapping। "
+                },
+                {
+                  "text": "৮০ সংখ্যাটি কেবল illustrative — কোনো minimum নয়।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Literature Mapping: Concept and Boundaries",
+      "lede": "চারটি পৃথক analytical operation — এগুলো গুলিয়ে ফেলা সবচেয়ে বড় ভুল।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "01"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রাসঙ্গিক literature খুঁজে বের করা এবং সম্ভাব্য source সংগ্রহ করা।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "02"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "নির্ধারিত eligibility criteria অনুযায়ী records ও full texts-এর relevance পরীক্ষা।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "03"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Screened literature-কে concepts, themes, debates, methods, contexts ও evidence patterns অনুযায়ী সংগঠিত করা।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "04"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "উপযুক্ত analytical approach অনুযায়ী evidence ও arguments একত্রে ব্যাখ্যা করা এবং review question-এর উত্তর তৈরি করা।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বাস্তব systematic review-তে কিছু কাজ iterative বা overlapping হতে পারে। কিন্তু এরা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "— conceptualভাবে গুলিয়ে ফেলা যাবে না।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Preliminary Map vs Validated Synthesis — এই পেজের সবচেয়ে গুরুত্বপূর্ণ safeguard"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Preliminary Literature Map",
+            "Validated Synthesis"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Candidate themes"
+                }
+              ],
+              [
+                {
+                  "text": "Verified thematic structure"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "AI-suggested relationships"
+                }
+              ],
+              [
+                {
+                  "text": "Source-supported relationships"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Initial source grouping"
+                }
+              ],
+              [
+                {
+                  "text": "Inspected and justified classification"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Possible debate"
+                }
+              ],
+              [
+                {
+                  "text": "Actual competing arguments checked in sources"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Candidate gap"
+                }
+              ],
+              [
+                {
+                  "text": "Literature coverage পরীক্ষা করে justified gap claim"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Provisional interpretation"
+                }
+              ],
+              [
+                {
+                  "text": "Evidence-based synthesis with limitations"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি polished diagram কখনোই evidence verification-এর বিকল্প নয়।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03",
+      "title": "Stage 5 Input & Literature Corpus",
+      "lede": "Stage 6 শুরু হবে Stage 5-এর approved output থেকে।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Stage 6 Readiness Check"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের control-গুলো "
+            },
+            {
+              "text": "আপনার বর্তমান project status",
+              "italic": true
+            },
+            {
+              "text": "-এর জন্য — default status কোনো completed research কাজ বোঝায় না।"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Approved research question available"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Review configuration documented"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Eligibility criteria documented"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Search log available"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Screened records available"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Full-text inspection status recorded"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Extraction fields prepared"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "0/7"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "7টি preparation item এখনো check করা হয়নি।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Corpus Status — প্রতিটি source record-এর status"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Retrieved"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Deduplicated"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Title/Abstract Screened"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Full Text Requested"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Full Text Inspected"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Included"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Excluded"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Awaiting Decision"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Title বা abstract পাওয়া মানেই full text inspected নয়। Extraction-এ এই পার্থক্য স্পষ্ট রাখুন।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Corpus Metadata Fields"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Description"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Source ID"
+                }
+              ],
+              [
+                {
+                  "text": "Unique identifier"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Author(s)"
+                }
+              ],
+              [
+                {
+                  "text": "Bibliographic identity"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Year"
+                }
+              ],
+              [
+                {
+                  "text": "Publication year"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Title"
+                }
+              ],
+              [
+                {
+                  "text": "Full title"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Source type"
+                }
+              ],
+              [
+                {
+                  "text": "Article, book, chapter, report ইত্যাদি"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "DOI / URL"
+                }
+              ],
+              [
+                {
+                  "text": "Persistent identifier বা source link"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Journal / Publisher"
+                }
+              ],
+              [
+                {
+                  "text": "Publication venue"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Context"
+                }
+              ],
+              [
+                {
+                  "text": "Country, region বা setting"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Method"
+                }
+              ],
+              [
+                {
+                  "text": "Source-এ ব্যবহৃত method"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Full-text status"
+                }
+              ],
+              [
+                {
+                  "text": "Inspected / unavailable / pending"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Eligibility"
+                }
+              ],
+              [
+                {
+                  "text": "Include / exclude / uncertain"
+                }
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04",
+      "title": "Literature Extraction Laboratory",
+      "lede": "Source-grounded extraction — AI summary নয়।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "যদি AI PDF থেকে কোনো finding extract করে, researcher-কে সংশ্লিষ্ট passage বা page reference পরীক্ষা করতে হবে। Extraction এবং Mapping দুটো"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Structured Extraction Template"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "source record(s) ·"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "SIMULATED placeholders — replace with real records"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রতিটি field-এ \"Not stated / Not available in supplied material\" একটি বৈধ মান।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Extraction Workflow"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Prompt — Source-Grounded Literature Extraction"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt · Source-Grounded Extraction"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are assisting with Stage 6 — Literature Mapping.\n\nI will provide an actual scholarly source, its full text, or relevant inspected excerpts.\n\nExtract information only from the material provided.\n\nFor each source, identify:\n\n1. Bibliographic information available in the source.\n2. Research purpose.\n3. Research question or central inquiry, if identifiable.\n4. Core concepts and their definitions.\n5. Theoretical or conceptual framework.\n6. Research design and methodology.\n7. Data and evidence used.\n8. Geographic and institutional context.\n9. Main arguments or findings.\n10. Limitations acknowledged by the author.\n11. Relevance to the approved review question.\n12. Potential thematic cluster.\n13. Potential relationship to other concepts or debates.\n14. Exact page or section location supporting each important extraction.\n\nRULES:\n\n- Do not invent missing bibliographic details.\n- Do not infer a method that the source does not identify.\n- Do not convert an author's interpretation into an established empirical fact.\n- Distinguish direct source statements from your analytical classification.\n- Mark unavailable information as \"Not stated / Not available in supplied material.\"\n- Identify uncertainty and ambiguity.\n- Do not invent page numbers, quotations, findings, or limitations.\n- If only an abstract is supplied, state that the extraction is abstract-based and incomplete.\n\nReturn a structured extraction table.\n\nEnd with a list of fields requiring human verification.\n\nDo not declare a literature gap from a single source."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05",
+      "title": "Thematic Cluster Identification",
+      "lede": "একটি source একাধিক cluster-এ থাকতে পারে — mutually exclusive classification নয়।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এমন একটি group of sources, যেগুলো একটি shared analytical concern, topic, process বা phenomenon নিয়ে আলোচনা করে। Cluster-এর"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "researcher-কে নির্ধারণ করতে হবে — AI শুধু প্রস্তাব করতে পারে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Candidate Thematic Clusters (Bangladesh example)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের cluster-গুলো "
+            },
+            {
+              "text": "illustrative groupings",
+              "italic": true
+            },
+            {
+              "text": " — এরা Bangladesh-এর বাস্তব literature-এ সমানভাবে বিদ্যমান বা পরস্পরের সঙ্গে empirically connected — এমন দাবি নয়।"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি study একই সঙ্গে Environmental displacement, Adaptation governance এবং Local political institutions — তিনটি cluster-এর জন্য relevant হতে পারে। তাই classification model-এ"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "রাখা হয়েছে। জোর করে mutually exclusive cluster বানাবেন না।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Cluster Classification Matrix — প্রতিটি cluster-এর জন্য"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Description"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Cluster ID"
+                }
+              ],
+              [
+                {
+                  "text": "CL-01, CL-02 ইত্যাদি"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Cluster name"
+                }
+              ],
+              [
+                {
+                  "text": "Analytical label"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Definition"
+                }
+              ],
+              [
+                {
+                  "text": "কোন ধরনের source অন্তর্ভুক্ত হবে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Inclusion logic"
+                }
+              ],
+              [
+                {
+                  "text": "কেন source এই cluster-এ যাবে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Exclusion logic"
+                }
+              ],
+              [
+                {
+                  "text": "কোন source এই cluster-এ যাবে না"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Source IDs"
+                }
+              ],
+              [
+                {
+                  "text": "সংশ্লিষ্ট source records"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Supporting passages"
+                }
+              ],
+              [
+                {
+                  "text": "Source-এ relevant evidence location"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Confidence"
+                }
+              ],
+              [
+                {
+                  "text": "Preliminary / reviewed / validated"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Overlap"
+                }
+              ],
+              [
+                {
+                  "text": "অন্য cluster-এর সঙ্গে সম্পর্ক"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Prompt — Candidate Cluster Identification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt · Candidate Cluster Identification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are assisting with Stage 6 — Thematic Cluster Identification.\n\nUse ONLY the supplied, inspected extraction records.\n\nPropose candidate thematic clusters that could organise the inspected sources.\n\nFor each proposed cluster, provide:\n\n1. Proposed cluster name.\n2. Working definition (what kind of sources belong here).\n3. Inclusion logic (why a source would be assigned).\n4. Exclusion logic (what does NOT belong).\n5. Candidate source IDs from the supplied extraction records.\n6. Any overlapping clusters.\n7. Confidence status: Preliminary / Reviewed / Validated.\n8. Explicit note that source assignment remains PROVISIONAL until a human inspects the source.\n\nRULES:\n\n- Do not invent sources or source IDs.\n- Do not force mutually exclusive classification; a source may belong to multiple clusters.\n- Do not present candidate clusters as established themes.\n- Do not invent supporting passages.\n- Mark every cluster as PROVISIONAL.\n- Do not claim empirical importance from cluster size.\n\nReturn a structured cluster table."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06",
+      "title": "Conceptual Relationship Mapping",
+      "lede": "Concepts-এর মধ্যে সম্পর্ক কী? এবং সেটি কার দাবি — author-এর, নাকি analyst-এর?",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Relationship Types"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Relationship",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Defines",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "একটি concept অন্যটিকে সংজ্ঞায়িত বা operationalise করে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Influences",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "একটি factor অন্যটির ওপর প্রভাব ফেলে — source support প্রয়োজন"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Mediates",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "একটি process relationship ব্যাখ্যা বা মধ্যস্থতা করে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Conditions",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "একটি context বা condition relationship-এর ধরন পরিবর্তন করে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Contradicts",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "দুটি source বা theory ভিন্ন দাবি করে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Overlaps",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "দুটি concept-এর scope আংশিকভাবে overlap করে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Contextualises",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "একটি concept-কে নির্দিষ্ট context-এ স্থাপন করে"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Arrow-এর meaning স্পষ্টভাবে label করতে হবে, এবং প্রতিটি relationship-এর supporting source উল্লেখ করতে হবে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Interactive Concept Map — Click any node"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Direct influence / mediation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Contextualising"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Overlap"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "All edges UNVERIFIED"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Click a node above to see its details."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Relationship Evidence Record"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রতিটি relationship-এর সঙ্গে থাকতে হবে:"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Prompt — Conceptual Relationship Mapping"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt · Conceptual Relationship Mapping"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "Use only the supplied, inspected literature extraction records.\n\nIdentify relationships among the concepts appearing in the sources.\n\nFor each proposed relationship, provide:\n\n1. Source concept.\n2. Target concept.\n3. Relationship type:\n   - Defines\n   - Influences\n   - Mediates\n   - Conditions\n   - Contradicts\n   - Overlaps\n   - Contextualises\n4. Source ID(s).\n5. Supporting passage or page reference.\n6. Whether the relationship is explicitly stated by the author or inferred by the analyst.\n7. Alternative interpretation.\n8. Limitations and uncertainty.\n\nImportant restrictions:\n\n- Do not invent causal relationships.\n- Do not treat co-occurrence as causation.\n- Do not infer that two concepts are synonymous merely because they appear together.\n- Distinguish an author's argument from the researcher's interpretation.\n- Mark relationships lacking source support as AI-generated suggestions or unverified assumptions.\n\nProduce:\nA. A concept relationship table.\nB. A text-based conceptual map.\nC. A list of relationships requiring further source inspection.\n\nDo not claim that the resulting map represents scholarly consensus."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07",
+      "title": "Theoretical Debates & Competing Explanations",
+      "lede": "শুধু দুটি source-এর wording আলাদা হলেই সেটি scholarly debate নয়।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "What Counts as a Debate?"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি debate চিহ্নিত করতে হলে সাধারণত দেখতে হবে:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "ভিন্ন theoretical assumptions"
+                  }
+                ],
+                [
+                  {
+                    "text": "ভিন্ন conceptual definitions"
+                  }
+                ],
+                [
+                  {
+                    "text": "Competing causal explanations"
+                  }
+                ],
+                [
+                  {
+                    "text": "ভিন্ন interpretation of evidence"
+                  }
+                ],
+                [
+                  {
+                    "text": "Alternative normative positions"
+                  }
+                ],
+                [
+                  {
+                    "text": "Methodological disagreement"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "শুধু দুটি source-এর wording আলাদা হলেই scholarly debate নয়।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Bangladesh Example — Candidate Debate-Generating Questions"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এগুলো "
+            },
+            {
+              "text": "researcher's inquiry prompts",
+              "italic": true
+            },
+            {
+              "text": " — বাস্তবে কোন scholar কোন position নিয়েছেন, তা source inspection ছাড়া বলা যাবে না।"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Q1.",
+                  "bold": true
+                },
+                {
+                  "text": " Environmental displacement কি মূলত environmental stress দিয়ে ব্যাখ্যা করা উচিত, নাকি broader socio-economic and political conditions-ও বিশ্লেষণে প্রয়োজন?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Q2.",
+                  "bold": true
+                },
+                {
+                  "text": " Adaptation resource allocation কি institutional rules দিয়ে যথেষ্টভাবে ব্যাখ্যা করা যায়, নাকি local political relationships-ও পরীক্ষা করা প্রয়োজন?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Q3.",
+                  "bold": true
+                },
+                {
+                  "text": " Vulnerability কি শুধু geographic exposure-এর বিষয়, নাকি social differentiation ও political access-ও গুরুত্বপূর্ণ analytical dimensions?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Q4.",
+                  "bold": true
+                },
+                {
+                  "text": " Climate mobility ও environmental displacement কি একই analytical category, নাকি তাদের conceptual boundary আলাদা রাখা দরকার?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Debate Mapping Template"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Dimension",
+            "কী তুলনা করবে"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Debate ID"
+                }
+              ],
+              [
+                {
+                  "text": "DB-01"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Core question"
+                }
+              ],
+              [
+                {
+                  "text": "কোন বিষয়ে disagreement?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Position A"
+                }
+              ],
+              [
+                {
+                  "text": "প্রথম analytical position"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Position B"
+                }
+              ],
+              [
+                {
+                  "text": "বিকল্প analytical position"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Theoretical assumptions"
+                }
+              ],
+              [
+                {
+                  "text": "দুই position-এর underlying assumptions"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Evidence used"
+                }
+              ],
+              [
+                {
+                  "text": "কোন ধরনের evidence?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Methodological difference"
+                }
+              ],
+              [
+                {
+                  "text": "গবেষণার পদ্ধতি কীভাবে আলাদা?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Context"
+                }
+              ],
+              [
+                {
+                  "text": "কোন case বা setting?"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Limitations"
+                }
+              ],
+              [
+                {
+                  "text": "প্রতিটি position-এর সীমাবদ্ধতা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Source support"
+                }
+              ],
+              [
+                {
+                  "text": "কোন source কোন position সমর্থন করে?"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Debate matrix-এ কোনো fabricated scholar বা citation যোগ করবেন না। Position A / B-তে যেটা লেখা হবে, তা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "verified হতে হবে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08",
+      "title": "Methodological & Contextual Mapping",
+      "lede": "Research approach, research design, data collection method, analytical technique — আলাদা fields।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Methodological Matrix"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Dimension",
+            "Classification options"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Research approach"
+                }
+              ],
+              [
+                {
+                  "text": "Qualitative / Quantitative / Mixed / Theoretical"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Research design"
+                }
+              ],
+              [
+                {
+                  "text": "Case study / Comparative / Survey / Historical / ..."
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Data type"
+                }
+              ],
+              [
+                {
+                  "text": "Primary / Secondary / Mixed"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Evidence type"
+                }
+              ],
+              [
+                {
+                  "text": "Interview / Survey / Document / Dataset / Observation"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Analytical technique"
+                }
+              ],
+              [
+                {
+                  "text": "Thematic / Statistical / Discourse / Historical / ..."
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Unit of analysis"
+                }
+              ],
+              [
+                {
+                  "text": "Individual / Household / Institution / State / Document"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Time orientation"
+                }
+              ],
+              [
+                {
+                  "text": "Cross-sectional / Longitudinal / Historical"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Qualitative",
+                    "bold": true
+                  },
+                  {
+                    "text": " = Research approach"
+                  }
+                ],
+                [
+                  {
+                    "text": "Comparative case study",
+                    "bold": true
+                  },
+                  {
+                    "text": " = Research design"
+                  }
+                ],
+                [
+                  {
+                    "text": "Semi-structured interview",
+                    "bold": true
+                  },
+                  {
+                    "text": " = Data collection method"
+                  }
+                ],
+                [
+                  {
+                    "text": "Thematic analysis",
+                    "bold": true
+                  },
+                  {
+                    "text": " = Analytical technique"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "সব source এই তথ্য প্রকাশ করে না। না-থাকলে "
+                },
+                {
+                  "text": "Not reported",
+                  "code": true
+                },
+                {
+                  "text": " লিখুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Contextual Mapping"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Country"
+                  }
+                ],
+                [
+                  {
+                    "text": "Region"
+                  }
+                ],
+                [
+                  {
+                    "text": "Urban / rural setting"
+                  }
+                ],
+                [
+                  {
+                    "text": "Coastal / riverine / inland"
+                  }
+                ],
+                [
+                  {
+                    "text": "Institutional context"
+                  }
+                ],
+                [
+                  {
+                    "text": "Population / community"
+                  }
+                ],
+                [
+                  {
+                    "text": "Historical period"
+                  }
+                ],
+                [
+                  {
+                    "text": "Policy environment"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Context–Method Matrix"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের matrix আপনার extraction data থেকে compute করা হবে। ড্যাশের অর্থ "
+            },
+            {
+              "text": "data অনুপস্থিত",
+              "bold": true
+            },
+            {
+              "text": " — zero study নয়।"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Context",
+                "Qualitative",
+                "Quantitative",
+                "Mixed",
+                "Not reported"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Global"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "South Asia"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Bangladesh"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Other contexts"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Extraction table-এ method ও context fill করলে এই matrix auto-update হবে। Fill না করলে ড্যাশ থাকবে — সেটাই সঠিক।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "Evidence Patterns, Limitations & Potential Gaps",
+      "lede": "Pattern মানেই established research gap নয়। তিন ধরনের gap আলাদা রাখুন।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "তিন ধরনের Gap"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 1"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "বর্তমান collected corpus-এ কোনো বিষয়ে তথ্য বা source কম পাওয়া যাচ্ছে। এটি আরও search করার প্রয়োজন নির্দেশ করতে পারে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 2"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Scholarly literature-এ কোনো question, relationship, context বা explanation যথেষ্টভাবে addressed হয়নি বলে মনে হচ্ছে। এটি প্রতিষ্ঠা করতে broader discovery ও systematic validation প্রয়োজন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Type 3"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নির্ধারিত scope ও collected literature-এর মধ্যে নির্দিষ্ট limitation যথেষ্টভাবে documented হয়েছে। এটিও শুধু সেই defined corpus-এর বিষয়ে দাবি।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Gap Statement Quality Test"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "❌ Overclaimed — unacceptable"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"No research exists on local political relationships and adaptation resources in Bangladesh.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "◐ Careful — still requires actual corpus"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"The currently collected and screened material appears to provide limited coverage of the relationship between local political processes and access to adaptation resources in the selected Bangladesh-focused literature. Further discovery, terminology checking and citation tracing are required before this can be treated as a research gap.\""
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোনো source সংগ্রহ না করলে এটিও কেবল একটি hypothetical wording example।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Gap Validation Matrix"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Validation question",
+            "কেন প্রয়োজন"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Search coverage adequate?"
+                }
+              ],
+              [
+                {
+                  "text": "Search সীমিত হলে gap claim দুর্বল"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Multiple databases used?"
+                }
+              ],
+              [
+                {
+                  "text": "এক database-এ literature বাদ পড়তে পারে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Alternative terminology checked?"
+                }
+              ],
+              [
+                {
+                  "text": "একই বিষয় ভিন্ন শব্দে প্রকাশিত হতে পারে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Citation chaining performed?"
+                }
+              ],
+              [
+                {
+                  "text": "Relevant older বা connected work বাদ পড়তে পারে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Grey literature relevant?"
+                }
+              ],
+              [
+                {
+                  "text": "Scope অনুযায়ী policy ও institutional evidence বাদ পড়তে পারে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Geographic scope justified?"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh-only search থেকে global absence দাবি করা যায় না"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Conceptual boundary clear?"
+                }
+              ],
+              [
+                {
+                  "text": "ভুল concept definition false gap তৈরি করতে পারে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Competing explanations checked?"
+                }
+              ],
+              [
+                {
+                  "text": "একটি tradition-এর literature বাদ পড়তে পারে"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Prompt — Potential Research Gap Validation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt · Gap Validation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are assisting with critical literature mapping.\n\nUse only the supplied search logs, screened records, full-text extraction records, and documented review scope.\n\nEvaluate the candidate gap:\n[INSERT CANDIDATE GAP]\n\nAssess:\n\n1. What exactly is the alleged missing knowledge?\n2. Is the claim about missing sources, missing evidence, missing conceptualisation, missing methods, or an underexamined relationship?\n3. Which sources appear relevant?\n4. What evidence in the reviewed corpus supports the claim?\n5. What evidence challenges or weakens the claim?\n6. Are alternative terms or disciplinary vocabularies missing from the search?\n7. Are relevant geographical or historical contexts excluded?\n8. Is citation chaining required?\n9. Could the apparent gap be caused by an incomplete search?\n10. What further discovery or verification is required?\n\nClassify the result as:\n- Unsupported claim\n- Potential evidence gap\n- Potential research gap requiring validation\n- Gap claim weakened by existing literature\n- Insufficient information\n\nSTRICT RULES:\n\n- Never state that no research exists unless the scope and search coverage justify that conclusion.\n- Do not invent publications or references.\n- Do not turn low retrieval counts into proof of a research gap.\n- Do not assume that a topic is novel because it is unfamiliar.\n- Identify the exact scope to which the conclusion applies.\n- Distinguish AI suggestions from source-supported findings.\n\nReturn a Gap Validation Memo with evidence, counter-evidence, limitations and next steps."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Interactive Literature Map Builder",
+      "lede": "চারটি layer — theme, concept, debate, evidence। প্রতিটি node inspectable।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Four-Layer Structure"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "কোন কোন thematic cluster-এ literature সংগঠিত?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Concepts ও analytical relationships কীভাবে সংযুক্ত?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "কোন theoretical perspectives, debates ও arguments?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "কোন contexts, methods, data types ও evidence patterns?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Explore the Literature Map"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Context",
+                "Qualitative",
+                "Quantitative",
+                "Mixed",
+                "Not reported"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Global"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "South Asia"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Bangladesh"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Other contexts"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "—"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Click a card above to inspect its details."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এই map-এ কোনো arbitrary size বা thickness ব্যবহার করা হচ্ছে না। কোনো node বা edge-এর visual weight frequency বা importance দেখাতে হলে তা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "করতে হবে। শুধু visual appeal-এর জন্য size দেওয়া যাবে না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "R Lab, Verification & Output Package",
+      "lede": "R structured data organise করতে পারে — meaning নির্ধারণ করতে পারে না। Frequency ≠ importance।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.1 R Literature Mapping Laboratory"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "R মূলত structured data organise, inspect, compare এবং visualise করতে সাহায্য করবে। Source-এর meaning নির্ধারণ করা R-এর কাজ নয়।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Exercise 1 — Load & Inspect"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# Install once if required:\n# install.packages(c(\"readr\", \"dplyr\", \"janitor\", \"ggplot2\"))\n\nlibrary(readr)\nlibrary(dplyr)\nlibrary(janitor)\nlibrary(ggplot2)\n\n# Import the researcher-approved extraction file\nliterature <- read_csv(\n  \"05_extraction/literature_extraction.csv\"\n) |>\n  clean_names()\n\n# Inspect the dataset\nglimpse(literature)\n\n# Check missing values\nliterature |>\n  summarise(\n    across(\n      everything(),\n      ~ sum(is.na(.x))\n    )\n  )"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Exercise 2 — Thematic Cluster Frequency"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# Count source assignments by thematic cluster.\n# Assumes a source-cluster assignment table\n# where each row is one assignment.\n\ncluster_summary <- literature |>\n  filter(!is.na(cluster)) |>\n  count(cluster, name = \"source_assignments\") |>\n  arrange(desc(source_assignments))\n\nprint(cluster_summary)\n\nggplot(\n  cluster_summary,\n  aes(\n    x = reorder(cluster, source_assignments),\n    y = source_assignments\n  )\n) +\n  geom_col() +\n  coord_flip() +\n  labs(\n    title = \"Literature Cluster Distribution\",\n    x = \"Cluster\",\n    y = \"Source assignments\"\n  )"
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "তাই এই frequency-কে"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বলা যাবে না, যদি না data আগে সেভাবে deduplicate করা হয়।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Exercise 3 — Methodological Distribution"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "method_summary <- literature |>\n  filter(!is.na(method)) |>\n  count(method, name = \"records\") |>\n  arrange(desc(records))\n\nprint(method_summary)\n\nggplot(\n  method_summary,\n  aes(\n    x = reorder(method, records),\n    y = records\n  )\n) +\n  geom_col() +\n  coord_flip() +\n  labs(\n    title = \"Methodological Distribution\",\n    x = \"Research approach\",\n    y = \"Records\"\n  )"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Exercise 4 — Contextual Distribution"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "context_summary <- literature |>\n  filter(!is.na(context)) |>\n  count(context, name = \"records\") |>\n  arrange(desc(records))\n\nprint(context_summary)"
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "R-এর output থেকে বলা যাবে: এই collected dataset-এ কোন cluster-এ বেশি source assignment আছে, কোন method বেশি recorded হয়েছে, কোন context বেশি represented, কোথায় metadata অনুপস্থিত।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কিন্তু শুধু frequency থেকে বলা যাবে না: কোন theory সবচেয়ে শক্তিশালী, কোন explanation সত্য, কোন topic objectively important, কোন research gap নিশ্চিতভাবে বিদ্যমান।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.2 Verification & Synthesis Readiness"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Evidence Status System"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Status",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "AI-generated suggestion"
+                }
+              ],
+              [
+                {
+                  "text": "AI প্রস্তাব করেছে; এখনো যাচাই হয়নি"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Researcher-proposed idea"
+                }
+              ],
+              [
+                {
+                  "text": "Researcher প্রস্তাব করেছেন; source verification প্রয়োজন হতে পারে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Source-supported information"
+                }
+              ],
+              [
+                {
+                  "text": "Identifiable source inspect করে claim সমর্থিত পাওয়া গেছে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Unverified assumption"
+                }
+              ],
+              [
+                {
+                  "text": "Plausible, কিন্তু যথেষ্ট evidence নেই"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Researcher-approved decision"
+                }
+              ],
+              [
+                {
+                  "text": "Researcher স্পষ্টভাবে গ্রহণ করেছেন"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Potential evidence gap"
+                }
+              ],
+              [
+                {
+                  "text": "Collected material-এ coverage সীমিত বলে মনে হচ্ছে"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Potential research gap"
+                }
+              ],
+              [
+                {
+                  "text": "Candidate scholarly gap; আরও discovery ও validation প্রয়োজন"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Color ছাড়াও text label দেওয়া হয়েছে। শুধু সবুজ/হলুদ/লাল রঙের উপর নির্ভর করা যাবে না।",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Verification Pathway"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Claim বা relationship শনাক্ত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Original scholarly / authoritative source খুঁজে বের করা"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Bibliographic identity ও source type পরীক্ষা"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Relevant passage, data, method ও context inspect"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-এর representation-এর সঙ্গে source-এর বক্তব্য তুলনা"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Limitation, disagreement ও uncertainty record"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher Accept / Revise / Reject / Further Check সিদ্ধান্ত"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Verification Decision Exercise"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Candidate claim"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "\"Local political relationships influence access to adaptation resources.\""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Illustrative claim — no supporting source supplied"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Accept — source support inspected"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Revise — source supports a narrower claim"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Reject — source does not support the claim"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Further evidence required"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Awaiting verification"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "এই control একটি training simulation; এটি কোনো বাস্তব source যাচাই করছে না।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Literature Map Quality Audit"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "প্রতিটি source-এর bibliographic identity যাচাই হয়েছে",
+            "Extraction-এর গুরুত্বপূর্ণ তথ্য source passage-এর সঙ্গে মেলে",
+            "Theme definition ও classification logic documented",
+            "Multi-label classification-এর প্রয়োজন বিবেচনা করা হয়েছে",
+            "Conceptual relationships-এর supporting source আছে",
+            "Theoretical debates-এর উভয় position inspect করা হয়েছে",
+            "Method ও research design পৃথকভাবে coded হয়েছে",
+            "Contextual classification-এর scope পরিষ্কার",
+            "Missing metadata-কে zero evidence হিসেবে দেখানো হয়নি",
+            "Potential gap ও confirmed finding আলাদা রাখা হয়েছে",
+            "Contradictory evidence ও limitations নথিভুক্ত",
+            "Researcher final interpretation অনুমোদন করেছেন"
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.3 Stage 6-এর Required 10-Element Workflow"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Element",
+            "Stage 6-এ কী হবে"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "1. Stage Purpose"
+                }
+              ],
+              [
+                {
+                  "text": "Discovered ও screened literature map করা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "2. Researcher Input"
+                }
+              ],
+              [
+                {
+                  "text": "Stage 5 configuration, screened records ও extraction data"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "3. AI Tasks"
+                }
+              ],
+              [
+                {
+                  "text": "Classification suggestions, pattern comparison, concept organisation"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "4. AI Output"
+                }
+              ],
+              [
+                {
+                  "text": "Provisional clusters, relationships, debate map ও evidence patterns"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "5. Human Evaluation"
+                }
+              ],
+              [
+                {
+                  "text": "Source relevance, category, interpretation ও limitations পরীক্ষা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "6. Refinement Loop"
+                }
+              ],
+              [
+                {
+                  "text": "ভুল classification সংশোধন ও নতুন evidence অনুযায়ী map update"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "7. Verification"
+                }
+              ],
+              [
+                {
+                  "text": "Source identity, passage, method, context ও claim পরীক্ষা"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "8. Approved Stage Output"
+                }
+              ],
+              [
+                {
+                  "text": "Source-linked Literature Map"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "9. Handoff"
+                }
+              ],
+              [
+                {
+                  "text": "Broader workflow-এর Literature Discovery-তে map ও unresolved questions"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "10. Exit Criteria"
+                }
+              ],
+              [
+                {
+                  "text": "Map documented, limitations explicit, researcher-approved"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.4 Deliverables Package"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OUTPUT A"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source-level structured extraction records।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OUTPUT B"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Cluster definitions, inclusion logic ও source assignments।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OUTPUT C"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Concepts, relationships, evidence references ও uncertainty।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OUTPUT D"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Competing positions, assumptions, evidence ও limitations।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OUTPUT E"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Approaches, methods, data types, contexts।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OUTPUT F"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Corpus patterns, missing evidence, limitations ও candidate gaps।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "OUTPUT G"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source checks, researcher decisions, revisions ও unresolved items।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "11.5 Suggested Folder Structure"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "slr_project/\n│\n├── 00_admin/\n│   ├── literature_mapping_protocol.md\n│   ├── mapping_decision_log.md\n│   └── gap_validation_register.csv\n│\n├── 05_extraction/\n│   ├── literature_extraction.csv\n│   ├── thematic_clusters.csv\n│   ├── concept_relationships.csv\n│   ├── theoretical_debates.csv\n│   ├── methodological_mapping.csv\n│   ├── contextual_mapping.csv\n│   └── source_verification.csv\n│\n└── 07_outputs/\n    ├── literature_map.png\n    ├── conceptual_map.png\n    ├── thematic_distribution.png\n    ├── methodology_distribution.png\n    ├── literature_mapping_report.md\n    └── potential_gap_memo.md"
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এই files-এর নাম illustrative। বাস্তব project-এর output অনুযায়ী পরিবর্তন করা যাবে।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kicker": "Section 12",
+      "title": "Bangladesh Worked Example & Handoff",
+      "lede": "ছয়-ধাপের funnel সম্পূর্ণ। কিন্তু broader workflow এখনো শেষ নয়।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Six-Stage Funnel — Complete Progression"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Environmental Displacement and Local Politics in Bangladesh"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Local Politics and Governance in the Context of Environmental Displacement in Bangladesh"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Candidate issue: local political processes and access to adaptation resources"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "\"Under what conditions, if any, do local political relationships shape access to adaptation resources among communities affected by environmental displacement in Bangladesh?\""
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Review objective, approach, conceptual facets, scope, eligibility, literature layers ও search configuration নির্ধারণ"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "আবিষ্কৃত ও screened sources থেকে thematic, conceptual, theoretical, methodological ও contextual map তৈরি"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Example of a Source-Linked Mapping Record"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Source ID",
+            "Cluster",
+            "Concept",
+            "Method",
+            "Context",
+            "Status"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "SRC-001"
+                }
+              ],
+              [
+                {
+                  "text": "To be assigned"
+                }
+              ],
+              [
+                {
+                  "text": "To be extracted"
+                }
+              ],
+              [
+                {
+                  "text": "Not verified"
+                }
+              ],
+              [
+                {
+                  "text": "Not verified"
+                }
+              ],
+              [
+                {
+                  "text": "SIMULATED"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "SRC-002"
+                }
+              ],
+              [
+                {
+                  "text": "To be assigned"
+                }
+              ],
+              [
+                {
+                  "text": "To be extracted"
+                }
+              ],
+              [
+                {
+                  "text": "Not verified"
+                }
+              ],
+              [
+                {
+                  "text": "Not verified"
+                }
+              ],
+              [
+                {
+                  "text": "SIMULATED"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "SRC-003"
+                }
+              ],
+              [
+                {
+                  "text": "To be assigned"
+                }
+              ],
+              [
+                {
+                  "text": "To be extracted"
+                }
+              ],
+              [
+                {
+                  "text": "Not verified"
+                }
+              ],
+              [
+                {
+                  "text": "Not verified"
+                }
+              ],
+              [
+                {
+                  "text": "SIMULATED"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Two Different Workflow Structures — গুলিয়ে ফেলা যাবে না"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "ছয়-ধাপের funnel-এর Stage 6 শেষ হওয়ার পর broader research workflow-এর"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "-তে transition হবে। দুটি stage numbering সম্পূর্ণ আলাদা।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Six-Stage Research Funnel"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Stage 6 — Literature Mapping"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "Subject Area"
+              }
+            ],
+            [
+              {
+                "text": "Research Area"
+              }
+            ],
+            [
+              {
+                "text": "Problem Area"
+              }
+            ],
+            [
+              {
+                "text": "Problem Identification"
+              }
+            ],
+            [
+              {
+                "text": "Research Design / Review Configuration"
+              }
+            ],
+            [
+              {
+                "text": "Literature Mapping ← আপনি এখানে"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Broader Research Workflow"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Stage 3 — Literature Discovery"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "Broad Preparation"
+              }
+            ],
+            [
+              {
+                "text": "Search Strategy"
+              }
+            ],
+            [
+              {
+                "text": "Literature Discovery ← পরবর্তী গন্তব্য"
+              }
+            ],
+            [
+              {
+                "text": "Screening"
+              }
+            ],
+            [
+              {
+                "text": "Synthesis"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Numbering illustrative; structural distinction গুরুত্বপূর্ণ।",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Page 7-এ funnel শেষ হয়েছে, কিন্তু পুরো systematic literature review বা broader research workflow শেষ হয়নি। পরবর্তী কাজ হবে Stage 3 — Literature Discovery-এর operational phase।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Handoff → Broader Research Workflow Stage 3 — Literature Discovery"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 6 থেকে যা transfer হবে:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Approved Literature Map"
+              }
+            ],
+            [
+              {
+                "text": "Source Extraction Database"
+              }
+            ],
+            [
+              {
+                "text": "Thematic Clusters"
+              }
+            ],
+            [
+              {
+                "text": "Conceptual Relationships"
+              }
+            ],
+            [
+              {
+                "text": "Debate Matrix"
+              }
+            ],
+            [
+              {
+                "text": "Methodological and Contextual Map"
+              }
+            ],
+            [
+              {
+                "text": "Potential Gap Register"
+              }
+            ],
+            [
+              {
+                "text": "Unresolved Discovery Questions"
+              }
+            ],
+            [
+              {
+                "text": "Verification Log"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️ মনে রাখবেন:",
+              "bold": true
+            },
+            {
+              "text": " Broader Workflow-এর Stage 3 — Literature Discovery এবং Six-Stage Funnel-এর Stage 3 — Problem Area সম্পূর্ণ আলাদা। এদের সংখ্যা এক হলেও architecture আলাদা।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "তিনটি গুরুত্বপূর্ণ পরামর্শ"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রতিটি node-এর পেছনে source IDs, relevant passages ও classification rationale থাকতে হবে। অন্যথায় diagram দেখতে academic হলেও সেটি reproducible research output হবে না।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Extraction হলো source-level information collection; Mapping হলো cross-source organisation and analysis। এ দুটোকে এক prompt-এ গুলিয়ে ফেললে source-level accuracy ও cross-source interpretation দুটোই দুর্বল হতে পারে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "আগে source coverage, themes, debates, methods ও contexts বোঝো। তারপর potential gap register তৈরি করো। Research gap আগে ধরে নিয়ে literature-কে সেই gap প্রমাণের জন্য সাজানো যাবে না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

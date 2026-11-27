@@ -1,0 +1,2014 @@
+{
+  "sourceFile": "deepseek_html_20261123_1ae9c4_d70c3105.html",
+  "docTitle": "Stages 1–2: Subject Area & Research Area — SLR Master Course",
+  "hero": {
+    "kicker": "Module 03 · Stages 1 & 2",
+    "title": "বিস্তৃত আগ্রহ থেকে গবেষণার ক্ষেত্র: Subject Area → Research Area",
+    "subtitle": "From Broad Interest to Focused Research Area: The First Two Stages of the Funnel",
+    "paragraphs": [
+      "একজন গবেষক জানেন যে তিনি Environmental Displacement নিয়ে গবেষণা করতে চান। কিন্তু এই বিষয়টি নিজেই একটি গবেষণার ক্ষেত্র নয়। এর মধ্যে রয়েছে Climate Mobility, Migration, Environmental Governance, Local Politics, Adaptation, Land Tenure, Political Economy এবং আরও অনেক সম্ভাব্য দিক।",
+      "মূল প্রশ্ন: How does a researcher move from a broad subject of interest to a focused research area — without narrowing too early?"
+    ],
+    "chips": [
+      "Vocabulary Mapping",
+      "Candidate Directions",
+      "Comparison Matrix",
+      "Scope Builder",
+      "Continuous Example"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01",
+      "title": "Introduction: From Interest to Research Area",
+      "lede": "তিনটি learning outcome এবং একটি সতর্কতা দিয়ে শুরু।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "01"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Vocabulary & Directions"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একটি বিস্তৃত Subject Area থেকে vocabulary, subfields ও possible research directions তৈরি করা।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "02"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Compare Candidates"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একাধিক candidate direction-এর মধ্যে তুলনা করা — relevance, context, feasibility অনুযায়ী।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "03"
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Defensible Selection"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একটি defensible Research Area নির্বাচন করা — কিন্তু Problem Identification শুরু না করে।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "শুরুতেই একটি নির্দিষ্ট Research Question বানাতে গেলে গুরুত্বপূর্ণ conceptual direction বাদ পড়ে যেতে পারে। প্রথমে বিস্তৃত, তারপর সংকীর্ণ।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Understanding Stage 1 and Stage 2",
+      "lede": "দুটি Stage একই কাজ নয় — তাদের পার্থক্য স্পষ্টভাবে বুঝুন।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 1 · Exploration"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Subject Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গবেষক একটি বিস্তৃত আগ্রহ প্রকাশ করেন। AI তাকে সম্ভাব্য vocabulary, subfields, disciplinary perspectives ও research directions চিনতে সাহায্য করে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "আমি কোন বিষয়গুলো অনুসন্ধান করতে আগ্রহী?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Subject-area map"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 2 · Selection"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Research Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গবেষক Stage 1-এর সম্ভাবনাগুলোকে তুলনা করে গবেষণার জন্য একটি focused, defensible research area নির্বাচন করেন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোন ক্ষেত্রটি নিয়ে গবেষণা করা যুক্তিযুক্ত?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Focused research-area statement"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "তিনি সম্ভাব্য ক্ষেত্রগুলো আবিষ্কার করছেন। Stage 2-এ সেই সম্ভাবনাগুলোর মধ্যে তুলনা করে একটি উপযুক্ত ক্ষেত্র নির্ধারণ করছেন। এখনো Research Problem বা Research Question চূড়ান্ত করা হচ্ছে না।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03 · Stage 1",
+      "title": "Stage 1 — Subject Area: Purpose & Boundaries",
+      "lede": "Stage 1 কী করবে এবং কী করবে না।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "✓ Stage 1 যা করবে"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "Broad interest প্রকাশ করা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "সংশ্লিষ্ট key concepts চিহ্নিত করা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Synonyms ও related terminology খোঁজা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "সম্ভাব্য subfields ও disciplinary perspectives অনুসন্ধান"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "একাধিক সম্ভাব্য research direction তৈরি"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Ambiguity বা contested terminology চিহ্নিত করা"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "✕ Stage 1 যা করবে না"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "এখনই একটি গবেষণা-প্রশ্ন চূড়ান্ত করা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "কোনো direction-কে প্রমাণিত Research Gap বলা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "AI-এর concept map-কে validated literature map ধরা"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "একটি নির্দিষ্ট discipline-কে আগেই বাধ্যতামূলক করা"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Researcher Input — Broad Interest"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "শুরুতে একটি broad interest এবং প্রয়োজনীয় context লিখুন।"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Input field",
+                "Illustrative Example"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Broad interest"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Environmental Displacement"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Country/context"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Bangladesh"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Initial curiosity"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Local politics"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Possible discipline"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "IR / Political Science / Development Studies"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Motivation"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Governance and political processes"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "* এটি demonstration input; কোনো গবেষণার ফলাফল বা প্রতিষ্ঠিত সমস্যা নয়।",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04 · Stage 1",
+      "title": "AI Exploration Laboratory",
+      "lede": "AI কীভাবে vocabulary ও direction explore করতে পারে — এবং এর সীমা।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Interactive Concept Explorer"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "যেকোনো গ্রুপে ক্লিক করে প্রসারিত করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A · Concept Vocabulary"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Environmental Displacement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Climate Mobility"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Climate Migration"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Forced Migration"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Planned Relocation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Human Mobility"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* Illustrative possibilities; not equally relevant or source-validated.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "B · Possible Subfields"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Climate Governance"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Migration Studies"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Environmental Politics"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Development Studies"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Political Ecology"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Local Governance"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* Candidate subfields; actual relevance depends on your research interest.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "C · Candidate Research Directions"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "Climate mobility and migration governance"
+              }
+            ],
+            [
+              {
+                "text": "Environmental displacement and local political processes"
+              }
+            ],
+            [
+              {
+                "text": "Adaptation governance and local institutions"
+              }
+            ],
+            [
+              {
+                "text": "Land tenure and displacement"
+              }
+            ],
+            [
+              {
+                "text": "Adaptation resources and local political economy"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* Directions are illustrative — none is established as the \"best\" or \"most important\" without your verification.",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "D · Contested Terminology"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Climate refugee\"",
+              "bold": true
+            },
+            {
+              "text": " — legally contested; not a formal status under international refugee law. Alternative terms: \"climate migrant\", \"environmentally displaced person\", \"climate mobile\"."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Displacement\"",
+              "bold": true
+            },
+            {
+              "text": " — may imply forced movement in some disciplines, broader voluntary/involuntary spectrum in others."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Local politics\"",
+              "bold": true
+            },
+            {
+              "text": " — can mean formal local government, informal patronage networks, community decision-making, or all of the above."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "E · Contextual Considerations"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Bangladesh context: coastal districts, char lands, riverbank erosion, Union Parishad institutional structure, khas land tenure, party politics, NGO networks, climate finance flows. All may matter — depends on your eventual research question."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Prompt Laboratory — Stage 1"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt 01 — Subject Area Exploration"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are assisting a researcher at the Subject Area exploration stage of a research workflow.\n\n**Researcher's initial subject area:** [INSERT BROAD SUBJECT]\n**Country or context (if known):** [INSERT CONTEXT]\n**Initial interest or motivation:** [INSERT INTEREST]\n\nYour task is to help explore the subject area without prematurely narrowing it.\n\nProduce the following:\n\n1. **Concept Vocabulary:** Identify important candidate concepts, related terms, synonyms, and alternative terminology.\n2. **Disciplinary Perspectives:** Identify potentially relevant disciplines and explain what each perspective may contribute. Do not assume that all disciplines are equally relevant.\n3. **Subfields:** Organise the subject into plausible subfields or thematic areas.\n4. **Candidate Research Directions:** Generate several distinct directions that could be explored in later stages.\n5. **Terminological Ambiguities:** Identify terms that may have different meanings across disciplines or contexts.\n6. **Contextual Considerations:** Identify geographical, political, social, historical, or institutional contexts that may matter.\n7. **Researcher Reflection Questions:** Provide questions that will help the researcher clarify their own interests and priorities.\n\n**Important restrictions:**\n- Do not formulate a final research problem or research question.\n- Do not claim that any research gap has been established.\n- Do not invent scholarly references, authors, publication years, or DOIs.\n- Clearly distinguish AI-generated suggestions from source-supported information.\n- Mark concepts and directions that require literature-based verification.\n- Do not select one final research direction on behalf of the researcher.\n\nConclude with a structured Subject Area Exploration Map that the researcher can review and revise."
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* এই prompt-এর output হবে provisional exploration map — approved research decision নয়।",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05 · Stage 1",
+      "title": "Human Evaluation & Stage 1 Output",
+      "lede": "AI-এর output পাওয়ার পর গবেষকের কাজ — Keep / Revise / Reject।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Researcher Review Checklist"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "কোন concepts প্রকৃতপক্ষে গবেষণার আগ্রহের সঙ্গে মেলে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন terminology অস্পষ্ট বা অতিরিক্ত বিস্তৃত?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন disciplinary perspective বাদ পড়েছে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "AI কি একাধিক ভিন্ন ধারণাকে ভুলভাবে এক করে ফেলেছে?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোন candidate direction আরও অনুসন্ধানের যোগ্য?"
+                  }
+                ],
+                [
+                  {
+                    "text": "কোনো direction কেবল AI-এর suggestion, নাকি বাস্তব scholarly literature-এ ব্যবহৃত?"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Keep / Revise / Reject — Interactive Decisions"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি AI suggestion-এ আপনার সিদ্ধান্ত নিন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Stage 1 Output Panel — Subject Area Exploration Map"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Stage 1 সম্পূর্ণ হলে আপনার কাছে এই উপাদানগুলো থাকা উচিত:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "Broad Subject Statement"
+                  }
+                ],
+                [
+                  {
+                    "text": "Candidate Concepts"
+                  }
+                ],
+                [
+                  {
+                    "text": "Related Terminology"
+                  }
+                ],
+                [
+                  {
+                    "text": "Disciplinary Perspectives"
+                  }
+                ],
+                [
+                  {
+                    "text": "Subfields"
+                  }
+                ],
+                [
+                  {
+                    "text": "Candidate Research Directions"
+                  }
+                ],
+                [
+                  {
+                    "text": "Ambiguities & Unresolved Definitions"
+                  }
+                ],
+                [
+                  {
+                    "text": "Researcher Notes"
+                  }
+                ],
+                [
+                  {
+                    "text": "Items Requiring Verification"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "amber",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এই map কোনো direction-কে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "বা"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "করে না। এটি Stage 2-এর input।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06 · Stage 2",
+      "title": "Stage 2 — Research Area: Purpose & Scope",
+      "lede": "Stage 1-এর বিস্তৃত সম্ভাবনা থেকে একটি focused research area নির্ধারণ।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Stage 1-এ:",
+                  "bold": true
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "কী কী বিষয় অনুসন্ধান করা যায়?",
+                  "italic": true
+                },
+                {
+                  "text": "\n"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "Stage 2-এ:",
+                  "bold": true
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "কোন ক্ষেত্রটি নিয়ে গবেষণা করা সবচেয়ে যুক্তিযুক্ত?",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Five Evaluation Dimensions"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "কোন discipline বা interdisciplinary field-এ বিষয়টি অবস্থান?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "গবেষকের আগ্রহ ও উদ্দেশ্যের সঙ্গে কতটা সামঞ্জস্যপূর্ণ?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "কোন দেশ, অঞ্চল, প্রতিষ্ঠান বা জনগোষ্ঠীর মধ্যে সীমাবদ্ধ হবে?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "মূল concepts কি পরস্পর থেকে যথেষ্ট আলাদা?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "সময়, তথ্যপ্রাপ্তি ও দক্ষতার মধ্যে গবেষণা সম্ভব?"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "প্রাথমিক অনুসন্ধানে প্রাসঙ্গিক literature পাওয়া যাচ্ছে?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07 · Stage 2",
+      "title": "Candidate Comparison Laboratory",
+      "lede": "তুলনা করুন — কিন্তু AI যেন স্বয়ংক্রিয় winner ঘোষণা না করে।",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Candidate Direction",
+            "Focus",
+            "Disciplinary Location",
+            "Relevance",
+            "Context",
+            "Conceptual Clarity",
+            "Feasibility",
+            "Literature Discoverability"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "A · Climate Mobility"
+                }
+              ],
+              [
+                {
+                  "text": "Movement, migration, governance"
+                }
+              ],
+              [
+                {
+                  "text": "Migration Studies / IR"
+                }
+              ],
+              [
+                {
+                  "text": "Medium (adjacent to stated interest)"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh, broad"
+                }
+              ],
+              [
+                {
+                  "text": "Moderate (contested terms)"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "B · Local Political Processes"
+                }
+              ],
+              [
+                {
+                  "text": "Environmental displacement & local political relations"
+                }
+              ],
+              [
+                {
+                  "text": "Political Science / Local Governance"
+                }
+              ],
+              [
+                {
+                  "text": "High (matches stated curiosity)"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh, sub-state"
+                }
+              ],
+              [
+                {
+                  "text": "Moderate (needs operationalization)"
+                }
+              ],
+              [
+                {
+                  "text": "Medium (field access)"
+                }
+              ],
+              [
+                {
+                  "text": "Medium (mixed literature)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "C · Adaptation Governance"
+                }
+              ],
+              [
+                {
+                  "text": "Institutions, policy implementation"
+                }
+              ],
+              [
+                {
+                  "text": "Public Policy / Development Studies"
+                }
+              ],
+              [
+                {
+                  "text": "Medium-High"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh, national & local"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "High"
+                }
+              ],
+              [
+                {
+                  "text": "Medium"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "D · Land Tenure"
+                }
+              ],
+              [
+                {
+                  "text": "Displacement, land rights, participation"
+                }
+              ],
+              [
+                {
+                  "text": "Political Ecology / Legal Geography"
+                }
+              ],
+              [
+                {
+                  "text": "Medium"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh, rural"
+                }
+              ],
+              [
+                {
+                  "text": "High (well-defined)"
+                }
+              ],
+              [
+                {
+                  "text": "Medium (data access)"
+                }
+              ],
+              [
+                {
+                  "text": "Medium"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "E · Adaptation Resources"
+                }
+              ],
+              [
+                {
+                  "text": "Resource allocation, local political economy"
+                }
+              ],
+              [
+                {
+                  "text": "Political Economy / Development"
+                }
+              ],
+              [
+                {
+                  "text": "Medium"
+                }
+              ],
+              [
+                {
+                  "text": "Bangladesh, district"
+                }
+              ],
+              [
+                {
+                  "text": "Moderate"
+                }
+              ],
+              [
+                {
+                  "text": "Medium"
+                }
+              ],
+              [
+                {
+                  "text": "Low-Medium"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোনো empirical score, literature-gap assessment, বা \"winning direction\" নয়। Researcher নিজেই relevance, feasibility ও literature discoverability যাচাই করবেন — preliminary documented search-এর মাধ্যমে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Prompt Laboratory — Stage 2"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt 02 — Research Area Comparison"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "You are assisting a researcher at Stage 2 — Research Area — of a six-stage research funnel.\n\nUse only the following researcher-approved Stage 1 outputs as your starting point.\n\n**Approved Subject Area:** [INSERT]\n**Candidate concepts:** [INSERT]\n**Candidate research directions:** [INSERT]\n**Researcher interests and constraints:** [INSERT]\n\nYour task is to compare the candidate directions and help the researcher identify a focused research area.\n\nFor each candidate direction, examine:\n1. Relevance to the researcher's stated interest.\n2. Possible disciplinary location and interdisciplinary connections.\n3. Geographic, temporal, institutional, or population context.\n4. Conceptual clarity and scope.\n5. Preliminary feasibility, considering time, access, skills, and available resources.\n6. Whether relevant literature appears discoverable through a preliminary, documented search.\n\nProduce:\n\n**A. Comparative Matrix**\nCompare all candidate directions against the dimensions above. Explain uncertainty instead of inventing numerical scores.\n\n**B. Scope Assessment**\nIdentify which dimensions could reasonably be bounded and which remain open.\n\n**C. Strengths and Limitations**\nExplain the advantages, limitations, and possible scope risks of each candidate.\n\n**D. Researcher Decision Points**\nIdentify questions that the human researcher must answer before selecting an area.\n\n**E. Candidate Research Area Statements**\nDraft several focused but non-final Research Area statements.\n\n**Important restrictions:**\n- Do not invent sources, authors, publication years, DOIs, or literature statistics.\n- Do not declare a research gap.\n- Do not convert a candidate direction into an established research problem.\n- Do not formulate a final research question.\n- Do not let an arbitrary numerical ranking replace researcher judgement.\n- Distinguish preliminary feasibility assumptions from verified information.\n- State what requires further source-based investigation.\n\nConclude by presenting the comparison and a recommended shortlist. The final Research Area must be selected and approved by the human researcher."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08 · Stage 2",
+      "title": "Scope Builder & Feasibility Evaluation",
+      "lede": "কোন dimension-গুলো সীমাবদ্ধ করবেন — একটি interactive workspace।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Select Scope Dimensions You Plan to Bound"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "সব dimension প্রতিটি গবেষণায় সমানভাবে প্রয়োজনীয় নয়। যেগুলো আপনার Research Area-তে প্রযোজ্য সেগুলো বেছে নিন।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোন দেশ বা অঞ্চল?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোন সময়সীমা প্রাসঙ্গিক?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোন জনগোষ্ঠী বা actor group?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোন প্রতিষ্ঠান বা governance setting?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোন ধারণাগুলো কেন্দ্রীয়, কোনগুলো peripheral?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "কোন disciplinary conversation-এর সঙ্গে যুক্ত?"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Select at least one scope dimension to see your summary."
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "amber",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Stage 2-তে scope নির্বাচন করা মানেই research design নির্ধারণ করা নয়। তথ্য সংগ্রহ, empirical design, বা review configuration — এসব পরবর্তী প্রাসঙ্গিক ধাপের বিষয়।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "Integrated Bangladesh Worked Example",
+      "lede": "প্রতিটি step-এ ক্লিক করে দেখুন transformation-টি কীভাবে ধাপে ধাপে ঘটে।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রতিটি ধাপ আগের ধাপের output-কে ইনপুট হিসেবে ব্যবহার করে। এভাবে cumulative transformation তৈরি হয়।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Evidence Status & Verification",
+      "lede": "AI suggestion, researcher decision ও verified evidence — এদের পার্থক্য বজায় রাখুন।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Seven Evidence Status Labels"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI-generated suggestion"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Unverified"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI সম্ভাব্য ধারণা দিয়েছে — যাচাই হয়নি।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher-proposed idea"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Proposed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গবেষক নিজে প্রস্তাব করেছেন — source-supported নাও হতে পারে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source-supported information"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Source inspected"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রকৃত উৎস পরিদর্শন করে তথ্য সমর্থিত পাওয়া গেছে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Unverified assumption"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Check required"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ধারণাটি সম্ভাব্য মনে হলেও যথেষ্ট যাচাই হয়নি।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Researcher-approved decision"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Approved"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "গবেষক সিদ্ধান্ত নিয়েছেন। তবে approval নিজে empirical claim প্রমাণ করে না।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Potential evidence gap"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Further search"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "সংগৃহীত উপাদানে তথ্য সীমিত — আরও অনুসন্ধান দরকার।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Potential research gap"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Validation needed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "সম্ভাব্য scholarly gap শনাক্ত — systematic discovery ও validation প্রয়োজন।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Verification Simulator"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "— This is a learning exercise, not a live database query."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Local patronage networks determine adaptation aid distribution in coastal Bangladesh.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"Our survey found that households with prior connections to Union Parishad members were significantly more likely to receive post-disaster relief, though the mechanism is not fully understood and requires further empirical investigation.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exercises",
+      "kicker": "Practice",
+      "title": "Interactive Learning Exercises",
+      "lede": "চারটি কার্যকরী অনুশীলন — শুধু পড়া নয়, প্রয়োগ।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage Classification"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের কাজটি কোন Stage-এর অন্তর্ভুক্ত?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\"একটি broad subject-এর সম্ভাব্য terminology, synonym এবং subfield চিহ্নিত করা।\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 1 — Subject Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 2 — Research Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 3 — Problem Area"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Premature Narrowing"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "পরিস্থিতি:",
+              "bold": true
+            },
+            {
+              "text": " একজন গবেষক প্রথম prompt দিয়েই AI-কে একটি final research question তৈরি করতে বলেছেন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কেন এটি premature narrowing হতে পারে? আপনার ব্যাখ্যা লিখুন:"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Candidate Area Comparison"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নিচের তিনটি candidate direction-এর মধ্যে কোনটি একটি undergraduate research project-এর জন্য সবচেয়ে feasible?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A global comparative study of climate migration across 20 countries"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Local political processes in three coastal Union Parishads in Bangladesh"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "A 50-year longitudinal analysis of all Bangladeshi environmental policy documents"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Output Approval"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "AI Output:",
+              "bold": true
+            },
+            {
+              "text": " \"Local Politics and Governance in the Context of Environmental Displacement in Bangladesh — with specific focus on patronage networks.\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এই Research Area statement-টি কীভাবে মূল্যায়ন করবেন?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Accept as-is — AI যা দিয়েছে তাই চূড়ান্ত"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Approve the general area, but mark \"patronage networks\" as unverified assumption requiring further literature review"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reject entirely — AI কখনো ভালো suggestion দিতে পারে না"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "kicker": "Exit Criteria",
+      "title": "Stage 1 & Stage 2 Completion Checklists",
+      "lede": "দুটি আলাদা checklist — দুটি আলাদা সিদ্ধান্ত।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stage 1 — Subject Area Completion"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Broad subject পরিষ্কারভাবে উল্লেখ করা হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Candidate vocabulary তৈরি হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Relevant subfields ও disciplinary perspectives চিহ্নিত হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Multiple research directions তৈরি হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Human review সম্পন্ন হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Subject Area output সংরক্ষণ করা হয়েছে"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Stage 2 — Research Area Completion"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Stage 1-এর approved output ব্যবহার করা হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Candidate research directions তুলনা করা হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Disciplinary location বিবেচনা করা হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Contextual boundaries বিবেচনা করা হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Feasibility-এর প্রাথমিক মূল্যায়ন হয়েছে"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "একটি focused Research Area নির্বাচন করেছেন"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Unverified assumptions আলাদাভাবে চিহ্নিত"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Output পরবর্তী Stage-এ পাঠানোর জন্য প্রস্তুত"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

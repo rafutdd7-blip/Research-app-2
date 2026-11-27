@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 5 — Research Design / Review Configuration — SLR Master Course</title>
+<meta name="description" content="Module 05: Two-track Stage 5 — Empirical Research Design and Literature Review Configuration. Two-lane configuration, review approach comparison, conceptual facet builder, adaptive literature layers, scope/eligibility, prompt labs, and handoff to Stage 6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#FAF6ED; --bg-secondary:#FFFDF8; --bg-tertiary:#F4EFE4;
+  --text-primary:#163B35; --text-secondary:#5F6B76;
+  --accent-primary:#2E7D76; --accent-primary-soft:#DDECE5; --accent-primary-mid:#4A8B82;
+  --forest:#163B35; --forest-mid:#2B5F56;
+  --accent-secondary:#C68A2E; --accent-secondary-soft:#FBF1DE;
+  --border-default:#E5DDCD;
+  --danger:#A33B2C; --danger-soft:#F8E9E6;
+  --success:#3F7A5C; --success-soft:#E6F1E9;
+  --warning-bg:#FFF4E0;
+  --purple:#6B4E8C; --purple-soft:#EFE8F5;
+  --radius-card:14px; --radius-button:10px;
+  --shadow-resting:0 1px 2px rgba(22,59,53,.05),0 8px 20px rgba(22,59,53,.04);
+  --shadow-hover:0 4px 12px rgba(22,59,53,.08),0 16px 32px rgba(22,59,53,.06);
+  --sidebar-w:276px; --content-max:1140px;
+  --font-bn:'Hind Siliguri',sans-serif; --font-en:'Lora',serif;
+  --font-ui:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --hero-gradient:linear-gradient(135deg,#163B35 0%,#2B5F56 100%);
+  --navy-panel:#163B35;
+}
+[data-theme="dark"]{
+  --bg-primary:#0D1714; --bg-secondary:#131E1A; --bg-tertiary:#1A2723;
+  --text-primary:#E2E8E6; --text-secondary:#94A3B8;
+  --accent-primary:#4ECDC4; --accent-primary-soft:rgba(78,205,196,.12); --accent-primary-mid:#6EE7DE;
+  --forest:#E2E8E6; --forest-mid:#4ECDC4;
+  --accent-secondary:#FFB703; --accent-secondary-soft:rgba(255,183,3,.12);
+  --border-default:#2B3A35;
+  --danger:#E63946; --danger-soft:rgba(230,57,70,.12);
+  --success:#52B788; --success-soft:rgba(82,183,136,.12);
+  --warning-bg:rgba(255,183,3,.08);
+  --purple:#B29BE0; --purple-soft:rgba(178,155,224,.14);
+  --shadow-resting:0 4px 24px -8px rgba(0,0,0,.5);
+  --shadow-hover:0 15px 35px -5px rgba(0,0,0,.7);
+  --hero-gradient:linear-gradient(135deg,#05100D 0%,#163B35 100%);
+  --navy-panel:#05100D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-bn);background:var(--bg-primary);color:var(--text-primary);line-height:1.8;transition:background-color .3s,color .3s;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{color:var(--text-primary);font-weight:600;line-height:1.4;margin-bottom:.5em}
+p{margin-bottom:1em}
+a{color:var(--accent-primary-mid);text-decoration:none;transition:color .2s}
+a:hover{text-decoration:underline}
+.skip-link{position:absolute;top:-100px;left:0;background:var(--accent-primary);color:#fff;padding:10px;z-index:9999}
+.skip-link:focus{top:0}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-ui);font-size:14px;font-weight:600;padding:10px 20px;border-radius:var(--radius-button);border:1px solid transparent;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 4px 12px rgba(46,125,118,.25)}
+.btn-primary:hover{background:#256b65;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-outline{background:transparent;color:var(--accent-primary);border-color:var(--border-default)}
+.btn-outline:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary)}
+.btn-sm{padding:6px 14px;font-size:13px;border-radius:8px}
+.btn-xs{padding:3px 10px;font-size:11.5px;border-radius:6px;font-family:var(--font-ui);font-weight:600}
+
+#progressbar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--accent-primary);z-index:1000;transition:width .1s}
+#mobilebar{display:none;position:fixed;top:0;left:0;right:0;height:58px;background:var(--navy-panel);color:#fff;align-items:center;padding:0 16px;z-index:900}
+#mobilebar .menu-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;width:36px;height:36px;font-size:18px;cursor:pointer}
+#mobilebar .mb-title{font-family:var(--font-ui);font-size:14px;font-weight:600;margin-left:12px}
+#sbOverlay{display:none;position:fixed;inset:0;background:rgba(22,59,53,.6);z-index:850}
+#sbOverlay.open{display:block}
+
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--navy-panel);color:#dfe7ee;overflow-y:auto;z-index:800;padding:24px 16px;transition:transform .3s ease}
+.sb-brand{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px}
+.sb-mark{width:36px;height:36px;background:var(--accent-primary);border-radius:8px;display:grid;place-items:center;font-family:var(--font-en);font-weight:700;color:#fff;font-size:12px}
+.sb-brand-txt{font-family:var(--font-ui);font-size:14px;font-weight:600;color:#fff;line-height:1.3}
+.sb-brand-txt span{display:block;font-size:11px;color:#9fb3c4;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.sb-label{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.1em;color:#7f97ab;margin:20px 8px 8px;text-transform:uppercase}
+.sb-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#cfdce6;font-family:var(--font-ui);font-size:13px;font-weight:500;transition:all .2s;text-decoration:none;margin-bottom:2px}
+.sb-link:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.sb-link.active{background:rgba(46,125,118,.35);color:#fff;border-left:3px solid var(--accent-secondary)}
+.sb-link .n{width:22px;height:22px;display:grid;place-items:center;background:rgba(255,255,255,.1);border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:700;color:#9fc4c0}
+.sb-link.active .n{background:var(--accent-primary);color:#fff}
+.sb-link.sub{padding-left:22px;font-size:12.5px}
+.sb-link.sub .n{background:transparent;font-size:10px;color:#7f97ab}
+
+main{margin-left:var(--sidebar-w);min-height:100vh}
+.wrap{max-width:var(--content-max);margin:0 auto;padding:40px 32px 100px}
+section{margin-bottom:56px;scroll-margin-top:80px}
+.sec-head{margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border-default)}
+.sec-kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-primary-mid);margin-bottom:6px;display:block}
+.sec-head h2{font-size:24px;margin:0 0 6px}
+.sec-head .lede{color:var(--text-secondary);font-size:15px;margin:0;max-width:70ch}
+.card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow-resting);transition:box-shadow .3s}
+.card:hover{box-shadow:var(--shadow-hover)}
+
+.hero{background:var(--hero-gradient);border-radius:20px;padding:48px 40px;color:#eaf1f6;position:relative;overflow:hidden;box-shadow:0 20px 40px -10px rgba(22,59,53,.4);margin-bottom:56px}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(46,125,118,.2) 0%,transparent 60%);pointer-events:none}
+.hero .kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-secondary);margin-bottom:12px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,3.5vw,34px);color:#fff;margin-bottom:8px;line-height:1.35;position:relative;z-index:1}
+.hero .en{font-family:var(--font-en);font-style:italic;font-size:16px;color:#a9c1d2;margin-bottom:20px;position:relative;z-index:1}
+.hero p{color:#c9d8e4;font-size:15.5px;max-width:70ch;margin-bottom:16px;position:relative;z-index:1}
+.hero .question{color:#fff;font-weight:500}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 20px;position:relative;z-index:1}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.chip{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#dce8f0}
+
+.two-track{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.track-card{background:var(--bg-secondary);border:2px solid var(--border-default);border-radius:var(--radius-card);padding:22px}
+.track-card.primary{border-color:var(--accent-primary);background:var(--accent-primary-soft)}
+.track-card.deferrable{border-color:var(--accent-secondary);background:var(--accent-secondary-soft)}
+.track-card .tc-label{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.track-card.primary .tc-label{color:var(--accent-primary)}
+.track-card.deferrable .tc-label{color:var(--accent-secondary)}
+.track-card h4{font-size:16px;margin-bottom:8px}
+.track-card p{font-size:13px;color:var(--text-secondary);margin:0 0 10px}
+.track-card .tc-items{font-size:12.5px;line-height:1.8;padding-left:18px}
+.track-card .tc-items li{margin-bottom:4px}
+@media(max-width:700px){.two-track{grid-template-columns:1fr}}
+
+.callout{padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;margin:16px 0;line-height:1.7}
+.callout-info{background:var(--accent-primary-soft);border-left:4px solid var(--accent-primary)}
+.callout-info b{color:var(--accent-primary)}
+.callout-warn{background:var(--danger-soft);border-left:4px solid var(--danger)}
+.callout-warn b{color:var(--danger)}
+.callout-success{background:var(--success-soft);border-left:4px solid var(--success)}
+.callout-success b{color:var(--success)}
+.callout-amber{background:var(--accent-secondary-soft);border-left:4px solid var(--accent-secondary)}
+.callout-amber b{color:var(--accent-secondary)}
+.callout-purple{background:var(--purple-soft);border-left:4px solid var(--purple)}
+.callout-purple b{color:var(--purple)}
+
+/* Status pills */
+.status-pill{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.st-ai{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.st-researcher{background:var(--accent-primary-soft);color:var(--accent-primary)}
+.st-source{background:var(--success-soft);color:var(--success)}
+.st-validated{background:var(--success);color:#fff}
+.st-rejected{background:var(--bg-tertiary);color:var(--text-secondary)}
+.st-unverified{background:var(--danger-soft);color:var(--danger)}
+.st-configured{background:var(--accent-primary);color:#fff}
+.st-provisional{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.st-awaiting{background:var(--danger-soft);color:var(--danger)}
+.st-approved{background:var(--success);color:#fff}
+.st-na{background:var(--bg-tertiary);color:var(--text-secondary);text-decoration:line-through}
+
+/* Empirical Explorer */
+.explorer{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:22px}
+.explorer-q{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed var(--border-default)}
+.explorer-q:last-of-type{border-bottom:none}
+.explorer-q h4{font-family:var(--font-ui);font-size:13.5px;font-weight:700;margin-bottom:10px;color:var(--accent-primary)}
+.explorer-options{display:flex;flex-direction:column;gap:6px}
+.explorer-opt{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;background:var(--bg-tertiary);border:1px solid transparent;border-radius:6px;cursor:pointer;transition:all .15s}
+.explorer-opt:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary-mid)}
+.explorer-opt input{margin-top:3px;accent-color:var(--accent-primary);width:15px;height:15px;cursor:pointer}
+.explorer-opt span{font-size:13px}
+.explorer-opt.checked{background:var(--accent-primary-soft);border-color:var(--accent-primary)}
+.explorer.disabled{opacity:.45;pointer-events:none}
+.profile-card{margin-top:16px;padding:16px 18px;background:var(--navy-panel);color:#d7e3ec;border-radius:8px;font-family:var(--font-ui);font-size:13px;line-height:1.8;display:none}
+.profile-card.show{display:block;animation:fadeIn .2s ease}
+.profile-card .pc-row{display:flex;gap:12px;margin-bottom:4px}
+.profile-card .pc-key{color:#8fd6cf;font-weight:600;min-width:110px}
+.profile-card .pc-val{color:#fff}
+
+/* Review Approach table */
+.approach-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:16px 0}
+.approach-table th{background:var(--bg-tertiary);padding:10px 12px;text-align:left;font-family:var(--font-ui);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:1px solid var(--border-default)}
+.approach-table td{padding:10px 12px;border-bottom:1px solid var(--border-default);vertical-align:top}
+.approach-table tr:last-child td{border-bottom:none}
+.approach-table tr.selectable{cursor:pointer;transition:background .15s}
+.approach-table tr.selectable:hover{background:var(--accent-primary-soft)}
+.approach-table tr.selected{background:var(--accent-primary-soft)}
+.approach-table tr.selected td:first-child{border-left:3px solid var(--accent-primary)}
+
+/* Facet builder */
+.facet-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.facet-tab{font-family:var(--font-ui);font-size:12px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--border-default);background:transparent;color:var(--text-secondary);cursor:pointer}
+.facet-tab:hover{border-color:var(--accent-primary-mid)}
+.facet-tab.active{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.facet-panel{display:none}
+.facet-panel.active{display:block;animation:fadeIn .2s ease}
+.facet-term-row{display:flex;gap:8px;align-items:center;padding:6px;background:var(--bg-tertiary);border-radius:6px;margin-bottom:6px}
+.facet-term-row input[type=text]{flex:1;padding:6px 10px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-secondary);color:var(--text-primary);font-family:var(--font-bn);font-size:13px}
+.facet-term-row select{padding:6px 8px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-secondary);color:var(--text-primary);font-family:var(--font-ui);font-size:11.5px;font-weight:600}
+.facet-term-row .remove-btn{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:5px;width:26px;height:26px;font-size:14px;cursor:pointer;flex:0 0 auto}
+.facet-term-row .remove-btn:hover{background:var(--danger-soft)}
+.facet-add{font-family:var(--font-ui);font-size:12px;font-weight:600;padding:5px 12px;background:transparent;border:1px dashed var(--accent-primary-mid);color:var(--accent-primary);border-radius:6px;cursor:pointer;margin-top:6px}
+.facet-add:hover{background:var(--accent-primary-soft)}
+
+/* Layer builder */
+.topic-profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:640px){.topic-profile-grid{grid-template-columns:1fr}}
+.tp-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--bg-tertiary);border:1px solid transparent;border-radius:8px;cursor:pointer;transition:all .15s}
+.tp-opt:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary-mid)}
+.tp-opt input{margin-top:3px;accent-color:var(--accent-primary);width:15px;height:15px;cursor:pointer}
+.tp-opt.checked{background:var(--accent-primary-soft);border-color:var(--accent-primary)}
+.tp-opt b{display:block;font-size:13px}
+.tp-opt small{display:block;font-size:11.5px;color:var(--text-secondary);line-height:1.4;margin-top:2px}
+.layer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.layer-grid{grid-template-columns:1fr}}
+.layer-card{padding:12px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;transition:all .15s}
+.layer-card:hover{border-color:var(--accent-primary-mid)}
+.layer-card.suggested{border-color:var(--accent-secondary);background:var(--accent-secondary-soft)}
+.layer-card.selected{background:var(--success-soft);border-color:var(--success)}
+.layer-card .lc-head{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-bottom:8px}
+.layer-card .lc-head input{accent-color:var(--accent-primary);width:16px;height:16px;margin-top:3px;cursor:pointer;flex:0 0 auto}
+.layer-card .lc-name{font-size:13.5px;font-weight:600;flex:1}
+.layer-card .lc-purpose{font-size:11.5px;color:var(--text-secondary);line-height:1.5;margin:0}
+.layer-card .lc-body{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-default)}
+.layer-card.selected .lc-body{display:block}
+.layer-card .lc-body label{display:block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);margin:8px 0 3px}
+.layer-card .lc-body input[type=text],.layer-card .lc-body textarea{width:100%;padding:6px 10px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-secondary);color:var(--text-primary);font-family:var(--font-bn);font-size:12.5px}
+.layer-card .lc-body textarea{min-height:44px;resize:vertical}
+.layer-card .lc-status{display:flex;gap:6px;margin-top:8px}
+.layer-card .lc-status label{display:flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--border-default);border-radius:5px;font-size:11px;cursor:pointer;background:var(--bg-tertiary);font-family:var(--font-ui)}
+.layer-card .lc-status input{accent-color:var(--accent-primary);width:13px;height:13px;cursor:pointer}
+
+/* Scope/EC builder */
+.scope-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media(max-width:640px){.scope-grid{grid-template-columns:1fr}}
+.scope-field{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;padding:12px 14px}
+.scope-field label{display:block;font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:4px}
+.scope-field .sf-q{font-size:11.5px;color:var(--text-secondary);margin-bottom:6px}
+.scope-field input,.scope-field textarea{width:100%;padding:7px 10px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-tertiary);color:var(--text-primary);font-family:var(--font-bn);font-size:13px}
+.scope-field textarea{min-height:48px;resize:vertical}
+
+.ec-matrix{display:grid;grid-template-columns:160px 1fr 1fr 1fr;gap:8px;font-size:12px;margin-top:12px}
+@media(max-width:800px){.ec-matrix{grid-template-columns:1fr;gap:10px}}
+.ec-matrix .ec-hd{font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);padding:6px 0;border-bottom:1px solid var(--border-default)}
+.ec-matrix .ec-dim{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--accent-primary);padding:8px 0}
+.ec-matrix textarea{width:100%;padding:6px 9px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-tertiary);color:var(--text-primary);font-family:var(--font-bn);font-size:12px;min-height:48px;resize:vertical}
+.ec-matrix textarea.uncertain{border-color:var(--accent-secondary);background:var(--accent-secondary-soft)}
+
+/* Search arch */
+.search-arch{margin-top:12px}
+.sa-row{display:grid;grid-template-columns:160px 1fr;gap:10px;padding:10px 12px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;margin-bottom:8px;align-items:center}
+@media(max-width:640px){.sa-row{grid-template-columns:1fr}}
+.sa-row .sa-label{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--accent-primary)}
+.sa-row input{width:100%;padding:7px 10px;border:1px solid var(--border-default);border-radius:5px;background:var(--bg-tertiary);color:var(--text-primary);font-family:var(--font-mono);font-size:12px}
+.sa-preview{margin-top:12px;padding:14px 16px;background:var(--navy-panel);color:#d7e3ec;border-radius:8px;font-family:var(--font-mono);font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;border:1px solid #14314b}
+
+/* Prompt lab */
+.prompt-lab{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:20px;margin:16px 0}
+.prompt-lab .pl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.prompt-lab .pl-title{font-family:var(--font-ui);font-size:14px;font-weight:700}
+.prompt-lab .pl-badge{font-family:var(--font-ui);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--accent-secondary-soft);color:var(--accent-secondary);text-transform:uppercase;letter-spacing:.05em}
+.prompt-box{position:relative}
+.prompt-box .copy-btn{position:absolute;top:10px;right:10px;background:var(--bg-secondary);border:1px solid var(--accent-primary-mid);color:var(--accent-primary);border-radius:6px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;padding:4px 10px;cursor:pointer;z-index:2;transition:all .15s}
+.prompt-box .copy-btn:hover{background:var(--accent-primary-soft)}
+.prompt-box .copy-btn.copied{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+pre.prompt{margin:0;background:var(--accent-primary-soft);border:1px solid var(--accent-primary-mid);border-left:4px solid var(--accent-primary);border-radius:8px;padding:18px 18px 16px;font-family:var(--font-mono);font-size:12px;line-height:1.7;color:var(--text-primary);white-space:pre-wrap;word-break:break-word;max-height:480px;overflow:auto}
+[data-theme="dark"] pre.prompt{background:var(--bg-tertiary)}
+
+/* Workflow steps */
+.wf-steps{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.wf-step{display:flex;gap:14px;padding:12px 16px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start}
+.wf-step .ws-num{flex:0 0 30px;height:30px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px}
+.wf-step .ws-content b{display:block;font-size:13.5px;margin-bottom:3px}
+.wf-step .ws-content span{font-size:12.5px;color:var(--text-secondary);line-height:1.6}
+
+/* Exit checklists */
+.track-status-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--bg-tertiary);border-radius:10px;margin-bottom:16px;flex-wrap:wrap}
+.track-status-banner .tsb-label{font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em}
+.track-status-banner select{padding:8px 12px;border:1px solid var(--border-default);border-radius:6px;background:var(--bg-secondary);color:var(--text-primary);font-family:var(--font-ui);font-size:13px;font-weight:600}
+.chk-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.chk-item{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;cursor:pointer;transition:all .15s;font-size:13px}
+.chk-item:hover{border-color:var(--accent-primary-mid)}
+.chk-item input{width:17px;height:17px;margin-top:3px;accent-color:var(--accent-primary);cursor:pointer;flex:0 0 auto}
+.chk-item.checked{background:var(--success-soft);border-color:var(--success)}
+.chk-item.checked span{color:var(--success);text-decoration:line-through}
+.chk-summary{font-family:var(--font-ui);font-size:13px;font-weight:600;text-align:center;padding:10px;border-radius:6px;background:var(--bg-tertiary);color:var(--text-secondary)}
+
+.handoff{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--forest-mid) 100%);color:#fff;border-radius:var(--radius-card);padding:32px;margin:40px 0}
+.handoff h3{color:#fff;font-size:20px;margin-bottom:8px}
+.handoff p{color:rgba(255,255,255,.9);font-size:14px;max-width:70ch}
+.handoff .ho-output{background:rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:13.5px}
+.handoff .ho-output b{color:#fff}
+.handoff a{color:#fff}
+
+footer{border-top:1px solid var(--border-default);padding-top:24px;margin-top:40px;font-size:13px;color:var(--text-secondary)}
+#toTop{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--accent-primary);color:#fff;border:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transition:all .2s;z-index:700;box-shadow:var(--shadow-hover);font-size:18px}
+#toTop.show{opacity:1;visibility:visible}
+.theme-toggle{background:transparent;border:1px solid var(--border-default);color:var(--text-primary);border-radius:6px;padding:6px 10px;font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:24px;width:100%;justify-content:center;transition:all .2s}
+.theme-toggle:hover{background:rgba(255,255,255,.1)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1024px){
+  #sidebar{transform:translateX(-100%);width:280px}
+  #sidebar.open{transform:translateX(0)}
+  #mobilebar{display:flex}
+  main{margin-left:0;padding-top:58px}
+  .wrap{padding:24px 20px 80px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .g2,.g3{grid-template-columns:1fr}
+  .hero{padding:32px 20px}
+  .hero h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progressbar"></div>
+
+<div id="mobilebar">
+  <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+  <div class="mb-title">Stage 5 — Design / Configuration</div>
+</div>
+<div id="sbOverlay"></div>
+
+<nav id="sidebar" aria-label="Primary">
+  <div class="sb-brand">
+    <div class="sb-mark">SLR</div>
+    <div class="sb-brand-txt">Master Course<span>Module 05 · Stage 5</span></div>
+  </div>
+  <div class="sb-label">LEARNING MODULES</div>
+  <a class="sb-link" href="index.html"><span class="n">⌂</span> Dashboard</a>
+  <a class="sb-link" href="01-foundations.html"><span class="n">01</span> Foundations</a>
+  <a class="sb-link" href="02-environment.html"><span class="n">02</span> Environment</a>
+  <a class="sb-link" href="03-stages-1-2.html"><span class="n">03</span> Stages 1–2</a>
+  <a class="sb-link" href="04-stages-3-4.html"><span class="n">04</span> Stages 3–4</a>
+  <a class="sb-link active" href="05-stage-5-design-configuration.html"><span class="n">05</span> Stage 5</a>
+  <a class="sb-link" href="06-stage-6-literature-mapping.html"><span class="n">06</span> Stage 6</a>
+  <a class="sb-link" href="07-r-lab.html"><span class="n">07</span> R Lab</a>
+  <a class="sb-link" href="08-governance-ethics.html"><span class="n">08</span> Governance</a>
+  <a class="sb-link" href="09-checklist.html"><span class="n">09</span> Checklist</a>
+
+  <div class="sb-label">এই মডিউলে</div>
+  <a class="sb-link sub" href="#s1"><span class="n">01</span> Introduction</a>
+  <a class="sb-link sub" href="#s2"><span class="n">02</span> Design vs Configuration</a>
+  <a class="sb-link sub" href="#s3"><span class="n">03</span> Track A — Empirical</a>
+  <a class="sb-link sub" href="#s4"><span class="n">04</span> Design Explorer</a>
+  <a class="sb-link sub" href="#s5"><span class="n">05</span> Track B — Review</a>
+  <a class="sb-link sub" href="#s6"><span class="n">06</span> Approach Selector</a>
+  <a class="sb-link sub" href="#s7"><span class="n">07</span> Topic Decomposition</a>
+  <a class="sb-link sub" href="#s8"><span class="n">08</span> Literature Layers</a>
+  <a class="sb-link sub" href="#s9"><span class="n">09</span> Scope & Search Config</a>
+  <a class="sb-link sub" href="#s10"><span class="n">10</span> Bangladesh Example</a>
+  <a class="sb-link sub" href="#s11"><span class="n">11</span> Output & Exit</a>
+  <a class="sb-link sub" href="#handoff"><span class="n">→</span> Handoff</a>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="kicker">Module 05 · Stage 5</div>
+  <h1>Stage 5 — Research Design / Review Configuration</h1>
+  <div class="en">Two tracks, one question, zero premature decisions.</div>
+  <p>Stage 4-এ আপনি একটি candidate research question অনুমোদন করেছেন। Stage 5-এ আমরা সেই প্রশ্নকে <strong>দুটি স্বতন্ত্র planning output</strong>-এ রূপান্তর করব — একটি Empirical Research Design Memo (প্রযোজ্য হলে) এবং অন্যটি Literature Review Configuration Protocol।</p>
+  <p class="question"><strong>মূল প্রশ্ন:</strong> How should a researcher design an empirical investigation and configure a literature review to address this question — without letting either decision silently determine the other?</p>
+  <div class="hero-actions">
+    <a href="#s2" class="btn btn-primary">Begin with the distinction →</a>
+    <a href="#s11" class="btn btn-ghost">Jump to exit checklist</a>
+  </div>
+  <div class="hero-chips">
+    <span class="chip">Track A · Empirical Design</span>
+    <span class="chip">Track B · Review Configuration</span>
+    <span class="chip">Deferred is allowed</span>
+    <span class="chip">No auto-selected methods</span>
+    <span class="chip">Unvalidated terms labelled</span>
+    <span class="chip">Handoff → Stage 6 Mapping</span>
+  </div>
+</header>
+
+<!-- SECTION 1: INTRODUCTION -->
+<section id="s1">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 01</div>
+    <h2>Introduction — From Research Question to Research Configuration</h2>
+    <p class="lede">Stage 4-এর প্রশ্ন এখানে <em>designable architecture</em>-এ রূপান্তরিত হবে। কোনো method এখনো বাছা হয়নি।</p>
+  </div>
+
+  <div class="card" style="background:var(--bg-tertiary)">
+    <p style="margin:0 0 8px; font-family:var(--font-ui); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-primary)">Stage 4 Illustrative Research Question</p>
+    <p style="font-family:var(--font-en); font-style:italic; font-size:15px; margin:0">"Under what conditions, if any, do local political relationships shape access to adaptation resources among communities affected by environmental displacement in Bangladesh?"</p>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:20px;">
+    <b>⚠️ Critical principle — the whole page rests on it:</b>
+    <p style="margin:8px 0 0; font-size:13.5px">A research question does not automatically dictate one research method or one review methodology. একই প্রশ্নের জন্য একাধিক design সম্ভব। কোনটি গ্রহণযোগ্য হবে তা নির্ভর করবে <strong>analytical objective</strong>, <strong>evidence needs</strong>, <strong>feasibility</strong> এবং <strong>methodological justification</strong>-এর উপর।</p>
+  </div>
+
+  <div class="callout callout-info" style="margin-top:16px;">
+    <b>📌 এই page যা করবে না:</b>
+    <ul style="margin:8px 0 0; padding-left:22px; font-size:13.5px; line-height:1.9;">
+      <li>Database search চালাবে না</li>
+      <li>Records retrieve বা screen করবে না</li>
+      <li>Kappa বা PRISMA flow তৈরি করবে না</li>
+      <li>কোনো review type বা empirical method-কে "সেরা" ঘোষণা করবে না</li>
+    </ul>
+    <p style="margin:8px 0 0; font-size:13.5px">এই কাজগুলো Stage 6 এবং তার পরবর্তী operational phase-এ হবে। Stage 5 হলো <strong>configuration</strong>।</p>
+  </div>
+</section>
+
+<!-- SECTION 2: DESIGN VS CONFIGURATION -->
+<section id="s2">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 02</div>
+    <h2>Research Design vs Literature Review Configuration</h2>
+    <p class="lede">এই page-এর সবচেয়ে গুরুত্বপূর্ণ conceptual distinction।</p>
+  </div>
+
+  <div class="two-track">
+    <div class="track-card deferrable">
+      <div class="tc-label">Track A · Deferrable</div>
+      <h4>Empirical Research Design</h4>
+      <p>যদি গবেষণায় নিজস্ব empirical inquiry থাকে। না থাকলে <strong>Not Applicable / Deferred</strong> হিসেবে চিহ্নিত করা যাবে।</p>
+      <ul class="tc-items">
+        <li>Research purpose ও inference type</li>
+        <li>Unit of analysis ও case selection</li>
+        <li>Evidence ও data sources</li>
+        <li>Research strategy ও analytical approach</li>
+        <li>Ethics, access ও limitations</li>
+      </ul>
+    </div>
+    <div class="track-card primary">
+      <div class="tc-label">Track B · Required for SLR</div>
+      <h4>Literature Review Configuration</h4>
+      <p>SLR-এর জন্য কীভাবে literature সংগ্রহ, সংগঠিত ও বিশ্লেষণ করা হবে — তার planned configuration।</p>
+      <ul class="tc-items">
+        <li>Review objective ও question</li>
+        <li>Review approach ও justification</li>
+        <li>Conceptual facets ও literature layers</li>
+        <li>Scope, eligibility ও search architecture</li>
+        <li>Screening, extraction ও synthesis plan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-purple">
+    <b>💡 দুটি track কখনো একীভূত হবে না।</b> একটি empirical study qualitative হলেই review-টি qualitative-only হতে হবে না। আবার systematic review করলেই empirical study quantitative হবে — এমন কোনো নিয়ম নেই। Output দুটি <em>আলাদা document</em> হিসেবে থাকবে।
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h4 style="font-size:15px; margin-bottom:12px">Dimension-by-dimension comparison</h4>
+    <div style="overflow-x:auto">
+      <table class="approach-table">
+        <thead><tr><th style="width:22%">Dimension</th><th>Empirical Research Design</th><th>Literature Review Configuration</th></tr></thead>
+        <tbody>
+          <tr><td><strong>উদ্দেশ্য</strong></td><td>নিজস্ব empirical investigation পরিকল্পনা</td><td>Existing literature-এর structured examination পরিকল্পনা</td></tr>
+          <tr><td><strong>মূল প্রশ্ন</strong></td><td>কীভাবে empirical question অনুসন্ধান করব?</td><td>কীভাবে literature সংগ্রহ ও বিশ্লেষণ করব?</td></tr>
+          <tr><td><strong>Focus</strong></td><td>Cases, actors, variables, evidence, data</td><td>Review question, sources, scope, concepts, layers</td></tr>
+          <tr><td><strong>Possible strategies</strong></td><td>Case study, comparative, qualitative, quantitative, mixed methods</td><td>Systematic, scoping, integrative, critical, mapping</td></tr>
+          <tr><td><strong>Output</strong></td><td>Research Design Memo</td><td>Review Configuration Protocol</td></tr>
+          <tr><td><strong>Evidence</strong></td><td>Empirical observations, records, interviews, surveys</td><td>Published scholarship ও নির্ধারিত eligible sources</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout callout-amber">
+    <b>একই প্রশ্ন, দুই ধরনের উত্তর:</b> একই research question নিয়ে একজন researcher একটি বাংলাদেশি locality বেছে নিয়ে interviews করতে পারেন (Track A), এবং একই সাথে environmental displacement ও local politics-এর scholarship সংগঠিত করতে পারেন (Track B)। এরা <em>পরিপূরক</em>, <em>বিকল্প নয়</em>।
+  </div>
+</section>
+
+<!-- SECTION 3: TRACK A -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 03</div>
+    <h2>Track A — Empirical Research Design</h2>
+    <p class="lede">যদি project-এ নিজস্ব empirical inquiry থাকে, এই track-এ সেই investigation-এর architecture নির্ধারিত হবে।</p>
+  </div>
+
+  <div class="callout callout-amber">
+    <b>📌 Deferred / Not Applicable:</b> যদি বর্তমান project কেবল একটি literature review হয় — অথবা empirical phase ভবিষ্যতে হবে — তাহলে এই track-টি <strong>Deferred</strong> বা <strong>Not Applicable</strong> হিসেবে চিহ্নিত করুন। জোর করে empirical design বানানোর প্রয়োজন নেই। Stage 5-এর মূল্য Track B-তেও সম্পূর্ণভাবে অর্জিত হবে।
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4 style="font-size:15px; margin-bottom:12px">Empirical Design Blueprint — Components</h4>
+    <div style="overflow-x:auto">
+      <table class="approach-table">
+        <thead><tr><th style="width:26%">Component</th><th>Researcher-এর সিদ্ধান্ত</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Research purpose</strong></td><td>Descriptive, explanatory, exploratory, evaluative, interpretive — কোনটি?</td></tr>
+          <tr><td><strong>Unit of analysis</strong></td><td>Individual, household, institution, state, event, document, policy — কী?</td></tr>
+          <tr><td><strong>Case selection</strong></td><td>কোন case বা cases? কেন এই case?</td></tr>
+          <tr><td><strong>Scope</strong></td><td>Geographic ও temporal boundaries</td></tr>
+          <tr><td><strong>Research strategy</strong></td><td>Case study, comparative, survey, historical, process-tracing, ইত্যাদি</td></tr>
+          <tr><td><strong>Evidence / Data</strong></td><td>Interviews, documents, administrative records, observations, datasets</td></tr>
+          <tr><td><strong>Data collection methods</strong></td><td>Strategy-এর চেয়ে আলাদা — interview, survey, archival, observation</td></tr>
+          <tr><td><strong>Analytical strategy</strong></td><td>Thematic, statistical, process-tracing, discourse analysis — উদ্দেশ্য অনুযায়ী</td></tr>
+          <tr><td><strong>Ethics & access</strong></td><td>Consent, privacy, safety, institutional permission</td></tr>
+          <tr><td><strong>Inference limits</strong></td><td>Evidence থেকে কী বলা যাবে, কী বলা যাবে না</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:16px">
+    <b>⚠️ Category confusion এড়ান:</b> Case study, qualitative research, এবং interview method <strong>একই স্তরের methodological category নয়</strong>। Case study হলো broad research strategy; qualitative হলো methodological approach; interview হলো data collection method। এগুলোকে interchangeable option হিসেবে দেখানো যাবে না।
+  </div>
+
+  <h3 style="font-size:15px; margin:24px 0 12px">বিবেচনাযোগ্য research strategies (illustrative)</h3>
+  <div class="grid g3">
+    <div class="card"><b style="font-size:13.5px">Case Study</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">এক বা অল্প কেসের গভীর analysis।</p></div>
+    <div class="card"><b style="font-size:13.5px">Comparative</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">একাধিক কেস জুড়ে systematic comparison।</p></div>
+    <div class="card"><b style="font-size:13.5px">Historical / Process-oriented</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">সময়ের সাথে causal process অনুসরণ।</p></div>
+    <div class="card"><b style="font-size:13.5px">Qualitative</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">Meaning, experience, interpretation।</p></div>
+    <div class="card"><b style="font-size:13.5px">Quantitative</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">Measurement ও statistical inference।</p></div>
+    <div class="card"><b style="font-size:13.5px">Mixed-Methods</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">Qualitative ও quantitative একত্রে।</p></div>
+    <div class="card"><b style="font-size:13.5px">Documentary</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">Policy, archival ও textual records।</p></div>
+    <div class="card"><b style="font-size:13.5px">Discourse-oriented</b><p style="font-size:12.5px;color:var(--text-secondary);margin:6px 0 0">Language, framing ও power in text।</p></div>
+  </div>
+</section>
+
+<!-- SECTION 4: EMPIRICAL EXPLORER -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 04</div>
+    <h2>Empirical Design Selection Laboratory</h2>
+    <p class="lede">Guided decision environment। কোনো method স্বয়ংক্রিয়ভাবে সুপারিশ করা হচ্ছে না।</p>
+  </div>
+
+  <div class="explorer" id="empExplorer">
+    <div class="explorer-q">
+      <h4>1. এই project-এ কি নিজস্ব empirical research আছে?</h4>
+      <div class="explorer-options" data-q="applicable">
+        <label class="explorer-opt"><input type="radio" name="emp-applicable" value="yes"><span>হ্যাঁ — empirical inquiry থাকবে</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-applicable" value="no"><span>না — আপাতত literature review-ই মূল কাজ</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-applicable" value="undecided"><span>এখনো সিদ্ধান্ত হয়নি</span></label>
+      </div>
+    </div>
+
+    <div class="explorer-q">
+      <h4>2. প্রধান analytical purpose কী?</h4>
+      <div class="explorer-options" data-q="purpose">
+        <label class="explorer-opt"><input type="radio" name="emp-purpose" value="describe"><span>Describe a phenomenon</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-purpose" value="explain"><span>Explain a relationship or process</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-purpose" value="compare"><span>Compare cases or contexts</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-purpose" value="interpret"><span>Interpret meanings or discourse</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-purpose" value="evaluate"><span>Evaluate a programme or institution</span></label>
+      </div>
+    </div>
+
+    <div class="explorer-q">
+      <h4>3. সম্ভাব্য evidence type</h4>
+      <div class="explorer-options" data-q="evidence">
+        <label class="explorer-opt"><input type="radio" name="emp-evidence" value="documents"><span>Documents and policy records</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-evidence" value="interviews"><span>Interviews and field observations</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-evidence" value="datasets"><span>Quantitative datasets</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-evidence" value="multiple"><span>Multiple evidence types</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-evidence" value="undecided"><span>Undecided</span></label>
+      </div>
+    </div>
+
+    <div class="explorer-q">
+      <h4>4. সম্ভাব্য unit of analysis</h4>
+      <div class="explorer-options" data-q="unit">
+        <label class="explorer-opt"><input type="radio" name="emp-unit" value="institutions"><span>Institutions / governance arrangements</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-unit" value="communities"><span>Communities / households</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-unit" value="individuals"><span>Individuals / decision-makers</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-unit" value="documents"><span>Documents / discourse</span></label>
+        <label class="explorer-opt"><input type="radio" name="emp-unit" value="multiple"><span>Multiple units</span></label>
+      </div>
+    </div>
+
+    <div class="profile-card" id="profileCard">
+      <div style="font-family:var(--font-ui); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-secondary); margin-bottom:8px">Your provisional design profile</div>
+      <div class="pc-row"><span class="pc-key">Applicable:</span><span class="pc-val" id="pcApplicable">—</span></div>
+      <div class="pc-row"><span class="pc-key">Purpose:</span><span class="pc-val" id="pcPurpose">—</span></div>
+      <div class="pc-row"><span class="pc-key">Evidence:</span><span class="pc-val" id="pcEvidence">—</span></div>
+      <div class="pc-row"><span class="pc-key">Unit:</span><span class="pc-val" id="pcUnit">—</span></div>
+      <p style="margin:10px 0 0; font-size:11.5px; color:#a9c1d2; font-family:var(--font-ui)">এটি একটি প্রাথমিক profile; পূর্ণ Research Design নয়। Method নির্বাচন ও justification researcher-কে করতে হবে।</p>
+    </div>
+  </div>
+
+  <div class="callout callout-success" style="margin-top:16px">
+    <b>📄 সম্ভাব্য Track A Output:</b> একটি <strong>Empirical Research Design Memo</strong> — research objective, unit, case rationale, scope, strategy, evidence sources, analytical approach, ethics, limitations, এবং decisions requiring justification সহ। Track A deferred হলে এই memo তৈরি হয় না।
+  </div>
+
+  <!-- PROMPT A -->
+  <h3 style="font-size:15px; margin:24px 0 12px">Prompt Laboratory A — Empirical Research Design Architect</h3>
+  <div class="prompt-lab">
+    <div class="pl-header">
+      <div class="pl-title">Prompt A · Empirical Design Memo</div>
+      <div class="pl-badge">Copy-Paste Ready</div>
+    </div>
+    <div class="prompt-box">
+      <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">You are assisting with the EMPIRICAL RESEARCH DESIGN component of Stage 5.
+Do not fabricate data, findings, access permissions, or methodological justification.
+Keep this memo strictly separate from the Literature Review Configuration.
+
+APPROVED RESEARCH PROBLEM:
+[INSERT]
+
+APPROVED RESEARCH QUESTION:
+[INSERT]
+
+RESEARCH OBJECTIVE:
+[INSERT]
+
+DISCIPLINE:
+[INSERT]
+
+CONTEXT AND SCOPE:
+[INSERT]
+
+AVAILABLE EVIDENCE AND DATA ACCESS:
+[INSERT]
+
+RESEARCHER CONSTRAINTS:
+[INSERT]
+
+Prepare a provisional Empirical Research Design Memo.
+
+1. Clarify the research purpose and intended type of inference.
+2. Identify possible units of analysis.
+3. Compare plausible case-selection strategies, if relevant.
+4. Clarify geographic and temporal boundaries.
+5. Compare potentially suitable research strategies.
+6. Identify possible data and evidence sources.
+7. Distinguish data collection methods from broader research strategies.
+8. Compare possible analytical approaches.
+9. Identify ethical considerations and access limitations.
+10. Identify limitations and claims the proposed design cannot support.
+
+For every proposed design option, explain:
+- Why it could fit the question.
+- Its assumptions.
+- Its limitations.
+- What data would be required.
+- Whether it is feasible under the researcher's constraints.
+
+Do not assume qualitative, quantitative, mixed-methods, case-study, or
+comparative approaches are automatically appropriate.
+
+The researcher must make the final selection and approval.
+Label every provisional recommendation clearly.</pre>
+    </div>
+    <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;margin-bottom:0"><em>* AI-এর output হবে provisional memo — final design নয়। প্রতিটি decision researcher অনুমোদন করবেন।</em></p>
+  </div>
+</section>
+
+<!-- SECTION 5: TRACK B -->
+<section id="s5">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 05</div>
+    <h2>Track B — Literature Review Configuration</h2>
+    <p class="lede">শুধু "Systematic Review করব" বলে দেওয়া যথেষ্ট নয় — দশটি configuration decision থাকতে হবে।</p>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Review Configuration-এর দশটি decision:</b>
+    <ol style="margin:8px 0 0; padding-left:22px; font-size:13.5px; line-height:1.9">
+      <li>Review-এর উদ্দেশ্য কী?</li>
+      <li>কী ধরনের question-এর উত্তর খোঁজা হচ্ছে?</li>
+      <li>কোন review approach উপযুক্ত?</li>
+      <li>কোন concepts ও conceptual facets অন্তর্ভুক্ত হবে?</li>
+      <li>Literature-এর scope কী?</li>
+      <li>কী inclusion/exclusion criteria থাকবে?</li>
+      <li>কোন source ও database ব্যবহার করা হবে?</li>
+      <li>Literature কীভাবে thematic বা methodological layers-এ সাজানো হবে?</li>
+      <li>Search strategy কীভাবে তৈরি ও পরীক্ষা করা হবে?</li>
+      <li>Screening, extraction ও synthesis-এর plan কী?</li>
+    </ol>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ মনে রাখবেন:</b> এগুলো <strong>configuration decisions</strong> — actual search execution, screening results, বা PRISMA flow নয়। Stage 5-এ আমরা শুধু পরিকল্পনা তৈরি করছি।
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4 style="font-size:15px; margin-bottom:10px">Review Objective Selector — আপনি কী অর্জন করতে চান?</h4>
+    <div class="wf-steps">
+      <div class="wf-step"><span class="ws-num">A</span><div class="ws-content"><b>Focused evidence synthesis</b><span>একটি নির্দিষ্ট, সীমাবদ্ধ প্রশ্ন নিয়ে বিদ্যমান empirical evidence পরীক্ষা। → Systematic Review বিবেচনা</span></div></div>
+      <div class="wf-step"><span class="ws-num">B</span><div class="ws-content"><b>Field mapping</b><span>বিস্তৃত বা fragmented field-এর পরিধি, ধারণা ও গবেষণার ধরন বোঝা। → Scoping / Mapping Review বিবেচনা</span></div></div>
+      <div class="wf-step"><span class="ws-num">C</span><div class="ws-content"><b>Critical comparison</b><span>বিভিন্ন theoretical perspectives, concepts ও interpretations তুলনা। → Critical Review বিবেচনা</span></div></div>
+      <div class="wf-step"><span class="ws-num">D</span><div class="ws-content"><b>Integrative synthesis</b><span>বিভিন্ন ধরনের evidence ও scholarship একত্রে সমন্বিতভাবে বোঝা। → Integrative Review বিবেচনা</span></div></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-secondary);margin:12px 0 0"><em>* এটি preliminary orientation, automated decision নয়।</em></p>
+  </div>
+</section>
+
+<!-- SECTION 6: REVIEW APPROACH SELECTOR -->
+<section id="s6">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 06</div>
+    <h2>Review Approach Selection Laboratory</h2>
+    <p class="lede">Approach তুলনা করুন, justification লিখুন, তারপর researcher সিদ্ধান্ত নেবেন।</p>
+  </div>
+
+  <div class="card">
+    <div style="overflow-x:auto">
+      <table class="approach-table" id="approachTable">
+        <thead>
+          <tr>
+            <th style="width:20%">Review approach</th>
+            <th style="width:35%">সম্ভাব্য উদ্দেশ্য</th>
+            <th>কখন বিবেচনা করা যেতে পারে</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="selectable" data-approach="systematic"><td><strong>Systematic Review</strong></td><td>নির্দিষ্ট question নিয়ে structured evidence synthesis</td><td>Focused question, নির্ধারিত scope ও eligibility criteria</td></tr>
+          <tr class="selectable" data-approach="scoping"><td><strong>Scoping Review</strong></td><td>Field-এর breadth, concepts ও evidence types map করা</td><td>বিস্তৃত, evolving বা fragmented research field</td></tr>
+          <tr class="selectable" data-approach="mapping"><td><strong>Mapping Review</strong></td><td>Literature-এর distribution, coverage ও research landscape চিহ্নিত করা</td><td>কোন বিষয়, context, method বা evidence কোথায় পাওয়া যায় তা বোঝা</td></tr>
+          <tr class="selectable" data-approach="critical"><td><strong>Critical Review</strong></td><td>Conceptual ও theoretical assumptions সমালোচনামূলকভাবে পরীক্ষা</td><td>Competing traditions বা conceptual tensions</td></tr>
+          <tr class="selectable" data-approach="integrative"><td><strong>Integrative Review</strong></td><td>বিভিন্ন ধরনের scholarship সমন্বিতভাবে synthesize করা</td><td>ভিন্ন ধরনের literature থেকে broader interpretation তৈরি</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:12px 0 6px"><em>Approach তুলনা করতে একটি row-এ ক্লিক করুন। কোনোটি automatic selection নয়।</em></p>
+
+    <div style="margin-top:16px;padding:14px 18px;background:var(--bg-tertiary);border-radius:8px">
+      <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);margin-bottom:6px">Selected candidate approach</div>
+      <div id="selectedApproach" style="font-family:var(--font-ui);font-size:14px;font-weight:600;color:var(--accent-primary);margin-bottom:10px">— None selected —</div>
+      <label style="display:block;font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);margin-bottom:4px">Justification (why this approach fits your objective)</label>
+      <textarea id="approachJustification" rows="4" style="width:100%;padding:10px 12px;border:1px solid var(--border-default);border-radius:6px;background:var(--bg-secondary);color:var(--text-primary);font-family:var(--font-bn);font-size:13px;resize:vertical" placeholder="কেন এই approach আপনার question ও objective-এর সাথে সবচেয়ে ভালো মেলে? Methodological justification লিখুন।"></textarea>
+      <p style="font-size:11.5px;color:var(--text-secondary);margin:8px 0 0"><em>* Selection without justification একটি অসম্পূর্ণ configuration।</em></p>
+    </div>
+  </div>
+
+  <div class="callout callout-warn" style="margin-top:16px">
+    <b>⚠️ দুটি সতর্কতা:</b>
+    <ul style="margin:8px 0 0;padding-left:22px;font-size:13.5px">
+      <li>এগুলো একমাত্র বা সর্বজনীন taxonomy নয়।</li>
+      <li>Review type নির্বাচন করলেই তার methodology সম্পূর্ণ নির্ধারিত হয় না — search strategy, eligibility, synthesis approach আলাদাভাবে ব্যাখ্যা করতে হবে।</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 7: TOPIC DECOMPOSITION -->
+<section id="s7">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 07</div>
+    <h2>Topic Decomposition & Conceptual Facets</h2>
+    <p class="lede">Research question-কে search-ready architecture-এ রূপান্তর — তবে প্রতিটি term must be validated।</p>
+  </div>
+
+  <div class="card">
+    <h4 style="font-size:15px; margin-bottom:10px">Example Decomposition</h4>
+    <div class="grid g2" style="gap:10px">
+      <div style="padding:10px 14px;background:var(--bg-tertiary);border-radius:8px"><b style="font-size:12px;color:var(--accent-primary)">Actor / Population</b><p style="margin:4px 0 0;font-size:12.5px">Displacement-affected communities</p></div>
+      <div style="padding:10px 14px;background:var(--bg-tertiary);border-radius:8px"><b style="font-size:12px;color:var(--accent-primary)">Core Concept</b><p style="margin:4px 0 0;font-size:12.5px">Environmental displacement</p></div>
+      <div style="padding:10px 14px;background:var(--bg-tertiary);border-radius:8px"><b style="font-size:12px;color:var(--accent-primary)">Mechanism / Relationship</b><p style="margin:4px 0 0;font-size:12.5px">Local political relationships</p></div>
+      <div style="padding:10px 14px;background:var(--bg-tertiary);border-radius:8px"><b style="font-size:12px;color:var(--accent-primary)">Context</b><p style="margin:4px 0 0;font-size:12.5px">Bangladesh</p></div>
+      <div style="padding:10px 14px;background:var(--bg-tertiary);border-radius:8px"><b style="font-size:12px;color:var(--accent-primary)">Outcome / Focus</b><p style="margin:4px 0 0;font-size:12.5px">Access to adaptation resources</p></div>
+    </div>
+    <p style="font-size:11.5px;color:var(--text-secondary);margin:10px 0 0"><em>* এটি candidate search architecture — সব facet-এর প্রতিটি term indexed বা relevant হবে এমন নয়।</em></p>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">PCC vs SPIDER — কোনটি কখন?</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h4 style="font-size:14px;margin-bottom:8px">PCC — Population, Concept, Context</h4>
+      <ul style="font-size:13px;padding-left:20px;line-height:1.9">
+        <li><b>Population / Actor</b></li>
+        <li><b>Concept / Mechanism</b></li>
+        <li><b>Context / Geography-Time</b></li>
+      </ul>
+      <p style="font-size:12px;color:var(--text-secondary);margin:8px 0 0">Social science, IR, policy, scoping review-এ উপযোগী।</p>
+    </div>
+    <div class="card">
+      <h4 style="font-size:14px;margin-bottom:8px">SPIDER — Sample, Phenomenon, Design, Evaluation, Research Type</h4>
+      <ul style="font-size:13px;padding-left:20px;line-height:1.9">
+        <li><b>Sample</b></li>
+        <li><b>Phenomenon of Interest</b></li>
+        <li><b>Design</b></li>
+        <li><b>Evaluation</b></li>
+        <li><b>Research Type</b></li>
+      </ul>
+      <p style="font-size:12px;color:var(--text-secondary);margin:8px 0 0">Qualitative / mixed-methods systematic review-এ উপযোগী।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Concept Facet Builder — নিজের terms যোগ করুন</h3>
+  <div class="facet-tabs" id="facetTabs">
+    <button class="facet-tab active" data-facet="actor">Actor / Population</button>
+    <button class="facet-tab" data-facet="concept">Core Concept</button>
+    <button class="facet-tab" data-facet="mechanism">Mechanism / Relationship</button>
+    <button class="facet-tab" data-facet="context">Context</button>
+    <button class="facet-tab" data-facet="outcome">Outcome / Focus</button>
+  </div>
+  <div class="card">
+    <div class="facet-panel active" id="facet-actor">
+      <div id="facetList-actor"></div>
+      <button class="facet-add" data-add="actor">+ Term যোগ করুন</button>
+    </div>
+    <div class="facet-panel" id="facet-concept">
+      <div id="facetList-concept"></div>
+      <button class="facet-add" data-add="concept">+ Term যোগ করুন</button>
+    </div>
+    <div class="facet-panel" id="facet-mechanism">
+      <div id="facetList-mechanism"></div>
+      <button class="facet-add" data-add="mechanism">+ Term যোগ করুন</button>
+    </div>
+    <div class="facet-panel" id="facet-context">
+      <div id="facetList-context"></div>
+      <button class="facet-add" data-add="context">+ Term যোগ করুন</button>
+    </div>
+    <div class="facet-panel" id="facet-outcome">
+      <div id="facetList-outcome"></div>
+      <button class="facet-add" data-add="outcome">+ Term যোগ করুন</button>
+    </div>
+    <p style="font-size:11.5px;color:var(--text-secondary);margin:14px 0 0"><em>* AI-generated term সরাসরি search-এ ব্যবহার করা যাবে না। Status dropdown দিয়ে চিহ্নিত রাখুন।</em></p>
+  </div>
+
+  <div class="callout callout-amber" style="margin-top:16px">
+    <b>Cross-disciplinary vocabulary caution:</b> Climate migration, environmental displacement, planned relocation, climate mobility — এগুলোকে সব ক্ষেত্রে interchangeable synonym হিসেবে দেখবেন না। প্রত্যেকটির disciplinary meaning ও context আলাদা।
+  </div>
+
+  <!-- PROMPT: Topic Decomposition -->
+  <h3 style="font-size:15px;margin:24px 0 12px">Prompt Laboratory — Topic Decomposition</h3>
+  <div class="prompt-lab">
+    <div class="pl-header">
+      <div class="pl-title">Prompt · Topic Decomposition Architecture</div>
+      <div class="pl-badge">Copy-Paste Ready</div>
+    </div>
+    <div class="prompt-box">
+      <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">You are assisting with Stage 5 — Topic Decomposition.
+Do not invent literature citations or claim any term is commonly indexed.
+
+APPROVED RESEARCH QUESTION:
+[INSERT]
+
+RESEARCH AREA:
+[INSERT]
+
+SELECTED PROBLEM AREA:
+[INSERT]
+
+DISCIPLINE(S):
+[INSERT]
+
+Develop a provisional topic decomposition architecture.
+
+Identify:
+1. Core conceptual facets.
+2. Actors or populations.
+3. Main phenomenon or concepts.
+4. Possible mechanisms and relationships.
+5. Geographic and temporal context.
+6. Outcome or analytical focus, where relevant.
+7. Cross-disciplinary synonyms and terminology variations.
+8. Ambiguous or contested terms.
+9. Candidate Boolean search blocks.
+10. Terms that require empirical validation before use.
+
+Where appropriate, compare PCC and SPIDER as decomposition frameworks.
+Explain why a framework may or may not fit the question.
+
+RESTRICTIONS:
+- Do not treat all related terms as exact synonyms.
+- Do not assume every candidate term belongs in the final search string.
+- Mark all unverified terms as [UNVALIDATED_AI_DRAFT].
+- Explain possible semantic differences across disciplines.
+
+Return a structured table suitable for researcher review.</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: LITERATURE LAYERS -->
+<section id="s8">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 08</div>
+    <h2>Adaptive Literature Layer Architecture</h2>
+    <p class="lede">Fixed 10টি layer নয় — topic-এর nature অনুযায়ী layer নির্বাচন।</p>
+  </div>
+
+  <div class="card">
+    <p style="font-size:13.5px;margin:0 0 10px"><b>Literature layer কী?</b> এটি review-এর একটি organisational dimension — একটি conceptual বা thematic category, যার মাধ্যমে relevant sources-কে একটি নির্দিষ্ট analytical purpose অনুযায়ী সংগঠিত করা হয়।</p>
+    <p style="font-size:12.5px;color:var(--text-secondary);margin:0"><em>এটি database, search query, Zotero collection বা screening stage-এর সমার্থক নয়।</em></p>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Topic profile নির্বাচন করুন</h3>
+  <div class="topic-profile-grid" id="topicProfiles">
+    <label class="tp-opt"><input type="radio" name="topic-profile" value="theoretical"><div><b>Theoretical / Normative Research</b><small>Theory ও conceptual debates কেন্দ্রিক</small></div></label>
+    <label class="tp-opt"><input type="radio" name="topic-profile" value="cross-national"><div><b>Cross-National Empirical Research</b><small>একাধিক দেশ/অঞ্চল জুড়ে তুলনা</small></div></label>
+    <label class="tp-opt"><input type="radio" name="topic-profile" value="regional"><div><b>Regional / Country Policy Research</b><small>একটি নির্দিষ্ট দেশ বা অঞ্চলের policy context</small></div></label>
+    <label class="tp-opt"><input type="radio" name="topic-profile" value="interdisciplinary"><div><b>Interdisciplinary / Emerging Research</b><small>নতুন, cross-disciplinary বা emerging field</small></div></label>
+  </div>
+
+  <div class="callout callout-info" style="margin-top:12px">
+    <b>📌 Layer suggestion logic:</b> Topic profile নির্বাচন করলে suggested layer-গুলো highlight হবে। কিন্তু researcher-কে প্রতিটি layer-এর প্রয়োজনীয়তা আলাদাভাবে justify করতে হবে।
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Adaptive Layer Builder</h3>
+  <div class="layer-grid" id="layerGrid"></div>
+  <p style="font-size:11.5px;color:var(--text-secondary);margin:14px 0 0"><em>* প্রতিটি নির্বাচিত layer-এর জন্য rationale ও source types লিখুন। Essential / Optional status নির্ধারণ করুন।</em></p>
+
+  <div class="callout callout-warn" style="margin-top:16px">
+    <b>⚠️ Fixed number নয়:</b> প্রতিটি topic-এর জন্য 10টি layer তৈরি করার প্রয়োজন নেই। Review question ও preliminary literature discovery অনুযায়ী layer বাড়ানো, কমানো বা একত্র করা যাবে।
+  </div>
+</section>
+
+<!-- SECTION 9: SCOPE, EC, SEARCH CONFIG -->
+<section id="s9">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 09</div>
+    <h2>Scope, Inclusion / Exclusion & Search Configuration</h2>
+    <p class="lede">Review approach নির্ধারণের পর scope operational করুন। EC criteria আগেই draft করুন।</p>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Inclusion / Exclusion Criteria শুধু search result দেখার পরে বানানো যাবে না।</b> Review-এর উদ্দেশ্য ও প্রশ্নের সঙ্গে সামঞ্জস্য রেখে আগেই draft করতে হবে। পরে pilot search বা methodological problem-এর কারণে পরিবর্তন করা যেতে পারে, তবে পরিবর্তনের কারণ decision log-এ রাখতে হবে।
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Scope Builder</h3>
+  <div class="scope-grid" id="scopeGrid">
+    <div class="scope-field"><label>Geography</label><div class="sf-q">কোন দেশ, অঞ্চল বা global context?</div><input type="text" data-scope="geography" placeholder="e.g., Bangladesh / South Asia / Global comparative"></div>
+    <div class="scope-field"><label>Time period</label><div class="sf-q">কোন publication period?</div><input type="text" data-scope="time" placeholder="e.g., 2010–2026"></div>
+    <div class="scope-field"><label>Language</label><div class="sf-q">কোন ভাষার sources?</div><input type="text" data-scope="language" placeholder="e.g., English, Bengali"></div>
+    <div class="scope-field"><label>Source type</label><div class="sf-q">Journal articles, books, reports, theses?</div><input type="text" data-scope="source" placeholder="e.g., Peer-reviewed journal articles; policy reports"></div>
+    <div class="scope-field"><label>Subject scope</label><div class="sf-q">কোন concepts/phenomena relevant?</div><input type="text" data-scope="subject" placeholder="e.g., Environmental displacement; adaptation governance"></div>
+    <div class="scope-field"><label>Disciplinary scope</label><div class="sf-q">কোন disciplines?</div><input type="text" data-scope="discipline" placeholder="e.g., Political Science, Development Studies"></div>
+    <div class="scope-field"><label>Evidence type</label><div class="sf-q">Qualitative, quantitative, theoretical, policy?</div><input type="text" data-scope="evidence" placeholder="e.g., Empirical qualitative and quantitative"></div>
+    <div class="scope-field"><label>Population / actors</label><div class="sf-q">কোন actors relevant?</div><input type="text" data-scope="population" placeholder="e.g., Displacement-affected households; local officials"></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Inclusion / Exclusion Matrix</h3>
+  <div class="ec-matrix">
+    <div class="ec-hd">Dimension</div>
+    <div class="ec-hd">Possible inclusion</div>
+    <div class="ec-hd">Possible exclusion</div>
+    <div class="ec-hd" style="color:var(--accent-secondary)">Uncertain / Needs Full-Text</div>
+
+    <div class="ec-dim">Geography</div>
+    <textarea data-ec="geography-in">Bangladesh / South Asia / global comparative</textarea>
+    <textarea data-ec="geography-ex">Unrelated geographical contexts</textarea>
+    <textarea class="uncertain" data-ec="geography-un">Regional but not country-specific</textarea>
+
+    <div class="ec-dim">Subject</div>
+    <textarea data-ec="subject-in">Environmental displacement, local politics, adaptation</textarea>
+    <textarea data-ec="subject-ex">Unrelated environmental topics</textarea>
+    <textarea class="uncertain" data-ec="subject-un">Indirectly relevant governance issues</textarea>
+
+    <div class="ec-dim">Source type</div>
+    <textarea data-ec="source-in">Peer-reviewed; justified policy documents</textarea>
+    <textarea data-ec="source-ex">Unverifiable material</textarea>
+    <textarea class="uncertain" data-ec="source-un">Grey literature with unclear methods</textarea>
+
+    <div class="ec-dim">Language</div>
+    <textarea data-ec="lang-in">English; Bengali where justified</textarea>
+    <textarea data-ec="lang-ex">Languages outside declared scope</textarea>
+    <textarea class="uncertain" data-ec="lang-un">Non-English with English abstract only</textarea>
+
+    <div class="ec-dim">Period</div>
+    <textarea data-ec="period-in">Researcher-defined window</textarea>
+    <textarea data-ec="period-ex">Outside justified period</textarea>
+    <textarea class="uncertain" data-ec="period-un">Borderline publication years</textarea>
+
+    <div class="ec-dim">Relevance</div>
+    <textarea data-ec="rel-in">Directly addresses a selected concept</textarea>
+    <textarea data-ec="rel-ex">Only incidental mention</textarea>
+    <textarea class="uncertain" data-ec="rel-un">Abstract insufficient to decide</textarea>
+  </div>
+
+  <div class="callout callout-amber" style="margin-top:16px">
+    <b>💡 Uncertain / Needs Full-Text Review:</b> দ্ব্যর্থক record-কে জোর করে Include বা Exclude করা উচিত নয়। সবসময় তৃতীয় category রাখুন।
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Search Architecture Matrix</h3>
+  <div class="search-arch" id="searchArch">
+    <div class="sa-row"><div class="sa-label">Core concept</div><input type="text" data-sa="core" value='"environmental displacement" OR "climate migration" OR "climate mobility"'></div>
+    <div class="sa-row"><div class="sa-label">Political concept</div><input type="text" data-sa="political" value='"local politics" OR "local governance" OR "political patronage"'></div>
+    <div class="sa-row"><div class="sa-label">Resource concept</div><input type="text" data-sa="resource" value='"adaptation aid" OR "adaptation resources" OR "resource allocation"'></div>
+    <div class="sa-row"><div class="sa-label">Context</div><input type="text" data-sa="context" value='Bangladesh OR "South Asia"'></div>
+  </div>
+  <div style="margin-top:12px;padding:10px 14px;background:var(--bg-tertiary);border-radius:8px;font-family:var(--font-ui);font-size:12px;color:var(--text-secondary)">
+    <b>Database translation issues:</b> OpenAlex, Crossref, Scopus, DOAJ — প্রতিটির syntax ভিন্ন। সব database-এ একই query copy-paste করবেন না। এই preview শুধু architecture বোঝানোর জন্য।
+  </div>
+
+  <div class="sa-preview" id="saPreview">(Boolean preview will appear here)</div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Search Validation Workflow</h3>
+  <div class="wf-steps">
+    <div class="wf-step"><span class="ws-num">1</span><div class="ws-content"><b>Draft candidate terms</b><span>Conceptual facets থেকে preliminary terms সংগ্রহ।</span></div></div>
+    <div class="wf-step"><span class="ws-num">2</span><div class="ws-content"><b>Researcher review</b><span>AI-generated terms correct বা reject করুন।</span></div></div>
+    <div class="wf-step"><span class="ws-num">3</span><div class="ws-content"><b>Small pilot search</b><span>উপযুক্ত হলে একটি small naive search চালান।</span></div></div>
+    <div class="wf-step"><span class="ws-num">4</span><div class="ws-content"><b>Inspect titles/abstracts/keywords</b><span>Retrieved records-এ terms কীভাবে ব্যবহৃত হচ্ছে দেখুন।</span></div></div>
+    <div class="wf-step"><span class="ws-num">5</span><div class="ws-content"><b>R + litsearchr (optional)</b><span>Candidate vocabulary systematicভাবে পরীক্ষা।</span></div></div>
+    <div class="wf-step"><span class="ws-num">6</span><div class="ws-content"><b>Seed study test</b><span>Known relevant papers দিয়ে query recall পরীক্ষা।</span></div></div>
+    <div class="wf-step"><span class="ws-num">7</span><div class="ws-content"><b>Revise & document</b><span>Final query log করুন — validation status সহ।</span></div></div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ AI-generated keyword কখনো validated নয়।</b> Validation-এর record রাখতে হবে — কে, কখন, কোন database-এ, কী ফলাফলে validate করেছে।
+  </div>
+
+  <!-- PROMPT B: Review Configuration -->
+  <h3 style="font-size:15px;margin:24px 0 12px">Prompt Laboratory B — Literature Review Configuration Architect</h3>
+  <div class="prompt-lab">
+    <div class="pl-header">
+      <div class="pl-title">Prompt B · Review Configuration Protocol</div>
+      <div class="pl-badge">Copy-Paste Ready</div>
+    </div>
+    <div class="prompt-box">
+      <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">You are AGENT A — Research Architect — assisting with Stage 5:
+Literature Review Configuration.
+
+Use only the following researcher-approved material:
+
+APPROVED RESEARCH AREA: [INSERT]
+APPROVED PROBLEM STATEMENT: [INSERT]
+APPROVED RESEARCH QUESTION: [INSERT]
+DISCIPLINE(S): [INSERT]
+RESEARCH OBJECTIVE: [INSERT]
+CONTEXT AND SCOPE: [INSERT]
+
+Prepare a provisional Literature Review Configuration.
+
+PART A — Review Objective
+Clarify what the review is intended to accomplish (evidence synthesis,
+scope mapping, conceptual mapping, critical examination, integrative
+synthesis, or another justified purpose).
+
+PART B — Review Approach
+Compare possible approaches where relevant: Systematic, Scoping, Mapping,
+Critical, Integrative. For each candidate: suitability, limitations,
+requirements, relationship to the research question.
+Do NOT automatically select one.
+
+PART C — Topic Decomposition
+Identify: core conceptual facets, actors/populations, concepts/mechanisms,
+context, outcomes, cross-disciplinary terminology.
+Where useful, compare PCC and SPIDER without forcing either.
+
+PART D — Adaptive Literature Layers
+Propose ONLY the layers required by the topic. For each layer provide:
+name, analytical purpose, why it is needed, relevant concepts, possible
+source types, what may be excluded, essential vs optional status.
+
+PART E — Scope and Eligibility
+Draft: geographic boundary, temporal boundary, language scope, source
+types, inclusion criteria, exclusion criteria, uncertain / full-text route.
+Justify each and mark undecided items.
+
+PART F — Search Architecture
+Propose: candidate search terms, synonyms, Boolean blocks, potential
+databases/repositories, database-specific translation issues, pilot-search
+and seed-study validation plan. Mark EVERY unvalidated term and query.
+
+PART G — Screening, Extraction, Synthesis Plan
+Describe how records may be screened, information extracted, findings
+synthesised — at a later operational phase. Do NOT execute searches or
+invent results.
+
+PART H — Documentation
+Prepare a draft protocol structure: review objective, question, approach
+and rationale, scope, eligibility, sources, search strategy, cutoff and
+update plan, screening approach, extraction fields, synthesis approach,
+verification and AI-disclosure rules, decision-log requirements.
+
+RESTRICTIONS:
+- Do not invent publications, authors, years, DOIs, search counts, findings.
+- Do not claim a research gap.
+- Do not treat candidate keywords as validated.
+- Do not confuse review configuration with empirical research design.
+- Do not select a final review approach without researcher approval.
+- Label every provisional recommendation clearly.
+
+Return a structured configuration draft for researcher evaluation.</pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: BANGLADESH WORKED EXAMPLE -->
+<section id="s10">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 10</div>
+    <h2>Integrated Bangladesh Worked Example</h2>
+    <p class="lede">Stage 1 থেকে Stage 5 পর্যন্ত একই example — continuous transformation।</p>
+  </div>
+
+  <div class="card" style="background:var(--bg-tertiary)">
+    <h4 style="font-size:14px;margin-bottom:12px">Continuous Workflow — Stage 5</h4>
+    <div class="wf-steps">
+      <div class="wf-step"><span class="ws-num">1</span><div class="ws-content"><b>Stage 1 — Subject Area</b><span>Environmental Displacement and Local Politics in Bangladesh</span></div></div>
+      <div class="wf-step"><span class="ws-num">2</span><div class="ws-content"><b>Stage 2 — Research Area</b><span>Local Politics and Governance in the Context of Environmental Displacement in Bangladesh</span></div></div>
+      <div class="wf-step"><span class="ws-num">3</span><div class="ws-content"><b>Stage 3 — Problem Area</b><span>Local political relationships এবং adaptation resource access-এর সম্ভাব্য সম্পর্ক</span></div></div>
+      <div class="wf-step"><span class="ws-num">4</span><div class="ws-content"><b>Stage 4 — Problem Identification</b><span>Candidate question: "Under what conditions, if any, do local political relationships shape access to adaptation resources among communities affected by environmental displacement in Bangladesh?"</span></div></div>
+      <div class="wf-step"><span class="ws-num">A</span><div class="ws-content"><b>Stage 5 — Track A (Empirical Design)</b><span>যদি researcher নিজস্ব empirical study পরিচালনা করেন, case selection, evidence access, data collection, analysis plan আলাদাভাবে তৈরি করবেন। এই demonstration-এ চূড়ান্ত design নির্ধারিত নয়। <span class="status-pill st-provisional">Provisional</span></span></div></div>
+      <div class="wf-step"><span class="ws-num">B</span><div class="ws-content"><b>Stage 5 — Track B (Review Configuration)</b><span>Existing scholarship কীভাবে environmental displacement, local political processes এবং adaptation resource access-এর সম্পর্ক পরীক্ষা করেছে — তার configuration প্রস্তুত। <span class="status-pill st-provisional">Provisional</span></span></div></div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">তিনটি সম্ভাব্য Review Configuration</h3>
+  <div style="overflow-x:auto">
+    <table class="approach-table">
+      <thead><tr><th style="width:26%">Candidate configuration</th><th>প্রধান উদ্দেশ্য</th><th>কী পরীক্ষা করতে হবে</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A — Systematic</strong></td><td>Focused empirical question-এর literature-এর structured examination</td><td>পর্যাপ্ত eligible empirical literature আছে কি? Scope operational করা যায় কি?</td></tr>
+        <tr><td><strong>B — Scoping / Mapping</strong></td><td>Field-এর breadth, concepts, evidence ও context map করা</td><td>Topic fragmented বা conceptually diverse কি?</td></tr>
+        <tr><td><strong>C — Critical / Integrative</strong></td><td>Theoretical perspectives ও alternative explanations তুলনা</td><td>Relevant theoretical traditions ও evidence কীভাবে আলাদা বা সংযুক্ত?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-info" style="margin-top:16px">
+    <b>📌 এখনো কোনো একটিকে final নির্বাচন করা হচ্ছে না।</b> প্রথমে preliminary search ও seed literature দিয়ে field-এর nature বোঝা প্রয়োজন। তারপর researcher নিজের review objective অনুযায়ী approach অনুমোদন করবেন।
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4 style="font-size:14px;margin-bottom:10px">Illustrative Configuration Draft <span class="status-pill st-provisional">Provisional</span></h4>
+    <p style="font-size:13px;margin:6px 0"><b>Review objective:</b> Environmental displacement-এর প্রেক্ষাপটে local political processes ও adaptation resource access নিয়ে existing scholarship-এর scope, concepts এবং analytical approaches বোঝা।</p>
+    <p style="font-size:13px;margin:6px 0"><b>Candidate review approach:</b> Scoping / Mapping approach বিবেচনা করা যেতে পারে — বিশেষত যদি field-এর scope ও conceptual coverage প্রথমে map করা প্রয়োজন হয়।</p>
+    <p style="font-size:13px;margin:6px 0"><b>Potential literature layers:</b> Conceptual, Theoretical, Global Empirical, Regional Empirical, Country-Specific, Policy / Institutional, Methodological</p>
+    <p style="font-size:13px;margin:6px 0"><b>Unresolved configuration decisions:</b></p>
+    <ul style="font-size:12.5px;padding-left:22px;line-height:1.9;color:var(--text-secondary);margin:4px 0 0">
+      <li>Final review approach</li>
+      <li>Publication period</li>
+      <li>Language scope</li>
+      <li>Policy / grey literature inclusion</li>
+      <li>Eligibility boundaries</li>
+      <li>Search database selection</li>
+    </ul>
+    <p style="font-size:11.5px;color:var(--text-secondary);margin:10px 0 0"><em>* এটি demonstration configuration, approved protocol নয়।</em></p>
+  </div>
+</section>
+
+<!-- SECTION 11: OUTPUT & EXIT -->
+<section id="s11">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 11</div>
+    <h2>Protocol Output, Verification & Handoff</h2>
+    <p class="lede">Stage 5-এর final product হলো একটি Documented Research Configuration — শুধু একটি নির্বাচিত method নয়।</p>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 12px">Stage 5 Deliverable Package</h3>
+  <div class="grid g3">
+    <div class="card">
+      <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-secondary);margin-bottom:6px">Output A · Optional</div>
+      <b style="font-size:14px;display:block;margin-bottom:6px">Empirical Research Design Memo</b>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin:0">যদি empirical study প্রযোজ্য হয়। Project literature-only হলে <span class="status-pill st-na">Deferred</span> হিসেবে চিহ্নিত হবে।</p>
+    </div>
+    <div class="card">
+      <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-primary);margin-bottom:6px">Output B · Required</div>
+      <b style="font-size:14px;display:block;margin-bottom:6px">Literature Review Configuration Protocol</b>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin:0">Review objective, question, approach + justification, scope, EC, sources, layers, search strategy, screening/extraction/synthesis plan, verification rules।</p>
+    </div>
+    <div class="card">
+      <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-primary);margin-bottom:6px">Output C · Required</div>
+      <b style="font-size:14px;display:block;margin-bottom:6px">Decision & Validation Records</b>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin:0">Researcher decisions, unverified assumptions, candidate search terms, query validation status, revision history।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Suggested project files</h3>
+  <div class="card" style="background:var(--navy-panel);color:#d7e3ec;border-color:#14314b">
+    <pre style="margin:0;font-family:var(--font-mono);font-size:12.5px;line-height:1.7;color:#d7e3ec;white-space:pre-wrap">slr_project/
+│
+├── 00_admin/
+│   ├── protocol_draft.md
+│   ├── empirical_design_memo.md          ← Track A deferred হলে তৈরি হবে না
+│   ├── topic_architecture.json
+│   ├── literature_layers.csv
+│   ├── inclusion_exclusion_criteria.md
+│   ├── decision_log.md
+│   └── search_log.csv
+│
+├── 01_raw_searches/
+│   └── pilot_search/
+│
+├── 02_screening/
+│   └── screening_criteria.md
+│
+└── 07_outputs/
+    └── configuration_summary.md</pre>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Verification Checklist</h3>
+  <div class="card">
+    <div style="font-size:13px;line-height:1.9">
+      <p>✔ Review objective ও question কি একই analytical purpose অনুসরণ করছে?</p>
+      <p>✔ নির্বাচিত review approach-এর যথেষ্ট methodological justification আছে?</p>
+      <p>✔ Inclusion/exclusion criteria কি research question-এর সঙ্গে সামঞ্জস্যপূর্ণ?</p>
+      <p>✔ Literature layers কি topic-specific, নাকি অকারণে অনেকগুলো category?</p>
+      <p>✔ Cross-disciplinary terms-এর meaning পরীক্ষা হয়েছে?</p>
+      <p>✔ AI-generated search terms validation-এর জন্য চিহ্নিত?</p>
+      <p>✔ সম্ভাব্য databases ও repositories-এর উপযুক্ততা বিবেচনা করা হয়েছে?</p>
+      <p>✔ Empirical Research Design ও Literature Review Configuration আলাদা document ও decision হিসেবে আছে?</p>
+      <p>✔ Unresolved assumptions ও limitations লিখিতভাবে রাখা হয়েছে?</p>
+      <p>✔ Researcher final decisions অনুমোদন করেছেন?</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Stage 5-এর ১০টি Required Workflow Element</h3>
+  <div style="overflow-x:auto">
+    <table class="approach-table">
+      <thead><tr><th style="width:26%">Element</th><th>Stage 5-এ কী দেখাবে</th></tr></thead>
+      <tbody>
+        <tr><td>1. Stage Purpose</td><td>Research ও Review Configuration তৈরি</td></tr>
+        <tr><td>2. Researcher Input</td><td>Approved Research Problem ও Question</td></tr>
+        <tr><td>3. AI Tasks</td><td>Alternative design, review approach, facets, layer প্রস্তাব</td></tr>
+        <tr><td>4. AI Output</td><td>Provisional configuration drafts</td></tr>
+        <tr><td>5. Human Evaluation</td><td>Suitability, scope ও feasibility বিচার</td></tr>
+        <tr><td>6. Refinement Loop</td><td>Researcher feedback দিয়ে configuration সংশোধন</td></tr>
+        <tr><td>7. Verification</td><td>Source coverage, search terms, methodological fit পরীক্ষা</td></tr>
+        <tr><td>8. Approved Stage Output</td><td>Separate empirical design memo ও review configuration</td></tr>
+        <tr><td>9. Handoff</td><td>Stage 6-এর Literature Mapping-এর জন্য approved framework</td></tr>
+        <tr><td>10. Exit Criteria</td><td>Required decisions ও documentation সম্পন্ন</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:24px 0 12px">Stage 5 Exit Checklist</h3>
+
+  <!-- TRACK A EXIT -->
+  <div class="track-status-banner">
+    <div>
+      <div class="tsb-label">Track A — Empirical Research Design</div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">এই track deferred / not applicable হলে নিচের checklist skip করতে পারেন।</div>
+    </div>
+    <select id="trackAStatus">
+      <option value="pending">⏳ Pending decision</option>
+      <option value="configured">⚙ Configured</option>
+      <option value="provisional">◐ Provisional</option>
+      <option value="awaiting">⚠ Awaiting verification</option>
+      <option value="approved">✓ Researcher-approved</option>
+      <option value="na">⊘ Not Applicable / Deferred</option>
+    </select>
+  </div>
+  <div class="chk-list" id="trackAChk">
+    <label class="chk-item"><input type="checkbox" data-track="a" data-id="applicable"><span>Empirical research প্রযোজ্য কি না নির্ধারিত হয়েছে</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="a" data-id="purpose"><span>Research purpose ও intended inference পরিষ্কার</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="a" data-id="unit"><span>Unit of analysis ও case selection বিবেচিত</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="a" data-id="evidence"><span>Evidence ও data requirements চিহ্নিত</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="a" data-id="strategy"><span>Strategy ও analytical approach-এর justification তৈরি</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="a" data-id="ethics"><span>Ethical ও feasibility constraints নথিভুক্ত</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="a" data-id="approved"><span>Researcher decision অনুমোদিত অথবা deferred হিসেবে চিহ্নিত</span></label>
+  </div>
+  <div class="chk-summary" id="trackASummary">0 of 7 Track A items complete</div>
+
+  <!-- TRACK B EXIT -->
+  <div class="track-status-banner" style="margin-top:24px">
+    <div>
+      <div class="tsb-label">Track B — Literature Review Configuration</div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:2px">SLR-এর জন্য এই track বাধ্যতামূলক।</div>
+    </div>
+    <select id="trackBStatus">
+      <option value="pending">⏳ Pending decision</option>
+      <option value="configured">⚙ Configured</option>
+      <option value="provisional">◐ Provisional</option>
+      <option value="awaiting">⚠ Awaiting verification</option>
+      <option value="approved">✓ Researcher-approved</option>
+    </select>
+  </div>
+  <div class="chk-list" id="trackBChk">
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="objective"><span>Review objective ও question নির্দিষ্ট</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="approach"><span>Review approach নির্বাচন এবং justification তৈরি</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="facets"><span>Conceptual facets তৈরি</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="terms"><span>Relevant terminology ও synonyms পর্যালোচিত</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="layers"><span>Literature layers topic অনুযায়ী নির্বাচিত</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="scope"><span>Scope ও eligibility criteria draft সম্পন্ন</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="sources"><span>Search sources ও query architecture তৈরি</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="validation"><span>Search validation plan নির্ধারিত</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="screening"><span>Screening, extraction, synthesis plan draft</span></label>
+    <label class="chk-item"><input type="checkbox" data-track="b" data-id="protocol"><span>Protocol ও decision log প্রস্তুত</span></label>
+  </div>
+  <div class="chk-summary" id="trackBSummary">0 of 10 Track B items complete</div>
+
+  <div class="callout callout-success" style="margin-top:16px">
+    <b>✓ Stage 5 Ready for Handoff:</b> এই checklist complete হওয়া মানে Literature Review সম্পন্ন নয়, database search-ও সম্পন্ন নয়। এর অর্থ হলো — পরবর্তী কাজের জন্য একটি <strong>documented configuration</strong> প্রস্তুত।
+  </div>
+</section>
+
+<!-- HANDOFF -->
+<section id="handoff">
+  <div class="handoff">
+    <h3>Handoff → Stage 6 — Literature Mapping</h3>
+    <p>Stage 5-এ আপনি তৈরি করলেন:</p>
+    <ul style="font-size:13.5px;margin:12px 0 16px;padding-left:22px;line-height:1.9;color:rgba(255,255,255,.9)">
+      <li>Approved review objective</li>
+      <li>Review approach with justification</li>
+      <li>Concepts and search facets</li>
+      <li>Literature layers</li>
+      <li>Scope and eligibility criteria</li>
+      <li>Search and screening plan</li>
+      <li>Proposed extraction and synthesis dimensions</li>
+    </ul>
+    <div class="ho-output">
+      <b>Stage 6-এ যা থাকবে — Literature Mapping:</b>
+      <ul style="padding-left:20px;margin:8px 0 0;font-size:13px">
+        <li>Literature clusters</li>
+        <li>Conceptual relationships</li>
+        <li>Theoretical debates</li>
+        <li>Methodological patterns</li>
+        <li>Contextual coverage</li>
+        <li>Evidence limitations</li>
+        <li>Candidate gaps requiring validation</li>
+      </ul>
+    </div>
+    <p style="margin-top:12px"><strong>Sequence-related caution:</strong> Stage 6-এর mapping demonstration-এ যদি প্রকৃত discovered ও screened sources না থাকে, তবে শুধু একটি <strong>provisional mapping framework</strong> দেখানো হবে। Fake sources বা invented findings দিয়ে evidence-confirmed literature map তৈরি করা যাবে না।</p>
+    <a href="06-stage-6-literature-mapping.html" class="btn btn-ghost" style="margin-top:12px">Open Stage 6 — Literature Mapping →</a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Methodological references:</strong> PRISMA 2020 (Page et al., BMJ 2021) · PRISMA-S (Rethlefsen et al., 2021) · JBI Manual for Evidence Synthesis · Grant & Booth (2009) typology of reviews · Arksey & O'Malley (2005) scoping framework · Booth et al. (2016) SPIDER · litsearchr (Grames et al., 2019)</p>
+  <p style="margin-top:12px">© 2026 SLR Master Course · Module 05 of 09 · Stage 5 — Research Design / Review Configuration</p>
+</footer>
+
+</div>
+</main>
+
+<button id="toTop" aria-label="উপরে">↑</button>
+
+<script>
+(function(){
+'use strict';
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+
+const STORAGE = {
+  emp:'m5c_emp', approach:'m5c_approach', facets:'m5c_facets',
+  profile:'m5c_profile', layers:'m5c_layers', scope:'m5c_scope',
+  ec:'m5c_ec', searchArch:'m5c_searcharch', trackA:'m5c_trackA',
+  trackB:'m5c_trackB', trackAStatus:'m5c_trackA_status', trackBStatus:'m5c_trackB_status'
+};
+
+/* ============ THEME ============ */
+const themeBtn = $('#themeToggle');
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.setAttribute('data-theme','dark');
+  themeBtn.textContent = '☀️ Light Mode';
+}
+themeBtn.addEventListener('click', () => {
+  if (document.body.getAttribute('data-theme') === 'dark') {
+    document.body.removeAttribute('data-theme');
+    themeBtn.textContent = '🌙 Dark Mode';
+    localStorage.setItem('theme','light');
+  } else {
+    document.body.setAttribute('data-theme','dark');
+    themeBtn.textContent = '☀️ Light Mode';
+    localStorage.setItem('theme','dark');
+  }
+});
+
+/* ============ MOBILE SIDEBAR ============ */
+const menuBtn = $('#menuBtn'), sidebar = $('#sidebar'), overlay = $('#sbOverlay');
+function toggleSb(){ sidebar.classList.toggle('open'); overlay.classList.toggle('open'); }
+menuBtn.addEventListener('click', toggleSb);
+overlay.addEventListener('click', toggleSb);
+$$('.sb-link').forEach(l => l.addEventListener('click', () => {
+  if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) toggleSb();
+}));
+
+/* ============ PROGRESS + TOP ============ */
+const progressBar = $('#progressbar'), toTop = $('#toTop');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const s = h.scrollTop || document.body.scrollTop;
+  const max = h.scrollHeight - h.clientHeight;
+  progressBar.style.width = (max > 0 ? (s/max)*100 : 0) + '%';
+  if (s > 400) toTop.classList.add('show'); else toTop.classList.remove('show');
+}, {passive:true});
+toTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============ COPY BUTTONS ============ */
+document.addEventListener('click', (e) => {
+  if (e.target.matches('[data-copy]')) {
+    const pre = e.target.closest('.prompt-box').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      const orig = e.target.textContent;
+      e.target.textContent = '✓ কপি হয়েছে';
+      e.target.classList.add('copied');
+      setTimeout(() => { e.target.textContent = orig; e.target.classList.remove('copied'); }, 1600);
+    }).catch(() => {
+      // Fallback
+      const ta = document.createElement('textarea');
+      ta.value = pre.innerText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch(err){}
+      document.body.removeChild(ta);
+    });
+  }
+});
+
+/* ============ EMPIRICAL EXPLORER ============ */
+const empLabels = {
+  applicable:{yes:'হ্যাঁ — empirical inquiry থাকবে',no:'না — literature-only',undecided:'এখনো সিদ্ধান্ত হয়নি'},
+  purpose:{describe:'Describe a phenomenon',explain:'Explain a relationship or process',compare:'Compare cases or contexts',interpret:'Interpret meanings or discourse',evaluate:'Evaluate a programme or institution'},
+  evidence:{documents:'Documents and policy records',interviews:'Interviews and field observations',datasets:'Quantitative datasets',multiple:'Multiple evidence types',undecided:'Undecided'},
+  unit:{institutions:'Institutions / governance arrangements',communities:'Communities / households',individuals:'Individuals / decision-makers',documents:'Documents / discourse',multiple:'Multiple units'}
+};
+
+function loadEmp(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.emp) || '{}'); } catch(e){ return {}; }
+}
+const empState = loadEmp();
+
+function renderEmpState(){
+  // Restore radios
+  $$('.explorer-opt').forEach(opt => {
+    const inp = opt.querySelector('input');
+    const q = opt.closest('.explorer-options').dataset.q;
+    if (empState[q] && empState[q] === inp.value) {
+      inp.checked = true;
+      opt.classList.add('checked');
+    } else {
+      opt.classList.remove('checked');
+    }
+  });
+  // If applicable = no, disable other questions
+  const explorer = $('#empExplorer');
+  const otherQs = $$('.explorer-q', explorer).slice(1);
+  if (empState.applicable === 'no') {
+    otherQs.forEach(q => q.style.opacity = '.4');
+  } else {
+    otherQs.forEach(q => q.style.opacity = '1');
+  }
+  // Show profile
+  const pc = $('#profileCard');
+  if (empState.applicable) {
+    pc.classList.add('show');
+    $('#pcApplicable').textContent = empLabels.applicable[empState.applicable] || '—';
+    $('#pcPurpose').textContent = empState.applicable === 'no' ? '(deferred)' : (empLabels.purpose[empState.purpose] || '—');
+    $('#pcEvidence').textContent = empState.applicable === 'no' ? '(deferred)' : (empLabels.evidence[empState.evidence] || '—');
+    $('#pcUnit').textContent = empState.applicable === 'no' ? '(deferred)' : (empLabels.unit[empState.unit] || '—');
+  } else {
+    pc.classList.remove('show');
+  }
+}
+
+$$('.explorer-opt').forEach(opt => {
+  opt.addEventListener('click', (e) => {
+    e.preventDefault();
+    const inp = opt.querySelector('input');
+    if (inp.checked && opt.classList.contains('checked')) {
+      // deselect
+      inp.checked = false;
+      opt.classList.remove('checked');
+      delete empState[opt.closest('.explorer-options').dataset.q];
+    } else {
+      // uncheck siblings
+      const group = opt.closest('.explorer-options');
+      $$('.explorer-opt', group).forEach(o => {
+        o.classList.remove('checked');
+        o.querySelector('input').checked = false;
+      });
+      inp.checked = true;
+      opt.classList.add('checked');
+      empState[group.dataset.q] = inp.value;
+    }
+    localStorage.setItem(STORAGE.emp, JSON.stringify(empState));
+    renderEmpState();
+  });
+});
+renderEmpState();
+
+/* ============ REVIEW APPROACH ============ */
+const approachState = (() => {
+  try { return JSON.parse(localStorage.getItem(STORAGE.approach) || '{"selected":null,"justification":""}'); }
+  catch(e){ return {selected:null, justification:''}; }
+})();
+
+function renderApproach(){
+  $$('#approachTable tr.selectable').forEach(tr => {
+    tr.classList.toggle('selected', tr.dataset.approach === approachState.selected);
+  });
+  const nameMap = {systematic:'Systematic Review',scoping:'Scoping Review',mapping:'Mapping Review',critical:'Critical Review',integrative:'Integrative Review'};
+  $('#selectedApproach').textContent = approachState.selected ? nameMap[approachState.selected] : '— None selected —';
+  $('#approachJustification').value = approachState.justification || '';
+}
+
+$$('#approachTable tr.selectable').forEach(tr => {
+  tr.addEventListener('click', () => {
+    approachState.selected = tr.dataset.approach;
+    localStorage.setItem(STORAGE.approach, JSON.stringify(approachState));
+    renderApproach();
+  });
+});
+$('#approachJustification').addEventListener('input', (e) => {
+  approachState.justification = e.target.value;
+  localStorage.setItem(STORAGE.approach, JSON.stringify(approachState));
+});
+renderApproach();
+
+/* ============ FACET BUILDER ============ */
+const FACET_DEFAULTS = {
+  actor:['Displacement-affected communities'],
+  concept:['Environmental displacement','Climate mobility'],
+  mechanism:['Local political relationships','Political patronage'],
+  context:['Bangladesh','Coastal Bangladesh'],
+  outcome:['Access to adaptation resources','Adaptation aid allocation']
+};
+const FACET_STATUSES = [
+  {v:'ai', label:'AI-generated', cls:'st-ai'},
+  {v:'researcher', label:'Researcher-proposed', cls:'st-researcher'},
+  {v:'source', label:'Found in inspected source', cls:'st-source'},
+  {v:'validated', label:'Validated in pilot', cls:'st-validated'},
+  {v:'rejected', label:'Rejected / irrelevant', cls:'st-rejected'}
+];
+
+let facetState = (() => {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE.facets) || 'null');
+    if (s && typeof s === 'object') return s;
+  } catch(e){}
+  const init = {};
+  Object.keys(FACET_DEFAULTS).forEach(k => {
+    init[k] = FACET_DEFAULTS[k].map(t => ({text:t, status:'ai'}));
+  });
+  return init;
+})();
+
+function saveFacets(){ localStorage.setItem(STORAGE.facets, JSON.stringify(facetState)); }
+
+function renderFacet(k){
+  const list = $('#facetList-' + k);
+  if (!list) return;
+  list.innerHTML = '';
+  (facetState[k] || []).forEach((term, idx) => {
+    const row = document.createElement('div');
+    row.className = 'facet-term-row';
+    const statusOpts = FACET_STATUSES.map(s =>
+      `<option value="${s.v}" ${s.v===term.status?'selected':''}>${s.label}</option>`
+    ).join('');
+    row.innerHTML = `
+      <input type="text" value="${escapeHtml(term.text)}" data-fk="${k}" data-fi="${idx}" aria-label="Term text">
+      <select data-fk="${k}" data-fi="${idx}" aria-label="Term status">${statusOpts}</select>
+      <button class="remove-btn" data-remove="${k}" data-idx="${idx}" aria-label="Remove term" type="button">×</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderAllFacets(){
+  Object.keys(facetState).forEach(renderFacet);
+}
+renderAllFacets();
+
+// Add
+$$('.facet-add').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.add;
+    facetState[k].push({text:'', status:'researcher'});
+    saveFacets();
+    renderFacet(k);
+    // Focus the new input
+    const rows = $$('#facetList-' + k + ' .facet-term-row');
+    if (rows.length) rows[rows.length-1].querySelector('input').focus();
+  });
+});
+
+// Delegate input/change/remove
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.matches('[data-fk][data-fi]') && t.tagName === 'INPUT') {
+    facetState[t.dataset.fk][+t.dataset.fi].text = t.value;
+    saveFacets();
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('select[data-fk][data-fi]')) {
+    facetState[t.dataset.fk][+t.dataset.fi].status = t.value;
+    saveFacets();
+  }
+});
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t.matches('[data-remove]')) {
+    const k = t.dataset.remove, idx = +t.dataset.idx;
+    facetState[k].splice(idx,1);
+    saveFacets();
+    renderFacet(k);
+  }
+});
+
+// Facet tabs
+$$('.facet-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('.facet-tab').forEach(x => x.classList.remove('active'));
+    tab.classList.add('active');
+    $$('.facet-panel').forEach(p => p.classList.remove('active'));
+    $('#facet-' + tab.dataset.facet).classList.add('active');
+  });
+});
+
+/* ============ LITERATURE LAYERS ============ */
+const LAYERS = [
+  {id:'conceptual', name:'Conceptual', purpose:'মূল ধারণা, সংজ্ঞা ও terminology', suggested:['theoretical','regional','interdisciplinary']},
+  {id:'theoretical', name:'Theoretical', purpose:'Theoretical frameworks ও explanatory perspectives', suggested:['theoretical','interdisciplinary']},
+  {id:'foundational', name:'Foundational / Historical', purpose:'বিষয়ের development ও foundational scholarship', suggested:['theoretical']},
+  {id:'global', name:'Global Empirical', purpose:'আন্তর্জাতিক বা cross-national empirical literature', suggested:['cross-national']},
+  {id:'regional', name:'Regional Empirical', purpose:'South Asian বা regional studies', suggested:['cross-national','regional']},
+  {id:'country', name:'Country-Specific', purpose:'Bangladesh-specific literature', suggested:['regional']},
+  {id:'policy', name:'Policy / Institutional', purpose:'Policy documents, institutional reports', suggested:['regional']},
+  {id:'methodological', name:'Methodological', purpose:'Research design, methods ও measurement', suggested:['theoretical','cross-national','regional','interdisciplinary']},
+  {id:'critical', name:'Critical / Alternative', purpose:'Alternative interpretations ও critical approaches', suggested:['theoretical','interdisciplinary']},
+  {id:'emerging', name:'Emerging / Interdisciplinary', purpose:'নতুন ও cross-disciplinary research', suggested:['interdisciplinary']}
+];
+
+let layerState = (() => {
+  try { return JSON.parse(localStorage.getItem(STORAGE.layers) || 'null') || {selected:{}, profile:null}; }
+  catch(e){ return {selected:{}, profile:null}; }
+})();
+
+function saveLayers(){ localStorage.setItem(STORAGE.layers, JSON.stringify(layerState)); }
+
+function renderLayers(){
+  const grid = $('#layerGrid');
+  grid.innerHTML = '';
+  LAYERS.forEach(L => {
+    const isSel = !!layerState.selected[L.id];
+    const isSuggested = layerState.profile && L.suggested.includes(layerState.profile);
+    const card = document.createElement('div');
+    card.className = 'layer-card' + (isSel ? ' selected' : '') + (isSuggested && !isSel ? ' suggested' : '');
+    const st = layerState.selected[L.id] || {};
+    card.innerHTML = `
+      <label class="lc-head">
+        <input type="checkbox" data-layer="${L.id}" ${isSel?'checked':''}>
+        <div>
+          <div class="lc-name">${L.name} ${isSuggested?'<span class="status-pill st-provisional" style="margin-left:6px">Suggested</span>':''}</div>
+          <p class="lc-purpose">${L.purpose}</p>
+        </div>
+      </label>
+      <div class="lc-body">
+        <label>Rationale</label>
+        <textarea data-layer-text="rationale" data-layer-id="${L.id}" placeholder="কেন এই layer প্রয়োজন?">${escapeHtml(st.rationale||'')}</textarea>
+        <label>Relevant concepts / source types</label>
+        <input type="text" data-layer-text="concepts" data-layer-id="${L.id}" placeholder="e.g., Political ecology; peer-reviewed studies" value="${escapeHtml(st.concepts||'')}">
+        <div class="lc-status">
+          <label><input type="radio" name="layer-${L.id}-status" value="essential" data-layer-status="${L.id}" ${st.status==='essential'?'checked':''}> Essential</label>
+          <label><input type="radio" name="layer-${L.id}-status" value="optional" data-layer-status="${L.id}" ${st.status==='optional'?'checked':''}> Optional</label>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderLayers();
+
+// Topic profile radios
+$$('#topicProfiles input[name=topic-profile]').forEach(r => {
+  if (layerState.profile === r.value) r.closest('.tp-opt').classList.add('checked');
+  r.addEventListener('change', () => {
+    layerState.profile = r.value;
+    $$('#topicProfiles .tp-opt').forEach(o => o.classList.remove('checked'));
+    r.closest('.tp-opt').classList.add('checked');
+    saveLayers();
+    renderLayers();
+  });
+});
+
+// Layer checkbox / status / text
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('[data-layer]')) {
+    const id = t.dataset.layer;
+    if (t.checked) {
+      layerState.selected[id] = layerState.selected[id] || {rationale:'', concepts:'', status:'essential'};
+    } else {
+      delete layerState.selected[id];
+    }
+    saveLayers();
+    renderLayers();
+  }
+  if (t.matches('[data-layer-status]')) {
+    const id = t.dataset.layerStatus;
+    if (layerState.selected[id]) {
+      layerState.selected[id].status = t.value;
+      saveLayers();
+    }
+  }
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.matches('[data-layer-text]')) {
+    const id = t.dataset.layerId;
+    const field = t.dataset.layerText;
+    if (layerState.selected[id]) {
+      layerState.selected[id][field] = t.value;
+      saveLayers();
+    }
+  }
+});
+
+/* ============ SCOPE ============ */
+const scopeState = (() => {
+  try { return JSON.parse(localStorage.getItem(STORAGE.scope) || '{}'); }
+  catch(e){ return {}; }
+})();
+$$('[data-scope]').forEach(inp => {
+  if (scopeState[inp.dataset.scope]) inp.value = scopeState[inp.dataset.scope];
+  inp.addEventListener('input', () => {
+    scopeState[inp.dataset.scope] = inp.value;
+    localStorage.setItem(STORAGE.scope, JSON.stringify(scopeState));
+  });
+});
+
+/* ============ EC MATRIX ============ */
+const ecState = (() => {
+  try { return JSON.parse(localStorage.getItem(STORAGE.ec) || '{}'); }
+  catch(e){ return {}; }
+})();
+$$('[data-ec]').forEach(inp => {
+  const key = inp.dataset.ec;
+  if (ecState[key]) inp.value = ecState[key];
+  inp.addEventListener('input', () => {
+    ecState[key] = inp.value;
+    localStorage.setItem(STORAGE.ec, JSON.stringify(ecState));
+  });
+});
+
+/* ============ SEARCH ARCH ============ */
+const saState = (() => {
+  try { return JSON.parse(localStorage.getItem(STORAGE.searchArch) || '{}'); }
+  catch(e){ return {}; }
+})();
+function updateSaPreview(){
+  const core = $('[data-sa=core]').value.trim();
+  const political = $('[data-sa=political]').value.trim();
+  const resource = $('[data-sa=resource]').value.trim();
+  const context = $('[data-sa=context]').value.trim();
+  const parts = [];
+  if (core) parts.push('(' + core + ')');
+  if (political) parts.push('(' + political + ')');
+  if (resource) parts.push('(' + resource + ')');
+  if (context) parts.push('(' + context + ')');
+  const preview = $('#saPreview');
+  if (parts.length === 0) {
+    preview.textContent = '(Boolean preview will appear here)';
+  } else {
+    preview.textContent = parts.join('\n  AND ') + '\n\n[UNVALIDATED_AI_DRAFT — do not copy into a database without pilot validation]';
+  }
+}
+$$('[data-sa]').forEach(inp => {
+  if (saState[inp.dataset.sa]) inp.value = saState[inp.dataset.sa];
+  inp.addEventListener('input', () => {
+    saState[inp.dataset.sa] = inp.value;
+    localStorage.setItem(STORAGE.searchArch, JSON.stringify(saState));
+    updateSaPreview();
+  });
+});
+updateSaPreview();
+
+/* ============ EXIT CHECKLISTS ============ */
+function loadChecklist(key){
+  try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+  catch(e){ return {}; }
+}
+function saveChecklist(key, state){
+  localStorage.setItem(key, JSON.stringify(state));
+}
+function updateSummary(track){
+  const list = track === 'a' ? $('#trackAChk') : $('#trackBChk');
+  const summary = track === 'a' ? $('#trackASummary') : $('#trackBSummary');
+  const items = $$('input[type=checkbox]', list);
+  const done = items.filter(i => i.checked).length;
+  const status = track === 'a' ? $('#trackAStatus').value : $('#trackBStatus').value;
+  if (status === 'na' && track === 'a') {
+    summary.textContent = '⊘ Track A marked Not Applicable / Deferred';
+    summary.style.background = 'var(--bg-tertiary)';
+    summary.style.color = 'var(--text-secondary)';
+  } else if (done === items.length) {
+    summary.textContent = `✓ All ${items.length} ${track==='a'?'Track A':'Track B'} items complete`;
+    summary.style.background = 'var(--success-soft)';
+    summary.style.color = 'var(--success)';
+  } else {
+    summary.textContent = `${done} of ${items.length} ${track==='a'?'Track A':'Track B'} items complete`;
+    summary.style.background = 'var(--bg-tertiary)';
+    summary.style.color = 'var(--text-secondary)';
+  }
+}
+
+['a','b'].forEach(track => {
+  const list = track === 'a' ? $('#trackAChk') : $('#trackBChk');
+  const storageKey = track === 'a' ? STORAGE.trackA : STORAGE.trackB;
+  const saved = loadChecklist(storageKey);
+  $$('input[type=checkbox]', list).forEach(cb => {
+    if (saved[cb.dataset.id]) {
+      cb.checked = true;
+      cb.closest('.chk-item').classList.add('checked');
+    }
+    cb.addEventListener('change', () => {
+      saved[cb.dataset.id] = cb.checked;
+      saveChecklist(storageKey, saved);
+      cb.closest('.chk-item').classList.toggle('checked', cb.checked);
+      updateSummary(track);
+    });
+  });
+  updateSummary(track);
+});
+
+// Track status selects
+$('#trackAStatus').value = localStorage.getItem(STORAGE.trackAStatus) || 'pending';
+$('#trackBStatus').value = localStorage.getItem(STORAGE.trackBStatus) || 'pending';
+$('#trackAStatus').addEventListener('change', (e) => {
+  localStorage.setItem(STORAGE.trackAStatus, e.target.value);
+  updateSummary('a');
+});
+$('#trackBStatus').addEventListener('change', (e) => {
+  localStorage.setItem(STORAGE.trackBStatus, e.target.value);
+  updateSummary('b');
+});
+updateSummary('a');
+updateSummary('b');
+
+/* ============ SECTION REVEAL (respecting reduced-motion) ============ */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sections = document.querySelectorAll('section');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.08});
+  sections.forEach(s => {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(10px)';
+    s.style.transition = 'opacity .4s ease, transform .4s ease';
+    obs.observe(s);
+  });
+}
+})();
+</script>
+</body>
+</html>

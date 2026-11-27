@@ -1,0 +1,3055 @@
+{
+  "sourceFile": "deepseek_html_20261123_29ccf5_afe26cf9.html",
+  "docTitle": "Stage 5: Research Design & Review Configuration — SLR Master Course",
+  "hero": {
+    "kicker": "Module 05 · Stage 5",
+    "title": "গবেষণা-নকশা ও রিভিউ কনফিগারেশন: Search থেকে Screening পর্যন্ত",
+    "subtitle": "Research Design & Review Configuration: From Search Strategy to Screening Execution",
+    "paragraphs": [
+      "Module 04-এ আপনি একটি candidate problem statement এবং candidate research question অনুমোদন করেছেন। কিন্তু এখনো কোনো search চালানো হয়নি, কোনো protocol lock করা হয়নি। Stage 5-এ এই কাজগুলো সম্পন্ন হবে।",
+      "মূল প্রশ্ন: How do we turn a candidate research question into a searchable, auditable, and reproducible review protocol — before we retrieve a single record?"
+    ],
+    "chips": [
+      "Framework Selection",
+      "Boolean Strings",
+      "Benchmark ≥ 90%",
+      "Protocol Lock",
+      "Kappa ≥ 0.80",
+      "PRISMA 2020"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kicker": "Section 01",
+      "title": "Introduction: Stage 5 in Context",
+      "lede": "Stage 5-এ দুটি স্বতন্ত্র কাজ — কিন্তু SLR-এর জন্য একটি নির্দিষ্ট pathway।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "Research question-এর জন্য উপযুক্ত framework নির্বাচন (PCC, PICO, SPIDER, ইত্যাদি)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Database-specific Boolean search strings তৈরি"
+                  }
+                ],
+                [
+                  {
+                    "text": "Benchmark test চালিয়ে ≥90% recall নিশ্চিত করা"
+                  }
+                ],
+                [
+                  {
+                    "text": "Eligibility criteria (EC1–EC6) লক করা"
+                  }
+                ],
+                [
+                  {
+                    "text": "Protocol lock + OSF বা institutional registration"
+                  }
+                ],
+                [
+                  {
+                    "text": "Actual search চালানো এবং search log সংরক্ষণ"
+                  }
+                ],
+                [
+                  {
+                    "text": "Deduplication + দুই-ধাপ screening"
+                  }
+                ],
+                [
+                  {
+                    "text": "Kappa verification (pilot batch-এ)"
+                  }
+                ],
+                [
+                  {
+                    "text": "PRISMA 2020 flow diagram তৈরি"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Puzzle বা research question পরিবর্তন (Stage 3–4-এ locked)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Thematic synthesis বা gap validation (Stage 6)"
+                  }
+                ],
+                [
+                  {
+                    "text": "Empirical data collection (SLR-এর অংশ নয়)"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Two Parallel Tracks — Empirical vs Review Configuration",
+      "lede": "Stage 5-এ দুটি কাজ আলাদা রাখা জরুরি — এরা একে অপরের বিকল্প নয়।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Track A · Not part of SLR"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Empirical Research Design"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "যদি ভবিষ্যতে field data collect করেন — এখানে plan করবেন। SLR-এর protocol-এর অংশ নয়।"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Interviews / surveys / ethnography"
+              }
+            ],
+            [
+              {
+                "text": "Field access & sampling"
+              }
+            ],
+            [
+              {
+                "text": "Ethics review & consent"
+              }
+            ],
+            [
+              {
+                "text": "Data collection timeline"
+              }
+            ],
+            [
+              {
+                "text": "Analysis strategy (qualitative / quantitative)"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Track B · This module"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Literature Review Configuration"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "SLR-এর জন্য কীভাবে সাহিত্য খুঁজব, বাছব, এবং যাচাই করব — এই মডিউলে যা শিখবেন।"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Framework selection (PCC / PICO / ...)"
+              }
+            ],
+            [
+              {
+                "text": "Boolean strings + benchmark test"
+              }
+            ],
+            [
+              {
+                "text": "Eligibility criteria (EC1–EC6)"
+              }
+            ],
+            [
+              {
+                "text": "Protocol lock + registration"
+              }
+            ],
+            [
+              {
+                "text": "Search execution + screening + PRISMA flow"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি research project-এ দুটোই থাকতে পারে — যেমন আপনি field study করবেন (Track A) এবং একটি literature review করবেন (Track B)। কিন্তু দুটোর methodology আলাদা। এদের গুলিয়ে ফেলা সবচেয়ে সাধারণ ভুল।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03",
+      "title": "Framework Selection",
+      "lede": "আপনার গবেষণা-প্রশ্নের আকৃতির সঙ্গে কাঠামো মিলিয়ে নিন।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "PCC — Population, Concept, Context"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Component",
+                "Meaning",
+                "Example from Stage 4"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Population",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন জনগোষ্ঠী বা group?"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Environmentally displaced households in coastal Bangladesh"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Concept",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন ধারণা বা সম্পর্ক?"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Local political processes; adaptation aid access"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Context",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন geographic বা institutional setting?"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Bangladesh, Union Parishad level, 2010–2026"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Scoping review, সামাজিক বিজ্ঞান, প্রাতিষ্ঠানিক প্রেক্ষাপট, IR / Political Science।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "PICO — Population, Intervention, Comparison, Outcome"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Component",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Population",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন জনগোষ্ঠী?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Intervention",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন নির্দিষ্ট হস্তক্ষেপ বা program?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Comparison",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কীসের সাথে তুলনা — control, baseline, বা alternative?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Outcome",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী পরিমাপযোগ্য ফলাফল?"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "চিকিৎসা, জনস্বাস্থ্য, বা নির্দিষ্ট intervention-এর কার্যকারিতা যাচাই। IR/রাজনীতিতে এই framework কম ব্যবহৃত হয় — কারণ intervention ও outcome পরিমাপ কঠিন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "PEO — Population, Exposure, Outcome"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Component",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Population",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন জনগোষ্ঠী?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Exposure",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন ঝুঁকি, অভিজ্ঞতা বা এক্সপোজার?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Outcome",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী ফলাফল?"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Observational studies, ঝুঁকি বা effect analysis — যেখানে একটি exposure (যেমন displacement) একটি outcome (যেমন political participation) কীভাবে প্রভাবিত করে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "SPIDER — Sample, Phenomenon of Interest, Design, Evaluation, Research type"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Component",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Sample",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কার কাছ থেকে data?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Phenomenon of Interest",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী অভিজ্ঞতা বা ঘটনা?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Design",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী research design (interview, focus group, ...)?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Evaluation",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী outcome বা evaluation?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Research type",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "Qualitative / mixed / quantitative?"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Qualitative বা mixed-methods studies। বিশেষত lived experience, meaning, বা narrative-focused research।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "SPICE — Setting, Perspective, Intervention, Comparison, Evaluation"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Component",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Setting",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী প্রেক্ষাপট?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Perspective",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কার দৃষ্টিকোণ?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Intervention",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী হস্তক্ষেপ বা program?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Comparison",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কীসের সাথে তুলনা?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Evaluation",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী মূল্যায়ন?"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Service ও policy-oriented questions। Public administration, health services, বা social program evaluation-এ উপযুক্ত।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "PICo — Population, Phenomenon of Interest, Context"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Component",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "Population",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কোন জনগোষ্ঠী?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Phenomenon of Interest",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী অভিজ্ঞতা বা ঘটনা?"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "text": "Context",
+                      "bold": true
+                    }
+                  ],
+                  [
+                    {
+                      "text": "কী geographic বা social context?"
+                    }
+                  ]
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Qualitative reviews যেখানে context গুরুত্বপূর্ণ। SPIDER-এর চেয়ে সহজ।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "IR / Political Science-এ সাধারণত"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বা"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "সবচেয়ে উপযুক্ত। আপনার Stage 4 প্রশ্ন যদি \"how has existing scholarship examined X?\" হয়, PCC সবচেয়ে ভালো মেলে।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04",
+      "title": "Search Strategy Foundations",
+      "lede": "Boolean string তৈরি করার আগে যে চারটি ধারণা জানা জরুরি।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Boolean Operators"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "AND",
+                        "bold": true
+                      },
+                      {
+                        "text": " — সব শব্দ থাকতেই হবে (narrow করে)"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "OR",
+                        "bold": true
+                      },
+                      {
+                        "text": " — যেকোনো একটি (broaden করে)"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "NOT",
+                        "bold": true
+                      },
+                      {
+                        "text": " — বাদ দেওয়া (সতর্কভাবে ব্যবহার করুন)"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Example: "
+                    },
+                    {
+                      "text": "patronage AND Bangladesh",
+                      "code": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Truncation & Wildcards"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "*",
+                        "bold": true
+                      },
+                      {
+                        "text": " — একাধিক অক্ষর (migrant* → migrant, migrants, migration)"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "?",
+                        "bold": true
+                      },
+                      {
+                        "text": " — এক অক্ষর (wom?n → woman, women)"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "\"\"",
+                        "bold": true
+                      },
+                      {
+                        "text": " — exact phrase (\"adaptation aid\")"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "বিভিন্ন database-এ syntax ভিন্ন — সবসময় documentation যাচাই করুন।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Block Structure"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "Block P",
+                        "bold": true
+                      },
+                      {
+                        "text": " — Population / target group"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Block C",
+                        "bold": true
+                      },
+                      {
+                        "text": " — Concept / phenomenon"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Block X",
+                        "bold": true
+                      },
+                      {
+                        "text": " — Context / geographic / time"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Synonym গুলো একই block-এ OR দিয়ে যুক্ত, block গুলো AND দিয়ে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Database-Specific Syntax"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "OpenAlex",
+                        "bold": true
+                      },
+                      {
+                        "text": " — search= parameter, quotes for phrase"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Crossref",
+                        "bold": true
+                      },
+                      {
+                        "text": " — query=, query.bibliographic="
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Scopus",
+                        "bold": true
+                      },
+                      {
+                        "text": " — TITLE-ABS-KEY()"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "WoS",
+                        "bold": true
+                      },
+                      {
+                        "text": " — TS=() for topic"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এই strings সব database-এ same syntax-এ কাজ করবে না।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি string তৈরি করে সব database-এ copy-paste করা। প্রতিটি database-এ আলাদা করে syntax যাচাই করুন এবং filter-এ আলাদা করে লিখুন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05",
+      "title": "Boolean String Builder",
+      "lede": "তিনটি block-এ আপনার search string তৈরি করুন।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Block P — Population"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Block C — Concept"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Block X — Context"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Time Filter (optional)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Click \"Preview Full String\" to see your combined string."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "প্রথমে নিচের benchmark test চালান — তারপর protocol-এ লক করুন।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI Prompt — Search Strategy Critique"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Prompt 05 — Boolean String Review"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Copy-Paste Ready"
+            }
+          ]
+        },
+        {
+          "type": "prompt",
+          "lang": "PROMPT",
+          "code": "Act as a systematic review search specialist. Do NOT invent citations or\nclaim that any string will retrieve a specific number of records.\n\nMY RESEARCH QUESTION:\n[INSERT LOCKED QUESTION FROM STAGE 4]\n\nMY FRAMEWORK:\n[PCC / PICO / PEO / SPIDER / SPICE / PICo]\n\nMY DRAFT STRINGS PER DATABASE:\n\nOpenAlex:\n[PASTE]\n\nCrossref:\n[PASTE]\n\nScopus (if institutional access):\n[PASTE]\n\nDOAJ:\n[PASTE]\n\nFor each string, review:\n\n1. Coverage: are the synonyms comprehensive or do obvious alternatives appear to be missing?\n2. Precision: are any terms so broad that they will introduce noise?\n3. Recall risk: are any terms so narrow that relevant papers may be missed?\n4. Syntax: identify database-specific syntax errors that will break the query.\n5. Ambiguity: which terms have different meanings across disciplines or contexts?\n\nAlso:\n\n- Identify the THREE highest-risk failure points across the whole strategy.\n- Suggest a benchmark test design: which specific paper types should be in the\n  5-10 must-have set, and what recall threshold indicates the strategy is ready?\n- Do NOT claim any string is \"complete\" — only identify possible improvements.\n\nConclude with a checklist of what the researcher must verify manually in the\nactual database interface.\n\nRemember: your output is a critique. Every string must be tested in the real\ndatabase before adoption."
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* AI-এর output হবে critique — final string নয়। প্রতিটি পরিবর্তন নিজে database-এ যাচাই করুন।",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06",
+      "title": "Benchmark Test — ≥ 90% Recall Verification",
+      "lede": "পূর্ণাঙ্গ search চালানোর আগে ৫-১০টি পরিচিত \"must-have\" পেপার দিয়ে পরীক্ষা করুন।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "আপনার research question-এর সাথে সরাসরি সম্পর্কিত ৫–১০টি পেপার, যা আপনি ইতিমধ্যে জানেন। আপনার Boolean string এই পেপারগুলো ধরতে পারে কি না তা পরীক্ষা করা। Target: কমপক্ষে ৯০% retrieval।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "আপনার must-have papers-এ টিক দিন (এইগুলো string দিয়ে retrieved হয়েছে)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এই তালিকাটি demonstration — নিজের প্রকৃত must-have papers দিয়ে প্রতিস্থাপন করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 1 — climate mobility in Bangladesh"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 2 — Union Parishad governance"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 3 — adaptation aid distribution"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 4 — patronage and disaster relief"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 5 — land tenure and displacement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 6 — char land politics"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 7 — khas land and power"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Paper 8 — adaptation finance and local politics"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "≥ 90% recall (8/8 বা 7/8):",
+                    "bold": true
+                  },
+                  {
+                    "text": " String প্রস্তুত। Protocol-এ lock করতে পারেন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "70–89% (6–7/8, 5–6/7):",
+                    "bold": true
+                  },
+                  {
+                    "text": " কিছু synonym বা block যোগ করা প্রয়োজন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "< 70%:",
+                    "bold": true
+                  },
+                  {
+                    "text": " String এখনো প্রস্তুত নয় — পুরো strategy পুনর্বিবেচনা করুন।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07",
+      "title": "Eligibility Criteria — Locked EC1–EC6",
+      "lede": "প্রতিটি criterion mutually exclusive, definite, এবং locked হওয়া উচিত।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "যদি EC criteria search শুরুর পরে পরিবর্তন হয়, তবে পুরো PRISMA flow অডিটযোগ্য থাকে না। Research community এই ধরনের পরিবর্তনকে \"outcome-driven selection\" হিসেবে দেখে — যা confirmation bias-এর দরজা।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EC1"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Not about environmental displacement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "পেপারটি যদি displacement-এর সাথে সম্পর্কিত না হয়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Example exclusion: study of urban air pollution without a displacement angle"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EC2"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Not about Bangladesh"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "যদি ভৌগোলিক scope-এর বাইরে হয় (Stage 2-এ locked)।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Example exclusion: study of Philippines coastal governance"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EC3"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Not about local institutions or aid access"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "যদি Stage 4-এর Concept-এর সাথে সম্পর্কিত না হয়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Example exclusion: study of national-level climate policy without local implementation"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EC4"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Not peer-reviewed empirical or theoretical research"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Editorial, opinion piece, blog post, বা conference abstract।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Example exclusion: newspaper op-ed on climate displacement"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EC5"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Outside 2010–2026"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Time filter-এর বাইরে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Example exclusion: 2005 study on rural governance (pre-dates adaptation finance expansion)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EC6"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Full text unavailable"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "PDF বা full text পাওয়া যাচ্ছে না — English/Bengali-তে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Example exclusion: paper whose full text is only behind a publisher paywall with no institutional access"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Critical Rule: MAYBE / UNCERTAIN pathway"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "\"MAYBE / UNCERTAIN\"। দুটো কারণ:"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Terminology mismatch — আঞ্চলিক পেপার ভিন্ন পরিভাষায় থাকতে পারে (\"climate mobility\" vs \"char-land resilience\")"
+                  }
+                ],
+                [
+                  {
+                    "text": "Abstract খালি বা অসম্পূর্ণ — সিদ্ধান্ত নেওয়ার জন্য যথেষ্ট তথ্য নেই"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "MAYBE কখনোই EXCLUDE-এ রূপান্তর করবেন না AI-এর সিদ্ধান্তে। ম্যানুয়ালি পরীক্ষা করুন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08",
+      "title": "Protocol Lock & Registration",
+      "lede": "Actual search চালানোর আগেই সব সিদ্ধান্ত লক করুন।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Stage 4 থেকে exact wording — কোনো পরিবর্তন হবে না।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "PCC / PICO / PEO / SPIDER / SPICE / PICo — recorded."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি database-এর জন্য আলাদা string, verbatim সংরক্ষিত।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "৫-১০টি must-have papers retrieved।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Mutually exclusive, with examples।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Two-stage, Kappa threshold, adjudication process।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Example: v1.0, locked 2026-11-24।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "DOI বা repository URL সংরক্ষিত।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "00_admin/protocol_locked.md।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 of 9 protocol items locked."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "OSF (osf.io):",
+                    "bold": true
+                  },
+                  {
+                    "text": " সব discipline, free, best for IR/social science।"
+                  }
+                ],
+                [
+                  {
+                    "text": "PROSPERO:",
+                    "bold": true
+                  },
+                  {
+                    "text": " মূলত health; IR-এর জন্য কম উপযুক্ত।"
+                  }
+                ],
+                [
+                  {
+                    "text": "INPLASY:",
+                    "bold": true
+                  },
+                  {
+                    "text": " শুধু health sciences।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Institutional repository:",
+                    "bold": true
+                  },
+                  {
+                    "text": " আপনার বিশ্ববিদ্যালয়ের system।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "Search Execution Log",
+      "lede": "প্রতিটি database search-এর সম্পূর্ণ record রাখুন।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "PRISMA 2020-এ required — কোন database, কোন তারিখ, কোন string, কী filters, কী results। এই log ছাড়া পুরো search অডিটযোগ্য নয়।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 4,
+              "runs": [
+                {
+                  "text": "Add Search Log Entry"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Database",
+                "Date",
+                "Records",
+                "Format",
+                "Filters"
+              ],
+              "rows": [
+                [
+                  [
+                    {
+                      "text": "No entries yet. Add your first search."
+                    }
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Search Best Practices"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "✓ করুন"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "প্রতিটি database-এ search চালানোর আগে UTC date লিখে রাখুন"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Export করুন original format-এ (RIS / BibTeX / CSV)"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Raw export অপরিবর্তিত রাখুন "
+                      },
+                      {
+                        "text": "01_raw_searches/",
+                        "code": true
+                      },
+                      {
+                        "text": "-এ"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Database-এর filter applied list screenshot নিন"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Screen log-এ all filters documented করুন"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "✕ করবেন না"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "string পরিবর্তন করে একই database-এ দুবার search চালাবেন না"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Date বা filter মনে রেখে পরে log পূরণ করবেন না"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Raw export-এ manually correction করবেন না"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Duplicate database-এ entry তৈরি করবেন না"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Google Scholar-এ একই search একাধিকবার চালাবেন না"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "Deduplication with R",
+      "lede": "একাধিক database থেকে ডেটা এলে ডুপ্লিকেট অনিবার্য।",
+      "blocks": [
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "Exact DOI match:",
+                    "bold": true
+                  },
+                  {
+                    "text": " একই DOI থাকলে একই paper"
+                  }
+                ],
+                [
+                  {
+                    "text": "Fuzzy title match:",
+                    "bold": true
+                  },
+                  {
+                    "text": " একই title-এ minor variation (typo, capitalization, punctuation)"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "R Code — Basic Deduplication"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# Load combined records (after merging multiple exports)\nlibrary(dplyr)\nlibrary(stringr)\nlibrary(revtools)\n\n# Step 1: Exact DOI deduplication (case-insensitive)\nrecords <- records |>\n  mutate(doi_clean = str_to_lower(str_trim(doi))) |>\n  filter(is.na(doi_clean) | !duplicated(doi_clean))\n\ncat(\"Records after DOI dedup:\", nrow(records), \"\\n\")\n\n# Step 2: Fuzzy title matching\n# revtools uses string distance to find similar titles\nduplicates <- find_duplicates(\n  records,\n  match_variable = \"title\",\n  method = \"string_osa\"\n)\n\n# Review duplicates manually before removing\nprint(duplicates)\n\n# Step 3: Save dedup log for audit trail\nwrite.csv(duplicates,\n          \"02_screening/dedup_review.csv\",\n          row.names = FALSE)"
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "অন্তত ২০টি suspected duplicate pair হাতে যাচাই করুন। ভুল করে ভিন্ন paper merge করলে সেটি চিরতরে হারিয়ে যাবে।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Deduplication Log Template"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Step",
+            "Records In",
+            "Records Out",
+            "Reason"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Combined raw"
+                }
+              ],
+              [
+                {
+                  "text": "—"
+                }
+              ],
+              [
+                {
+                  "text": "1,247"
+                }
+              ],
+              [
+                {
+                  "text": "Merged from 4 databases"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "DOI dedup"
+                }
+              ],
+              [
+                {
+                  "text": "1,247"
+                }
+              ],
+              [
+                {
+                  "text": "892"
+                }
+              ],
+              [
+                {
+                  "text": "Exact DOI match (−355)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Fuzzy title"
+                }
+              ],
+              [
+                {
+                  "text": "892"
+                }
+              ],
+              [
+                {
+                  "text": "834"
+                }
+              ],
+              [
+                {
+                  "text": "Similar titles (−58)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Manual check"
+                }
+              ],
+              [
+                {
+                  "text": "834"
+                }
+              ],
+              [
+                {
+                  "text": "832"
+                }
+              ],
+              [
+                {
+                  "text": "2 false positives corrected (−2)"
+                }
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "Screening Workflow & Kappa",
+      "lede": "দুই-ধাপ screening, Kappa verification, এবং AI-assisted screening-এর জন্য নিয়ম।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "দুই রিভিউয়ার (বা রিভিউয়ার + AI) একই ৫০-১০০টি record-এ স্বাধীনভাবে সিদ্ধান্ত নিন। Kappa calculate করুন। Target: ≥ 0.80।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "সব record-এ INCLUDE / EXCLUDE / MAYBE সিদ্ধান্ত। EXCLUDE হলে EC code লিখুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "INCLUDE + MAYBE সব paper-এর full text সংগ্রহ করুন। যেগুলো পাওয়া যাবে না, সেগুলো \"Full text unavailable\" হিসেবে চিহ্নিত করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "প্রতিটি full text পড়ুন। Final INCLUDE / EXCLUDE। Final EXCLUDE হলে EC code লিখুন এবং page-level citation সংরক্ষণ করুন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "দুই রিভিউয়ার disagree করলে তৃতীয় রিভিউয়ার সিদ্ধান্ত নিন। Record disagreement এবং resolution।"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Kappa Calculator"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Pilot batch-এর 2×2 confusion matrix-এ সংখ্যা দিন। Kappa calculate হবে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reviewer B: INCLUDE"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reviewer B: EXCLUDE"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reviewer A: INCLUDE"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Reviewer A: EXCLUDE"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "≥ 0.80:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Strong agreement — proceed with full screening."
+                  }
+                ],
+                [
+                  {
+                    "text": "0.60–0.79:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Moderate — EC code definitions আরও স্পষ্ট করুন, পুনরায় pilot করুন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "< 0.60:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Weak — কোডের সংজ্ঞায় গুরুতর সমস্যা। পুনরায় design করুন।"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "AI-Assisted Screening Rules"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "red",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "Zero-Autonomous-Override:",
+                    "bold": true
+                  },
+                  {
+                    "text": " AI-এর প্রতিটি EXCLUDE প্রস্তাব ১০০% ম্যানুয়ালি যাচাই করতে হবে।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Terminology Mismatch = MAYBE, not EXCLUDE:",
+                    "bold": true
+                  },
+                  {
+                    "text": " আঞ্চলিক পেপার ভিন্ন পরিভাষায় থাকলে AI সেটি চিনতে নাও পারে।"
+                  }
+                ],
+                [
+                  {
+                    "text": "MAYBE-তে পৌঁছাতে না পারলে:",
+                    "bold": true
+                  },
+                  {
+                    "text": " AI-এর \"EXCLUDE\" সিদ্ধান্ত অবশ্যই re-check করুন — কখনো accept করবেন না।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kicker": "Section 12",
+      "title": "PRISMA 2020 Flow Calculator",
+      "lede": "আপনার log থেকে সংখ্যা দিন — flow diagram তৈরি হবে।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Records identified"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Duplicates removed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Excluded (title/abstract)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Full texts assessed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Excluded (full text, with reasons)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Studies included in review"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Records identified"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "1,247"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Duplicates removed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "413"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Records screened"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "834"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Excluded at title/abstract"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "650"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Full texts assessed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "184"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Excluded at full text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "142"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Studies included"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "42"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "⚠️ Numbers don't reconcile: Screened − Excluded ≠ Assessed, or Assessed − Excluded ≠ Included. Check your log."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "teal",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Original review:",
+                    "bold": true
+                  },
+                  {
+                    "text": " নতুন review — এই template ব্যবহার করুন।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Updated review:",
+                    "bold": true
+                  },
+                  {
+                    "text": " পূর্বের review আপডেট করলে আলাদা template।"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kicker": "Section 13",
+      "title": "Continuous Bangladesh Worked Example",
+      "lede": "Module 04-এ যেখানে শেষ হয়েছে, সেখান থেকে Stage 5 সম্পূর্ণ।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Module 04 Output:",
+                  "bold": true
+                },
+                {
+                  "text": " \"How do existing studies examine the relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh?\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Framework Selection"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Chosen: PCC",
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "Population:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Environmentally displaced households"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Concept:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Local political processes; adaptation resource access"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Context:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Bangladesh, Union Parishad level, 2010–2026"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Benchmark Test Result"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "8 of 8 must-have papers retrieved = 100% recall",
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "✓ String প্রস্তুত। Protocol-এ lock করা যাবে।"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "EC Codes"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "EC1:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Not about environmental displacement"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "EC2:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Not about Bangladesh"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "EC3:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Not about local institutions or aid access"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "EC4:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Not peer-reviewed empirical or theoretical research"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "EC5:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Outside 2010–2026"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "EC6:",
+                        "bold": true
+                      },
+                      {
+                        "text": " Full text unavailable"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Pilot Kappa"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Kappa = 0.82",
+                      "bold": true
+                    },
+                    {
+                      "text": " (80 records, 2 reviewers)"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "✓ ≥ 0.80 — full screening proceed করা যাবে।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Search Execution Log (Illustrative)"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Database",
+            "Date",
+            "Records",
+            "Format"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "OpenAlex API"
+                }
+              ],
+              [
+                {
+                  "text": "2026-11-24"
+                }
+              ],
+              [
+                {
+                  "text": "487"
+                }
+              ],
+              [
+                {
+                  "text": "JSON"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Crossref API"
+                }
+              ],
+              [
+                {
+                  "text": "2026-11-24"
+                }
+              ],
+              [
+                {
+                  "text": "312"
+                }
+              ],
+              [
+                {
+                  "text": "JSON"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "DOAJ"
+                }
+              ],
+              [
+                {
+                  "text": "2026-11-24"
+                }
+              ],
+              [
+                {
+                  "text": "168"
+                }
+              ],
+              [
+                {
+                  "text": "CSV"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Scopus (institutional)"
+                }
+              ],
+              [
+                {
+                  "text": "2026-11-24"
+                }
+              ],
+              [
+                {
+                  "text": "280"
+                }
+              ],
+              [
+                {
+                  "text": "RIS"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Total before dedup"
+                }
+              ],
+              [],
+              [
+                {
+                  "text": "1,247"
+                }
+              ],
+              []
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "PRISMA 2020 Flow (Illustrative)"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "amber",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "1,247 records identified (4 databases)"
+                  }
+                ],
+                [
+                  {
+                    "text": "−413 duplicates removed"
+                  }
+                ],
+                [
+                  {
+                    "text": "= 834 unique records screened"
+                  }
+                ],
+                [
+                  {
+                    "text": "−650 excluded at title/abstract"
+                  }
+                ],
+                [
+                  {
+                    "text": "= 184 full texts assessed"
+                  }
+                ],
+                [
+                  {
+                    "text": "−142 excluded at full text (see EC breakdown)"
+                  }
+                ],
+                [
+                  {
+                    "text": "= "
+                  },
+                  {
+                    "text": "42 studies included in final synthesis",
+                    "bold": true
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "kicker": "Exit Criteria & Handoff",
+      "title": "Stage 5 Completion Checklist",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Framework selected and documented (PCC/PICO/...)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Boolean strings per database constructed"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Benchmark test ≥ 90% recall achieved"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "EC1–EC6 locked with definitions and examples"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Protocol version + date + OSF/institutional registration"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Search log filled for every database"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Raw exports archived in 01_raw_searches/"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Deduplication done + manual check of ≥20 pairs"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Pilot screening done + Kappa ≥ 0.80"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Full screening complete + adjudication for disagreements"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "PRISMA flow numbers reconcile"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Screening log CSV saved in 02_screening/"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Outputs Produced by Stage 5"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Files in "
+                    },
+                    {
+                      "text": "00_admin/",
+                      "code": true
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "protocol_locked_v1.0.md",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "search_log.csv",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "osf_registration.txt",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "benchmark_test_results.md",
+                        "code": true
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 4,
+                  "runs": [
+                    {
+                      "text": "Files in "
+                    },
+                    {
+                      "text": "02_screening/",
+                      "code": true
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "deduplicated_master.csv",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "dedup_review.csv",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "screening_pilot.csv",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "screening_final.csv",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "kappa_results.md",
+                        "code": true
+                      }
+                    ],
+                    [
+                      {
+                        "text": "prisma_flow.csv",
+                        "code": true
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

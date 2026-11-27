@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R Research Laboratory — SLR Master Course · Module 07</title>
+<meta name="description" content="Module 07: R Research Laboratory — import, clean, deduplicate, analyse, visualise and report bibliographic data reproducibly with R, renv, Git and Quarto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#FAF6ED; --bg-secondary:#FFFDF8; --bg-tertiary:#F4EFE4;
+  --text-primary:#163B35; --text-secondary:#5F6B76;
+  --accent-primary:#2E7D76; --accent-primary-soft:#DDECE5; --accent-primary-mid:#4A8B82;
+  --forest:#163B35; --forest-mid:#2B5F56;
+  --accent-secondary:#C68A2E; --accent-secondary-soft:#FBF1DE;
+  --border-default:#E5DDCD;
+  --danger:#A33B2C; --danger-soft:#F8E9E6;
+  --success:#3F7A5C; --success-soft:#E6F1E9;
+  --purple:#6B4E8C; --purple-soft:#EFE8F5;
+  --radius-card:14px; --radius-button:10px;
+  --shadow-resting:0 1px 2px rgba(22,59,53,.05),0 8px 20px rgba(22,59,53,.04);
+  --shadow-hover:0 4px 12px rgba(22,59,53,.08),0 16px 32px rgba(22,59,53,.06);
+  --sidebar-w:280px; --content-max:1160px;
+  --font-bn:'Hind Siliguri',sans-serif; --font-en:'Lora',serif;
+  --font-ui:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --hero-gradient:linear-gradient(135deg,#163B35 0%,#2B5F56 100%);
+  --navy-panel:#163B35;
+  --code-bg:#0d1a2b; --code-fg:#d7e3ec; --code-border:#14314b; --code-cmt:#7fa3bd;
+}
+[data-theme="dark"]{
+  --bg-primary:#0D1714; --bg-secondary:#131E1A; --bg-tertiary:#1A2723;
+  --text-primary:#E2E8E6; --text-secondary:#94A3B8;
+  --accent-primary:#4ECDC4; --accent-primary-soft:rgba(78,205,196,.12); --accent-primary-mid:#6EE7DE;
+  --forest:#E2E8E6; --forest-mid:#4ECDC4;
+  --accent-secondary:#FFB703; --accent-secondary-soft:rgba(255,183,3,.12);
+  --border-default:#2B3A35;
+  --danger:#E63946; --danger-soft:rgba(230,57,70,.12);
+  --success:#52B788; --success-soft:rgba(82,183,136,.12);
+  --purple:#B29BE0; --purple-soft:rgba(178,155,224,.14);
+  --shadow-resting:0 4px 24px -8px rgba(0,0,0,.5);
+  --shadow-hover:0 15px 35px -5px rgba(0,0,0,.7);
+  --hero-gradient:linear-gradient(135deg,#05100D 0%,#163B35 100%);
+  --navy-panel:#05100D;
+  --code-bg:#050a14; --code-fg:#d7e3ec; --code-border:#0e2239; --code-cmt:#6b8ba3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-bn);background:var(--bg-primary);color:var(--text-primary);line-height:1.8;transition:background-color .3s,color .3s;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{color:var(--text-primary);font-weight:600;line-height:1.4;margin-bottom:.5em}
+p{margin-bottom:1em}
+a{color:var(--accent-primary-mid);text-decoration:none;transition:color .2s}
+a:hover{text-decoration:underline}
+.skip-link{position:absolute;top:-100px;left:0;background:var(--accent-primary);color:#fff;padding:10px;z-index:9999}
+.skip-link:focus{top:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-ui);font-size:14px;font-weight:600;padding:9px 18px;border-radius:var(--radius-button);border:1px solid transparent;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 4px 12px rgba(46,125,118,.25)}
+.btn-primary:hover{background:#256b65;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn-outline{background:transparent;color:var(--accent-primary);border-color:var(--border-default)}
+.btn-outline:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary)}
+.btn-sm{padding:6px 14px;font-size:13px;border-radius:8px}
+
+#progressbar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--accent-primary);z-index:1000;transition:width .1s}
+#mobilebar{display:none;position:fixed;top:0;left:0;right:0;height:58px;background:var(--navy-panel);color:#fff;align-items:center;padding:0 16px;z-index:900}
+#mobilebar .menu-btn{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;width:36px;height:36px;font-size:18px;cursor:pointer}
+#mobilebar .mb-title{font-family:var(--font-ui);font-size:14px;font-weight:600;margin-left:12px}
+#sbOverlay{display:none;position:fixed;inset:0;background:rgba(22,59,53,.6);z-index:850}
+#sbOverlay.open{display:block}
+
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:var(--navy-panel);color:#dfe7ee;overflow-y:auto;z-index:800;padding:24px 16px;transition:transform .3s ease}
+.sb-brand{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:20px}
+.sb-mark{width:36px;height:36px;background:var(--accent-primary);border-radius:8px;display:grid;place-items:center;font-family:var(--font-en);font-weight:700;color:#fff;font-size:12px}
+.sb-brand-txt{font-family:var(--font-ui);font-size:14px;font-weight:600;color:#fff;line-height:1.3}
+.sb-brand-txt span{display:block;font-size:11px;color:#9fb3c4;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.sb-label{font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:.1em;color:#7f97ab;margin:20px 8px 8px;text-transform:uppercase}
+.sb-link{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;color:#cfdce6;font-family:var(--font-ui);font-size:13px;font-weight:500;transition:all .2s;text-decoration:none;margin-bottom:2px}
+.sb-link:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.sb-link.active{background:rgba(46,125,118,.35);color:#fff;border-left:3px solid var(--accent-secondary)}
+.sb-link .n{width:22px;height:22px;display:grid;place-items:center;background:rgba(255,255,255,.1);border-radius:4px;font-family:var(--font-mono);font-size:11px;font-weight:700;color:#9fc4c0}
+.sb-link.active .n{background:var(--accent-primary);color:#fff}
+.sb-link.sub{padding-left:22px;font-size:12.5px}
+.sb-link.sub .n{background:transparent;font-size:10px;color:#7f97ab}
+.sb-path-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent-secondary);margin-left:auto;flex:0 0 auto;opacity:0;transition:opacity .2s}
+.sb-link.in-path .sb-path-dot{opacity:1}
+
+main{margin-left:var(--sidebar-w);min-height:100vh}
+.wrap{max-width:var(--content-max);margin:0 auto;padding:40px 32px 100px}
+section{margin-bottom:56px;scroll-margin-top:80px}
+.sec-head{margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--border-default)}
+.sec-kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-primary-mid);margin-bottom:6px;display:block}
+.sec-head h2{font-size:24px;margin:0 0 6px}
+.sec-head .lede{color:var(--text-secondary);font-size:15px;margin:0;max-width:70ch}
+.sec-path-badges{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.path-badge{font-family:var(--font-ui);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;background:var(--bg-tertiary);color:var(--text-secondary);border:1px solid var(--border-default)}
+.path-badge.active{background:var(--accent-secondary-soft);color:var(--accent-secondary);border-color:var(--accent-secondary)}
+.card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:22px;box-shadow:var(--shadow-resting);transition:box-shadow .3s}
+.card:hover{box-shadow:var(--shadow-hover)}
+
+.hero{background:var(--hero-gradient);border-radius:20px;padding:44px 40px;color:#eaf1f6;position:relative;overflow:hidden;box-shadow:0 20px 40px -10px rgba(22,59,53,.4);margin-bottom:32px}
+.hero::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(46,125,118,.2) 0%,transparent 60%);pointer-events:none}
+.hero .kicker{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-secondary);margin-bottom:12px;position:relative;z-index:1}
+.hero h1{font-size:clamp(24px,3.5vw,34px);color:#fff;margin-bottom:8px;line-height:1.35;position:relative;z-index:1}
+.hero .en{font-family:var(--font-en);font-style:italic;font-size:16px;color:#a9c1d2;margin-bottom:18px;position:relative;z-index:1}
+.hero p{color:#c9d8e4;font-size:15px;max-width:70ch;margin-bottom:14px;position:relative;z-index:1}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px;position:relative;z-index:1}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.chip{font-family:var(--font-ui);font-size:12px;font-weight:500;padding:5px 12px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#dce8f0}
+
+.path-selector{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:20px 22px;margin-bottom:32px;position:sticky;top:16px;z-index:100;box-shadow:var(--shadow-resting)}
+.path-selector h3{font-size:14px;margin-bottom:12px}
+.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:800px){.path-grid{grid-template-columns:1fr}}
+.path-card{background:var(--bg-tertiary);border:2px solid transparent;border-radius:10px;padding:14px;cursor:pointer;transition:all .15s;font-family:var(--font-bn);text-align:left}
+.path-card:hover{border-color:var(--accent-primary-mid)}
+.path-card.active{border-color:var(--accent-primary);background:var(--accent-primary-soft)}
+.path-card .pc-name{font-family:var(--font-ui);font-size:13px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.path-card .pc-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-secondary);background:var(--accent-secondary-soft);padding:2px 6px;border-radius:3px}
+.path-card .pc-desc{font-size:11.5px;color:var(--text-secondary);line-height:1.5}
+.path-card.active .pc-desc{color:var(--accent-primary)}
+section.dimmed{opacity:.4;transition:opacity .3s}
+section.dimmed:hover{opacity:.85}
+
+.callout{padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;margin:16px 0;line-height:1.7}
+.callout-info{background:var(--accent-primary-soft);border-left:4px solid var(--accent-primary)}
+.callout-info b{color:var(--accent-primary)}
+.callout-warn{background:var(--danger-soft);border-left:4px solid var(--danger)}
+.callout-warn b{color:var(--danger)}
+.callout-success{background:var(--success-soft);border-left:4px solid var(--success)}
+.callout-success b{color:var(--success)}
+.callout-amber{background:var(--accent-secondary-soft);border-left:4px solid var(--accent-secondary)}
+.callout-amber b{color:var(--accent-secondary)}
+.callout-purple{background:var(--purple-soft);border-left:4px solid var(--purple)}
+.callout-purple b{color:var(--purple)}
+
+.status-pill{display:inline-block;font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.st-ai{background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.st-researcher{background:var(--accent-primary-soft);color:var(--accent-primary)}
+.st-source{background:var(--success-soft);color:var(--success)}
+.st-sim{background:var(--purple-soft);color:var(--purple)}
+
+.data-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0}
+.data-table th{background:var(--bg-tertiary);padding:9px 12px;text-align:left;font-family:var(--font-ui);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);border-bottom:1px solid var(--border-default)}
+.data-table td{padding:9px 12px;border-bottom:1px solid var(--border-default);vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table code{font-family:var(--font-mono);font-size:11.5px;background:var(--bg-tertiary);padding:1px 5px;border-radius:3px;color:var(--accent-primary)}
+
+.r-block{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:0;margin:16px 0;overflow:hidden}
+.r-block .rb-head{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-tertiary);border-bottom:1px solid var(--border-default);flex-wrap:wrap}
+.r-block .rb-head .rb-tag{font-family:var(--font-ui);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:3px;background:var(--accent-secondary-soft);color:var(--accent-secondary)}
+.r-block .rb-head .rb-label{font-size:12.5px;font-weight:600;color:var(--text-primary);flex:1;min-width:120px}
+.r-block .rb-head .rb-tools{display:flex;gap:4px;flex-wrap:wrap}
+.r-block .rb-head button{background:transparent;border:1px solid var(--border-default);color:var(--text-secondary);border-radius:4px;padding:3px 8px;font-family:var(--font-ui);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.r-block .rb-head button:hover{background:var(--accent-primary-soft);border-color:var(--accent-primary-mid);color:var(--accent-primary)}
+.r-block .rb-head button.copied{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.r-block .rb-body{position:relative}
+.r-block pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);padding:16px 18px;font-family:var(--font-mono);font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre;border:1px solid var(--code-border);border-top:none;border-bottom:none}
+.r-block .rb-body.editable pre.code{display:none}
+.r-block .rb-body .code-editor{display:none;width:100%;padding:16px 18px;background:var(--code-bg);color:var(--code-fg);font-family:var(--font-mono);font-size:12.5px;line-height:1.65;border:1px solid var(--code-border);border-top:none;border-bottom:none;resize:vertical;min-height:180px}
+.r-block .rb-body.editable .code-editor{display:block}
+.r-block .rb-explain{padding:14px 18px;background:var(--bg-tertiary);border-top:1px solid var(--border-default);font-size:13px;display:none}
+.r-block .rb-explain.show{display:block;animation:fadeIn .2s}
+.r-block .rb-explain h5{font-size:12px;font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-primary);margin-bottom:6px}
+.r-block .rb-explain p{font-size:12.5px;margin-bottom:6px;color:var(--text-secondary)}
+.r-block .rb-explain ul{font-size:12.5px;padding-left:20px;line-height:1.7;color:var(--text-secondary);margin:0 0 6px}
+.r-block .rb-explain code{font-family:var(--font-mono);font-size:11.5px;background:var(--bg-secondary);padding:1px 5px;border-radius:3px;color:var(--accent-primary)}
+.r-block .rb-explain .expected{background:var(--bg-secondary);border:1px dashed var(--border-default);border-radius:5px;padding:8px 12px;font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);margin-top:6px;white-space:pre-wrap}
+pre.code .cmt{color:var(--code-cmt);font-style:italic}
+pre.code .fn{color:#e6c07b}
+pre.code .str{color:#a8d4a0}
+pre.code .num{color:#f0a3a3}
+pre.code .kw{color:#c3aed6}
+
+.tree{background:var(--code-bg);border-radius:10px;padding:16px 18px;font-family:var(--font-mono);font-size:12.5px;line-height:1.9;color:var(--code-fg);border:1px solid var(--code-border);overflow-x:auto}
+.tree .t-dir{cursor:pointer;user-select:none;color:#8fd6cf}
+.tree .t-dir:hover{text-decoration:underline}
+.tree .t-dir::before{content:"▸ ";display:inline-block;width:14px;transition:transform .15s}
+.tree .t-dir.open::before{transform:rotate(90deg)}
+.tree .t-children{display:none;margin-left:20px}
+.tree .t-children.open{display:block}
+.tree .t-file{color:#c9d8e4}
+.tree .t-file .t-badge{display:inline-block;font-family:var(--font-ui);font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:6px}
+.tree .t-badge.b-raw{background:rgba(240,163,163,.2);color:#f0a3a3}
+.tree .t-badge.b-processed{background:rgba(143,214,207,.2);color:#8fd6cf}
+.tree .t-badge.b-script{background:rgba(230,192,123,.2);color:#e6c07b}
+.tree .t-badge.b-output{background:rgba(168,212,160,.2);color:#a8d4a0}
+.tree .t-comment{color:var(--code-cmt);font-style:italic}
+
+.dup-row{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.dup-row .dr-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.dup-row .dr-head b{font-family:var(--font-mono);font-size:11.5px;color:var(--accent-primary)}
+.dup-row .dr-head .dr-evidence{font-size:12px;color:var(--text-secondary);flex:1;min-width:140px}
+.dup-row .dr-actions{display:flex;gap:4px;flex-wrap:wrap}
+.dup-row .dr-actions button{font-family:var(--font-ui);font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px;border:1px solid var(--border-default);background:var(--bg-tertiary);color:var(--text-secondary);cursor:pointer;transition:all .15s}
+.dup-row .dr-actions button:hover{border-color:var(--accent-primary-mid)}
+.dup-row .dr-actions button[data-decision="duplicate"].active{background:var(--danger);color:#fff;border-color:var(--danger)}
+.dup-row .dr-actions button[data-decision="not-duplicate"].active{background:var(--success);color:#fff;border-color:var(--success)}
+.dup-row .dr-actions button[data-decision="manual"].active{background:var(--accent-secondary);color:#fff;border-color:var(--accent-secondary)}
+.dup-summary{background:var(--bg-tertiary);padding:12px 16px;border-radius:8px;font-family:var(--font-ui);font-size:13px;margin-top:10px}
+
+.capstone-list{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.capstone-step{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;cursor:pointer;transition:all .15s}
+.capstone-step:hover{border-color:var(--accent-primary-mid)}
+.capstone-step.checked{background:var(--success-soft);border-color:var(--success)}
+.capstone-step input{width:17px;height:17px;margin-top:3px;accent-color:var(--accent-primary);cursor:pointer;flex:0 0 auto}
+.capstone-step .cs-num{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent-secondary);flex:0 0 24px}
+.capstone-step .cs-content{flex:1}
+.capstone-step .cs-content b{display:block;font-size:13.5px;margin-bottom:2px}
+.capstone-step .cs-content span{font-size:12px;color:var(--text-secondary)}
+.capstone-step.checked .cs-content b{color:var(--success)}
+.capstone-progress{padding:12px 16px;border-radius:8px;background:var(--bg-tertiary);font-family:var(--font-ui);font-size:13px;text-align:center;margin-top:10px}
+
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(max-width:700px){.skills-grid{grid-template-columns:1fr}}
+.skill-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:6px;cursor:pointer;font-size:12.5px;transition:all .15s}
+.skill-item:hover{border-color:var(--accent-primary-mid)}
+.skill-item.checked{background:var(--success-soft);border-color:var(--success)}
+.skill-item input{width:15px;height:15px;margin-top:3px;accent-color:var(--accent-primary);cursor:pointer;flex:0 0 auto}
+.skill-item.checked span{color:var(--success)}
+.skills-progress{background:var(--bg-tertiary);padding:14px 18px;border-radius:10px;margin:14px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.skills-progress .sp-num{font-family:var(--font-mono);font-size:26px;font-weight:700;color:var(--accent-primary)}
+.skills-progress .sp-label{flex:1;font-family:var(--font-ui);font-size:12.5px;color:var(--text-secondary);min-width:160px}
+.skills-progress .sp-bar{flex:1;height:8px;background:rgba(22,59,53,.1);border-radius:4px;overflow:hidden;min-width:120px}
+.skills-progress .sp-fill{height:100%;background:var(--accent-primary);border-radius:4px;transition:width .4s ease;width:0%}
+.skills-progress.complete{background:var(--success-soft)}
+.skills-progress.complete .sp-num{color:var(--success)}
+
+.error-card{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.error-card .ec-head{padding:12px 16px;background:var(--bg-tertiary);cursor:pointer;display:flex;align-items:center;gap:10px}
+.error-card .ec-head .ec-icon{font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--danger)}
+.error-card .ec-head b{flex:1;font-size:13px}
+.error-card .ec-head .ec-toggle{font-size:12px;color:var(--text-secondary)}
+.error-card .ec-body{display:none;padding:14px 16px;font-size:13px}
+.error-card.open .ec-body{display:block}
+.error-card .ec-body h5{font-family:var(--font-ui);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--danger);margin:8px 0 4px}
+.error-card .ec-body h5:first-child{margin-top:0}
+.error-card .ec-body p,.error-card .ec-body ul{font-size:12.5px;color:var(--text-secondary);margin-bottom:6px}
+.error-card .ec-body ul{padding-left:20px;line-height:1.7}
+.error-card .ec-body code{font-family:var(--font-mono);font-size:11.5px;background:var(--bg-tertiary);padding:1px 5px;border-radius:3px;color:var(--accent-primary)}
+
+.prompt-lab{background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:var(--radius-card);padding:20px;margin:16px 0}
+.prompt-lab .pl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.prompt-lab .pl-title{font-family:var(--font-ui);font-size:14px;font-weight:700}
+.prompt-lab .pl-badge{font-family:var(--font-ui);font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:4px;background:var(--accent-secondary-soft);color:var(--accent-secondary);text-transform:uppercase;letter-spacing:.05em}
+.prompt-box{position:relative}
+.prompt-box .copy-btn{position:absolute;top:10px;right:10px;background:var(--bg-secondary);border:1px solid var(--accent-primary-mid);color:var(--accent-primary);border-radius:6px;font-family:var(--font-ui);font-size:11.5px;font-weight:600;padding:4px 10px;cursor:pointer;z-index:2}
+.prompt-box .copy-btn:hover{background:var(--accent-primary-soft)}
+.prompt-box .copy-btn.copied{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+pre.prompt{margin:0;background:var(--accent-primary-soft);border:1px solid var(--accent-primary-mid);border-left:4px solid var(--accent-primary);border-radius:8px;padding:16px 18px;font-family:var(--font-mono);font-size:12px;line-height:1.7;color:var(--text-primary);white-space:pre-wrap;word-break:break-word;max-height:480px;overflow:auto}
+[data-theme="dark"] pre.prompt{background:var(--bg-tertiary)}
+
+.step-flow{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.step-flow-item{display:flex;gap:12px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border-default);border-radius:8px;align-items:flex-start}
+.step-flow-item .sf-num{flex:0 0 28px;height:28px;background:var(--accent-primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:12px}
+.step-flow-item .sf-content{flex:1;font-size:13px}
+.step-flow-item .sf-content b{display:block;margin-bottom:2px}
+
+.handoff{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--forest-mid) 100%);color:#fff;border-radius:var(--radius-card);padding:32px;margin:40px 0}
+.handoff h3{color:#fff;font-size:20px;margin-bottom:8px}
+.handoff p{color:rgba(255,255,255,.9);font-size:14px;max-width:70ch}
+.handoff .ho-output{background:rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:13.5px}
+.handoff .ho-output b{color:#fff}
+.handoff a{color:#fff}
+
+footer{border-top:1px solid var(--border-default);padding-top:24px;margin-top:40px;font-size:13px;color:var(--text-secondary)}
+#toTop{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--accent-primary);color:#fff;border:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transition:all .2s;z-index:700;box-shadow:var(--shadow-hover);font-size:18px}
+#toTop.show{opacity:1;visibility:visible}
+.theme-toggle{background:transparent;border:1px solid rgba(255,255,255,.2);color:#dfe7ee;border-radius:6px;padding:6px 10px;font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:24px;width:100%;justify-content:center;transition:all .2s}
+.theme-toggle:hover{background:rgba(255,255,255,.1)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1024px){
+  #sidebar{transform:translateX(-100%);width:288px}
+  #sidebar.open{transform:translateX(0)}
+  #mobilebar{display:flex}
+  main{margin-left:0;padding-top:58px}
+  .wrap{padding:24px 20px 80px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .path-selector{position:static}
+}
+@media(max-width:640px){
+  .g2,.g3{grid-template-columns:1fr}
+  .hero{padding:32px 20px}
+  .hero h1{font-size:24px}
+  .path-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progressbar"></div>
+
+<div id="mobilebar">
+  <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+  <div class="mb-title">R Laboratory · Module 07</div>
+</div>
+<div id="sbOverlay"></div>
+
+<nav id="sidebar" aria-label="Primary">
+  <div class="sb-brand">
+    <div class="sb-mark">SLR</div>
+    <div class="sb-brand-txt">Master Course<span>Module 07 · R Lab</span></div>
+  </div>
+  <div class="sb-label">LEARNING MODULES</div>
+  <a class="sb-link" href="index.html"><span class="n">⌂</span> Dashboard</a>
+  <a class="sb-link" href="01-foundations.html"><span class="n">01</span> Foundations</a>
+  <a class="sb-link" href="02-environment.html"><span class="n">02</span> Environment</a>
+  <a class="sb-link" href="03-stages-1-2.html"><span class="n">03</span> Stages 1–2</a>
+  <a class="sb-link" href="04-stages-3-4.html"><span class="n">04</span> Stages 3–4</a>
+  <a class="sb-link" href="05-stage-5-design-configuration.html"><span class="n">05</span> Stage 5</a>
+  <a class="sb-link" href="06-stage-6-literature-mapping.html"><span class="n">06</span> Stage 6</a>
+  <a class="sb-link active" href="07-r-lab.html"><span class="n">07</span> R Lab</a>
+  <a class="sb-link" href="08-governance-ethics.html"><span class="n">08</span> Governance</a>
+  <a class="sb-link" href="09-checklist.html"><span class="n">09</span> Checklist</a>
+
+  <div class="sb-label">এই মডিউলে</div>
+  <a class="sb-link sub" href="#s1" data-sec="1"><span class="n">01</span> R's Role<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s2" data-sec="2"><span class="n">02</span> Project Anatomy<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s3" data-sec="3"><span class="n">03</span> R Fundamentals<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s4" data-sec="4"><span class="n">04</span> Importing Data<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s5" data-sec="5"><span class="n">05</span> Cleaning<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s6" data-sec="6"><span class="n">06</span> Deduplication<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s7" data-sec="7"><span class="n">07</span> API Discovery<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s8" data-sec="8"><span class="n">08</span> Bibliometrics<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s9" data-sec="9"><span class="n">09</span> Text Analysis<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s10" data-sec="10"><span class="n">10</span> Reproducibility<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s11" data-sec="11"><span class="n">11</span> Capstone<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#s12" data-sec="12"><span class="n">12</span> Readiness<span class="sb-path-dot"></span></a>
+  <a class="sb-link sub" href="#clinic"><span class="n">⚠</span> Error Clinic</a>
+  <a class="sb-link sub" href="#protocol"><span class="n">◆</span> AI R Protocol</a>
+  <a class="sb-link sub" href="#handoff"><span class="n">→</span> Handoff</a>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+</nav>
+
+<main id="main">
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="kicker">Module 07 · Hands-On R Laboratory</div>
+  <h1>R Research Laboratory: From Literature Data to Reproducible Analysis</h1>
+  <div class="en">Raw bibliographic data → clean → deduplicate → analyse → visualise → report → archive.</div>
+  <p>এই পেজ R programmer তৈরি করার জন্য নয়। এখানে দেখানো হবে কীভাবে একজন researcher raw bibliographic data, screening records এবং extraction data ব্যবহার করে একটি <strong>reproducible R project</strong> তৈরি, পরিচালনা, বিশ্লেষণ ও report করতে পারেন।</p>
+  <p style="color:#fff;font-weight:500"><strong>মনে রাখবেন:</strong> এই HTML পেজ R code execute করতে পারে না। সব code block editable, copyable এবং locally RStudio/Positron-এ চালানোর জন্য প্রস্তুত। "Expected output" বলতে নির্দিষ্ট structure বোঝায় — fabricated ফলাফল নয়।</p>
+  <div class="hero-actions">
+    <a href="#paths" class="btn btn-primary">Choose your learning path →</a>
+    <a href="#s11" class="btn btn-ghost">Jump to Capstone</a>
+  </div>
+  <div class="hero-chips">
+    <span class="chip">CSV / JSON / RIS / BibTeX</span>
+    <span class="chip">Deduplication with review</span>
+    <span class="chip">OpenAlex / Crossref / S2</span>
+    <span class="chip">bibliometrix + tidytext</span>
+    <span class="chip">renv + Git + Quarto</span>
+  </div>
+</header>
+
+<!-- LEARNING PATHS -->
+<div class="path-selector" id="paths">
+  <h3 style="font-size:15px;margin-bottom:12px;color:var(--accent-primary)">Learning path নির্বাচন করুন — তারপর শুরু করুন</h3>
+  <div class="path-grid">
+    <button class="path-card active" data-path="beginner" type="button">
+      <div class="pc-name"><span class="pc-num">B</span> Beginner</div>
+      <div class="pc-desc">CSV import → cleaning → deduplication → basic visualisation → self-assessment</div>
+    </button>
+    <button class="path-card" data-path="intermediate" type="button">
+      <div class="pc-name"><span class="pc-num">I</span> Intermediate</div>
+      <div class="pc-desc">+ API discovery → bibliometrics → computational text analysis</div>
+    </button>
+    <button class="path-card" data-path="advanced" type="button">
+      <div class="pc-name"><span class="pc-num">A</span> Advanced</div>
+      <div class="pc-desc">+ renv/Git/Quarto reproducibility stack → full end-to-end capstone</div>
+    </button>
+  </div>
+  <p style="font-size:11.5px;color:var(--text-secondary);margin:10px 0 0"><em>Sidebar-এ amber dot যেসব section-এ দেখাবে, সেগুলো আপনার নির্বাচিত path-এ আছে। অন্য section dim হয়ে যাবে।</em></p>
+</div>
+
+<!-- ============ SECTION 01 ============ -->
+<section id="s1" data-sec="1">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 01</div>
+    <h2>Understanding R's Role in Research</h2>
+    <p class="lede">R কী করতে পারে এবং কী করতে পারে না — এই সীমাটা স্পষ্ট থাকা জরুরি।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="beginner">Beginner</span>
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card" style="border-color:var(--success)">
+      <h4 style="font-size:14px;color:var(--success);margin-bottom:10px">✓ R can help with</h4>
+      <ul style="font-size:13px;padding-left:20px;line-height:1.9">
+        <li>Bibliographic data import ও transformation</li>
+        <li>Duplicate <em>candidate</em> detection</li>
+        <li>Structured data validation</li>
+        <li>Descriptive statistics</li>
+        <li>Bibliometric indicators</li>
+        <li>Text processing ও computational analysis</li>
+        <li>Tables, graphs, reproducible reports</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--danger)">
+      <h4 style="font-size:14px;color:var(--danger);margin-bottom:10px">✕ R cannot independently decide</h4>
+      <ul style="font-size:13px;padding-left:20px;line-height:1.9">
+        <li>কোনো article-এর theoretical significance</li>
+        <li>কোনো source-এর argument সঠিক কি না</li>
+        <li>কোনো study inclusion criteria পূরণ করেছে কি না</li>
+        <li>কোনো concept-এর প্রকৃত অর্থ</li>
+        <li>কোনো research gap প্রতিষ্ঠিত হয়েছে কি না</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 10px">Who does what — division of responsibilities</h3>
+  <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th style="width:20%">Actor</th><th>প্রধান দায়িত্ব</th></tr></thead>
+      <tbody>
+        <tr><td><b>Researcher</b></td><td>Research decision, interpretation, approval</td></tr>
+        <tr><td><b>AI</b></td><td>Coding assistance, debugging suggestions, preliminary organisation</td></tr>
+        <tr><td><b>R</b></td><td>Deterministic data processing, computation ও visualisation</td></tr>
+        <tr><td><b>Original source</b></td><td>Claims ও bibliographic information যাচাইয়ের ভিত্তি</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ R output automatically কোনো substantive research finding নয়।</b> Computational processing আর substantive interpretation দুটো আলাদা জিনিস। Researcher-ই চূড়ান্ত ব্যাখ্যা করবেন।
+  </div>
+</section>
+
+<!-- ============ SECTION 02 ============ -->
+<section id="s2" data-sec="2">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 02</div>
+    <h2>R Project Anatomy</h2>
+    <p class="lede">Page 3-এ তৈরি করা folder structure-কে এখন বাস্তব R workflow-এ ব্যবহার করব।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="beginner">Beginner</span>
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <div class="tree" id="projectTree">
+<div class="t-dir open" data-toggle="1"><span>slr_project/</span><div class="t-children open">
+  <div class="t-dir" data-toggle="2"><span>00_admin/</span><div class="t-children">
+    <div class="t-file">protocol.md</div>
+    <div class="t-file">search_log.csv</div>
+    <div class="t-file">decision_log.md</div>
+  </div></div>
+  <div class="t-dir" data-toggle="3"><span>01_raw_searches/</span><span class="t-badge b-raw">RAW</span><div class="t-children">
+    <div class="t-file">openalex_export.csv <span class="t-comment"># never overwrite</span></div>
+    <div class="t-file">crossref_export.json <span class="t-comment"># never overwrite</span></div>
+    <div class="t-file">database_export.ris <span class="t-comment"># never overwrite</span></div>
+  </div></div>
+  <div class="t-dir" data-toggle="4"><span>02_screening/</span><span class="t-badge b-processed">PROCESSED</span><div class="t-children">
+    <div class="t-file">screening_master.csv</div>
+    <div class="t-file">duplicate_review.csv</div>
+  </div></div>
+  <div class="t-dir" data-toggle="5"><span>03_zotero_pdfs/</span><div class="t-children">
+    <div class="t-file t-comment"># PDFs — .gitignore protected</div>
+  </div></div>
+  <div class="t-dir" data-toggle="6"><span>04_ai_outputs/</span><div class="t-children">
+    <div class="t-dir" data-toggle="6a"><span>prompts/</span><div class="t-children">
+      <div class="t-file">decomposition.md</div>
+      <div class="t-file">extraction.md</div>
+    </div></div>
+    <div class="t-dir" data-toggle="6b"><span>dated_outputs/</span><div class="t-children">
+      <div class="t-file">2026-11-24_extraction.md</div>
+    </div></div>
+  </div></div>
+  <div class="t-dir" data-toggle="7"><span>05_extraction/</span><span class="t-badge b-processed">PROCESSED</span><div class="t-children">
+    <div class="t-file">literature_extraction.csv</div>
+    <div class="t-file">concept_coding.csv</div>
+  </div></div>
+  <div class="t-dir" data-toggle="8"><span>06_r_scripts/</span><span class="t-badge b-script">SCRIPTS</span><div class="t-children">
+    <div class="t-file">01_import.R</div>
+    <div class="t-file">02_clean.R</div>
+    <div class="t-file">03_deduplicate.R</div>
+    <div class="t-file">04_bibliometrics.R</div>
+    <div class="t-file">05_text_analysis.R</div>
+    <div class="t-file">06_visualisation.R</div>
+  </div></div>
+  <div class="t-dir" data-toggle="9"><span>07_outputs/</span><span class="t-badge b-output">OUTPUT</span><div class="t-children">
+    <div class="t-dir" data-toggle="9a"><span>figures/</span></div>
+    <div class="t-dir" data-toggle="9b"><span>tables/</span></div>
+    <div class="t-dir" data-toggle="9c"><span>reports/</span></div>
+  </div></div>
+  <div class="t-file" style="margin-top:6px">renv.lock <span class="t-badge b-script">SNAPSHOT</span></div>
+  <div class="t-file">.gitignore</div>
+</div></div>
+  </div>
+
+  <div class="callout callout-info" style="margin-top:14px">
+    <b>📌 Directory role:</b>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13px">
+      <li><code style="font-family:var(--font-mono);font-size:12px">01_raw_searches/</code> — raw exports; never modify</li>
+      <li><code style="font-family:var(--font-mono);font-size:12px">02_screening/</code>, <code style="font-family:var(--font-mono);font-size:12px">05_extraction/</code> — processed outputs</li>
+      <li><code style="font-family:var(--font-mono);font-size:12px">06_r_scripts/</code> — reproducible pipeline (one script per stage)</li>
+      <li><code style="font-family:var(--font-mono);font-size:12px">07_outputs/</code> — figures, tables, reports</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ একটি বিশাল R script-এ সব কাজ রাখবেন না।</b> Debugging, reproducibility এবং audit কঠিন হয়ে যায়। Stage অনুযায়ী আলাদা script রাখুন।
+  </div>
+</section>
+
+<!-- ============ SECTION 03 ============ -->
+<section id="s3" data-sec="3">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 03</div>
+    <h2>R Fundamentals for Researchers</h2>
+    <p class="lede">Bibliometric package দিয়ে শুরু করার আগে basic data structure বোঝা জরুরি।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="beginner">Beginner</span>
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">3.1 Objects and Variables</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Variables</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># Create research variables</span>
+research_area &lt;- <span class="str">"Environmental Displacement"</span>
+country       &lt;- <span class="str">"Bangladesh"</span>
+review_year   &lt;- <span class="num">2026</span>
+
+<span class="cmt"># Inspect values</span>
+research_area
+country
+review_year</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p>তিনটি scalar variable তৈরি করছে — এক string, এক string, এক integer। <code>&lt;-</code> হলো R-এর assignment operator।</p>
+      <h5>Expected output structure</h5>
+      <div class="expected">[1] "Environmental Displacement"
+[1] "Bangladesh"
+[1] 2026</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">3.2 Vectors</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Vectors</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># A vector of candidate concepts</span>
+concepts &lt;- c(
+  <span class="str">"Environmental displacement"</span>,
+  <span class="str">"Climate mobility"</span>,
+  <span class="str">"Adaptation governance"</span>,
+  <span class="str">"Local politics"</span>
+)
+
+<span class="cmt"># Inspect the vector</span>
+concepts
+
+<span class="cmt"># Count elements</span>
+length(concepts)</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>c()</code> দিয়ে একই type-এর element-গুলো এক vector-এ যুক্ত হচ্ছে। <code>length()</code> element count দেয়।</p>
+      <h5>Expected output structure</h5>
+      <div class="expected">[1] "Environmental displacement" "Climate mobility"
+[3] "Adaptation governance"      "Local politics"
+[1] 4</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">3.3 Data Frames</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Data frame (simulated teaching data)</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># SIMULATED teaching data — not real publications</span>
+sources &lt;- data.frame(
+  source_id = c(<span class="str">"SRC-001"</span>, <span class="str">"SRC-002"</span>, <span class="str">"SRC-003"</span>),
+  year      = c(<span class="num">2020</span>, <span class="num">2022</span>, <span class="num">2024</span>),
+  method    = c(<span class="str">"Qualitative"</span>, <span class="str">"Quantitative"</span>, <span class="str">"Mixed"</span>),
+  stringsAsFactors = <span class="kw">FALSE</span>
+)
+
+<span class="cmt"># Inspect</span>
+print(sources)
+str(sources)</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p>একটি tabular structure তৈরি করছে যেখানে প্রতিটি row এক source। <code>str()</code> column-এর type দেখায়। <code>stringsAsFactors = FALSE</code> রাখা হয়েছে যাতে string column character থাকে, factor না হয়।</p>
+      <div class="callout callout-warn" style="margin-top:8px;font-size:12px"><b>⚠️</b> এই তিন record শুধু syntax শেখানোর জন্য — বাস্তব scholarly publications নয়।</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">3.4 Functions and Packages</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">User-defined function</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code">count_sources &lt;- <span class="kw">function</span>(data) {
+  nrow(data)
+}
+
+count_sources(sources)</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p>একটি function define করছে যা data frame-এর row count return করে। R-এ function প্রথম-শ্রেণির object — variable-এ assign করা যায়।</p>
+      <h5>Expected output structure</h5>
+      <div class="expected">[1] 3</div>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Section শেষে আপনি বুঝবেন:</b>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13px">
+      <li>Variable কী? Vector কী? Data frame কী? Function কী? Package কী?</li>
+      <li>Working directory ও project directory-এর পার্থক্য কী?</li>
+      <li>Relative path কেন absolute path-এর চেয়ে ভালো reproducibility দেয়?</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 04 ============ -->
+<section id="s4" data-sec="4">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 04</div>
+    <h2>Importing Research Data</h2>
+    <p class="lede">প্রতিটি format একই function দিয়ে import হয় না।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="beginner">Beginner</span>
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th style="width:16%">Format</th><th>সাধারণ ব্যবহার</th><th>R package</th></tr></thead>
+      <tbody>
+        <tr><td><code>CSV</code></td><td>OpenAlex exports, screening sheets, extraction tables</td><td><code>readr</code></td></tr>
+        <tr><td><code>RIS</code></td><td>Reference manager ও database exports</td><td><code>bibliometrix</code>, <code>revtools</code></td></tr>
+        <tr><td><code>BibTeX</code></td><td>Bibliographic records</td><td><code>bibliometrix</code></td></tr>
+        <tr><td><code>JSON</code></td><td>API responses</td><td><code>jsonlite</code></td></tr>
+        <tr><td><code>XLSX</code></td><td>Researcher-maintained coding sheets</td><td><code>readxl</code></td></tr>
+        <tr><td><code>RDS</code></td><td>R-এর সংরক্ষিত data object</td><td>base R — <code>readRDS()</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">4.1 CSV Import</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">CSV import with readr</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(readr)
+
+raw_data &lt;- read_csv(
+  <span class="str">"01_raw_searches/openalex_export.csv"</span>
+)
+
+glimpse(raw_data)
+head(raw_data)
+names(raw_data)</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>read_csv()</code> CSV পড়ে tibble হিসেবে। <code>glimpse()</code> column names ও types দেয়। <code>names()</code> শুধু column names দেয়।</p>
+      <div class="callout callout-warn" style="margin-top:8px;font-size:12px"><b>⚠️</b> Raw export কখনো overwrite করবেন না। Cleaning output <code>02_screening/</code> বা <code>05_extraction/</code>-এ save করুন।</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">4.2 JSON Import</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">JSON import with jsonlite</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(jsonlite)
+
+api_data &lt;- fromJSON(
+  <span class="str">"01_raw_searches/crossref_export.json"</span>,
+  flatten = <span class="kw">TRUE</span>
+)
+
+str(api_data)</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>fromJSON()</code> nested JSON-কে R list/data.frame-এ parse করে। <code>flatten = TRUE</code> nested field-গুলোকে dot-notation column-এ expand করে।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">4.3 Excel Import</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Excel import with readxl</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># install.packages("readxl")</span>
+<span class="kw">library</span>(readxl)
+
+screening_data &lt;- read_excel(
+  <span class="str">"02_screening/screening_master.xlsx"</span>,
+  sheet = <span class="num">1</span>
+)
+
+head(screening_data)</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>read_excel()</code> XLSX/XLS পড়ে। <code>sheet = 1</code> প্রথম sheet নির্দিষ্ট করে। কোনো header না থাকলে <code>col_names = FALSE</code> দিতে হবে।</p>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 RIS ও BibTeX:</b> <code>bibliometrix::convert2df()</code> বা <code>revtools::read_bibliography()</code> দিয়ে import করুন। কিন্তু <code>dbsource</code> parameter source অনুযায়ী সঠিকভাবে দিতে হবে (OpenAlex CSV-কে "wos" ধরে import করা যাবে না)। Section 08-এ উদাহরণ আছে।
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Preservation rule:</b>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13px">
+      <li>Raw file অপরিবর্তিত রাখুন <code style="font-family:var(--font-mono);font-size:12px">01_raw_searches/</code>-এ</li>
+      <li>Cleaning output আলাদা file-এ save করুন</li>
+      <li>প্রতিটি transformation-এর record রাখুন <code style="font-family:var(--font-mono);font-size:12px">00_admin/decision_log.md</code>-এ</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 05 ============ -->
+<section id="s5" data-sec="5">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 05</div>
+    <h2>Data Cleaning & Validation</h2>
+    <p class="lede">Cleaning মানে শুধু formatting ঠিক করা নয় — metadata consistency যাচাই করাও।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="beginner">Beginner</span>
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <div class="step-flow">
+    <div class="step-flow-item"><span class="sf-num">1</span><div class="sf-content"><b>Column names standardise</b><span><code style="font-family:var(--font-mono);font-size:11.5px">janitor::clean_names()</code></span></div></div>
+    <div class="step-flow-item"><span class="sf-num">2</span><div class="sf-content"><b>Text fields-এর whitespace পরিষ্কার</b><span><code style="font-family:var(--font-mono);font-size:11.5px">stringr::str_squish()</code></span></div></div>
+    <div class="step-flow-item"><span class="sf-num">3</span><div class="sf-content"><b>Year ও DOI format পরীক্ষা</b></div></div>
+    <div class="step-flow-item"><span class="sf-num">4</span><div class="sf-content"><b>Missing values শনাক্ত</b></div></div>
+    <div class="step-flow-item"><span class="sf-num">5</span><div class="sf-content"><b>Author ও journal names-এর variation inspect</b></div></div>
+    <div class="step-flow-item"><span class="sf-num">6</span><div class="sf-content"><b>Invalid বা suspicious records flag</b></div></div>
+    <div class="step-flow-item"><span class="sf-num">7</span><div class="sf-content"><b>Cleaning log তৈরি</b></div></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">5.1 Basic Cleaning Pipeline</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Clean with janitor + stringr + dplyr</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(dplyr)
+<span class="kw">library</span>(stringr)
+<span class="kw">library</span>(janitor)
+
+cleaned_data &lt;- raw_data |&gt;
+  clean_names() |&gt;
+  mutate(
+    title = str_squish(title),
+    doi   = str_trim(doi),
+    year  = as.integer(year)
+  )
+
+<span class="cmt"># Check missing data</span>
+missing_report &lt;- cleaned_data |&gt;
+  summarise(
+    across(
+      everything(),
+      ~ sum(is.na(.x))
+    )
+  )
+
+print(missing_report)</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <ul>
+        <li><code>clean_names()</code> column names-কে snake_case-এ আনে</li>
+        <li><code>str_squish()</code> multiple whitespace-কে single space করে</li>
+        <li><code>str_trim()</code> leading/trailing whitespace কাটে</li>
+        <li><code>as.integer()</code> year-কে numeric-এ convert করে</li>
+        <li><code>summarise(across(everything(), ...))</code> প্রতিটি column-এ NA count দেয়</li>
+      </ul>
+      <p style="margin-top:6px"><b>⚠️</b> <code>title</code>, <code>doi</code>, <code>year</code> column-এ থাকতে হবে। না থাকলে আগে <code>names(raw_data)</code> দিয়ে inspect করুন।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">5.2 Validation Rules</h3>
+  <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th style="width:22%">Field</th><th>Validation</th></tr></thead>
+      <tbody>
+        <tr><td>Title</td><td>Empty title আছে কি?</td></tr>
+        <tr><td>Year</td><td>Plausible publication year কি? (e.g., 1800 &lt; year ≤ current year + 1)</td></tr>
+        <tr><td>DOI</td><td>Format consistent কি? (leading <code>https://doi.org/</code> strip করা)</td></tr>
+        <tr><td>Author</td><td>Missing বা malformed author fields আছে কি?</td></tr>
+        <tr><td>Source ID</td><td>Unique identifier আছে কি?</td></tr>
+        <tr><td>URL</td><td>Link field-এ valid URL আছে কি?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Format-valid DOI ≠ real DOI।</b> DOI string syntactically সঠিক থাকলেই সেটি বাস্তবে ওই article-এর — এটি প্রমাণিত হয় না। DOI registration record বা publisher metadata-এর সঙ্গে মিলিয়ে দেখতে হবে।
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">5.3 Cleaning Log Template</h3>
+  <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Operation</th><th>Input records</th><th>Output records</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>YYYY-MM-DD</td><td>Trim whitespace</td><td>—</td><td>—</td><td>Pending</td></tr>
+        <tr><td>YYYY-MM-DD</td><td>Standardise DOI</td><td>—</td><td>—</td><td>Pending</td></tr>
+        <tr><td>YYYY-MM-DD</td><td>Missing value audit</td><td>—</td><td>—</td><td>Pending</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:var(--text-secondary)"><em>কোনো fabricated count দেখানো হবে না। আপনার actual data দিয়ে পূরণ করুন।</em></p>
+</section>
+
+<!-- ============ SECTION 06 ============ -->
+<section id="s6" data-sec="6">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 06</div>
+    <h2>Deduplication Laboratory</h2>
+    <p class="lede">একই title দেখলেই duplicate নয় — candidate শনাক্ত করুন, তারপর human review করুন।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="beginner">Beginner</span>
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ সবচেয়ে গুরুত্বপূর্ণ নিয়ম:</b> Duplicate candidate শনাক্ত করা এবং duplicate নিশ্চিত করা — দুটো আলাদা কাজ। Automatically delete করা যাবে না। একই DOI-র দুই record-এ একটির abstract, অন্যটির author metadata বেশি সম্পূর্ণ থাকতে পারে।
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 8px">6.1 Deduplication Priority</h3>
+  <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th style="width:16%">Priority</th><th>Method</th><th>Confidence</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Exact DOI match</td><td><span class="status-pill st-source">High</span></td></tr>
+        <tr><td>2</td><td>Normalised title match</td><td><span class="status-pill st-source">High</span></td></tr>
+        <tr><td>3</td><td>Title + author + year</td><td><span class="status-pill st-researcher">Medium</span></td></tr>
+        <tr><td>4</td><td>Fuzzy title matching (stringdist)</td><td><span class="status-pill st-ai">Candidate only</span></td></tr>
+        <tr><td>5</td><td>Manual inspection</td><td><span class="status-pill st-researcher">Researcher</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 8px">6.2 Exact DOI Deduplication — Candidate Detection Only</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">DO NOT auto-delete — flag candidates</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">Why not distinct()</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(dplyr)
+<span class="kw">library</span>(stringr)
+
+dedup_input &lt;- cleaned_data |&gt;
+  mutate(
+    doi_clean = str_to_lower(
+      str_remove(
+        str_trim(doi),
+        <span class="str">"^https?://(dx\\.)?doi\\.org/"</span>
+      )
+    )
+  )
+
+<span class="cmt"># Records WITH a DOI</span>
+with_doi &lt;- dedup_input |&gt;
+  filter(!is.na(doi_clean), doi_clean != <span class="str">""</span>)
+
+<span class="cmt"># Records WITHOUT a DOI — must be reviewed separately</span>
+without_doi &lt;- dedup_input |&gt;
+  filter(is.na(doi_clean) | doi_clean == <span class="str">""</span>)
+
+<span class="cmt"># Count duplicates per DOI, but DO NOT remove yet</span>
+doi_groups &lt;- with_doi |&gt;
+  group_by(doi_clean) |&gt;
+  mutate(duplicate_count = n()) |&gt;
+  ungroup()
+
+duplicate_candidates &lt;- doi_groups |&gt;
+  filter(duplicate_count &gt; <span class="num">1</span>)
+
+print(duplicate_candidates)
+
+<span class="cmt"># Save candidates for manual review</span>
+write.csv(
+  duplicate_candidates,
+  <span class="str">"02_screening/duplicate_review.csv"</span>,
+  row.names = <span class="kw">FALSE</span>
+)</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>Why NOT use distinct() immediately</h5>
+      <p>সহজেই <code>distinct(doi_clean, .keep_all = TRUE)</code> দিয়ে record সরিয়ে ফেলা যায়। কিন্তু:</p>
+      <ul>
+        <li>একটি record-এ abstract বেশি সম্পূর্ণ থাকতে পারে</li>
+        <li>অন্যটিতে author list বা publication metadata বেশি সম্পূর্ণ থাকতে পারে</li>
+        <li>Merge করলে কোন field রাখবেন — সেটি manual decision</li>
+      </ul>
+      <p>তাই এই code শুধু <b>candidate table</b> তৈরি করে। আপনি সেটি manually inspect করে decision নেবেন।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:16px 0 8px">6.3 Title Similarity — Candidate Pair Detection</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Fuzzy title matching</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># install.packages("stringdist")</span>
+<span class="kw">library</span>(stringdist)
+
+titles &lt;- c(
+  <span class="str">"Environmental displacement and local politics"</span>,
+  <span class="str">"Environmental displacement &amp; local politics"</span>,
+  <span class="str">"Climate adaptation governance in Bangladesh"</span>
+)
+
+<span class="cmt"># Compare first two titles using Jaro-Winkler distance</span>
+stringdist(titles[<span class="num">1</span>], titles[<span class="num">2</span>], method = <span class="str">"jw"</span>)</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p>Jaro-Winkler distance দেয় 0 (identical) থেকে 1 (completely different)। কাছাকাছি score মানে candidate pair — কিন্তু duplicate প্রমাণ নয়।</p>
+      <div class="callout callout-warn" style="margin-top:8px;font-size:12px"><b>⚠️</b> Similarity score threshold-কে automatic deletion rule বানাবেন না। এটি কেবল manual review-এর জন্য candidate শনাক্ত করে।</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:20px 0 8px">6.4 Interactive Duplicate Decision Register</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">এই exercise-এ five candidate pair দেওয়া আছে। প্রতিটির জন্য সিদ্ধান্ত নিন। কোনো decision persist হয় না — refresh করলে reset হবে।</p>
+
+  <div class="card">
+    <div id="dupList"></div>
+    <div class="dup-summary" id="dupSummary">Total: 5 pairs · Confirmed duplicate: 0 · Not duplicate: 0 · Manual review: 0 · Pending: 5</div>
+  </div>
+
+  <div class="callout callout-info">
+    <b>📌 Deduplication rules:</b>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13px">
+      <li>Original records সংরক্ষণ করতে হবে</li>
+      <li>Candidate ও confirmed duplicate আলাদা রাখতে হবে</li>
+      <li>Merged record-এর provenance রাখতে হবে</li>
+      <li>DOI না থাকলেই record বাদ দেওয়া যাবে না</li>
+      <li>Title similarity → automatic deletion নয়</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 07 ============ -->
+<section id="s7" data-sec="7">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 07</div>
+    <h2>API-Based Literature Discovery</h2>
+    <p class="lede">Open bibliographic API থেকে metadata সংগ্রহ — তবে API ≠ comprehensive database search।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card">
+      <h4 style="font-size:14px;margin-bottom:6px">OpenAlex</h4>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px">Works, authors, institutions, concepts, sources।</p>
+      <a href="https://docs.openalex.org/" target="_blank" rel="noopener" style="font-size:12px;font-family:var(--font-ui);font-weight:600">Official docs ↗</a>
+    </div>
+    <div class="card">
+      <h4 style="font-size:14px;margin-bottom:6px">Crossref</h4>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px">Registered scholarly metadata ও DOI records।</p>
+      <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/" target="_blank" rel="noopener" style="font-size:12px;font-family:var(--font-ui);font-weight:600">Official docs ↗</a>
+    </div>
+    <div class="card">
+      <h4 style="font-size:14px;margin-bottom:6px">Semantic Scholar</h4>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px">Academic paper metadata ও citation-related discovery।</p>
+      <a href="https://api.semanticscholar.org/api-docs/" target="_blank" rel="noopener" style="font-size:12px;font-family:var(--font-ui);font-weight:600">Official docs ↗</a>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ এই API-গুলোকে একই database-এর সমতুল্য হিসেবে দেখবেন না।</b> Coverage, metadata completeness, access conditions, rate limits ও returned fields আলাদা। একটির result অন্য একটির চেয়ে বেশি comprehensive — এমন দাবি করা যাবে না।
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">7.1 OpenAlex API Request</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">OpenAlex search with httr2</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(httr2)
+<span class="kw">library</span>(jsonlite)
+
+search_term &lt;- <span class="str">"environmental displacement Bangladesh"</span>
+
+request &lt;- request(
+  <span class="str">"https://api.openalex.org/works"</span>
+) |&gt;
+  req_url_query(
+    search   = search_term,
+    per_page = <span class="num">10</span>
+  )
+
+response &lt;- req_perform(request)
+
+<span class="cmt"># Check HTTP response</span>
+resp_status(response)
+
+<span class="cmt"># Parse JSON</span>
+result &lt;- resp_body_json(
+  response,
+  simplifyVector = <span class="kw">FALSE</span>
+)
+
+length(result$results)</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>httr2</code>-এর fluent API দিয়ে request তৈরি ও execute করা হচ্ছে। <code>resp_status()</code> HTTP status code দেয়। <code>resp_body_json()</code> JSON parse করে।</p>
+      <div class="callout callout-amber" style="margin-top:8px;font-size:12px"><b>⚠️</b> Production workflow-এ pagination, retries, request logging, rate limits, API terms ও error handling যুক্ত করতে হবে। এই HTML page কোনো real API call করছে না — সব code locally R-এ চালাতে হবে।</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">7.2 Extract Metadata from Results</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Parse OpenAlex records</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(rlang)  <span class="cmt"># for %||%</span>
+
+works &lt;- result$results
+
+openalex_records &lt;- lapply(
+  works,
+  <span class="kw">function</span>(x) {
+    data.frame(
+      openalex_id      = x$id              %||% <span class="kw">NA_character_</span>,
+      title            = x$title           %||% <span class="kw">NA_character_</span>,
+      publication_year = x$publication_year %||% <span class="kw">NA_integer_</span>,
+      doi              = x$doi             %||% <span class="kw">NA_character_</span>,
+      stringsAsFactors = <span class="kw">FALSE</span>
+    )
+  }
+)
+
+openalex_df &lt;- do.call(rbind, openalex_records)
+print(openalex_df)</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>%||%</code> operator <code>rlang</code> থেকে আসে — NULL হলে fallback মান দেয়। প্রতিটি work থেকে নির্দিষ্ট field extract করে flat data frame বানানো হচ্ছে।</p>
+      <div class="callout callout-warn" style="margin-top:8px;font-size:12px"><b>⚠️</b> <code>rlang</code> load না করলে <code>%||%</code> কাজ করবে না। <code>library(rlang)</code> যোগ করুন অথবা base R-এ <code>if (is.null(x)) NA else x</code> ব্যবহার করুন।</div>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ API Data Governance:</b>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13px">
+      <li>API result = complete scholarly universe — এটি বলা যাবে না</li>
+      <li>API search result ≠ final inclusion decision</li>
+      <li>Query, date, endpoint, parameters ও pagination log করুন</li>
+      <li>Raw API response সংরক্ষণ করুন</li>
+      <li>Current rate limits ও API terms official docs-এ check করুন</li>
+      <li>API key বা personal credentials public code-এ রাখবেন না</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 08 ============ -->
+<section id="s8" data-sec="8">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 08</div>
+    <h2>Bibliometric Analysis</h2>
+    <p class="lede">Publication frequency, citation count ও scholarly quality — তিনটি আলাদা বিষয়।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead><tr><th>Analytical question</th><th>Possible R output</th></tr></thead>
+      <tbody>
+        <tr><td>কোন বছরে কত publication?</td><td>Annual publication trend</td></tr>
+        <tr><td>কোন journal-এ কত source?</td><td>Source distribution</td></tr>
+        <tr><td>কোন author বারবার এসেছে?</td><td>Author productivity</td></tr>
+        <tr><td>কোন keyword বেশি দেখা যাচ্ছে?</td><td>Keyword frequency</td></tr>
+        <tr><td>কোন references cited হয়েছে?</td><td>Citation-related analysis</td></tr>
+        <tr><td>কোন concepts একসঙ্গে এসেছে?</td><td>Keyword co-occurrence</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ বেশি citation মানেই কোনো article বেশি accurate বা theoretically superior — নয়।</b> Citation count measures attention, not truth।
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">8.1 Annual Publication Trend</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Annual trend with ggplot2</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(dplyr)
+<span class="kw">library</span>(ggplot2)
+
+annual_trend &lt;- literature |&gt;
+  filter(!is.na(year)) |&gt;
+  count(year, name = <span class="str">"publications"</span>) |&gt;
+  arrange(year)
+
+ggplot(
+  annual_trend,
+  aes(x = year, y = publications)
+) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = <span class="str">"Annual Publication Distribution"</span>,
+    x     = <span class="str">"Publication year"</span>,
+    y     = <span class="str">"Number of records"</span>
+  ) +
+  theme_minimal()</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>literature</code> data frame-এ <code>year</code> column থাকতে হবে। <code>count()</code> প্রতি year-এ record সংখ্যা দেয়। <code>geom_line() + geom_point()</code> trend plot তৈরি করে।</p>
+      <div class="callout callout-warn" style="margin-top:8px;font-size:12px"><b>⚠️</b> কোনো fabricated chart দেখানো হয়নি। আপনার actual extraction data দিয়ে চালালেই real figure তৈরি হবে।</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:18px 0 8px">8.2 bibliometrix Workflow</h3>
+  <p style="font-size:13px;color:var(--text-secondary)">bibliometrix supported sources থেকে import করে descriptive analysis, science mapping, thematic evolution দেয়।</p>
+
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">bibliometrix example</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># install.packages("bibliometrix")</span>
+<span class="kw">library</span>(bibliometrix)
+
+<span class="cmt"># Example: import a BibTeX file from a supported database</span>
+M &lt;- convert2df(
+  file     = <span class="str">"01_raw_searches/export.bib"</span>,
+  dbsource = <span class="str">"wos"</span>,
+  format   = <span class="str">"bibtex"</span>
+)
+
+dim(M)
+names(M)
+
+results &lt;- biblioAnalysis(M, sep = <span class="str">";"</span>)
+summary(results, k = <span class="num">10</span>, pause = <span class="kw">FALSE</span>)</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>convert2df()</code> source export-কে bibliometrix-compatible data frame-এ রূপান্তর করে। <code>dbsource</code> ও <code>format</code> সঠিকভাবে দিতে হবে।</p>
+      <div class="callout callout-warn" style="margin-top:8px;font-size:12px"><b>⚠️</b> OpenAlex CSV-কে <code>dbsource = "wos"</code> দিয়ে import করা যাবে না। Export format ও source carefully check করুন।</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 09 ============ -->
+<section id="s9" data-sec="9">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 09</div>
+    <h2>Computational Text Analysis</h2>
+    <p class="lede">Word frequency অর্থ প্রমাণ করে না। Co-occurrence causation নয়।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="intermediate">Intermediate</span>
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">9.1 Tokenization</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Tokenise with tidytext</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-edit-code type="button">Edit</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># install.packages(c("tidytext", "dplyr", "stringr"))</span>
+<span class="kw">library</span>(tidytext)
+<span class="kw">library</span>(dplyr)
+<span class="kw">library</span>(stringr)
+
+text_data &lt;- literature |&gt;
+  mutate(
+    combined_text = str_to_lower(paste(title, abstract))
+  )
+
+tokens &lt;- text_data |&gt;
+  unnest_tokens(
+    output = word,
+    input  = combined_text
+  )
+
+head(tokens)</pre>
+      <textarea class="code-editor" spellcheck="false"></textarea>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p>Title ও abstract combine করে tokenise করছে। <code>unnest_tokens()</code> এক row-কে এক word প্রতি multiple row-এ ভেঙে দেয়।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">9.2 Stop Words & Word Frequency</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Remove stopwords, count frequency</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code">data(<span class="str">"stop_words"</span>)
+
+clean_tokens &lt;- tokens |&gt;
+  anti_join(stop_words, by = <span class="str">"word"</span>)
+
+word_frequency &lt;- clean_tokens |&gt;
+  count(word, sort = <span class="kw">TRUE</span>)
+
+head(word_frequency, <span class="num">20</span>)</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>stop_words</code> data set থেকে common English words সরায়। <code>anti_join()</code> সেই words বাদ দেয়। <code>count(sort = TRUE)</code> frequency descending-এ দেয়।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">9.3 Top Terms Plot</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">Top word frequency chart</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="kw">library</span>(ggplot2)
+
+top_words &lt;- word_frequency |&gt;
+  slice_max(order_by = n, n = <span class="num">15</span>)
+
+ggplot(
+  top_words,
+  aes(x = reorder(word, n), y = n)
+) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = <span class="str">"Most Frequent Terms"</span>,
+    x     = <span class="str">"Term"</span>,
+    y     = <span class="str">"Frequency"</span>
+  )</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>What this does</h5>
+      <p><code>slice_max()</code> top N terms নেয়। <code>reorder(word, n)</code> bar chart-এ word-গুলো frequency অনুযায়ী sort করে। <code>coord_flip()</code> horizontal bar করে যাতে লম্বা word-গুলো পড়া যায়।</p>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ Text analysis-এর সীমাবদ্ধতা:</b>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13px">
+      <li>Word frequency অর্থ বা theoretical importance প্রমাণ করে না</li>
+      <li>একই শব্দ বিভিন্ন context-এ ভিন্ন অর্থ বহন করতে পারে</li>
+      <li>Stop-word removal গুরুত্বপূর্ণ disciplinary terms মুছে ফেলতে পারে</li>
+      <li>Abstract-based analysis full-text analysis নয়</li>
+      <li>Co-occurrence causal relationship নয়</li>
+      <li>Topic modelling-এর topic labels researcher-কে interpret করতে হবে</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 10 ============ -->
+<section id="s10" data-sec="10">
+  <div class="sec-head">
+    <div class="sec-kicker">Section 10</div>
+    <h2>Reproducible Research with R</h2>
+    <p class="lede">ছয় মাস পরেও project খুলে যেন একই analysis পুনরুৎপাদন করতে পারেন।</p>
+    <div class="sec-path-badges">
+      <span class="path-badge active" data-path="advanced">Advanced</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">10.1 renv — Package Environment</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">R</span><span class="rb-label">renv setup</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button><button data-explain-toggle type="button">What this does</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># Initialise the project environment</span>
+renv::init()
+
+<span class="cmt"># Install packages required by this project</span>
+install.packages(c(
+  <span class="str">"readr"</span>, <span class="str">"dplyr"</span>, <span class="str">"janitor"</span>,
+  <span class="str">"ggplot2"</span>, <span class="str">"httr2"</span>, <span class="str">"jsonlite"</span>
+))
+
+<span class="cmt"># Save package versions</span>
+renv::snapshot()</pre>
+    </div>
+    <div class="rb-explain">
+      <h5>Restore on another machine</h5>
+      <div class="expected">renv::restore()</div>
+      <p style="margin-top:6px">এই command <code>renv.lock</code>-এ snapshot করা package versions install করে। ছয় মাস পরেও একই package version পাওয়া যাবে।</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">10.2 Git — Version Control</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">Shell</span><span class="rb-label">Git basics</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code"><span class="cmt"># Initialise once per project</span>
+git init
+git status
+
+<span class="cmt"># Save first change set</span>
+git add 06_r_scripts/
+git commit -m <span class="str">"Add initial literature data scripts"</span>
+
+<span class="cmt"># Later changes</span>
+git status
+git diff
+git add 06_r_scripts/
+git commit -m <span class="str">"Update data cleaning workflow"</span></pre>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">
+    <b>⚠️ .gitignore-এ রাখুন:</b>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:13px">
+      <li>Private API credentials (<code style="font-family:var(--font-mono);font-size:12px">.env</code>, <code style="font-family:var(--font-mono);font-size:12px">*.key</code>)</li>
+      <li>Confidential research data</li>
+      <li>Copyright-restricted PDFs</li>
+      <li>Zotero database files (<code style="font-family:var(--font-mono);font-size:12px">*.sqlite</code>)</li>
+      <li>Large temporary files</li>
+    </ul>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 8px">10.3 Quarto — Reproducible Report</h3>
+  <div class="r-block">
+    <div class="rb-head"><span class="rb-tag">Quarto</span><span class="rb-label">Minimal report template</span>
+      <div class="rb-tools"><button data-copy-code type="button">কপি</button></div>
+    </div>
+    <div class="rb-body">
+<pre class="code">---
+title: <span class="str">"Literature Data Analysis"</span>
+author: <span class="str">"Researcher"</span>
+format: html
+---
+
+# 1. Research Objective
+
+Describe the analytical objective.
+
+# 2. Data
+
+Describe imported records and provenance.
+
+# 3. Data Cleaning
+
+Explain transformations and decisions.
+
+# 4. Analysis
+
+```{r}
+library(readr)
+library(dplyr)
+
+data &lt;- read_csv(
+  "05_extraction/literature_extraction.csv"
+)
+glimpse(data)

@@ -1,0 +1,2703 @@
+{
+  "sourceFile": "deepseek_html_20261123_f5bbbf_49cb1207.html",
+  "docTitle": "Research Environment — SLR Master Course",
+  "hero": {
+    "kicker": "Module 02 · Research Environment",
+    "title": "গবেষণা পরিবেশ তৈরি: টুল নির্বাচন থেকে পুনরুৎপাদনযোগ্য ওয়ার্কস্পেস",
+    "subtitle": "Research Environment & Project Architecture: Tools, Installation & Reproducibility",
+    "paragraphs": [
+      "এই মডিউলে আপনার কম্পিউটারে একটি সম্পূর্ণ গবেষণা-পরিবেশ তৈরি করা হবে। একটি বাড়ি বানানোর আগে যেমন ইট, রড, সিমেন্ট এবং মিস্ত্রি ঠিক করতে হয়, তেমনি একটি Systematic Literature Review শুরু করার আগে প্রয়োজনীয় সফটওয়্যার, ডেটাবেস এবং ফোল্ডার স্ট্রাকচার প্রস্তুত করতে হয়।",
+      "এই মডিউল শেষে আপনার কাছে থাকবে: একটি সংগঠিত প্রজেক্ট ফোল্ডার, একটি configured Zotero লাইব্রেরি, রেফারেন্স ম্যানেজমেন্ট সিস্টেম, Git-এ ব্যাকআপ, এবং API কী-তে সুরক্ষিত ডেটা অ্যাক্সেস।"
+    ],
+    "chips": [
+      "6 Tool Categories",
+      "3 Deployment Tiers",
+      "R + Quarto + Zotero",
+      "Git Reproducibility",
+      "Free APIs"
+    ]
+  },
+  "sections": [
+    {
+      "id": "s2",
+      "kicker": "Section 02",
+      "title": "Learning Outcomes",
+      "lede": "এই মডিউল শেষে শিক্ষার্থী যে ৬টি ব্যবহারিক দক্ষতা অর্জন করবে।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 3,
+          "items": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "LO-01"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Tool Selection"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "বাজেট ও কোডিং-সামর্থ্য অনুযায়ী ৩টি deployment tier-এর একটি বেছে নিতে পারবেন।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "LO-02"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Folder Architecture"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "৮-ফোল্ডারের পুনরুৎপাদনযোগ্য প্রজেক্ট স্ট্রাকচার তৈরি করতে পারবেন।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "LO-03"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "R Environment"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "renv দিয়ে প্যাকেজ ভার্সন lock করে পুনরুৎপাদনযোগ্য পরিবেশ তৈরি করতে পারবেন।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "LO-04"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Zotero Configuration"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Zotero + Better BibTeX + ZotMoov configured vault তৈরি করতে পারবেন।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "LO-05"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Secret Management"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "API কী-গুলো .Renviron-এ সুরক্ষিত রাখতে এবং .gitignore দিয়ে রক্ষা করতে পারবেন।"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "LO-06"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "AI Platform Pairing"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "একটি synthesis AI + একটি source-grounded reader-এর সঠিক সমন্বয় বুঝতে পারবেন।"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "Section 03",
+      "title": "Tool Inventory — 6 Categories",
+      "lede": "প্রতিটি ক্যাটাগরিতে শিক্ষার্থী কী কাজে কোন টুল ব্যবহার করবে।",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "text": "কেনার আগে বিশ্ববিদ্যালয়ের লাইব্রেরি সাবস্ক্রিপশন যাচাই করুন।"
+              }
+            ],
+            [
+              {
+                "text": "সার্চিং এআই (ChatGPT) + পিডিএফ-রিডিং এআই (NotebookLM) — দুটোই ব্যবহার করুন।"
+              }
+            ],
+            [
+              {
+                "text": "মূল ডেটা OpenAlex/Crossref-এ রাখুন — ভবিষ্যতে টাকা না থাকলেও কাজ চলবে।"
+              }
+            ],
+            [
+              {
+                "text": "Zotero + R + Quarto — এই তিনটি লক করে দিন।"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-ai",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "A · AI Research Platforms"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "এগুলো রোবট, যারা লাখ লাখ ওয়েবসাইট ঘুরে তথ্য খুঁজে আনে বা আপনার PDF পড়ে সারসংক্ষেপ দেয়।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "দাম (2026)"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "ChatGPT Deep Research"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "৫–৩০ মিনিট ধরে ইন্টারনেট ঘুরে বিস্তারিত রিপোর্ট তৈরি করে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free / Plus $20 / Pro $100+"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Claude Research"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "লম্বা PDF পড়তে ও মতামত বিশ্লেষণে দক্ষ।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Pro $20+"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Gemini Deep Research"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Google-এর এআই, editable search plan তৈরি করে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free / AI Plus $4.99+"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "NotebookLM"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "সবচেয়ে নিরাপদ:",
+                          "bold": true
+                        },
+                        {
+                          "text": " শুধু আপনার আপলোড করা PDF পড়বে — বাইরের ভুয়া তথ্য আসবে না।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free / AI Plus $4.99"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Perplexity Research"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "দ্রুত (২–৫ মিনিট) রেফারেন্স-সহ সার্চ।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free / Pro $20"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Elicit"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "পেপার খুঁজে সেগুলো থেকে টেবিল তৈরি করে।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free / ~$10 per user"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Consensus & Scite"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Agreement check + supporting vs conflicting citations।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free / Pro $10+"
+                        }
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "\"NotebookLM-এর hallucination-এর ঝুঁকি নেই\" — এমন নিশ্চিত দাবি করা যাবে না। এআই আউটপুট সর্বদা যাচাই করতে হবে।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-db",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "B · Academic Discovery Databases"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "বিশাল ডিজিটাল লাইব্রেরি — যেখানে পৃথিবীর সব গবেষণা পেপার জমা থাকে।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Database",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "OpenAlex"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "৩০ কোটির বেশি পেপার; 4-level Topics।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free API key (since Feb 2026)",
+                          "bold": true
+                        },
+                        {
+                          "text": " — mailto= retired"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Crossref"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "DOI (আধার কার্ড) যাচাইয়ের authoritative registry।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free REST API"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Semantic Scholar"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Citation graph traversal।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free Academic Graph API"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Google Scholar"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "বিস্তৃত interdisciplinary search।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Scopus / WoS"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Curated formal-SLR indexes।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Institution subscription"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "CORE"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "~280M OA repository outputs।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free APIv3"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "DOAJ"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Peer-reviewed OA journal directory।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free web + bulk dump"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "JSTOR / ProQuest / HeinOnline"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Disciplinary archives।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Institution-dependent"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-ref",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "C · Reference Management"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "২০০+ পেপার গুছিয়ে রাখা, PDF পড়া এবং রেফারেন্স লেখার সিস্টেম।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Zotero"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "মাস্টার reference vault + PDF annotator।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free (paid cloud storage tiers)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Better BibTeX (BBT)"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Deterministic citekeys + auto .bib/.json exports।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "ZotMoov / Attanger"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "PDF relocator + renamer (ZotFile successor)।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Mendeley / EndNote"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Commercial alternatives।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Freemium / Paid"
+                        }
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Zotero Desktop + Browser Connector + Better BibTeX + ZotMoov = সম্পূর্ণ configured reference vault।"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-screen",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "D · Screening & Systematic Review"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "১০০০ পেপারের মধ্যে কোনটা রাখবেন আর কোনটা বাদ দেবেন তা ঠিক করার টুল।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "Rayyan"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Collaborative blind screening + AI predictions।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free (3 reviews) / Essential $4.99/seat"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "ASReview LAB v2.0"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Active-learning screening (BoW/Doc2Vec/SBERT)।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free OSS"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Covidence"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Cochrane-style screening + RoB 2 + PRISMA export।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "$339/yr (1 review)",
+                          "bold": true
+                        },
+                        {
+                          "text": "; free for LMIC"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "revtools / synthesisr / ASySD"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "R import + fuzzy dedup + topic-model screening।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free OSS"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-prog",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "E · Programming & Computation"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "ডেটা অ্যানালাইসিস, bibliometric analysis এবং reproducible publication-এর ইঞ্জিন।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "R (≥4.3)"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Statistical computing, bibliometrix, quanteda।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free (GPL)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "RStudio Desktop"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "R-এর standard IDE।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free (AGPL)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Positron IDE"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Next-gen Posit IDE — R, Python, SQL combined।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Python 3.10+"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "ASReview LAB, LLM orchestration।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Git + GitHub Free"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Distributed version control + remote backup।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Quarto"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Reproducible HTML/PDF/DOCX publishing।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "id": "cat-auto",
+          "blocks": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "F · Automation & Integration"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Advanced — যা নির্দিষ্ট কাজ অটোমেট করে। Beginners-এর জন্য প্রয়োজন নেই।"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "headers": [
+                    "Tool",
+                    "কী কাজ করে",
+                    "খরচ"
+                  ],
+                  "rows": [
+                    [
+                      [
+                        {
+                          "text": "n8n"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Node-based workflow automation।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Self-hosted Free / Cloud €20/mo"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Make / Zapier"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "No-code workflow connectors।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Make Free (1,000 credits) / Zapier Free (100 tasks)"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "Zotero MCP Servers"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Expose Zotero to AI clients via Model Context Protocol।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free OSS"
+                        }
+                      ]
+                    ],
+                    [
+                      [
+                        {
+                          "text": "LangGraph / CrewAI"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Python multi-agent orchestration।"
+                        }
+                      ],
+                      [
+                        {
+                          "text": "Free OSS"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Section 04",
+      "title": "Deployment Tiers — কোন পথে যাবেন?",
+      "lede": "বাজেট ও কোডিং-সামর্থ্য অনুযায়ী আপনার জন্য সেরা configuration।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Beginner"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Zero-Coding"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "$0/mo"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Discovery:",
+                "bold": true
+              },
+              {
+                "text": " Google Scholar, OpenAlex web, DOAJ"
+              }
+            ],
+            [
+              {
+                "text": "Vault:",
+                "bold": true
+              },
+              {
+                "text": " Zotero Desktop + Connector"
+              }
+            ],
+            [
+              {
+                "text": "Screening:",
+                "bold": true
+              },
+              {
+                "text": " Rayyan Free"
+              }
+            ],
+            [
+              {
+                "text": "AI:",
+                "bold": true
+              },
+              {
+                "text": " Gemini Free + NotebookLM"
+              }
+            ],
+            [
+              {
+                "text": "Output:",
+                "bold": true
+              },
+              {
+                "text": " biblioshiny() GUI + Word/Quarto"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Intermediate"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Integrated"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "$0–$20/mo"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Discovery:",
+                "bold": true
+              },
+              {
+                "text": " openalexR + Crossref R scripts"
+              }
+            ],
+            [
+              {
+                "text": "Vault:",
+                "bold": true
+              },
+              {
+                "text": " Zotero + Better BibTeX + ZotMoov"
+              }
+            ],
+            [
+              {
+                "text": "Screening:",
+                "bold": true
+              },
+              {
+                "text": " R (synthesisr + ASySD) → Rayyan"
+              }
+            ],
+            [
+              {
+                "text": "AI:",
+                "bold": true
+              },
+              {
+                "text": " Claude/ChatGPT Projects + NotebookLM"
+              }
+            ],
+            [
+              {
+                "text": "Output:",
+                "bold": true
+              },
+              {
+                "text": " RStudio + bibliometrix + Quarto + Git"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Advanced"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Multi-Agent"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Pay-as-you-go"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Discovery:",
+                "bold": true
+              },
+              {
+                "text": " Multi-API harvesters (openalexR + CORE + S2)"
+              }
+            ],
+            [
+              {
+                "text": "Vault:",
+                "bold": true
+              },
+              {
+                "text": " Zotero + Local API + MCP"
+              }
+            ],
+            [
+              {
+                "text": "Screening:",
+                "bold": true
+              },
+              {
+                "text": " ASySD + ASReview + API Agent"
+              }
+            ],
+            [
+              {
+                "text": "AI:",
+                "bold": true
+              },
+              {
+                "text": " Python API agents + zotero-mcp"
+              }
+            ],
+            [
+              {
+                "text": "Output:",
+                "bold": true
+              },
+              {
+                "text": " Positron + targets + Quarto + n8n"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "নতুনরা Intermediate tier দিয়ে শুরু করুন। Beginner দিয়ে শুরু করলে R-এর শক্তি পুরোপুরি ব্যবহার করতে পারবেন না, কিন্তু Advanced tier-এ সরাসরি যাওয়ার জন্য programming background প্রয়োজন।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Section 05",
+      "title": "Project Folder Architecture",
+      "lede": "৮-ফোল্ডার টেমপ্লেট — আপনার ডেটা সংগঠিত রাখার একমাত্র নির্ভরযোগ্য উপায়।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📁 SLR_RESEARCH_PROJECT/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 00_admin/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Protocol & logs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "🔒 01_raw_searches/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Read-only exports"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 02_screening/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Screening logs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 03_zotero_pdfs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Linked PDFs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 04_ai_outputs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Prompt logs"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 05_extraction/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "CSV tables"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 06_r_scripts/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "R code"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📂 07_outputs/"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Final paper"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "🔐 .Renviron"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "API secrets"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📄 renv.lock"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Package manifest"
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "কেন এই কাঠামো?"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "text": "01_raw_searches",
+                        "bold": true
+                      },
+                      {
+                        "text": " কখনো এডিট করবেন না — এগুলো আপনার \"source of truth\"।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "03_zotero_pdfs",
+                        "bold": true
+                      },
+                      {
+                        "text": " Git-এ আপলোড করবেন না — copyright issue।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "04_ai_outputs",
+                        "bold": true
+                      },
+                      {
+                        "text": " সব AI prompt ও output সংরক্ষণ করুন — disclosure-এর জন্য।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "06_r_scripts",
+                        "bold": true
+                      },
+                      {
+                        "text": " numbered রাখুন (01_harvest.R, 02_dedup.R …) — reproduction সহজ হবে।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": ".Renviron",
+                        "bold": true
+                      },
+                      {
+                        "text": " কখনো commit করবেন না — .gitignore-এ থাকবে।"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ফাইল কখনো Dropbox বা OneDrive-এ রাখবেন না। Zotero চালু থাকা অবস্থায় ক্লাউড সিঙ্ক হলে ডেটাবেস corrupt হতে পারে। Zotero বন্ধ করে external drive-এ ব্যাকআপ নিন।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kicker": "Section 06",
+      "title": "R & renv Installation",
+      "lede": "প্যাকেজ ভার্সন lock করে পুনরুৎপাদনযোগ্য পরিবেশ তৈরি করুন।",
+      "blocks": [
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "ইনস্টলেশনের সঠিক ক্রম"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                [
+                  {
+                    "text": "R (৪.৩+):",
+                    "bold": true
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "cran.r-project.org",
+                    "code": true
+                  }
+                ],
+                [
+                  {
+                    "text": "RStudio Desktop",
+                    "bold": true
+                  },
+                  {
+                    "text": " বা "
+                  },
+                  {
+                    "text": "Positron:",
+                    "bold": true
+                  },
+                  {
+                    "text": " R-এর IDE।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Git:",
+                    "bold": true
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "git-scm.com",
+                    "code": true
+                  }
+                ],
+                [
+                  {
+                    "text": "Quarto:",
+                    "bold": true
+                  },
+                  {
+                    "text": " RStudio-এর সাথে স্বয়ংক্রিয়ভাবে আসে।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Zotero Desktop:",
+                    "bold": true
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "zotero.org",
+                    "code": true
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Bootstrap Script (renv + core packages)"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# 1. Create all 8 project folders\ndirs <- c(\n  \"00_admin\", \"01_raw_searches/api_rds\", \"01_raw_searches/db_exports\",\n  \"02_screening\", \"03_zotero_pdfs\", \"04_ai_outputs/agent_logs\",\n  \"05_extraction\", \"06_r_scripts\", \"07_outputs/figures\", \"07_outputs/tables\"\n)\ninvisible(lapply(dirs, dir.create, recursive = TRUE, showWarnings = FALSE))\n\n# 2. Initialize renv (bare mode)\nif (!requireNamespace(\"renv\", quietly = TRUE)) install.packages(\"renv\")\nrenv::init(bare = TRUE)\n\n# 3. Install core packages\ncore_pkgs <- c(\n  \"tidyverse\", \"janitor\", \"httr2\", \"jsonlite\", \"stringi\", \"pdftools\",\n  \"openalexR\", \"synthesisr\", \"revtools\", \"bibliometrix\",\n  \"igraph\", \"tidygraph\", \"ggraph\", \"quanteda\", \"tidytext\",\n  \"targets\", \"quarto\", \"irr\", \"remotes\"\n)\ninstall.packages(core_pkgs)\n\n# 4. Install litsearchr from GitHub (not CRAN)\nremotes::install_github(\"elizagrames/litsearchr\", ref = \"main\")\n\n# 5. Freeze the environment\nrenv::snapshot()"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "লাইন-বাই-লাইন ব্যাখ্যা"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "— ৮টি ফোল্ডারের নাম একটি character vector-এ সংরক্ষণ।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "— প্রতিটি ফোল্ডার তৈরি করে; subfolder থাকলে সেটিও তৈরি হয়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ফাইল তৈরি করে, যেখানে প্রতিটি প্যাকেজের exact version থাকবে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "— ১৯টি essential প্যাকেজ ইনস্টল।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "— যেহেতু litsearchr CRAN-এ নেই, GitHub থেকে ইনস্টল।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "— বর্তমান প্যাকেজ-সংস্করণ lock করে renv.lock-এ সংরক্ষণ।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "অন্য কেউ আপনার renv.lock ফাইল নিয়ে"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "চালালে হুবহু একই প্যাকেজ-সংস্করণ পাবে — তখন কোড হুবহু একই ফলাফল দেবে।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kicker": "Section 07",
+      "title": "Zotero Configuration",
+      "lede": "রেফারেন্স vault তৈরি ও Better BibTeX + ZotMoov configured করা।",
+      "blocks": [
+        {
+          "type": "grid",
+          "cols": 2,
+          "items": [
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Step 1 · Install Zotero"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    [
+                      {
+                        "text": "zotero.org/download",
+                        "code": true
+                      },
+                      {
+                        "text": " থেকে Zotero 8 বা তার উপরের version ডাউনলোড করুন।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Browser Connector-ও ইনস্টল করুন (Chrome/Firefox/Edge extension)।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Zotero চালু করে একটি free account-এ সাইন-ইন করুন।"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "level": 3,
+                  "runs": [
+                    {
+                      "text": "Step 2 · Better BibTeX + ZotMoov"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    [
+                      {
+                        "text": "retorque.re/zotero-better-bibtex",
+                        "code": true
+                      },
+                      {
+                        "text": " থেকে BBT প্লাগইন ইনস্টল করুন।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "github.com/MuiseDestiny/zotero-attanger",
+                        "code": true
+                      },
+                      {
+                        "text": " থেকে ZotMoov ইনস্টল করুন।"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "Settings → Cite → Chicago 17th + APA 7th style যুক্ত করুন।"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "Step 3 · Collection Taxonomy"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Zotero-তে একটি মূল collection তৈরি করুন (যেমন "
+                },
+                {
+                  "text": "SLR_Bangladesh",
+                  "code": true
+                },
+                {
+                  "text": ")। তার ভেতরে subcollections থাকবে:"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "📁 SLR_Bangladesh/ 📂 00_Staging_FullText/ 📂 L1_Conceptual/ 📂 L2_Governance_Theory/ 📂 L3_Global_Empirical/ 📂 L4_Bangladesh_SubState/ 📂 L5_Policy/ 📂 L6_Qualitative/ 📂 99_Excluded_Archive/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ZotMoov ব্যবহার করলে Zotero Settings → Sync-এ \"Sync attachment files in My Library\""
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "করুন। নাহলে PDF দুবার সিঙ্ক হয়ে conflict তৈরি হবে।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kicker": "Section 08",
+      "title": "Git, GitHub & Secret Management",
+      "lede": "আপনার কোডের ব্যাকআপ ও API কী-এর নিরাপত্তা।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 1 · .gitignore তৈরি করুন"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "git init\ncat << 'EOF' > .gitignore\n.Rproj.user\n.Rhistory\n.RData\n.Ruserdata\n.Renviron\n.env\n03_zotero_pdfs/\n*.pdf\nrenv/library/\nrenv/staging/\nEOF\ntouch .Renviron"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 2 · .Renviron-এ API কী সংরক্ষণ"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "# এই ফাইল কখনো Git-এ commit করবেন না\n# নিচের লাইনগুলো .Renviron ফাইলে যোগ করুন:\n\nOPENALEX_API_KEY=\"your_free_openalex_key\"\nCROSSREF_MAILTO=\"your_email@university.edu\"\nS2_API_KEY=\"your_semantic_scholar_key\""
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "runs": [
+            {
+              "text": "Step 3 · Initial Commit"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "TEXT/CODE",
+          "code": "git add .gitignore 00_admin/ 06_r_scripts/ renv.lock\ngit commit -m \"Initialize reproducible SLR project template\"\n\n# GitHub-এ একটি private repo তৈরি করে:\ngit remote add origin https://github.com/YOUR_USERNAME/slr_bangladesh.git\ngit branch -M main\ngit push -u origin main"
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "R চালু করে"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "দিন — যদি আপনার কী দেখায়, কাজ সম্পন্ন। টার্মিনালে"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "চালিয়ে দেখুন"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ignored হিসেবে দেখাচ্ছে।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "`.Renviron` ভুলে commit করে ফেলা → আপনার API key পাবলিক হয়ে যাবে। এই ভুল একবার হলে key রিভোক করতে হবে। সবসময়"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "চালিয়ে দেখে তারপর commit দিন।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "kicker": "Section 09",
+      "title": "API Access & Database Routes",
+      "lede": "মূল ডেটাবেস APIs-এর জন্য free registration।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "-এ free account খুলে key নিন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোনো registration লাগে না, তবে requests-এ"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "দিলে \"polite pool\"-এ পড়বেন (দ্রুত রেসপন্স)।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "-এ ইমেইল দিয়ে free academic key নিন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "-এ free account খুললে API profile পাবেন।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোনো key লাগে না — সরাসরি web interface ব্যবহার করা যায়।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "-এ free account ও একটি private repo তৈরি।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "-এ free account — metadata sync-এর জন্য।"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "-এ free registration — ভবিষ্যতে publication ID হিসেবে ব্যবহার করবেন।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "kicker": "Section 10",
+      "title": "AI Platform Pairing Strategy",
+      "lede": "একটি synthesis AI + একটি source-grounded reader — দুটোই লাগবে।",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Synthesis AI"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ChatGPT, Claude, or Gemini"
+            },
+            {
+              "text": "\n"
+            },
+            {
+              "text": "Broad web exploration, first drafts, ideation",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "Source-Grounded Reader"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "NotebookLM or Local PDF workspace"
+            },
+            {
+              "text": "\n"
+            },
+            {
+              "text": "Constrained to your uploaded documents",
+              "italic": true
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "runs": [
+                {
+                  "text": "কেন এই pairing জরুরি?"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                [
+                  {
+                    "text": "Synthesis AI",
+                    "bold": true
+                  },
+                  {
+                    "text": " বিস্তৃত web knowledge-এ কাজ করে, কিন্তু hallucinate করতে পারে।"
+                  }
+                ],
+                [
+                  {
+                    "text": "Source-grounded reader",
+                    "bold": true
+                  },
+                  {
+                    "text": " শুধু আপনার আপলোড করা PDF-এর ভেতরে সীমাবদ্ধ — ভুয়া তথ্য আসার ঝুঁকি কম।"
+                  }
+                ],
+                [
+                  {
+                    "text": "পদ্ধতি:",
+                    "bold": true
+                  },
+                  {
+                    "text": " Synthesis AI দিয়ে প্রথমে ধারণা ও দিক ঠিক করুন → তারপর সেই ধারণা source-grounded reader-এ আপনার PDF-এর সঙ্গে যাচাই করুন → সবশেষে মূল PDF-এর page-level check করুন।"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "শুধু open-web AI-এর report-এর উপর ভরসা করে citation বা page number লেখা। এটি hallucination-এর সবচেয়ে বড় ঝুঁকি।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "kicker": "Section 11",
+      "title": "Worked Setup Example",
+      "lede": "বাংলাদেশের Environmental Displacement প্রজেক্টের setup।",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Setup Step",
+            "বাংলাদেশ প্রকল্পে কী করবেন"
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "text": "Project Name",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "slr_bangladesh_displacement",
+                  "code": true
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Tier Selection",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Intermediate — R + Zotero + Free APIs"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Zotero Collection",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "SLR_Bangladesh",
+                  "code": true
+                },
+                {
+                  "text": " with 6 layer subcollections"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "API Keys Needed",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "OpenAlex + Semantic Scholar + Crossref email"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Synthesis AI",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Claude Pro ($20/mo) — long PDF reading"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Source Reader",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "NotebookLM Free"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Discovery Databases",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "OpenAlex (primary), DOAJ (regional), Scopus (institutional)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Screening",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Rayyan Free (pilot) → ASReview LAB (full)"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Bibliography Style",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Chicago 17th Author-Date"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "text": "Git Backup",
+                  "bold": true
+                }
+              ],
+              [
+                {
+                  "text": "Private repo on GitHub Free"
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "$20/mo (Claude Pro) — বাকি সব ফ্রি। কোনো institutional subscription ছাড়াই সম্পূর্ণ SLR চালানো সম্ভব।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "kicker": "Section 12",
+      "title": "Environment Glossary",
+      "lede": "Tools ও technical terms — খুঁজে দেখুন।",
+      "blocks": [
+        {
+          "type": "glossary",
+          "items": [
+            {
+              "term": "API",
+              "definition": "Application Programming Interface — দুই সিস্টেমের মধ্যে তথ্য আদান-প্রদানের মাধ্যম। রেস্টুরেন্টে ওয়েটারের মতো: আপনি (R কোড) অর্ডার দেন, ওয়েটার (API) রান্নাঘরে (ডেটাবেস) নিয়ে যায়।"
+            },
+            {
+              "term": "API Key",
+              "definition": "একটি গোপন পাসওয়ার্ড যা API-তে আপনার পরিচয় প্রমাণ করে। কখনো শেয়ার করবেন না।"
+            },
+            {
+              "term": "renv",
+              "definition": "R প্যাকেজের ভার্সন-lock সিস্টেম। renv.lock ফাইলে প্রতিটি প্যাকেজের exact version থাকে, যাতে ভবিষ্যতে কোড না ভাঙে।"
+            },
+            {
+              "term": ".Renviron",
+              "definition": "একটি স্পেশাল ফাইল যেখানে API key ও sensitive secrets সংরক্ষিত থাকে। Git-এ কখনো commit করবেন না।"
+            },
+            {
+              "term": ".gitignore",
+              "definition": "একটি ফাইল যা Git-কে বলে দেয় কোন ফাইল আপলোড করা যাবে না — যেমন .Renviron, PDF ফাইল, renv library।"
+            },
+            {
+              "term": "Git",
+              "definition": "Distributed version control system — আপনার কোডের \"টাইম মেশিন\" যা প্রতিটি পরিবর্তন মনে রাখে।"
+            },
+            {
+              "term": "GitHub",
+              "definition": "Git repository-র cloud hosting platform — আপনার কোডের ব্যাকআপ ও collaboration।"
+            },
+            {
+              "term": "NotebookLM",
+              "definition": "Google-এর source-grounded AI — শুধু আপনার আপলোড করা PDF-এর ভেতর থেকে উত্তর দেয়।"
+            },
+            {
+              "term": "Zotero",
+              "definition": "Free reference management software — PDF, metadata, citation সব একসাথে।"
+            },
+            {
+              "term": "Better BibTeX (BBT)",
+              "definition": "Zotero plugin — deterministic citekey তৈরি করে ও auto .bib export করে।"
+            },
+            {
+              "term": "ZotMoov / Attanger",
+              "definition": "Zotero plugin — PDF relocate ও rename করে local folder-এ।"
+            },
+            {
+              "term": "Quarto",
+              "definition": "Reproducible publishing system — Markdown থেকে HTML/PDF/Word তৈরি করে।"
+            },
+            {
+              "term": "OpenAlex",
+              "definition": "Free bibliographic database — ৩০ কোটির বেশি scholarly works।"
+            },
+            {
+              "term": "DOI",
+              "definition": "Digital Object Identifier — প্রতিটি paper-এর স্থায়ী আধার-কার্ড নম্বর।"
+            },
+            {
+              "term": "Rayyan",
+              "definition": "Free screening tool — collaborative blind screening ও AI predictions।"
+            },
+            {
+              "term": "ASReview LAB",
+              "definition": "Open-source active-learning screening tool — AI গুরুত্বপূর্ণ paper আগে দেখায়।"
+            },
+            {
+              "term": "Positron IDE",
+              "definition": "Posit-এর next-gen IDE — R, Python, SQL একসাথে চালানো যায়।"
+            },
+            {
+              "term": "MCP (Model Context Protocol)",
+              "definition": "Standard protocol — AI client-কে external tools (যেমন Zotero) অ্যাক্সেস দেয়।"
+            },
+            {
+              "term": "Hallucination",
+              "definition": "AI যখন জানে না, তখন বানিয়ে বিশ্বাসযোগ্য উত্তর দেয় (যেমন ভুয়া DOI বা page number)।"
+            },
+            {
+              "term": "Reproducibility",
+              "definition": "একই ইনপুট ও স্ক্রিপ্ট দিয়ে অন্য কেউ একই ফলাফল পুনরুৎপাদন করতে পারে — গবেষণার সর্বোচ্চ মানদণ্ড।"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "kicker": "Section 13",
+      "title": "Knowledge Check",
+      "lede": "৬টি প্রশ্ন — আপনার environment knowledge যাচাই করুন।",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Q1 / 6"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "R-এ প্যাকেজের ভার্সন lock করে পুনরুৎপাদনযোগ্যতা নিশ্চিত করার টুল কোনটি?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Git"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "renv"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Zotero"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Q2 / 6"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": ".Renviron ফাইল Git-এ commit করা উচিত?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "হ্যাঁ, সবসময়"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "না, কখনো না"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "শুধু backup-এর জন্য"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Q3 / 6"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "February 2026-এর পর OpenAlex API-তে কী বাধ্যতামূলক?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "email address"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "API key"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "paid subscription"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Q4 / 6"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "গবেষণায় সেরা AI strategy কোনটি?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "শুধু synthesis AI"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Synthesis AI + source-grounded reader"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "কোনো AI নয়"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Q5 / 6"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "01_raw_searches ফোল্ডারের সঠিক ব্যবহার কী?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "এডিট করা যাবে"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Read-only রাখা — কখনো এডিট নয়"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "ডিলিট করে নতুন করা"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Q6 / 6"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "runs": [
+            {
+              "text": "zotero.sqlite ফাইল কোথায় রাখা উচিত নয়?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Local drive-এ"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Dropbox/OneDrive sync folder-এ"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "External drive-এ backup হিসেবে"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "kicker": "Quality Audit",
+      "title": "Module 02 Completion Checklist",
+      "lede": "",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Progress"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "0 / 14"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Deployment tier নির্বাচন সম্পন্ন",
+            "সব প্রয়োজনীয় সফটওয়্যার ইনস্টল (R, RStudio/Positron, Git, Zotero)",
+            "৮-ফোল্ডার প্রজেক্ট স্ট্রাকচার তৈরি",
+            "renv চালু ও renv.lock তৈরি",
+            "Zotero-তে parent collection ও subcollections তৈরি",
+            "Better BibTeX ও ZotMoov installed",
+            "Zotero sync attachment files disabled",
+            ".gitignore তৈরি ও .Renviron protected",
+            "OpenAlex API key নেওয়া হয়েছে",
+            "Semantic Scholar API key নেওয়া হয়েছে",
+            "GitHub private repo তৈরি",
+            "Synthesis AI + Source-grounded reader pairing নির্ধারিত",
+            "Sys.getenv(\"OPENALEX_API_KEY\") দিয়ে যাচাই সম্পন্ন",
+            "Mobile, keyboard এবং reduced-motion পরীক্ষা সম্পন্ন"
+          ]
+        }
+      ]
+    }
+  ]
+}

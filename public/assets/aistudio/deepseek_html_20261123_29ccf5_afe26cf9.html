@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stage 5: Research Design & Review Configuration — SLR Master Course</title>
+  <meta name="description" content="Module 05: Framework selection, Boolean strings, benchmark test, eligibility criteria, protocol lock, screening, Kappa, and PRISMA flow">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== DESIGN TOKENS — Forest Green ===== */
+    :root {
+      --bg-primary: #FAF6ED;
+      --bg-secondary: #FFFDF8;
+      --bg-tertiary: #F4EFE4;
+      --text-primary: #163B35;
+      --text-secondary: #5F6B76;
+      --accent-primary: #2E7D76;
+      --accent-primary-soft: #DDECE5;
+      --accent-primary-mid: #4A8B82;
+      --forest: #163B35;
+      --forest-mid: #2B5F56;
+      --accent-secondary: #C68A2E;
+      --accent-secondary-soft: #FBF1DE;
+      --border-default: #E5DDCD;
+      --danger: #A33B2C;
+      --danger-soft: #F8E9E6;
+      --success: #3F7A5C;
+      --success-soft: #E6F1E9;
+      --warning-bg: #FFF4E0;
+      --radius-card: 14px;
+      --radius-button: 10px;
+      --shadow-resting: 0 1px 2px rgba(22,59,53,.05), 0 8px 20px rgba(22,59,53,.04);
+      --shadow-hover: 0 4px 12px rgba(22,59,53,.08), 0 16px 32px rgba(22,59,53,.06);
+      --sidebar-w: 272px;
+      --content-max: 1120px;
+      --font-bn: 'Hind Siliguri', sans-serif;
+      --font-en: 'Lora', serif;
+      --font-ui: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --hero-gradient: linear-gradient(135deg, #163B35 0%, #2B5F56 100%);
+      --navy-panel: #163B35;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0D1714;
+      --bg-secondary: #131E1A;
+      --bg-tertiary: #1A2723;
+      --text-primary: #E2E8E6;
+      --text-secondary: #94A3B8;
+      --accent-primary: #4ECDC4;
+      --accent-primary-soft: rgba(78,205,196,.12);
+      --accent-primary-mid: #6EE7DE;
+      --forest: #E2E8E6;
+      --forest-mid: #4ECDC4;
+      --accent-secondary: #FFB703;
+      --accent-secondary-soft: rgba(255,183,3,.12);
+      --border-default: #2B3A35;
+      --danger: #E63946;
+      --danger-soft: rgba(230,57,70,.12);
+      --success: #52B788;
+      --success-soft: rgba(82,183,136,.12);
+      --warning-bg: rgba(255,183,3,.08);
+      --shadow-resting: 0 4px 24px -8px rgba(0,0,0,.5);
+      --shadow-hover: 0 15px 35px -5px rgba(0,0,0,.7);
+      --hero-gradient: linear-gradient(135deg, #05100D 0%, #163B35 100%);
+      --navy-panel: #05100D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--font-bn);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.8;
+      transition: background-color .3s, color .3s;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1,h2,h3,h4,h5 { color: var(--text-primary); font-weight: 600; line-height: 1.4; margin-bottom: 0.5em; }
+    p { margin-bottom: 1em; }
+    a { color: var(--accent-primary-mid); text-decoration: none; transition: color .2s; }
+    a:hover { text-decoration: underline; }
+    .skip-link { position: absolute; top: -100px; left: 0; background: var(--accent-primary); color: #fff; padding: 10px; z-index: 9999; }
+    .skip-link:focus { top: 0; }
+    .grid { display: grid; gap: 20px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+
+    .tag { font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    .tag-teal { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    .tag-amber { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-ui); font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: var(--radius-button); border: 1px solid transparent; cursor: pointer; transition: all .2s; text-decoration: none; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent-primary); color: #fff; box-shadow: 0 4px 12px rgba(46,125,118,.25); }
+    .btn-primary:hover { background: #256b65; color: #fff; }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .btn-outline { background: transparent; color: var(--accent-primary); border-color: var(--border-default); }
+    .btn-outline:hover { background: var(--accent-primary-soft); border-color: var(--accent-primary); }
+    .btn-sm { padding: 6px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* ===== LAYOUT ===== */
+    #progressbar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent-primary); z-index: 1000; transition: width .1s; }
+    #mobilebar { display: none; position: fixed; top: 0; left: 0; right: 0; height: 58px; background: var(--navy-panel); color: #fff; align-items: center; padding: 0 16px; z-index: 900; }
+    #mobilebar .menu-btn { background: transparent; border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 6px; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
+    #mobilebar .mb-title { font-family: var(--font-ui); font-size: 14px; font-weight: 600; margin-left: 12px; }
+    #sbOverlay { display: none; position: fixed; inset: 0; background: rgba(22,59,53,.6); z-index: 850; }
+
+    #sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w); background: var(--navy-panel); color: #dfe7ee; overflow-y: auto; z-index: 800; padding: 24px 16px; transition: transform .3s ease; }
+    .sb-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 20px; }
+    .sb-mark { width: 36px; height: 36px; background: var(--accent-primary); border-radius: 8px; display: grid; place-items: center; font-family: var(--font-en); font-weight: 700; color: #fff; }
+    .sb-brand-txt { font-family: var(--font-ui); font-size: 14px; font-weight: 600; color: #fff; line-height: 1.3; }
+    .sb-brand-txt span { display: block; font-size: 11px; color: #9fb3c4; font-weight: 400; text-transform: uppercase; letter-spacing: .05em; }
+    .sb-label { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #7f97ab; margin: 20px 8px 8px; text-transform: uppercase; }
+    .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: #cfdce6; font-family: var(--font-ui); font-size: 13px; font-weight: 500; transition: all .2s; text-decoration: none; margin-bottom: 2px; }
+    .sb-link:hover { background: rgba(255,255,255,.08); color: #fff; text-decoration: none; }
+    .sb-link.active { background: rgba(46,125,118,.35); color: #fff; border-left: 3px solid var(--accent-secondary); }
+    .sb-link .n { width: 22px; height: 22px; display: grid; place-items: center; background: rgba(255,255,255,.1); border-radius: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #9fc4c0; }
+    .sb-link.active .n { background: var(--accent-primary); color: #fff; }
+    .sb-link.sub { padding-left: 22px; font-size: 12.5px; }
+    .sb-link.sub .n { background: transparent; font-size: 10px; color: #7f97ab; }
+
+    main { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .wrap { max-width: var(--content-max); margin: 0 auto; padding: 40px 32px 100px; }
+    section { margin-bottom: 56px; scroll-margin-top: 80px; }
+    .sec-head { margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border-default); }
+    .sec-kicker { font-family: var(--font-ui); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-primary-mid); margin-bottom: 6px; display: block; }
+    .sec-head h2 { font-size: 24px; margin: 0 0 6px; }
+    .sec-head .lede { color: var(--text-secondary); font-size: 15px; margin: 0; max-width: 68ch; }
+    .card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 24px; box-shadow: var(--shadow-resting); transition: all .3s; }
+    .card:hover { box-shadow: var(--shadow-hover); }
+
+    /* ===== HERO ===== */
+    .hero { background: var(--hero-gradient); border-radius: 20px; padding: 48px 40px; color: #eaf1f6; position: relative; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(22,59,53,.4); margin-bottom: 56px; }
+    .hero::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(46,125,118,.2) 0%, transparent 60%); pointer-events: none; }
+    .hero .kicker { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--accent-secondary); margin-bottom: 12px; position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(24px, 3.5vw, 34px); color: #fff; margin-bottom: 8px; line-height: 1.35; position: relative; z-index: 1; }
+    .hero .en { font-family: var(--font-en); font-style: italic; font-size: 16px; color: #a9c1d2; margin-bottom: 20px; position: relative; z-index: 1; }
+    .hero p { color: #c9d8e4; font-size: 15.5px; max-width: 68ch; margin-bottom: 16px; position: relative; z-index: 1; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 20px; position: relative; z-index: 1; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+    .chip { font-family: var(--font-ui); font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 100px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: #dce8f0; }
+
+    /* ===== TWO-TRACK ===== */
+    .two-track { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .track-card { background: var(--bg-secondary); border: 2px solid var(--border-default); border-radius: var(--radius-card); padding: 22px; }
+    .track-card.primary { border-color: var(--accent-primary); background: var(--accent-primary-soft); }
+    .track-card .tc-label { font-family: var(--font-ui); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+    .track-card.primary .tc-label { color: var(--accent-primary); }
+    .track-card.secondary .tc-label { color: var(--text-secondary); }
+    .track-card h4 { font-size: 16px; margin-bottom: 8px; }
+    .track-card p { font-size: 13px; color: var(--text-secondary); margin: 0 0 10px 0; }
+    .track-card .tc-items { font-size: 12.5px; line-height: 1.8; }
+    .track-card .tc-items li { margin-bottom: 4px; }
+    @media (max-width: 700px) { .two-track { grid-template-columns: 1fr; } }
+
+    /* ===== FRAMEWORK TABS ===== */
+    .fw-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .fw-btn { font-family: var(--font-ui); font-size: 12.5px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-default); background: transparent; color: var(--text-secondary); cursor: pointer; transition: all .15s; }
+    .fw-btn:hover { border-color: var(--accent-primary-mid); }
+    .fw-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+    .fw-panel { display: none; }
+    .fw-panel.active { display: block; animation: fadeIn .2s ease; }
+    .fw-panel .fw-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+    .fw-panel .fw-table th { background: var(--bg-tertiary); padding: 10px 14px; text-align: left; font-family: var(--font-ui); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); border-bottom: 1px solid var(--border-default); }
+    .fw-panel .fw-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+    .fw-panel .fw-table tr:last-child td { border-bottom: 0; }
+    .fw-when { background: var(--accent-primary-soft); padding: 12px 16px; border-radius: 8px; font-size: 13px; }
+    .fw-when b { color: var(--accent-primary); }
+
+    /* ===== PROMPT LAB ===== */
+    .prompt-lab { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 20px; margin: 16px 0; }
+    .prompt-lab .pl-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .prompt-lab .pl-title { font-family: var(--font-ui); font-size: 14px; font-weight: 700; }
+    .prompt-lab .pl-badge { font-family: var(--font-ui); font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--accent-secondary-soft); color: var(--accent-secondary); text-transform: uppercase; letter-spacing: .05em; }
+    .prompt-box { position: relative; }
+    .prompt-box .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--bg-secondary); border: 1px solid var(--accent-primary-mid); color: var(--accent-primary); border-radius: 6px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; padding: 4px 10px; cursor: pointer; z-index: 2; transition: all .15s; }
+    .prompt-box .copy-btn:hover { background: var(--accent-primary-soft); }
+    .prompt-box .copy-btn.copied { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    pre.prompt { margin: 0; background: var(--accent-primary-soft); border: 1px solid var(--accent-primary-mid); border-left: 4px solid var(--accent-primary); border-radius: 8px; padding: 18px 18px 16px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: var(--text-primary); white-space: pre-wrap; word-break: break-word; }
+    [data-theme="dark"] pre.prompt { background: var(--bg-tertiary); }
+
+    /* ===== BOOLEAN BUILDER ===== */
+    .boolean-builder { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 22px; }
+    .bb-block { margin-bottom: 16px; }
+    .bb-block label { display: block; font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: var(--accent-primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+    .bb-block input { width: 100%; padding: 10px 12px; border: 1px solid var(--border-default); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-mono); font-size: 12.5px; }
+    .bb-block input:focus { outline: 2px solid var(--accent-primary-mid); outline-offset: 1px; }
+    .bb-block small { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+    .bb-output { background: var(--navy-panel); color: #d7e3ec; padding: 16px 18px; border-radius: 8px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; margin-top: 16px; white-space: pre-wrap; word-break: break-word; border: 1px solid #14314b; }
+    .bb-output .kw { color: #8fd6cf; }
+    .bb-output .str { color: #e6c07b; }
+    .bb-output .warn { color: #f0a3a3; }
+
+    /* ===== BENCHMARK TEST ===== */
+    .benchmark-tool { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 22px; }
+    .bm-list { margin: 16px 0; }
+    .bm-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--bg-tertiary); border-radius: 8px; margin-bottom: 6px; cursor: pointer; transition: all .15s; }
+    .bm-item:hover { background: var(--accent-primary-soft); }
+    .bm-item input { width: 16px; height: 16px; accent-color: var(--accent-primary); cursor: pointer; }
+    .bm-item label { font-size: 13px; flex: 1; cursor: pointer; }
+    .bm-result { padding: 16px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-top: 12px; display: none; }
+    .bm-result.show { display: block; }
+    .bm-result.pass { background: var(--success-soft); color: var(--success); }
+    .bm-result.warn { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .bm-result.fail { background: var(--danger-soft); color: var(--danger); }
+    .bm-metric { font-family: var(--font-mono); font-size: 18px; display: block; margin-bottom: 6px; }
+
+    /* ===== EC CODES ===== */
+    .ec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+    .ec-card { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; padding: 14px 16px; }
+    .ec-card .ec-code { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent-secondary); margin-bottom: 4px; display: block; }
+    .ec-card .ec-label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .ec-card .ec-desc { font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+    .ec-card .ec-example { font-size: 11.5px; color: var(--text-secondary); font-style: italic; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-default); }
+    @media (max-width: 600px) { .ec-grid { grid-template-columns: 1fr; } }
+
+    /* ===== PROTOCOL LOCK ===== */
+    .lock-list { display: flex; flex-direction: column; gap: 8px; }
+    .lock-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; cursor: pointer; transition: all .15s; }
+    .lock-item:hover { border-color: var(--accent-primary-mid); }
+    .lock-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent-primary); cursor: pointer; flex: 0 0 auto; }
+    .lock-item .li-content b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .lock-item .li-content span { font-size: 12px; color: var(--text-secondary); }
+    .lock-item.checked { background: var(--success-soft); border-color: var(--success); }
+    .lock-item.checked b { color: var(--success); }
+    .lock-summary { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 13px; background: var(--bg-tertiary); font-weight: 600; text-align: center; }
+
+    /* ===== SEARCH LOG ===== */
+    .search-log-form { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .search-log-form input, .search-log-form select { padding: 8px 10px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-bn); font-size: 13px; }
+    .search-log-form button { grid-column: 1/-1; }
+    @media (max-width: 800px) { .search-log-form { grid-template-columns: 1fr 1fr; } }
+    .search-log-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
+    .search-log-table th { background: var(--bg-tertiary); padding: 8px 12px; text-align: left; font-family: var(--font-ui); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); border-bottom: 1px solid var(--border-default); }
+    .search-log-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-default); }
+    .search-log-table tr:last-child td { border-bottom: 0; }
+    .search-log-total { background: var(--accent-primary-soft); padding: 10px 14px; border-radius: 6px; margin-top: 10px; font-size: 13px; font-weight: 600; }
+
+    /* ===== CODE ===== */
+    .codebox { position: relative; margin: 14px 0; }
+    .codebox .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); color: #cfe0ec; border-radius: 6px; font-family: var(--font-ui); font-size: 11.5px; font-weight: 600; padding: 4px 10px; cursor: pointer; z-index: 2; }
+    .codebox .copy-btn:hover { background: rgba(255,255,255,.26); color: #fff; }
+    .codebox .copy-btn.copied { background: var(--accent-primary-mid); border-color: var(--accent-primary-mid); color: #fff; }
+    pre.code { margin: 0; background: #0d1a2b; color: #d7e3ec; border-radius: 10px; padding: 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; overflow-x: auto; border: 1px solid #14314b; }
+    pre.code .cmt { color: #7fa3bd; }
+
+    /* ===== SCREENING WORKFLOW ===== */
+    .screen-flow { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+    .screen-stage { display: flex; gap: 14px; padding: 14px 18px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; align-items: flex-start; }
+    .screen-stage .ss-num { flex: 0 0 32px; height: 32px; background: var(--accent-primary); color: #fff; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 13px; }
+    .screen-stage .ss-content { flex: 1; }
+    .screen-stage .ss-content b { display: block; font-size: 14px; margin-bottom: 4px; }
+    .screen-stage .ss-content span { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ===== KAPPA CALCULATOR ===== */
+    .kappa-tool { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 22px; }
+    .kappa-matrix { display: grid; grid-template-columns: auto auto auto auto; gap: 6px; margin: 16px 0; max-width: 400px; }
+    .kappa-cell { padding: 10px 14px; border: 1px solid var(--border-default); border-radius: 6px; text-align: center; font-size: 13px; background: var(--bg-tertiary); }
+    .kappa-cell input { width: 60px; padding: 6px; border: 1px solid var(--border-default); border-radius: 4px; background: var(--bg-secondary); color: var(--text-primary); text-align: center; font-family: var(--font-mono); font-size: 13px; }
+    .kappa-cell.label { background: transparent; border: none; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .05em; }
+    .kappa-result { padding: 16px 20px; border-radius: 8px; font-size: 14px; margin-top: 14px; display: none; }
+    .kappa-result.show { display: block; }
+    .kappa-result.good { background: var(--success-soft); color: var(--success); }
+    .kappa-result.moderate { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .kappa-result.poor { background: var(--danger-soft); color: var(--danger); }
+    .kappa-metric { font-family: var(--font-mono); font-size: 20px; display: block; margin-bottom: 4px; }
+
+    /* ===== PRISMA CALC ===== */
+    .prisma-tool { background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: var(--radius-card); padding: 22px; }
+    .prisma-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .prisma-input-group label { display: block; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+    .prisma-input-group input { width: 100%; padding: 8px 12px; border: 1px solid var(--border-default); border-radius: 6px; background: var(--bg-secondary); color: var(--text-primary); font-family: var(--font-mono); font-size: 14px; }
+    .prisma-diagram { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px; background: var(--bg-tertiary); border-radius: 10px; }
+    .prisma-box { padding: 10px 20px; border-radius: 8px; text-align: center; font-size: 13px; min-width: 220px; }
+    .prisma-box .pb-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 2px; text-transform: uppercase; letter-spacing: .05em; }
+    .prisma-box .pb-value { font-family: var(--font-mono); font-size: 18px; font-weight: 700; }
+    .prisma-box.navy { background: var(--bg-secondary); border: 2px solid var(--accent-primary); color: var(--accent-primary); }
+    .prisma-box.red { background: var(--danger-soft); border: 2px solid var(--danger); color: var(--danger); }
+    .prisma-box.green { background: var(--success-soft); border: 2px solid var(--success); color: var(--success); }
+    .prisma-arrow { color: var(--accent-primary-mid); font-size: 20px; }
+    .prisma-row { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .prisma-warning { margin-top: 12px; padding: 10px 14px; border-radius: 6px; font-size: 12.5px; display: none; }
+    .prisma-warning.show { display: block; background: var(--danger-soft); color: var(--danger); }
+
+    /* ===== CHECKLIST ===== */
+    .chk-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .chk-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--bg-secondary); border: 1px solid var(--border-default); border-radius: 8px; cursor: pointer; transition: all .15s; }
+    .chk-item:hover { border-color: var(--accent-primary-mid); }
+    .chk-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent-primary); cursor: pointer; flex: 0 0 auto; }
+    .chk-item span { font-size: 13.5px; }
+    .chk-item.checked span { color: var(--accent-primary-mid); text-decoration: line-through; }
+
+    /* ===== CALLOUTS ===== */
+    .callout { padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 14px; margin: 16px 0; line-height: 1.7; }
+    .callout-info { background: var(--accent-primary-soft); border-left: 4px solid var(--accent-primary); }
+    .callout-info b { color: var(--accent-primary); }
+    .callout-warn { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+    .callout-warn b { color: var(--danger); }
+    .callout-success { background: var(--success-soft); border-left: 4px solid var(--success); }
+    .callout-success b { color: var(--success); }
+    .callout-amber { background: var(--accent-secondary-soft); border-left: 4px solid var(--accent-secondary); }
+    .callout-amber b { color: var(--accent-secondary); }
+
+    /* ===== HANDOFF ===== */
+    .handoff { background: linear-gradient(135deg, var(--accent-primary) 0%, var(--forest-mid) 100%); color: #fff; border-radius: var(--radius-card); padding: 32px; margin: 40px 0; }
+    .handoff h3 { color: #fff; font-size: 20px; margin-bottom: 8px; }
+    .handoff p { color: rgba(255,255,255,.9); font-size: 14px; max-width: 68ch; }
+    .handoff .ho-output { background: rgba(255,255,255,.15); border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: 13.5px; }
+    .handoff .ho-output b { color: #fff; }
+    .handoff a { color: #fff; }
+
+    /* ===== FOOTER ===== */
+    footer { border-top: 1px solid var(--border-default); padding-top: 24px; margin-top: 40px; font-size: 13px; color: var(--text-secondary); }
+    #toTop { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; background: var(--accent-primary); color: #fff; border: none; border-radius: 50%; cursor: pointer; opacity: 0; visibility: hidden; transition: all .2s; z-index: 700; box-shadow: var(--shadow-hover); font-size: 18px; }
+    #toTop.show { opacity: 1; visibility: visible; }
+    .theme-toggle { background: transparent; border: 1px solid var(--border-default); color: var(--text-primary); border-radius: 6px; padding: 6px 10px; font-family: var(--font-ui); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; margin-top: 24px; width: 100%; justify-content: center; transition: all .2s; }
+    .theme-toggle:hover { background: rgba(255,255,255,.1); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      #sidebar { transform: translateX(-100%); width: 280px; }
+      #sidebar.open { transform: translateX(0); }
+      #mobilebar { display: flex; }
+      main { margin-left: 0; padding-top: 58px; }
+      .wrap { padding: 24px 20px 80px; }
+      .g3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .g2, .g3 { grid-template-columns: 1fr; }
+      .hero { padding: 32px 20px; }
+      .hero h1 { font-size: 24px; }
+      .prisma-inputs { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="progressbar"></div>
+
+  <div id="mobilebar">
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+    <div class="mb-title">Module 05 — Stage 5</div>
+  </div>
+  <div id="sbOverlay"></div>
+
+  <nav id="sidebar" aria-label="Primary">
+    <div class="sb-brand">
+      <div class="sb-mark">SLR</div>
+      <div class="sb-brand-txt">Master Course<span>Module 05</span></div>
+    </div>
+
+    <div class="sb-label">LEARNING MODULES</div>
+    <a class="sb-link" href="index.html"><span class="n">⌂</span> Dashboard</a>
+    <a class="sb-link" href="01-foundations.html"><span class="n">01</span> Foundations</a>
+    <a class="sb-link" href="02-environment.html"><span class="n">02</span> Environment</a>
+    <a class="sb-link" href="03-stages-1-2.html"><span class="n">03</span> Stages 1–2</a>
+    <a class="sb-link" href="04-stages-3-4.html"><span class="n">04</span> Stages 3–4</a>
+    <a class="sb-link active" href="05-stage-5-screening.html"><span class="n">05</span> Stage 5</a>
+    <a class="sb-link" href="06-stage-6-synthesis.html"><span class="n">06</span> Stage 6</a>
+    <a class="sb-link" href="07-r-lab.html"><span class="n">07</span> R Lab</a>
+    <a class="sb-link" href="08-governance-ethics.html"><span class="n">08</span> Governance</a>
+    <a class="sb-link" href="09-checklist.html"><span class="n">09</span> Checklist</a>
+
+    <div class="sb-label">এই মডিউলে</div>
+    <a class="sb-link sub" href="#s1"><span class="n">01</span> Introduction</a>
+    <a class="sb-link sub" href="#s2"><span class="n">02</span> Two Parallel Tracks</a>
+    <a class="sb-link sub" href="#s3"><span class="n">03</span> Framework Selection</a>
+    <a class="sb-link sub" href="#s4"><span class="n">04</span> Search Strategy</a>
+    <a class="sb-link sub" href="#s5"><span class="n">05</span> Boolean Builder</a>
+    <a class="sb-link sub" href="#s6"><span class="n">06</span> Benchmark Test</a>
+    <a class="sb-link sub" href="#s7"><span class="n">07</span> EC Codes</a>
+    <a class="sb-link sub" href="#s8"><span class="n">08</span> Protocol Lock</a>
+    <a class="sb-link sub" href="#s9"><span class="n">09</span> Search Execution</a>
+    <a class="sb-link sub" href="#s10"><span class="n">10</span> Deduplication</a>
+    <a class="sb-link sub" href="#s11"><span class="n">11</span> Screening & Kappa</a>
+    <a class="sb-link sub" href="#s12"><span class="n">12</span> PRISMA Flow</a>
+    <a class="sb-link sub" href="#exit"><span class="n">✓</span> Exit & Handoff</a>
+
+    <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+  </nav>
+
+  <main id="main">
+    <div class="wrap">
+
+      <!-- ===== HERO ===== -->
+      <header class="hero">
+        <div class="kicker">Module 05 · Stage 5</div>
+        <h1>গবেষণা-নকশা ও রিভিউ কনফিগারেশন: Search থেকে Screening পর্যন্ত</h1>
+        <div class="en">Research Design & Review Configuration: From Search Strategy to Screening Execution</div>
+        <p>
+          Module 04-এ আপনি একটি candidate problem statement এবং candidate research question অনুমোদন করেছেন। কিন্তু এখনো কোনো search চালানো হয়নি, কোনো protocol lock করা হয়নি। Stage 5-এ এই কাজগুলো সম্পন্ন হবে।
+        </p>
+        <p style="color:#fff; font-weight:500;">
+          <strong>মূল প্রশ্ন:</strong> How do we turn a candidate research question into a searchable, auditable, and reproducible review protocol — before we retrieve a single record?
+        </p>
+        <div class="hero-actions">
+          <a href="#s2" class="btn btn-primary">Begin Stage 5 →</a>
+          <a href="#s9" class="btn btn-ghost">Jump to Search Execution</a>
+        </div>
+        <div class="hero-chips">
+          <span class="chip">Framework Selection</span>
+          <span class="chip">Boolean Strings</span>
+          <span class="chip">Benchmark ≥ 90%</span>
+          <span class="chip">Protocol Lock</span>
+          <span class="chip">Kappa ≥ 0.80</span>
+          <span class="chip">PRISMA 2020</span>
+        </div>
+      </header>
+
+      <!-- ===== SECTION 01: INTRODUCTION ===== -->
+      <section id="s1">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 01</div>
+          <h2>Introduction: Stage 5 in Context</h2>
+          <p class="lede">Stage 5-এ দুটি স্বতন্ত্র কাজ — কিন্তু SLR-এর জন্য একটি নির্দিষ্ট pathway।</p>
+        </div>
+
+        <div class="callout callout-info">
+          <b>📌 Stage 5 কী করবে?</b>
+          <ol style="margin:8px 0 0; padding-left:22px; font-size:13.5px; line-height:1.9;">
+            <li>Research question-এর জন্য উপযুক্ত framework নির্বাচন (PCC, PICO, SPIDER, ইত্যাদি)</li>
+            <li>Database-specific Boolean search strings তৈরি</li>
+            <li>Benchmark test চালিয়ে ≥90% recall নিশ্চিত করা</li>
+            <li>Eligibility criteria (EC1–EC6) লক করা</li>
+            <li>Protocol lock + OSF বা institutional registration</li>
+            <li>Actual search চালানো এবং search log সংরক্ষণ</li>
+            <li>Deduplication + দুই-ধাপ screening</li>
+            <li>Kappa verification (pilot batch-এ)</li>
+            <li>PRISMA 2020 flow diagram তৈরি</li>
+          </ol>
+        </div>
+
+        <div class="callout callout-warn">
+          <b>⚠️ Stage 5-এ যা করা হবে না:</b>
+          <ul style="margin:8px 0 0; padding-left:22px; font-size:13.5px;">
+            <li>Puzzle বা research question পরিবর্তন (Stage 3–4-এ locked)</li>
+            <li>Thematic synthesis বা gap validation (Stage 6)</li>
+            <li>Empirical data collection (SLR-এর অংশ নয়)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 02: TWO PARALLEL TRACKS ===== -->
+      <section id="s2">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 02</div>
+          <h2>Two Parallel Tracks — Empirical vs Review Configuration</h2>
+          <p class="lede">Stage 5-এ দুটি কাজ আলাদা রাখা জরুরি — এরা একে অপরের বিকল্প নয়।</p>
+        </div>
+
+        <div class="two-track">
+          <div class="track-card secondary">
+            <div class="tc-label">Track A · Not part of SLR</div>
+            <h4>Empirical Research Design</h4>
+            <p>যদি ভবিষ্যতে field data collect করেন — এখানে plan করবেন। SLR-এর protocol-এর অংশ নয়।</p>
+            <ul class="tc-items">
+              <li>Interviews / surveys / ethnography</li>
+              <li>Field access & sampling</li>
+              <li>Ethics review & consent</li>
+              <li>Data collection timeline</li>
+              <li>Analysis strategy (qualitative / quantitative)</li>
+            </ul>
+          </div>
+          <div class="track-card primary">
+            <div class="tc-label">Track B · This module</div>
+            <h4>Literature Review Configuration</h4>
+            <p>SLR-এর জন্য কীভাবে সাহিত্য খুঁজব, বাছব, এবং যাচাই করব — এই মডিউলে যা শিখবেন।</p>
+            <ul class="tc-items">
+              <li>Framework selection (PCC / PICO / ...)</li>
+              <li>Boolean strings + benchmark test</li>
+              <li>Eligibility criteria (EC1–EC6)</li>
+              <li>Protocol lock + registration</li>
+              <li>Search execution + screening + PRISMA flow</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-amber">
+          <b>💡 কেন এই বিভাজন?</b> একটি research project-এ দুটোই থাকতে পারে — যেমন আপনি field study করবেন (Track A) এবং একটি literature review করবেন (Track B)। কিন্তু দুটোর methodology আলাদা। এদের গুলিয়ে ফেলা সবচেয়ে সাধারণ ভুল।
+        </div>
+      </section>
+
+      <!-- ===== SECTION 03: FRAMEWORK SELECTION ===== -->
+      <section id="s3">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 03</div>
+          <h2>Framework Selection</h2>
+          <p class="lede">আপনার গবেষণা-প্রশ্নের আকৃতির সঙ্গে কাঠামো মিলিয়ে নিন।</p>
+        </div>
+
+        <div class="fw-tabs">
+          <button class="fw-btn active" onclick="switchFw('pcc', this)">PCC</button>
+          <button class="fw-btn" onclick="switchFw('pico', this)">PICO</button>
+          <button class="fw-btn" onclick="switchFw('peo', this)">PEO</button>
+          <button class="fw-btn" onclick="switchFw('spider', this)">SPIDER</button>
+          <button class="fw-btn" onclick="switchFw('spice', this)">SPICE</button>
+          <button class="fw-btn" onclick="switchFw('pico-q', this)">PICo</button>
+        </div>
+
+        <div class="fw-panel active" id="fw-pcc">
+          <div class="card">
+            <h4 style="font-size:15px; margin-bottom:12px;">PCC — Population, Concept, Context</h4>
+            <table class="fw-table">
+              <thead><tr><th style="width:20%;">Component</th><th style="width:30%;">Meaning</th><th>Example from Stage 4</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>কোন জনগোষ্ঠী বা group?</td><td>Environmentally displaced households in coastal Bangladesh</td></tr>
+                <tr><td><strong>Concept</strong></td><td>কোন ধারণা বা সম্পর্ক?</td><td>Local political processes; adaptation aid access</td></tr>
+                <tr><td><strong>Context</strong></td><td>কোন geographic বা institutional setting?</td><td>Bangladesh, Union Parishad level, 2010–2026</td></tr>
+              </tbody>
+            </table>
+            <div class="fw-when"><b>কখন ব্যবহার করবেন:</b> Scoping review, সামাজিক বিজ্ঞান, প্রাতিষ্ঠানিক প্রেক্ষাপট, IR / Political Science। <strong>এই কোর্সের default।</strong></div>
+          </div>
+        </div>
+
+        <div class="fw-panel" id="fw-pico">
+          <div class="card">
+            <h4 style="font-size:15px; margin-bottom:12px;">PICO — Population, Intervention, Comparison, Outcome</h4>
+            <table class="fw-table">
+              <thead><tr><th>Component</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>কোন জনগোষ্ঠী?</td></tr>
+                <tr><td><strong>Intervention</strong></td><td>কোন নির্দিষ্ট হস্তক্ষেপ বা program?</td></tr>
+                <tr><td><strong>Comparison</strong></td><td>কীসের সাথে তুলনা — control, baseline, বা alternative?</td></tr>
+                <tr><td><strong>Outcome</strong></td><td>কী পরিমাপযোগ্য ফলাফল?</td></tr>
+              </tbody>
+            </table>
+            <div class="fw-when"><b>কখন ব্যবহার করবেন:</b> চিকিৎসা, জনস্বাস্থ্য, বা নির্দিষ্ট intervention-এর কার্যকারিতা যাচাই। IR/রাজনীতিতে এই framework কম ব্যবহৃত হয় — কারণ intervention ও outcome পরিমাপ কঠিন।</div>
+          </div>
+        </div>
+
+        <div class="fw-panel" id="fw-peo">
+          <div class="card">
+            <h4 style="font-size:15px; margin-bottom:12px;">PEO — Population, Exposure, Outcome</h4>
+            <table class="fw-table">
+              <thead><tr><th>Component</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>কোন জনগোষ্ঠী?</td></tr>
+                <tr><td><strong>Exposure</strong></td><td>কোন ঝুঁকি, অভিজ্ঞতা বা এক্সপোজার?</td></tr>
+                <tr><td><strong>Outcome</strong></td><td>কী ফলাফল?</td></tr>
+              </tbody>
+            </table>
+            <div class="fw-when"><b>কখন ব্যবহার করবেন:</b> Observational studies, ঝুঁকি বা effect analysis — যেখানে একটি exposure (যেমন displacement) একটি outcome (যেমন political participation) কীভাবে প্রভাবিত করে।</div>
+          </div>
+        </div>
+
+        <div class="fw-panel" id="fw-spider">
+          <div class="card">
+            <h4 style="font-size:15px; margin-bottom:12px;">SPIDER — Sample, Phenomenon of Interest, Design, Evaluation, Research type</h4>
+            <table class="fw-table">
+              <thead><tr><th>Component</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Sample</strong></td><td>কার কাছ থেকে data?</td></tr>
+                <tr><td><strong>Phenomenon of Interest</strong></td><td>কী অভিজ্ঞতা বা ঘটনা?</td></tr>
+                <tr><td><strong>Design</strong></td><td>কী research design (interview, focus group, ...)?</td></tr>
+                <tr><td><strong>Evaluation</strong></td><td>কী outcome বা evaluation?</td></tr>
+                <tr><td><strong>Research type</strong></td><td>Qualitative / mixed / quantitative?</td></tr>
+              </tbody>
+            </table>
+            <div class="fw-when"><b>কখন ব্যবহার করবেন:</b> Qualitative বা mixed-methods studies। বিশেষত lived experience, meaning, বা narrative-focused research।</div>
+          </div>
+        </div>
+
+        <div class="fw-panel" id="fw-spice">
+          <div class="card">
+            <h4 style="font-size:15px; margin-bottom:12px;">SPICE — Setting, Perspective, Intervention, Comparison, Evaluation</h4>
+            <table class="fw-table">
+              <thead><tr><th>Component</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Setting</strong></td><td>কী প্রেক্ষাপট?</td></tr>
+                <tr><td><strong>Perspective</strong></td><td>কার দৃষ্টিকোণ?</td></tr>
+                <tr><td><strong>Intervention</strong></td><td>কী হস্তক্ষেপ বা program?</td></tr>
+                <tr><td><strong>Comparison</strong></td><td>কীসের সাথে তুলনা?</td></tr>
+                <tr><td><strong>Evaluation</strong></td><td>কী মূল্যায়ন?</td></tr>
+              </tbody>
+            </table>
+            <div class="fw-when"><b>কখন ব্যবহার করবেন:</b> Service ও policy-oriented questions। Public administration, health services, বা social program evaluation-এ উপযুক্ত।</div>
+          </div>
+        </div>
+
+        <div class="fw-panel" id="fw-pico-q">
+          <div class="card">
+            <h4 style="font-size:15px; margin-bottom:12px;">PICo — Population, Phenomenon of Interest, Context</h4>
+            <table class="fw-table">
+              <thead><tr><th>Component</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Population</strong></td><td>কোন জনগোষ্ঠী?</td></tr>
+                <tr><td><strong>Phenomenon of Interest</strong></td><td>কী অভিজ্ঞতা বা ঘটনা?</td></tr>
+                <tr><td><strong>Context</strong></td><td>কী geographic বা social context?</td></tr>
+              </tbody>
+            </table>
+            <div class="fw-when"><b>কখন ব্যবহার করবেন:</b> Qualitative reviews যেখানে context গুরুত্বপূর্ণ। SPIDER-এর চেয়ে সহজ।</div>
+          </div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 এই কোর্সের সুপারিশ:</b> IR / Political Science-এ সাধারণত <strong>PCC</strong> বা <strong>PEO</strong> সবচেয়ে উপযুক্ত। আপনার Stage 4 প্রশ্ন যদি "how has existing scholarship examined X?" হয়, PCC সবচেয়ে ভালো মেলে।
+        </div>
+      </section>
+
+      <!-- ===== SECTION 04: SEARCH STRATEGY ===== -->
+      <section id="s4">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 04</div>
+          <h2>Search Strategy Foundations</h2>
+          <p class="lede">Boolean string তৈরি করার আগে যে চারটি ধারণা জানা জরুরি।</p>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h4 style="font-size:14.5px; margin-bottom:8px;">Boolean Operators</h4>
+            <ul style="font-size:13px; padding-left:20px; line-height:1.9;">
+              <li><strong>AND</strong> — সব শব্দ থাকতেই হবে (narrow করে)</li>
+              <li><strong>OR</strong> — যেকোনো একটি (broaden করে)</li>
+              <li><strong>NOT</strong> — বাদ দেওয়া (সতর্কভাবে ব্যবহার করুন)</li>
+            </ul>
+            <p style="font-size:12px; color:var(--text-secondary); margin:8px 0 0;">Example: <code style="font-family:var(--font-mono); font-size:11.5px;">patronage AND Bangladesh</code></p>
+          </div>
+          <div class="card">
+            <h4 style="font-size:14.5px; margin-bottom:8px;">Truncation & Wildcards</h4>
+            <ul style="font-size:13px; padding-left:20px; line-height:1.9;">
+              <li><strong>*</strong> — একাধিক অক্ষর (migrant* → migrant, migrants, migration)</li>
+              <li><strong>?</strong> — এক অক্ষর (wom?n → woman, women)</li>
+              <li><strong>""</strong> — exact phrase ("adaptation aid")</li>
+            </ul>
+            <p style="font-size:12px; color:var(--text-secondary); margin:8px 0 0;">বিভিন্ন database-এ syntax ভিন্ন — সবসময় documentation যাচাই করুন।</p>
+          </div>
+          <div class="card">
+            <h4 style="font-size:14.5px; margin-bottom:8px;">Block Structure</h4>
+            <ul style="font-size:13px; padding-left:20px; line-height:1.9;">
+              <li><strong>Block P</strong> — Population / target group</li>
+              <li><strong>Block C</strong> — Concept / phenomenon</li>
+              <li><strong>Block X</strong> — Context / geographic / time</li>
+            </ul>
+            <p style="font-size:12px; color:var(--text-secondary); margin:8px 0 0;">Synonym গুলো একই block-এ OR দিয়ে যুক্ত, block গুলো AND দিয়ে।</p>
+          </div>
+          <div class="card">
+            <h4 style="font-size:14.5px; margin-bottom:8px;">Database-Specific Syntax</h4>
+            <ul style="font-size:13px; padding-left:20px; line-height:1.9;">
+              <li><strong>OpenAlex</strong> — search= parameter, quotes for phrase</li>
+              <li><strong>Crossref</strong> — query=, query.bibliographic=</li>
+              <li><strong>Scopus</strong> — TITLE-ABS-KEY()</li>
+              <li><strong>WoS</strong> — TS=() for topic</li>
+            </ul>
+            <p style="font-size:12px; color:var(--text-secondary); margin:8px 0 0;">এই strings সব database-এ same syntax-এ কাজ করবে না।</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <b>⚠️ সবচেয়ে বড় ভুল:</b> একটি string তৈরি করে সব database-এ copy-paste করা। প্রতিটি database-এ আলাদা করে syntax যাচাই করুন এবং filter-এ আলাদা করে লিখুন।
+        </div>
+      </section>
+
+      <!-- ===== SECTION 05: BOOLEAN BUILDER ===== -->
+      <section id="s5">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 05</div>
+          <h2>Boolean String Builder</h2>
+          <p class="lede">তিনটি block-এ আপনার search string তৈরি করুন।</p>
+        </div>
+
+        <div class="boolean-builder">
+          <div class="bb-block">
+            <label>Block P — Population</label>
+            <input type="text" id="bbP" value='"climate migrant*" OR "environmental displace*" OR "displaced household*" OR "char land" OR "riverbank erosion"'>
+            <small>Synonym গুলো OR দিয়ে যুক্ত করুন।</small>
+          </div>
+          <div class="bb-block">
+            <label>Block C — Concept</label>
+            <input type="text" id="bbC" value='"adaptation aid" OR patronage OR "elite capture" OR "land tenure" OR "political participation"'>
+            <small>মূল ধারণা ও সমার্থক শব্দ।</small>
+          </div>
+          <div class="bb-block">
+            <label>Block X — Context</label>
+            <input type="text" id="bbX" value='Bangladesh OR "Union Parishad" OR Upazila OR "coastal Bangladesh"'>
+            <small>ভৌগোলিক বা প্রাতিষ্ঠানিক সীমা।</small>
+          </div>
+          <div class="bb-block">
+            <label>Time Filter (optional)</label>
+            <input type="text" id="bbTime" value="2010:2026">
+            <small>Database-ভেদে different syntax।</small>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="buildBoolean()">Preview Full String</button>
+          <button class="btn btn-outline btn-sm" onclick="resetBoolean()">Reset to Example</button>
+          <div class="bb-output" id="bbOutput">Click "Preview Full String" to see your combined string.</div>
+          <div class="callout callout-warn" style="margin-top:16px;">
+            <b>⚠️ এই string এখনো কপি করবেন না।</b> প্রথমে নিচের benchmark test চালান — তারপর protocol-এ লক করুন।
+          </div>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">AI Prompt — Search Strategy Critique</h3>
+        <div class="prompt-lab">
+          <div class="pl-header">
+            <div class="pl-title">Prompt 05 — Boolean String Review</div>
+            <div class="pl-badge">Copy-Paste Ready</div>
+          </div>
+          <div class="prompt-box">
+            <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="prompt">Act as a systematic review search specialist. Do NOT invent citations or
+claim that any string will retrieve a specific number of records.
+
+MY RESEARCH QUESTION:
+[INSERT LOCKED QUESTION FROM STAGE 4]
+
+MY FRAMEWORK:
+[PCC / PICO / PEO / SPIDER / SPICE / PICo]
+
+MY DRAFT STRINGS PER DATABASE:
+
+OpenAlex:
+[PASTE]
+
+Crossref:
+[PASTE]
+
+Scopus (if institutional access):
+[PASTE]
+
+DOAJ:
+[PASTE]
+
+For each string, review:
+
+1. Coverage: are the synonyms comprehensive or do obvious alternatives appear to be missing?
+2. Precision: are any terms so broad that they will introduce noise?
+3. Recall risk: are any terms so narrow that relevant papers may be missed?
+4. Syntax: identify database-specific syntax errors that will break the query.
+5. Ambiguity: which terms have different meanings across disciplines or contexts?
+
+Also:
+
+- Identify the THREE highest-risk failure points across the whole strategy.
+- Suggest a benchmark test design: which specific paper types should be in the
+  5-10 must-have set, and what recall threshold indicates the strategy is ready?
+- Do NOT claim any string is "complete" — only identify possible improvements.
+
+Conclude with a checklist of what the researcher must verify manually in the
+actual database interface.
+
+Remember: your output is a critique. Every string must be tested in the real
+database before adoption.</pre>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); margin-top:10px; margin-bottom:0;"><em>* AI-এর output হবে critique — final string নয়। প্রতিটি পরিবর্তন নিজে database-এ যাচাই করুন।</em></p>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 06: BENCHMARK TEST ===== -->
+      <section id="s6">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 06</div>
+          <h2>Benchmark Test — ≥ 90% Recall Verification</h2>
+          <p class="lede">পূর্ণাঙ্গ search চালানোর আগে ৫-১০টি পরিচিত "must-have" পেপার দিয়ে পরীক্ষা করুন।</p>
+        </div>
+
+        <div class="callout callout-info">
+          <b>📌 Benchmark Test কী?</b> আপনার research question-এর সাথে সরাসরি সম্পর্কিত ৫–১০টি পেপার, যা আপনি ইতিমধ্যে জানেন। আপনার Boolean string এই পেপারগুলো ধরতে পারে কি না তা পরীক্ষা করা। Target: কমপক্ষে ৯০% retrieval।
+        </div>
+
+        <div class="benchmark-tool">
+          <h4 style="font-size:14.5px; margin-bottom:12px;">আপনার must-have papers-এ টিক দিন (এইগুলো string দিয়ে retrieved হয়েছে)</h4>
+          <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">এই তালিকাটি demonstration — নিজের প্রকৃত must-have papers দিয়ে প্রতিস্থাপন করুন।</p>
+          <div class="bm-list" id="bmList">
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="1"> <label>Paper 1 — climate mobility in Bangladesh</label></div>
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="2"> <label>Paper 2 — Union Parishad governance</label></div>
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="3"> <label>Paper 3 — adaptation aid distribution</label></div>
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="4"> <label>Paper 4 — patronage and disaster relief</label></div>
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="5"> <label>Paper 5 — land tenure and displacement</label></div>
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="6"> <label>Paper 6 — char land politics</label></div>
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="7"> <label>Paper 7 — khas land and power</label></div>
+            <div class="bm-item"><input type="checkbox" class="bm-cb" data-id="8"> <label>Paper 8 — adaptation finance and local politics</label></div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="runBenchmark()">Calculate Recall</button>
+          <div class="bm-result" id="bmResult"></div>
+          <div class="callout callout-amber" style="margin-top:12px;">
+            <b>Interpretation:</b>
+            <ul style="margin:6px 0 0; padding-left:20px; font-size:12.5px;">
+              <li><strong>≥ 90% recall (8/8 বা 7/8):</strong> String প্রস্তুত। Protocol-এ lock করতে পারেন।</li>
+              <li><strong>70–89% (6–7/8, 5–6/7):</strong> কিছু synonym বা block যোগ করা প্রয়োজন।</li>
+              <li><strong>&lt; 70%:</strong> String এখনো প্রস্তুত নয় — পুরো strategy পুনর্বিবেচনা করুন।</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 07: ELIGIBILITY CRITERIA ===== -->
+      <section id="s7">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 07</div>
+          <h2>Eligibility Criteria — Locked EC1–EC6</h2>
+          <p class="lede">প্রতিটি criterion mutually exclusive, definite, এবং locked হওয়া উচিত।</p>
+        </div>
+
+        <div class="callout callout-warn">
+          <b>⚠️ কেন Lock?</b> যদি EC criteria search শুরুর পরে পরিবর্তন হয়, তবে পুরো PRISMA flow অডিটযোগ্য থাকে না। Research community এই ধরনের পরিবর্তনকে "outcome-driven selection" হিসেবে দেখে — যা confirmation bias-এর দরজা।
+        </div>
+
+        <div class="ec-grid">
+          <div class="ec-card">
+            <span class="ec-code">EC1</span>
+            <div class="ec-label">Not about environmental displacement</div>
+            <p class="ec-desc">পেপারটি যদি displacement-এর সাথে সম্পর্কিত না হয়।</p>
+            <div class="ec-example">Example exclusion: study of urban air pollution without a displacement angle</div>
+          </div>
+          <div class="ec-card">
+            <span class="ec-code">EC2</span>
+            <div class="ec-label">Not about Bangladesh</div>
+            <p class="ec-desc">যদি ভৌগোলিক scope-এর বাইরে হয় (Stage 2-এ locked)।</p>
+            <div class="ec-example">Example exclusion: study of Philippines coastal governance</div>
+          </div>
+          <div class="ec-card">
+            <span class="ec-code">EC3</span>
+            <div class="ec-label">Not about local institutions or aid access</div>
+            <p class="ec-desc">যদি Stage 4-এর Concept-এর সাথে সম্পর্কিত না হয়।</p>
+            <div class="ec-example">Example exclusion: study of national-level climate policy without local implementation</div>
+          </div>
+          <div class="ec-card">
+            <span class="ec-code">EC4</span>
+            <div class="ec-label">Not peer-reviewed empirical or theoretical research</div>
+            <p class="ec-desc">Editorial, opinion piece, blog post, বা conference abstract।</p>
+            <div class="ec-example">Example exclusion: newspaper op-ed on climate displacement</div>
+          </div>
+          <div class="ec-card">
+            <span class="ec-code">EC5</span>
+            <div class="ec-label">Outside 2010–2026</div>
+            <p class="ec-desc">Time filter-এর বাইরে।</p>
+            <div class="ec-example">Example exclusion: 2005 study on rural governance (pre-dates adaptation finance expansion)</div>
+          </div>
+          <div class="ec-card">
+            <span class="ec-code">EC6</span>
+            <div class="ec-label">Full text unavailable</div>
+            <p class="ec-desc">PDF বা full text পাওয়া যাচ্ছে না — English/Bengali-তে।</p>
+            <div class="ec-example">Example exclusion: paper whose full text is only behind a publisher paywall with no institutional access</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Critical Rule: MAYBE / UNCERTAIN pathway</h3>
+        <div class="callout callout-info">
+          <b>📌 সবসময় একটি তৃতীয় decision category রাখুন:</b> "MAYBE / UNCERTAIN"। দুটো কারণ:
+          <ul style="margin:8px 0 0; padding-left:20px; font-size:13px;">
+            <li>Terminology mismatch — আঞ্চলিক পেপার ভিন্ন পরিভাষায় থাকতে পারে ("climate mobility" vs "char-land resilience")</li>
+            <li>Abstract খালি বা অসম্পূর্ণ — সিদ্ধান্ত নেওয়ার জন্য যথেষ্ট তথ্য নেই</li>
+          </ul>
+          <p style="margin:8px 0 0; font-size:13px;">MAYBE কখনোই EXCLUDE-এ রূপান্তর করবেন না AI-এর সিদ্ধান্তে। ম্যানুয়ালি পরীক্ষা করুন।</p>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 08: PROTOCOL LOCK ===== -->
+      <section id="s8">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 08</div>
+          <h2>Protocol Lock & Registration</h2>
+          <p class="lede">Actual search চালানোর আগেই সব সিদ্ধান্ত লক করুন।</p>
+        </div>
+
+        <div class="lock-list" id="lockList">
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="q"><div class="li-content"><b>Locked research question</b><span>Stage 4 থেকে exact wording — কোনো পরিবর্তন হবে না।</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="fw"><div class="li-content"><b>Framework selected</b><span>PCC / PICO / PEO / SPIDER / SPICE / PICo — recorded.</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="str"><div class="li-content"><b>Search strings per database</b><span>প্রতিটি database-এর জন্য আলাদা string, verbatim সংরক্ষিত।</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="bench"><div class="li-content"><b>Benchmark test ≥ 90% recall</b><span>৫-১০টি must-have papers retrieved।</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="ec"><div class="li-content"><b>EC1–EC6 locked with definitions</b><span>Mutually exclusive, with examples।</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="screen"><div class="li-content"><b>Screening workflow locked</b><span>Two-stage, Kappa threshold, adjudication process।</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="ver"><div class="li-content"><b>Protocol version + date</b><span>Example: v1.0, locked 2026-11-24।</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="reg"><div class="li-content"><b>OSF or institutional registration</b><span>DOI বা repository URL সংরক্ষিত।</span></div></label>
+          <label class="lock-item"><input type="checkbox" class="lock-cb" data-id="arch"><div class="li-content"><b>Protocol archived locally</b><span>00_admin/protocol_locked.md।</span></div></label>
+        </div>
+        <div class="lock-summary" id="lockSummary">0 of 9 protocol items locked.</div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 কোথায় Register করবেন?</b>
+          <ul style="margin:8px 0 0; padding-left:22px; font-size:13.5px;">
+            <li><strong>OSF (osf.io):</strong> সব discipline, free, best for IR/social science।</li>
+            <li><strong>PROSPERO:</strong> মূলত health; IR-এর জন্য কম উপযুক্ত।</li>
+            <li><strong>INPLASY:</strong> শুধু health sciences।</li>
+            <li><strong>Institutional repository:</strong> আপনার বিশ্ববিদ্যালয়ের system।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 09: SEARCH EXECUTION ===== -->
+      <section id="s9">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 09</div>
+          <h2>Search Execution Log</h2>
+          <p class="lede">প্রতিটি database search-এর সম্পূর্ণ record রাখুন।</p>
+        </div>
+
+        <div class="callout callout-warn">
+          <b>⚠️ কেন Search Log?</b> PRISMA 2020-এ required — কোন database, কোন তারিখ, কোন string, কী filters, কী results। এই log ছাড়া পুরো search অডিটযোগ্য নয়।
+        </div>
+
+        <div class="card">
+          <h4 style="font-size:14.5px; margin-bottom:12px;">Add Search Log Entry</h4>
+          <div class="search-log-form">
+            <input type="text" id="slDb" placeholder="Database (e.g., OpenAlex)">
+            <input type="date" id="slDate">
+            <input type="text" id="slRecords" placeholder="Records (n)">
+            <select id="slFormat">
+              <option value="">Export format</option>
+              <option value="RIS">RIS</option>
+              <option value="BibTeX">BibTeX</option>
+              <option value="CSV">CSV</option>
+              <option value="JSON">JSON</option>
+            </select>
+            <input type="text" id="slString" placeholder="Full string (paste here)" style="grid-column:1/-1;">
+            <input type="text" id="slFilters" placeholder="Filters applied (e.g., date, language, document type)" style="grid-column:1/-1;">
+            <button class="btn btn-primary btn-sm" onclick="addSearchEntry()">+ Add Entry</button>
+          </div>
+          <table class="search-log-table" id="searchLogTable">
+            <thead><tr><th>Database</th><th>Date</th><th>Records</th><th>Format</th><th>Filters</th></tr></thead>
+            <tbody id="searchLogBody"><tr><td colspan="5" style="text-align:center; color:var(--text-secondary); padding:20px;">No entries yet. Add your first search.</td></tr></tbody>
+          </table>
+          <div class="search-log-total" id="searchTotal" style="display:none;"></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="exportSearchLog()">Export as CSV</button>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Search Best Practices</h3>
+        <div class="grid g2">
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:8px;">✓ করুন</h4>
+            <ul style="font-size:13px; padding-left:20px; line-height:1.9;">
+              <li>প্রতিটি database-এ search চালানোর আগে UTC date লিখে রাখুন</li>
+              <li>Export করুন original format-এ (RIS / BibTeX / CSV)</li>
+              <li>Raw export অপরিবর্তিত রাখুন <code>01_raw_searches/</code>-এ</li>
+              <li>Database-এর filter applied list screenshot নিন</li>
+              <li>Screen log-এ all filters documented করুন</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:8px;">✕ করবেন না</h4>
+            <ul style="font-size:13px; padding-left:20px; line-height:1.9;">
+              <li>string পরিবর্তন করে একই database-এ দুবার search চালাবেন না</li>
+              <li>Date বা filter মনে রেখে পরে log পূরণ করবেন না</li>
+              <li>Raw export-এ manually correction করবেন না</li>
+              <li>Duplicate database-এ entry তৈরি করবেন না</li>
+              <li>Google Scholar-এ একই search একাধিকবার চালাবেন না</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 10: DEDUPLICATION ===== -->
+      <section id="s10">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 10</div>
+          <h2>Deduplication with R</h2>
+          <p class="lede">একাধিক database থেকে ডেটা এলে ডুপ্লিকেট অনিবার্য।</p>
+        </div>
+
+        <div class="callout callout-info">
+          <b>📌 দুই-ধাপে Deduplication:</b>
+          <ol style="margin:8px 0 0; padding-left:22px; font-size:13.5px;">
+            <li><strong>Exact DOI match:</strong> একই DOI থাকলে একই paper</li>
+            <li><strong>Fuzzy title match:</strong> একই title-এ minor variation (typo, capitalization, punctuation)</li>
+          </ol>
+        </div>
+
+        <h3 style="font-size:15px; margin:20px 0 12px;">R Code — Basic Deduplication</h3>
+        <div class="codebox">
+          <button class="copy-btn" data-copy type="button">কপি</button>
+<pre class="code"><span class="cmt"># Load combined records (after merging multiple exports)</span>
+library(dplyr)
+library(stringr)
+library(revtools)
+
+<span class="cmt"># Step 1: Exact DOI deduplication (case-insensitive)</span>
+records &lt;- records |&gt;
+  mutate(doi_clean = str_to_lower(str_trim(doi))) |&gt;
+  filter(is.na(doi_clean) | !duplicated(doi_clean))
+
+cat("Records after DOI dedup:", nrow(records), "\n")
+
+<span class="cmt"># Step 2: Fuzzy title matching</span>
+<span class="cmt"># revtools uses string distance to find similar titles</span>
+duplicates &lt;- find_duplicates(
+  records,
+  match_variable = "title",
+  method = "string_osa"
+)
+
+<span class="cmt"># Review duplicates manually before removing</span>
+print(duplicates)
+
+<span class="cmt"># Step 3: Save dedup log for audit trail</span>
+write.csv(duplicates,
+          "02_screening/dedup_review.csv",
+          row.names = FALSE)</pre>
+        </div>
+
+        <div class="callout callout-warn">
+          <b>⚠️ Fuzzy matching কখনো automatedভাবে accept করবেন না।</b> অন্তত ২০টি suspected duplicate pair হাতে যাচাই করুন। ভুল করে ভিন্ন paper merge করলে সেটি চিরতরে হারিয়ে যাবে।
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Deduplication Log Template</h3>
+        <div class="tbl-wrap" style="overflow-x:auto; border:1px solid var(--border-default); border-radius:10px; background:var(--bg-secondary);">
+          <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+            <thead><tr><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Step</th><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Records In</th><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Records Out</th><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Reason</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">Combined raw</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">—</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">1,247</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">Merged from 4 databases</td></tr>
+              <tr><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">DOI dedup</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">1,247</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">892</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">Exact DOI match (−355)</td></tr>
+              <tr><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">Fuzzy title</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">892</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">834</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">Similar titles (−58)</td></tr>
+              <tr><td style="padding:8px 12px;">Manual check</td><td style="padding:8px 12px;">834</td><td style="padding:8px 12px;">832</td><td style="padding:8px 12px;">2 false positives corrected (−2)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 11: SCREENING WORKFLOW ===== -->
+      <section id="s11">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 11</div>
+          <h2>Screening Workflow & Kappa</h2>
+          <p class="lede">দুই-ধাপ screening, Kappa verification, এবং AI-assisted screening-এর জন্য নিয়ম।</p>
+        </div>
+
+        <div class="screen-flow">
+          <div class="screen-stage">
+            <span class="ss-num">1</span>
+            <div class="ss-content">
+              <b>Pilot Batch — 50–100 records</b>
+              <span>দুই রিভিউয়ার (বা রিভিউয়ার + AI) একই ৫০-১০০টি record-এ স্বাধীনভাবে সিদ্ধান্ত নিন। Kappa calculate করুন। Target: ≥ 0.80।</span>
+            </div>
+          </div>
+          <div class="screen-stage">
+            <span class="ss-num">2</span>
+            <div class="ss-content">
+              <b>Title/Abstract Screening — all records</b>
+              <span>সব record-এ INCLUDE / EXCLUDE / MAYBE সিদ্ধান্ত। EXCLUDE হলে EC code লিখুন।</span>
+            </div>
+          </div>
+          <div class="screen-stage">
+            <span class="ss-num">3</span>
+            <div class="ss-content">
+              <b>Full-Text Retrieval</b>
+              <span>INCLUDE + MAYBE সব paper-এর full text সংগ্রহ করুন। যেগুলো পাওয়া যাবে না, সেগুলো "Full text unavailable" হিসেবে চিহ্নিত করুন।</span>
+            </div>
+          </div>
+          <div class="screen-stage">
+            <span class="ss-num">4</span>
+            <div class="ss-content">
+              <b>Full-Text Screening</b>
+              <span>প্রতিটি full text পড়ুন। Final INCLUDE / EXCLUDE। Final EXCLUDE হলে EC code লিখুন এবং page-level citation সংরক্ষণ করুন।</span>
+            </div>
+          </div>
+          <div class="screen-stage">
+            <span class="ss-num">5</span>
+            <div class="ss-content">
+              <b>Adjudication</b>
+              <span>দুই রিভিউয়ার disagree করলে তৃতীয় রিভিউয়ার সিদ্ধান্ত নিন। Record disagreement এবং resolution।</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Kappa Calculator</h3>
+        <div class="kappa-tool">
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">Pilot batch-এর 2×2 confusion matrix-এ সংখ্যা দিন। Kappa calculate হবে।</p>
+          <div class="kappa-matrix">
+            <div class="kappa-cell label"></div>
+            <div class="kappa-cell label">Reviewer B: INCLUDE</div>
+            <div class="kappa-cell label">Reviewer B: EXCLUDE</div>
+            <div class="kappa-cell label">Reviewer A: INCLUDE</div>
+            <div class="kappa-cell"><input type="number" id="kappaA1B1" value="18" min="0"></div>
+            <div class="kappa-cell"><input type="number" id="kappaA1B2" value="3" min="0"></div>
+            <div class="kappa-cell label">Reviewer A: EXCLUDE</div>
+            <div class="kappa-cell"><input type="number" id="kappaA2B1" value="2" min="0"></div>
+            <div class="kappa-cell"><input type="number" id="kappaA2B2" value="27" min="0"></div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="calcKappa()">Calculate Kappa</button>
+          <div class="kappa-result" id="kappaResult"></div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 Kappa Interpretation:</b>
+          <ul style="margin:8px 0 0; padding-left:22px; font-size:13px;">
+            <li><strong>≥ 0.80:</strong> Strong agreement — proceed with full screening.</li>
+            <li><strong>0.60–0.79:</strong> Moderate — EC code definitions আরও স্পষ্ট করুন, পুনরায় pilot করুন।</li>
+            <li><strong>&lt; 0.60:</strong> Weak — কোডের সংজ্ঞায় গুরুতর সমস্যা। পুনরায় design করুন।</li>
+          </ul>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">AI-Assisted Screening Rules</h3>
+        <div class="callout callout-warn">
+          <b>⚠️ AI Screening-এর তিনটি অলঙ্ঘনীয় নিয়ম:</b>
+          <ol style="margin:8px 0 0; padding-left:22px; font-size:13.5px;">
+            <li><strong>Zero-Autonomous-Override:</strong> AI-এর প্রতিটি EXCLUDE প্রস্তাব ১০০% ম্যানুয়ালি যাচাই করতে হবে।</li>
+            <li><strong>Terminology Mismatch = MAYBE, not EXCLUDE:</strong> আঞ্চলিক পেপার ভিন্ন পরিভাষায় থাকলে AI সেটি চিনতে নাও পারে।</li>
+            <li><strong>MAYBE-তে পৌঁছাতে না পারলে:</strong> AI-এর "EXCLUDE" সিদ্ধান্ত অবশ্যই re-check করুন — কখনো accept করবেন না।</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 12: PRISMA FLOW ===== -->
+      <section id="s12">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 12</div>
+          <h2>PRISMA 2020 Flow Calculator</h2>
+          <p class="lede">আপনার log থেকে সংখ্যা দিন — flow diagram তৈরি হবে।</p>
+        </div>
+
+        <div class="prisma-tool">
+          <div class="prisma-inputs">
+            <div class="prisma-input-group">
+              <label>Records identified</label>
+              <input type="number" id="prismaId" value="1247" min="0">
+            </div>
+            <div class="prisma-input-group">
+              <label>Duplicates removed</label>
+              <input type="number" id="prismaDup" value="413" min="0">
+            </div>
+            <div class="prisma-input-group">
+              <label>Excluded (title/abstract)</label>
+              <input type="number" id="prismaExTA" value="650" min="0">
+            </div>
+            <div class="prisma-input-group">
+              <label>Full texts assessed</label>
+              <input type="number" id="prismaAssess" value="184" min="0">
+            </div>
+            <div class="prisma-input-group">
+              <label>Excluded (full text, with reasons)</label>
+              <input type="number" id="prismaExFT" value="142" min="0">
+            </div>
+            <div class="prisma-input-group">
+              <label>Studies included in review</label>
+              <input type="number" id="prismaIncluded" value="42" min="0">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="updatePrisma()">Update Diagram</button>
+          <div class="prisma-diagram" id="prismaDiagram">
+            <div class="prisma-box navy">
+              <div class="pb-label">Records identified</div>
+              <div class="pb-value" id="pdiagId">1,247</div>
+            </div>
+            <div class="prisma-arrow">↓</div>
+            <div class="prisma-row">
+              <div class="prisma-box red">
+                <div class="pb-label">Duplicates removed</div>
+                <div class="pb-value" id="pdiagDup">413</div>
+              </div>
+              <div class="prisma-box navy">
+                <div class="pb-label">Records screened</div>
+                <div class="pb-value" id="pdiagScreen">834</div>
+              </div>
+            </div>
+            <div class="prisma-arrow">↓</div>
+            <div class="prisma-row">
+              <div class="prisma-box red">
+                <div class="pb-label">Excluded at title/abstract</div>
+                <div class="pb-value" id="pdiagExTA">650</div>
+              </div>
+              <div class="prisma-box navy">
+                <div class="pb-label">Full texts assessed</div>
+                <div class="pb-value" id="pdiagAssess">184</div>
+              </div>
+            </div>
+            <div class="prisma-arrow">↓</div>
+            <div class="prisma-row">
+              <div class="prisma-box red">
+                <div class="pb-label">Excluded at full text</div>
+                <div class="pb-value" id="pdiagExFT">142</div>
+              </div>
+              <div class="prisma-box green">
+                <div class="pb-label">Studies included</div>
+                <div class="pb-value" id="pdiagInc">42</div>
+              </div>
+            </div>
+            <div class="prisma-warning" id="prismaWarning">⚠️ Numbers don't reconcile: Screened − Excluded ≠ Assessed, or Assessed − Excluded ≠ Included. Check your log.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top:16px;">
+          <b>📌 PRISMA 2020-এ দুইটি flow template:</b>
+          <ul style="margin:8px 0 0; padding-left:22px; font-size:13.5px;">
+            <li><strong>Original review:</strong> নতুন review — এই template ব্যবহার করুন।</li>
+            <li><strong>Updated review:</strong> পূর্বের review আপডেট করলে আলাদা template।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 13: WORKED EXAMPLE ===== -->
+      <section id="s13">
+        <div class="sec-head">
+          <div class="sec-kicker">Section 13</div>
+          <h2>Continuous Bangladesh Worked Example</h2>
+          <p class="lede">Module 04-এ যেখানে শেষ হয়েছে, সেখান থেকে Stage 5 সম্পূর্ণ।</p>
+        </div>
+
+        <div class="card" style="background:var(--bg-tertiary); margin-bottom:16px;">
+          <p style="margin:0; font-size:13.5px;"><strong>Module 04 Output:</strong> "How do existing studies examine the relationship between local political processes and access to adaptation resources in the context of environmental displacement in Bangladesh?"</p>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:10px;">Framework Selection</h4>
+            <p style="font-size:13px; margin-bottom:8px;"><strong>Chosen: PCC</strong></p>
+            <ul style="font-size:12.5px; padding-left:20px; line-height:1.8;">
+              <li><strong>Population:</strong> Environmentally displaced households</li>
+              <li><strong>Concept:</strong> Local political processes; adaptation resource access</li>
+              <li><strong>Context:</strong> Bangladesh, Union Parishad level, 2010–2026</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:10px;">Benchmark Test Result</h4>
+            <p style="font-size:13px; margin-bottom:8px;"><strong>8 of 8 must-have papers retrieved = 100% recall</strong></p>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin:0;">✓ String প্রস্তুত। Protocol-এ lock করা যাবে।</p>
+          </div>
+
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:10px;">EC Codes</h4>
+            <ul style="font-size:12.5px; padding-left:20px; line-height:1.8;">
+              <li><strong>EC1:</strong> Not about environmental displacement</li>
+              <li><strong>EC2:</strong> Not about Bangladesh</li>
+              <li><strong>EC3:</strong> Not about local institutions or aid access</li>
+              <li><strong>EC4:</strong> Not peer-reviewed empirical or theoretical research</li>
+              <li><strong>EC5:</strong> Outside 2010–2026</li>
+              <li><strong>EC6:</strong> Full text unavailable</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:10px;">Pilot Kappa</h4>
+            <p style="font-size:13px; margin-bottom:8px;"><strong>Kappa = 0.82</strong> (80 records, 2 reviewers)</p>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin:0;">✓ ≥ 0.80 — full screening proceed করা যাবে।</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Search Execution Log (Illustrative)</h3>
+        <div class="tbl-wrap" style="overflow-x:auto; border:1px solid var(--border-default); border-radius:10px; background:var(--bg-secondary);">
+          <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+            <thead><tr><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Database</th><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Date</th><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Records</th><th style="padding:8px 12px; text-align:left; background:var(--bg-tertiary); border-bottom:1px solid var(--border-default); font-family:var(--font-ui); font-size:11px; text-transform:uppercase; color:var(--text-secondary);">Format</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">OpenAlex API</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">2026-11-24</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">487</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">JSON</td></tr>
+              <tr><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">Crossref API</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">2026-11-24</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">312</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">JSON</td></tr>
+              <tr><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">DOAJ</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">2026-11-24</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">168</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">CSV</td></tr>
+              <tr><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">Scopus (institutional)</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">2026-11-24</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">280</td><td style="padding:8px 12px; border-bottom:1px solid var(--border-default);">RIS</td></tr>
+              <tr><td style="padding:8px 12px; font-weight:600;">Total before dedup</td><td style="padding:8px 12px;"></td><td style="padding:8px 12px; font-weight:600;">1,247</td><td style="padding:8px 12px;"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">PRISMA 2020 Flow (Illustrative)</h3>
+        <div class="callout callout-success">
+          <b>✓ Final numbers:</b>
+          <ul style="margin:8px 0 0; padding-left:22px; font-size:13px;">
+            <li>1,247 records identified (4 databases)</li>
+            <li>−413 duplicates removed</li>
+            <li>= 834 unique records screened</li>
+            <li>−650 excluded at title/abstract</li>
+            <li>= 184 full texts assessed</li>
+            <li>−142 excluded at full text (see EC breakdown)</li>
+            <li>= <strong>42 studies included in final synthesis</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== EXIT & HANDOFF ===== -->
+      <section id="exit">
+        <div class="sec-head">
+          <div class="sec-kicker">Exit Criteria & Handoff</div>
+          <h2>Stage 5 Completion Checklist</h2>
+        </div>
+
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Framework selected and documented (PCC/PICO/...)</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Boolean strings per database constructed</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Benchmark test ≥ 90% recall achieved</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>EC1–EC6 locked with definitions and examples</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Protocol version + date + OSF/institutional registration</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Search log filled for every database</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Raw exports archived in 01_raw_searches/</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Deduplication done + manual check of ≥20 pairs</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Pilot screening done + Kappa ≥ 0.80</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Full screening complete + adjudication for disagreements</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>PRISMA flow numbers reconcile</span></label>
+          <label class="chk-item"><input type="checkbox" class="s5-cb"><span>Screening log CSV saved in 02_screening/</span></label>
+        </div>
+
+        <h3 style="font-size:15px; margin:24px 0 12px;">Outputs Produced by Stage 5</h3>
+        <div class="grid g2">
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:8px;">Files in <code>00_admin/</code></h4>
+            <ul style="font-size:12.5px; padding-left:20px; line-height:1.9;">
+              <li><code>protocol_locked_v1.0.md</code></li>
+              <li><code>search_log.csv</code></li>
+              <li><code>osf_registration.txt</code></li>
+              <li><code>benchmark_test_results.md</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 style="font-size:14px; margin-bottom:8px;">Files in <code>02_screening/</code></h4>
+            <ul style="font-size:12.5px; padding-left:20px; line-height:1.9;">
+              <li><code>deduplicated_master.csv</code></li>
+              <li><code>dedup_review.csv</code></li>
+              <li><code>screening_pilot.csv</code></li>
+              <li><code>screening_final.csv</code></li>
+              <li><code>kappa_results.md</code></li>
+              <li><code>prisma_flow.csv</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== HANDOFF ===== -->
+      <div class="handoff">
+        <h3>Handoff to Stage 6 — Literature Mapping & Synthesis</h3>
+        <p>Stage 5-এ আপনি যা করলেন:</p>
+        <ul style="font-size:13.5px; margin:12px 0 16px; padding-left:22px; line-height:1.9; color:rgba(255,255,255,.9);">
+          <li>Stage 4-এর প্রশ্নকে searchable protocol-এ রূপান্তর</li>
+          <li>Benchmark-tested Boolean strings তৈরি</li>
+          <li>Locked EC codes সহ search চালানো</li>
+          <li>Deduplication + Kappa-verified screening</li>
+          <li>PRISMA 2020-compliant flow তৈরি</li>
+        </ul>
+        <div class="ho-output">
+          <b>Stage 6-এ যা থাকবে:</b><br>
+          <ul style="padding-left:20px; margin:8px 0 0; font-size:13px;">
+            <li>42টি verified included studies</li>
+            <li>প্রতিটি study-এর verified extraction table (page-anchored)</li>
+            <li>পরিষ্কার mechanism contradictions (paradigm flattening নয়)</li>
+            <li>5-Gate validated research gap statement</li>
+            <li>Thematic synthesis এবং publication-ready report</li>
+          </ul>
+        </div>
+        <p>পরবর্তী মডিউলে আমরা এই ৪২টি study থেকে একটি thematic synthesis তৈরি করব — এবং দেখব কীভাবে প্রকৃত analytical contribution তৈরি করা যায়।</p>
+        <a href="06-stage-6-synthesis.html" class="btn btn-ghost" style="margin-top:12px;">Open Module 06 →</a>
+      </div>
+
+      <footer>
+        <p><strong>Methodological References:</strong> PRISMA 2020 (Page et al., BMJ 2021) · PRISMA-S (Rethlefsen et al., Systematic Reviews 2021) · Cochrane Handbook v6.5 · Waffenschmidt et al. (2019) Kappa in screening · JBI Manual for Evidence Synthesis</p>
+        <p style="margin-top:12px;">© 2026 SLR Master Course · Module 05 of 09</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <button id="toTop" aria-label="উপরে">↑</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== Theme =====
+      const themeBtn = document.getElementById('themeToggle');
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ Light Mode';
+      }
+      themeBtn.addEventListener('click', () => {
+        if (document.body.getAttribute('data-theme') === 'dark') {
+          document.body.removeAttribute('data-theme');
+          themeBtn.textContent = '🌙 Dark Mode';
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.body.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = '☀️ Light Mode';
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+
+      // ===== Mobile Sidebar =====
+      const menuBtn = document.getElementById('menuBtn');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sbOverlay');
+      function toggleSb() { sidebar.classList.toggle('open'); overlay.classList.toggle('open'); }
+      menuBtn.addEventListener('click', toggleSb);
+      overlay.addEventListener('click', toggleSb);
+      document.querySelectorAll('.sb-link').forEach(l => l.addEventListener('click', () => {
+        if (window.innerWidth <= 1024 && sidebar.classList.contains('open')) toggleSb();
+      }));
+
+      // ===== Progress + To Top =====
+      const progressBar = document.getElementById('progressbar');
+      const toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement;
+        const s = h.scrollTop || document.body.scrollTop;
+        progressBar.style.width = (s / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+        if (s > 400) toTop.classList.add('show'); else toTop.classList.remove('show');
+      });
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // ===== Copy Buttons =====
+      document.addEventListener('click', (e) => {
+        if (e.target.matches('[data-copy]')) {
+          const pre = e.target.closest('.prompt-box, .codebox').querySelector('pre');
+          navigator.clipboard.writeText(pre.innerText).then(() => {
+            e.target.textContent = '✓ কপি হয়েছে';
+            e.target.classList.add('copied');
+            setTimeout(() => { e.target.textContent = 'কপি'; e.target.classList.remove('copied'); }, 1800);
+          });
+        }
+      });
+
+      // ===== Framework Tabs =====
+      window.switchFw = function(id, btn) {
+        document.querySelectorAll('.fw-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.fw-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('fw-' + id).classList.add('active');
+      };
+
+      // ===== Boolean Builder =====
+      window.buildBoolean = function() {
+        const P = document.getElementById('bbP').value.trim();
+        const C = document.getElementById('bbC').value.trim();
+        const X = document.getElementById('bbX').value.trim();
+        const time = document.getElementById('bbTime').value.trim();
+        const output = document.getElementById('bbOutput');
+        if (!P || !C || !X) {
+          output.innerHTML = '<span class="warn">⚠️ তিনটি block পূরণ করুন।</span>';
+          return;
+        }
+        output.innerHTML = `<span class="kw">Block P (Population):</span>\n(${P})\n\n<span class="kw">Block C (Concept):</span>\n(${C})\n\n<span class="kw">Block X (Context):</span>\n(${X})${time ? ' AND (' + time + ')' : ''}\n\n<span class="kw">FULL STRING:</span>\nP AND C AND X${time ? ' AND time' : ''}\n\n<span class="str">* Format varies by database. Test separately in OpenAlex, Crossref, Scopus, DOAJ.</span>`;
+      };
+
+      window.resetBoolean = function() {
+        document.getElementById('bbP').value = '"climate migrant*" OR "environmental displace*" OR "displaced household*" OR "char land" OR "riverbank erosion"';
+        document.getElementById('bbC').value = '"adaptation aid" OR patronage OR "elite capture" OR "land tenure" OR "political participation"';
+        document.getElementById('bbX').value = 'Bangladesh OR "Union Parishad" OR Upazila OR "coastal Bangladesh"';
+        document.getElementById('bbTime').value = '2010:2026';
+        document.getElementById('bbOutput').textContent = 'Click "Preview Full String" to see your combined string.';
+      };
+
+      // ===== Benchmark Test =====
+      window.runBenchmark = function() {
+        const cbs = document.querySelectorAll('.bm-cb');
+        let checked = 0;
+        cbs.forEach(cb => { if (cb.checked) checked++; });
+        const total = cbs.length;
+        const pct = Math.round(checked / total * 100);
+        const result = document.getElementById('bmResult');
+        result.classList.add('show');
+        if (pct >= 90) {
+          result.className = 'bm-result show pass';
+          result.innerHTML = `<span class="bm-metric">${checked} / ${total} retrieved (${pct}%)</span>✓ ≥ 90% — String প্রস্তুত। Protocol-এ lock করা যাবে।`;
+        } else if (pct >= 70) {
+          result.className = 'bm-result show warn';
+          result.innerHTML = `<span class="bm-metric">${checked} / ${total} retrieved (${pct}%)</span>◐ 70-89% — কিছু synonym বা block যোগ করা প্রয়োজন। Target: ≥ 90%।`;
+        } else {
+          result.className = 'bm-result show fail';
+          result.innerHTML = `<span class="bm-metric">${checked} / ${total} retrieved (${pct}%)</span>❌ &lt; 70% — String এখনো প্রস্তুত নয়। পুরো strategy পুনর্বিবেচনা করুন।`;
+        }
+      };
+
+      // ===== Protocol Lock =====
+      const lockCbs = document.querySelectorAll('.lock-cb');
+      function updateLockSummary() {
+        let done = 0;
+        lockCbs.forEach(cb => {
+          const item = cb.closest('.lock-item');
+          if (cb.checked) { done++; item.classList.add('checked'); }
+          else item.classList.remove('checked');
+        });
+        const sum = document.getElementById('lockSummary');
+        if (done === lockCbs.length) {
+          sum.style.background = 'var(--success-soft)';
+          sum.style.color = 'var(--success)';
+          sum.textContent = `✓ All ${lockCbs.length} protocol items locked.`;
+        } else {
+          sum.style.background = 'var(--bg-tertiary)';
+          sum.style.color = 'var(--text-secondary)';
+          sum.textContent = `${done} of ${lockCbs.length} protocol items locked.`;
+        }
+      }
+      lockCbs.forEach((cb, i) => {
+        cb.checked = localStorage.getItem('m5_lock_' + i) === 'true';
+        if (cb.checked) cb.closest('.lock-item').classList.add('checked');
+        cb.addEventListener('change', () => {
+          localStorage.setItem('m5_lock_' + i, cb.checked);
+          updateLockSummary();
+        });
+      });
+      updateLockSummary();
+
+      // ===== Search Log =====
+      const searchEntries = [];
+      const savedLog = localStorage.getItem('m5_search_log');
+      if (savedLog) {
+        try { searchEntries.push(...JSON.parse(savedLog)); } catch(e) {}
+      }
+      renderSearchLog();
+
+      window.addSearchEntry = function() {
+        const db = document.getElementById('slDb').value.trim();
+        const date = document.getElementById('slDate').value;
+        const records = parseInt(document.getElementById('slRecords').value) || 0;
+        const format = document.getElementById('slFormat').value;
+        const str = document.getElementById('slString').value.trim();
+        const filters = document.getElementById('slFilters').value.trim();
+        if (!db || !records) { alert('Database নাম এবং records সংখ্যা দিন।'); return; }
+        searchEntries.push({ db, date, records, format, str, filters });
+        localStorage.setItem('m5_search_log', JSON.stringify(searchEntries));
+        renderSearchLog();
+        document.getElementById('slDb').value = '';
+        document.getElementById('slDate').value = '';
+        document.getElementById('slRecords').value = '';
+        document.getElementById('slString').value = '';
+        document.getElementById('slFilters').value = '';
+      };
+
+      function renderSearchLog() {
+        const tbody = document.getElementById('searchLogBody');
+        const total = document.getElementById('searchTotal');
+        if (searchEntries.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-secondary); padding:20px;">No entries yet. Add your first search.</td></tr>';
+          total.style.display = 'none';
+          return;
+        }
+        tbody.innerHTML = searchEntries.map(e => `<tr><td>${e.db}</td><td>${e.date || '—'}</td><td>${e.records}</td><td>${e.format || '—'}</td><td>${e.filters || '—'}</td></tr>`).join('');
+        const sum = searchEntries.reduce((a, b) => a + b.records, 0);
+        total.style.display = 'block';
+        total.textContent = `Total records across all databases: ${sum.toLocaleString()}`;
+      }
+
+      window.exportSearchLog = function() {
+        if (searchEntries.length === 0) { alert('No entries to export.'); return; }
+        let csv = 'Database,Date,Records,Format,Filters,String\n';
+        searchEntries.forEach(e => {
+          csv += `"${e.db}","${e.date}","${e.records}","${e.format}","${(e.filters||'').replace(/"/g,'""')}","${(e.str||'').replace(/"/g,'""')}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'search_log.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      // ===== Kappa Calculator =====
+      window.calcKappa = function() {
+        const a1b1 = parseInt(document.getElementById('kappaA1B1').value) || 0;
+        const a1b2 = parseInt(document.getElementById('kappaA1B2').value) || 0;
+        const a2b1 = parseInt(document.getElementById('kappaA2B1').value) || 0;
+        const a2b2 = parseInt(document.getElementById('kappaA2B2').value) || 0;
+        const N = a1b1 + a1b2 + a2b1 + a2b2;
+        if (N === 0) { alert('কমপক্ষে একটি cell-এ সংখ্যা দিন।'); return; }
+        const Po = (a1b1 + a2b2) / N;
+        const row1 = (a1b1 + a1b2) / N;
+        const row2 = (a2b1 + a2b2) / N;
+        const col1 = (a1b1 + a2b1) / N;
+        const col2 = (a1b2 + a2b2) / N;
+        const Pe = (row1 * col1) + (row2 * col2);
+        let kappa = 0;
+        if (Pe < 1) kappa = (Po - Pe) / (1 - Pe);
+        const result = document.getElementById('kappaResult');
+        result.classList.add('show');
+        let interp, cls;
+        if (kappa >= 0.80) { interp = '✓ Strong agreement — proceed with full screening.'; cls = 'good'; }
+        else if (kappa >= 0.60) { interp = '◐ Moderate agreement — clarify EC codes and re-pilot.'; cls = 'moderate'; }
+        else { interp = '❌ Weak agreement — significant redesign needed.'; cls = 'poor'; }
+        result.className = 'kappa-result show ' + cls;
+        result.innerHTML = `<span class="kappa-metric">κ = ${kappa.toFixed(3)}</span>Observed agreement (Po) = ${Po.toFixed(3)} · Expected (Pe) = ${Pe.toFixed(3)}<br><strong>${interp}</strong>`;
+      };
+
+      // ===== PRISMA Flow =====
+      window.updatePrisma = function() {
+        const id = parseInt(document.getElementById('prismaId').value) || 0;
+        const dup = parseInt(document.getElementById('prismaDup').value) || 0;
+        const exTA = parseInt(document.getElementById('prismaExTA').value) || 0;
+        const assess = parseInt(document.getElementById('prismaAssess').value) || 0;
+        const exFT = parseInt(document.getElementById('prismaExFT').value) || 0;
+        const included = parseInt(document.getElementById('prismaIncluded').value) || 0;
+
+        const screened = id - dup;
+        document.getElementById('pdiagId').textContent = id.toLocaleString();
+        document.getElementById('pdiagDup').textContent = dup.toLocaleString();
+        document.getElementById('pdiagScreen').textContent = screened.toLocaleString();
+        document.getElementById('pdiagExTA').textContent = exTA.toLocaleString();
+        document.getElementById('pdiagAssess').textContent = assess.toLocaleString();
+        document.getElementById('pdiagExFT').textContent = exFT.toLocaleString();
+        document.getElementById('pdiagInc').textContent = included.toLocaleString();
+
+        const warn = document.getElementById('prismaWarning');
+        const screenMatches = (screened - exTA) === assess;
+        const assessMatches = (assess - exFT) === included;
+        if (!screenMatches || !assessMatches) {
+          warn.classList.add('show');
+        } else {
+          warn.classList.remove('show');
+        }
+      };
+
+      // ===== Exit Checklist =====
+      const s5Cbs = document.querySelectorAll('.s5-cb');
+      s5Cbs.forEach((cb, i) => {
+        cb.checked = localStorage.getItem('m5_exit_' + i) === 'true';
+        if (cb.checked) cb.closest('.chk-item').classList.add('checked');
+        cb.addEventListener('change', () => {
+          localStorage.setItem('m5_exit_' + i, cb.checked);
+          cb.closest('.chk-item').classList.toggle('checked', cb.checked);
+        });
+      });
+
+      // ===== Section Reveal =====
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const sections = document.querySelectorAll('section');
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.style.opacity = '1';
+              e.target.style.transform = 'translateY(0)';
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        sections.forEach(s => {
+          s.style.opacity = '0';
+          s.style.transform = 'translateY(12px)';
+          s.style.transition = 'opacity .4s ease, transform .4s ease';
+          obs.observe(s);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
